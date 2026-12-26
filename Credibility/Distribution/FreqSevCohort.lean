@@ -7,7 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 
 **Distribution layer:** compound Poisson claims (`Distribution/CompoundPoisson`); nothing in the core depends on this file.
 
-* `cohortLaw F Q ι`: the level is random (law `Q` of the expected number of claims a year), the years independent given it, equal volumes.
+* `cohortLaw F Q ι`: the level is random (law `Q` of the expected number of claims a year; the size law `F` does not depend on it), the years
+  independent given it, equal volumes.
 * `lintegral_cohortLaw_mul_le`: `E[xₛ e^{-u·spread}] ≤ E[xₛ] E[e^{-u·spread}]`, for every claim-size law, level law and number of years.
 
 Idea: `e^{-u·spread}` is an average over centres `m` of `∏ₜ e^{-u(xₜ - m)²}`, so the years separate. Weighting a year by its claims adds
@@ -202,7 +203,7 @@ lemma lintegral_cohortLaw_eval (Q : Measure ℝ≥0) (s : ι) :
   exact (measurePreserving_eval (fun _ : ι => yearLaw F r) s).lintegral_comp (f := fun x : ℝ≥0 => (x : ℝ≥0∞)) (by fun_prop)
 
 /-- **Frequency–severity claims: a noisy record goes with a high mean.** Years of equal volume, any number of them, any
-law of claim size, any law of the level. For every `u ≥ 0`, `E[xₛ exp(-u·spread)] ≤ E[xₛ] E[exp(-u·spread)]`: among cohorts,
+law of claim size, any law of the level (the expected number of claims; the sizes do not depend on it). For every `u ≥ 0`, `E[xₛ exp(-u·spread)] ≤ E[xₛ] E[exp(-u·spread)]`: among cohorts,
 those whose years agree closely have, on average, claims below the mean. No condition on skewness, tails or variance. -/
 theorem lintegral_cohortLaw_mul_le (Q : Measure ℝ≥0) [IsProbabilityMeasure Q] {u : ℝ} (hu : 0 ≤ u) (s : ι) :
     ∫⁻ x, x s * ENNReal.ofReal (Real.exp (-(u * spread x))) ∂cohortLaw F Q ι

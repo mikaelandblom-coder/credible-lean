@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-26) Finding 198: **correct** "with right-skewed claims a cohort …" (Estimated weights and skewed claims) and the appendix table's row on 35: skew alone does not give the sign; state the proved case with its conditions (sizes that do not move with the level, even years, `τ²` known). §11: the open question on own noise variances becomes "with `τ̂²` from the same claims".
 - [ ] (2026-12-26) Finding 197: in the lines on 195, replace "skewed claims are outside" by "heavy-tailed claims, also symmetric ones, are outside"; one sentence on 5/2.
 - [ ] (2026-12-25) Finding 196: where the damped table (132) is used, one sentence: the guarantee is for the BLUP; for the blend it needs an average weighted by credibility.
 - [ ] (2026-12-25) Finding 195: §3, after the bounds at the expected `τ̂²`: what is proved for the random one (two cohorts, equal volumes), that skewed claims are outside the good constants, and that no constant exists for very unequal volumes. Then a line in `CHANGELOG.md`.

@@ -4,10 +4,10 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 /-!
 # Right skew is not enough: fits with own noise variances that over-price (counterexamples)
 
-* `RightSkewed.overprices`: three claim sizes, skewness above 79, `τ²` known: the rates are more than 8 % too high on average. The sign in Finding 35 (c)
+* `RightSkewed.overprices`: three claim sizes, skewness of a year's noise above 79, `τ²` known: the rates are more than 8 % too high on average. The sign in Finding 35 (c)
   is that of the third moment to first order only; what decides is `NoisyRunsHigh`, about the quiet records.
-* `UnevenYears.exists_quiet_runs_high`: Poisson counts, yearly volumes 5 and 1: a quiet record can be the expensive one, so equal
-  yearly volumes are needed in `FreqSev.integral_rate_own_le`.
+* `UnevenYears.exists_quiet_runs_high`: Poisson counts, yearly volumes 5 and 1: a quiet record can be the expensive one, so the condition
+  fails without equal yearly volumes. This is about one weight `1/(a + s)`, not a whole fit; that fits then over-price is only computed (S243).
 -/
 
 open scoped NNReal
@@ -59,7 +59,7 @@ noncomputable def gap (p : ℕ × ℕ) : ℝ := ((p.1 : ℝ) / 5 - p.2) ^ 2
 /-- **Plain Poisson counts, uneven yearly volumes: the sign can turn.** Volumes 5 and 1, `4` and `0.8` expected claims (the same
 frequency), independent. For some `a > 0` the weight `1/(a + gap)` goes with a *high* total:
 `E[(N - 4.8)/(a + gap)] > 0`. The two years agree exactly at `(0, 0)` and `(5, 1)`, and `(5, 1)`, above the mean, is the likelier.
-So equal yearly volumes cannot be dropped from `FreqSev.integral_rate_own_le`'s claims condition. -/
+So equal yearly volumes cannot be dropped from `FreqSev.noisyRunsHigh`. -/
 theorem exists_quiet_runs_high : ∃ a : ℝ, 0 < a ∧
     0 < ∫ p, (total p - 24 / 5) * (1 / (a + gap p)) ∂(poissonMeasure 4).prod (poissonMeasure (4 / 5)) := by
   set P := (poissonMeasure 4).prod (poissonMeasure (4 / 5)) with hP

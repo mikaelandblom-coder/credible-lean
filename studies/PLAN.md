@@ -383,6 +383,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
+- [ ] (2026-12-26, Finding 198) For the owner: should `E.fitVC` (`corrBS/3`) tell its user that the total is low? S243: −2 to −17 % with skewed sizes. Proposal: when `ρ̂ = 0`, a line in the fit's `notes` with the shortfall of the total and `E.keepTotal` as the remedy. No default changed. Texts that say "skew" makes the fit under-price: say frequency–severity claims.
 - [ ] (2026-12-26, Finding 197) The package and the screens need nothing. If a text says that skewed claims are the danger for the fitted `τ̂²`, say large claims (tails).
 - [ ] (2026-12-25, Finding 196) No change to the package's average. If a screen or `ENGINE.md` says that a table damped halfway never loses, add "for the BLUP"; for the blend it holds with a diagonal table, two cohorts or equal volumes.
 - [ ] (2026-12-25, Finding 195; literature, *Default*) Read Efron & Morris (1973), Robert (1988) and Withers & Nadarajah (2011), then update N67. The package needs nothing: its `τ̂²` is cut at zero; check that this holds for every fit it offers.

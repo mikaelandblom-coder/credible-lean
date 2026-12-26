@@ -1470,3 +1470,155 @@ Here the fitted rate is judged against the \emph{best rule}: any fixed weights w
   This is the fit itself, not $\hat\tau^2$ at its expected value (Theorems~\ref{thm:TwoCohorts_pseudoTrue}, \ref{thm:Core_expectedFit}). The regression assumption is not mild: independent cohorts with right-skewed noise and equally distributed levels never meet that of Theorem~\ref{thm:FittedBest_two} (by hand), and its bound can then fail: $v = (1, 0.03)$, $\tau^2 = 0.27$, two-point claims with a rare large value give the error $1.456$ against $\max(v_1, 2\,\mathrm{best}) = 1$ (enumeration). For such claims Theorems~\ref{thm:FittedBest_anyLaw} and \ref{thm:FittedBest_unbiased} speak; symmetric heavy tails break it too (Theorem~\ref{thm:FittedBest_heavyTails}). The constants are not sharp: with normal claims and equal volumes the largest ratio found for $0 \le \rho \le 1$ is $1.92$ ($J \le 300$, numerical). Not covered: unequal volumes with three or more cohorts, and $c > v_1$, where $\max(v_1, 2\,\mathrm{best})$ was exceeded by a factor up to $1.42$ (numerical). For $\rho \to -1$ two cohorts show no bound (numerical).
 % novelty: N67 2026-12-25
 \end{remark}
+
+\section{Own noise variances: the sign of the bias (Finding 198)}
+
+A cohort whose record looks quiet gets more weight when it has its own noise estimate $s_i$. The rates come out low if quiet
+records are on average the cheap ones.
+
+\begin{theorem}[What a fit takes off the total]\label{thm:WeightSign_total}
+  \lean{Credibility.WeightSign.cred, Credibility.WeightSign.level, Credibility.WeightSign.rate, Credibility.WeightSign.total_sub_own}
+  \leanok
+  Volumes $w_j > 0$, any $\tau^2 > 0$ and noise variances $\sigma_j \ge 0$, $z_j = \tau^2w_j/(\tau^2w_j + \sigma_j)$, fitted level
+  $\bar m = \sum z_jm_j/\sum z_j$, rates $\hat\theta_j = z_jm_j + (1 - z_j)\bar m$. For every $c$, in every draw,
+  \[ \sum_jw_j\hat\theta_j - \sum_jw_jm_j = -\frac1{\tau^2}\sum_jz_j(\sigma_j - c)(m_j - \bar m). \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  $w_j(1 - z_j) = z_j\sigma_j/\tau^2$ and $\sum_jz_j(m_j - \bar m) = 0$.
+\end{proof}
+
+\begin{definition}[Noisy records run high]\label{def:NoisyRunsHigh}
+  \lean{Credibility.WeightSign.NoisyRunsHigh, Credibility.WeightSign.LaplaceMix}
+  \leanok
+  A cohort with observed mean $m$ and noise estimate $s \ge 0$ meets the condition with $\mu$ if
+  $\mathbb E[m e^{-us}] \le \mu\,\mathbb E[e^{-us}]$ for all $u \ge 0$. A Laplace mixture is a function
+  $f(s) = \int e^{-us}\,d\nu(u)$, $\nu \ge 0$.
+\end{definition}
+
+\begin{theorem}[The sign for weights that fall with the own noise estimate]\label{thm:WeightSign_rate}
+  \lean{Credibility.WeightSign.LaplaceMix.congr, Credibility.WeightSign.LaplaceMix.const, Credibility.WeightSign.LaplaceMix.add,
+        Credibility.WeightSign.LaplaceMix.sum, Credibility.WeightSign.LaplaceMix.tsum, Credibility.WeightSign.LaplaceMix.mul,
+        Credibility.WeightSign.LaplaceMix.pow, Credibility.WeightSign.LaplaceMix.div_affine,
+        Credibility.WeightSign.NoisyRunsHigh.lintegral_mul_le, Credibility.WeightSign.integral_rate_le}
+  \leanok
+  \uses{def:NoisyRunsHigh}
+  Independent cohorts with $m_i, s_i \ge 0$ that meet the condition with $\mu$. Let weights $W_i(s) \ge 0$ sum to one and, as
+  functions of $s_i$ alone, be Laplace mixtures. Then $\mathbb E\sum_iW_i(s)m_i \le \mu$. Laplace mixtures are closed under
+  sums, series and products and contain $k/(C + \beta s)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:NoisyRunsHigh}
+  Fix the other cohorts and integrate the condition over $\nu$: $\mathbb E[m_iW_i] \le \mu\,\mathbb E[W_i]$. Sum over $i$.
+\end{proof}
+
+\begin{theorem}[Own and shrunk noise variances]\label{thm:WeightSign_fits}
+  \lean{Credibility.WeightSign.cred_pos, Credibility.WeightSign.cred_le_one, Credibility.WeightSign.integral_rate_own_le,
+        Credibility.WeightSign.LaplaceMix.one_div_one_add_sum, Credibility.WeightSign.integral_avg_rate_shrunk_le}
+  \leanok
+  \uses{def:NoisyRunsHigh, thm:WeightSign_total}
+  In the setting of Theorem~\ref{thm:WeightSign_rate} let $\tau^2$ be known. With $z_i = a_i/(a_i + s_i)$, any $a_i > 0$, every cohort's rate has
+  mean at most $\mu$. With $a_i = a$ and $s_i$ replaced by $\zeta s_i + (1 - \zeta)\bar s$, $0 \le \zeta \le 1$, the average rate has mean at most $\mu$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:WeightSign_rate}
+  With $S$ the sum of the other factors, cohort $i$'s weight is a constant times $z_i/(z_i + S) = a_i/(a_i(1 + S) + Ss_i)$. In the second case it is
+  $1/(1 + \sum_l(A + \gamma s_i)/(C_l + \beta s_i))$ with $\beta \le \gamma$, $A \le C_l$: a geometric series in mixtures $D_l/(C_l + \beta s_i)$.
+\end{proof}
+
+\begin{theorem}[Claims whose split over the years is independent of their mean]\label{thm:WeightSign_split}
+  \lean{Credibility.WeightSign.noisyRunsHigh_of_indep_split}
+  \leanok
+  \uses{def:NoisyRunsHigh}
+  If $s = m^2V$ with $m, V \ge 0$ independent, the condition holds with $\mu = \mathbb E m$. (Gamma years, shape proportional to volume; by Lukacs 1955, not in Lean.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:ChebyshevIntegral}
+  Given $V$, $e^{-um^2V}$ falls with $m$: Lemma~\ref{lem:ChebyshevIntegral}.
+\end{proof}
+
+\begin{lemma}[Chebyshev, Jensen and a shifted factor]\label{lem:ChebyshevIntegral}
+  \lean{MeasureTheory.rearrange, MeasureTheory.two_mul_lintegral_mul, MeasureTheory.lintegral_mul_le_of_antivary,
+        MeasureTheory.lintegral_mul_le_of_monotone_antitone, MeasureTheory.le_lintegral_mul_of_monovary, MeasureTheory.lintegral_pow_le,
+        MeasureTheory.young, MeasureTheory.lintegral_shift_mul_pow_le}
+  \leanok
+  For $f, g \ge 0$ and a probability measure, $\int fg \le \int f\int g$ if they are oppositely ordered, $\ge$ if similarly; $(\int f)^n \le \int f^n$. On the line,
+  $\int g(m - y)g(m)^n\,dm \le \int g(m)^{n+1}\,dm$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the inequality for pairs; the last from $(n + 1)ab^n \le a^{n+1} + nb^{n+1}$.
+\end{proof}
+
+\begin{theorem}[A year of frequency--severity claims]\label{thm:FreqSev_year}
+  \lean{Credibility.FreqSev.sumLaw, Credibility.FreqSev.yearLaw, Credibility.FreqSev.sumLaw_add, Credibility.FreqSev.lintegral_yearLaw,
+        Credibility.FreqSev.yearLaw_add, Credibility.FreqSev.lintegral_sumLaw_mul, Credibility.FreqSev.lintegral_poisson_mul,
+        Credibility.FreqSev.lintegral_yearLaw_mul, Credibility.FreqSev.measurable_poissonMeasure, Credibility.FreqSev.measurable_yearLaw}
+  \leanok
+  Let $S$ be the sum of a Poisson($r$) number of independent claims with any law on $[0, \infty)$. For $h \ge 0$,
+  $\mathbb E[S\,h(S)] = r\,\mathbb E[Y\,h(S + Y)]$, $Y$ one more claim. Independent years add up: rates $r$ and $r'$ give rate $r + r'$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Condition on the number of claims.
+\end{proof}
+
+\begin{theorem}[Frequency--severity claims: noisy records run high]\label{thm:FreqSev_cohort}
+  \lean{Credibility.FreqSev.win, Credibility.FreqSev.measurable_win, Credibility.FreqSev.measurable_win_right, Credibility.FreqSev.seen,
+        Credibility.FreqSev.measurable_seen, Credibility.FreqSev.lintegral_win_add, Credibility.FreqSev.lintegral_seen_pow_antitone,
+        Credibility.FreqSev.avg, Credibility.FreqSev.spread, Credibility.FreqSev.measurable_spread, Credibility.FreqSev.prod_win,
+        Credibility.FreqSev.mass, Credibility.FreqSev.lintegral_prod_win, Credibility.FreqSev.mass_ne, Credibility.FreqSev.lintegral_pi_prod,
+        Credibility.FreqSev.mass_mul_lintegral, Credibility.FreqSev.mass_mul_lintegral_mul_le, Credibility.FreqSev.cohortLaw,
+        Credibility.FreqSev.measurable_pi_yearLaw, Credibility.FreqSev.lintegral_cohortLaw, Credibility.FreqSev.lintegral_cohortLaw_eval,
+        Credibility.FreqSev.lintegral_cohortLaw_mul_le, Credibility.FreqSev.noisyRunsHigh}
+  \leanok
+  \uses{def:NoisyRunsHigh}
+  A cohort's level (the expected number of claims a year) has any law, and the claim sizes do not depend on it; given it, the years are independent frequency--severity years with the same
+  volume. Then the mean year $\bar x$ and $\sum_t(x_t - \bar x)^2$, or multiples of them, meet the condition with $\mu = \mathbb E\bar x$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:FreqSev_year, lem:ChebyshevIntegral}
+  $e^{-u\sum(x_t - \bar x)^2}$ is a constant times $\int\prod_te^{-u(x_t - m)^2}\,dm$. With $g(m) = \mathbb E e^{-u(S - m)^2}$ its mean is a constant times $\int g^T$, and
+  weighting year $s$ by its claims gives $r\,\mathbb E[Y\int g(m - Y)g(m)^{T-1}dm] \le r\,\mathbb E[Y]\int g^T$ (Theorem~\ref{thm:FreqSev_year}, Lemma~\ref{lem:ChebyshevIntegral}).
+  A higher level convolves $g$ with more claims, which lowers $\int g^T$ by Jensen; so over the levels Chebyshev's inequality gives the same sign.
+\end{proof}
+
+\begin{theorem}[Frequency--severity claims: own noise variances never over-price]\label{thm:FreqSev_rate_own}
+  \lean{Credibility.FreqSev.integral_rate_own_le, Credibility.FreqSev.integral_avg_rate_shrunk_le}
+  \leanok
+  \uses{thm:FreqSev_cohort, thm:WeightSign_fits}
+  Independent cohorts as in Theorem~\ref{thm:FreqSev_cohort} with common mean $\mu$ per unit of volume, $\tau^2$ known. With own noise variances every cohort's rate has mean at
+  most $\mu$; with variances pulled towards their average by one factor, and one volume, the average rate has.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:FreqSev_cohort, thm:WeightSign_fits}
+  Theorem~\ref{thm:FreqSev_cohort} in Theorem~\ref{thm:WeightSign_fits}.
+\end{proof}
+
+\begin{theorem}[Right skew is not enough]\label{thm:WeightSign_overprices}
+  \lean{Credibility.WeightSign.RightSkewed.size, Credibility.WeightSign.RightSkewed.prob, Credibility.WeightSign.RightSkewed.mean, Credibility.WeightSign.RightSkewed.lev,
+        Credibility.WeightSign.RightSkewed.Rec, Credibility.WeightSign.RightSkewed.recProb, Credibility.WeightSign.RightSkewed.obs, Credibility.WeightSign.RightSkewed.own,
+        Credibility.WeightSign.RightSkewed.avgRate, Credibility.WeightSign.RightSkewed.overprices,
+        Credibility.WeightSign.UnevenYears.total, Credibility.WeightSign.UnevenYears.gap, Credibility.WeightSign.UnevenYears.exists_quiet_runs_high}
+  \leanok
+  \uses{thm:WeightSign_total}
+  (i) Two cohorts, two years, claims $0, 1, 100$ with probabilities $0.2, 0.7999, 0.0001$ on a level of variance $\tau^2 = 0.01$, known: skewness above $79$, and with own noise variances
+  the mean rate is more than $8\,\%$ above the expected claims. (ii) Poisson counts $x, y$ with means $4$ and $0.8$, volumes $5$ and $1$: for some $a > 0$,
+  $\mathbb E[(x + y - 4.8)/(a + (x/5 - y)^2)] > 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  (i) By enumeration. (ii) For small $a$ only $(0, 0)$ and $(5, 1)$ count, and $(5, 1)$ outweighs $(0, 0)$.
+\end{proof}
+
+\begin{remark}[Finding 198]\label{rem:WeightSign}
+  \uses{thm:FreqSev_rate_own, thm:WeightSign_overprices, thm:WeightSign_total}
+  Finding 35 argued to first order that right skew makes own noise variances under-price. What gives the sign is that claims arrive one by one, not skewness (Theorems~\ref{thm:FreqSev_rate_own}, \ref{thm:WeightSign_overprices}).
+  With uneven yearly volumes it can turn, seen only for very uneven years and hardly any differences between cohorts (study S243). If claim sizes move with the level it can turn too (study S244). Not covered: $\hat\tau^2$ from the same claims. By Theorem~\ref{thm:WeightSign_total} the shortfall
+  can be read off a portfolio, and exposure balance (Theorem~\ref{thm:Core_balanced_unbiased}) returns it.
+\end{remark}

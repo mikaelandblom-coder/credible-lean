@@ -2522,7 +2522,8 @@ This section assumes symmetric noise; nothing else depends on it.
   $\hat K$ with region-specific variance estimates is biased low (simulated). With
   $\hat d^T\mathbf 1 = 1$ the bias is exactly $\sum_i \operatorname{cov}(\hat d_i, \hat\mu_i)$
   (Theorem~\ref{thm:Core_randomLin_bias}), and under right skew a region's mean and its variance
-  estimate rise together, so it gets less weight (first order, not formalized).
+  estimate rise together, so it gets less weight (first order; skew alone does not settle the sign, see
+  Theorems~\ref{thm:FreqSev_rate_own} and \ref{thm:WeightSign_overprices}).
   Exposure-balanced fits keep the portfolio level unbiased in every world
   (Theorem~\ref{thm:Core_balanced_unbiased}). The size scales with the trust in the variance
   estimates: with the noise of $\hat\sigma_j^2$ taken from the volumes (S92) it is a quarter of that

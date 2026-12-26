@@ -9,7 +9,8 @@ import Credibility.Price.OwnVarianceSign
 * `integral_rate_own_le`: own noise variances, `τ²` known: every cohort's rate at or below the mean on average.
 * `integral_avg_rate_shrunk_le`: variances pulled towards their average, cohorts of equal volume: the average rate at or below it.
 
-With uneven yearly volumes the sign can turn: `Price/OwnVarianceOverprices`.
+`μ` is the mean over the levels, common to all cohorts; nothing is said about a cohort given its level. With uneven yearly volumes the condition can
+fail (`Price/OwnVarianceOverprices`), and if claim sizes move with the level the rates can be too high (S244, computed).
 -/
 
 open MeasureTheory ProbabilityTheory Finset
@@ -51,7 +52,7 @@ variable [IsProbabilityMeasure P] {J : Type*} [Fintype J] [DecidableEq J] {ι : 
 
 /-- **Frequency–severity claims, equal yearly volumes: a fit with own noise variances never over-prices.** Independent
 cohorts; cohort `i` has yearly volume `vᵢ` (the same every year; cohorts may differ), any number of years, any claim-size law
-`Fᵢ`, any law `Qᵢ` of its expected number of claims, and the same expected claims `μ` per unit of volume. Its noise estimate is
+`Fᵢ`, any law `Qᵢ` of its expected number of claims (the sizes do not depend on that number), and the same expected claims `μ` per unit of volume. Its noise estimate is
 any multiple `kᵢ ≥ 0` of `Σₜ(xₜ - x̄)²`; `aᵢ > 0` (level variance times volume) is known. Then every cohort's rate is at or below
 `μ` on average. No condition on skewness, tails or variances. -/
 theorem integral_rate_own_le (hX : ∀ i, Measurable (X i)) (hlaw : ∀ i, P.map (X i) = cohortLaw (F i) (Q i) (ι i))
