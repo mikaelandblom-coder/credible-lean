@@ -6,11 +6,12 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-25, at commit c173429.
 
 ## Open: waiting for the owner
-- (2026-12-26) **Second check of articles 2 and 3** (`notes/audit-articles-2-3.md`, "Second check"): 4.1 to 4.3 (S2, article 3) before it is posted, then 4.4 to 5.6. Exact wordings there; only 5.1 is applied.
+Nothing.
 
 ## To do, no decision needed
 
 ## Decided
+- 2026-12-26: **Second check of articles 2 and 3** (`notes/audit-articles-2-3.md`, "Second check"): the owner agreed to all changes, 4.1 to 5.6; applied the same day.
 - 2026-12-26: **Audit of articles 2 and 3:** the owner agreed to all proposed changes (`notes/audit-articles-2-3.md`); applied the same day. What was read of each cited work is taken from `studies/literature.md`, not asked.
 - 2026-12-26: **Three from the app catch-up.** (1) The default fit says when its total is off and names `E.keepTotal`, only without a fitted correlation (Finding 198); no rate
   changes. (2) Bühlmann–Straub with a year-centred `σ̂²` (Finding 143) is built as an opt-in fit, with a study protocol first. (3) Articles that Project Euclid serves free

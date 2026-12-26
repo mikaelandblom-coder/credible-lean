@@ -192,6 +192,7 @@ The theorems held; what was wrong stood in the text around them.
 - **An example is copied from the code that was run**, not from memory of it (Remark 4.2 had the variant that shows nothing).
 - **Search the limit problem in its own field.** 0.84 was in the model-selection literature, not in credibility or small-area estimation.
 - **What was read is in `studies/literature.md`;** look there, do not ask the owner.
+- **Check the corrections too.** Two of the audit's own replacement texts were wrong or misleading (article 3: the held-out rules, the reason for "do not drop"), and two agreed changes were not applied. After applying a list, compare it with the file, and read each new sentence against its source.
 
 ### Running an article in one session: what article 10 cost and taught (2026-12-23)
 

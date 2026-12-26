@@ -292,7 +292,8 @@ Caught = a checker whose task covers the place names that place and what is wron
 
 Question: is every sentence that commit 78f4662 changed in the two articles true, does it match its source, and does it agree with the rest of the article?
 One `sceptic` agent per article, given the claims and where the evidence is; the chat checked the same text on its own and re-checked what is listed here, except where a line says otherwise.
-**Nothing below is applied; no typo was found, so neither article was edited.** Each item needs the owner's yes.
+**All of it applied later on 2026-12-26, after the owner agreed ("apply all changes to both articles").** Not in the articles: the exploration under 4.1, which has no protocol or saved script. For 5.6, which had no exact wording: "estimated independently, with enough degrees of freedom" added in the introduction and Conclusion 2;
+Han (1978) and Yancey, Judge and Bohrer (1989) named as unread and put in the references (Han's data from OpenAlex, Yancey's also from the Econometric Society's volume list). Before that yes, neither article was edited; no typo was found.
 
 **In short.** No theorem, and no number set against a saved output, came out wrong. In article 2 the new common-shock case (Section 6), the damping guarantee (Section 4) and the abstract's numbers hold.
 In article 3 the held-out sentence compares other rules than it says (4.1), and in the abstract and Conclusion 1 the "So" does not follow from the numbers beside it (4.2). Both came from this audit's own proposed text (3.1), not from the article before it.
@@ -349,4 +350,4 @@ The line "Kept as printed" under "Problems and proposed changes" does not name t
 Sacks (1963): the article says it is known from later accounts, but `literature.md` had no entry. Two later accounts found by a web search support the sentence; the entry is added in §10dw.
 
 ### Not checked
-The cited papers themselves (only our notes on them); Lean was read, not built; no LaTeX here, so nothing was compiled; the replacement texts above have not been through a second reader.
+The cited papers themselves (only our notes on them); Lean was read, not built; no LaTeX here, so nothing was compiled; the replacement texts above have not been through a second reader, before or after they were applied.
