@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-675 papers: 161 full text, 386 abstract only, 96 not read, 32 not stated; 147 in references.tex.
+677 papers: 161 full text, 386 abstract only, 98 not read, 32 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -175,7 +175,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Doncaster & Spake | 2017 | Correction for bias in meta-analysis of little-replicated studies | §10bi, §10bt2 | full text | no |
 | Doncaster & Spake | 2018 | Correction for bias in meta-analysis of little-replicated studies | §10j, §10bz | full text | yes |
 | Donoho & Johnstone | 1994 | Ideal spatial adaptation by wavelet shrinkage | §10x, §10ds | abstract only | no |
-| Dornheim & Brazauskas | 2011 | Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective | §10ag | abstract only | no |
+| Dornheim & Brazauskas | 2011 | Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective | §10ag, §10du | abstract only | no |
 | Driscoll & Kraay | 1998 | Consistent covariance matrix estimation with spatially dependent panel data | §9 | not read | no |
 | Droge | 1998 | Minimax regret analysis of orthogonal series regression estimation: selection versus shrinkage | §10dg | abstract only | no |
 | Droge | 2005 | On the minimax regret estimation of a restricted normal mean, and implications | §10dn | abstract only | no |
@@ -361,6 +361,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kourtis, Dotsis & Markellos | 2011 | Parameter uncertainty in portfolio selection: shrinking the inverse covariance matrix | §10br | abstract only | no |
 | Kremer | 1982 | IBNR-claims and the two-way model of ANOVA | §10c | not stated | no |
 | Kremer | 1983 | A remark on parameter-estimation of autoregressive credibility-models | §10h | not read | no |
+| Kremer | 1991 | Large claims in credibility | §10du | not read | no |
 | Krone, Albers & Timmerman | 2017 | A comparative simulation study of AR(1) estimators in short time series | §10h | abstract only | no |
 | Kruskal | 1968 | When are Gauss–Markov and least squares estimators identical? | §10a, §10h2 | not read | no |
 | Kuang, Nielsen & Nielsen | 2011 | Forecasting in an Extended Chain-Ladder-Type Model | §10be | full text | no |
@@ -447,6 +448,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Meyers | 1985 | An analysis of experience rating | §10cy, §10cz | full text | yes |
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
+| Miyazaki, Judge & Yancey | 1986 | Estimation of Location Parameters Under Nonnormal Errors and Quadratic Loss | §10du | not read | no |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
 | Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | yes |
 | Moran | 1971 | Maximum-likelihood estimation in non-standard conditions | §10co | not read | no |
@@ -655,7 +657,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs, §10dp | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
-| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds | not read | no |
+| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds, §10du | not read | no |
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |

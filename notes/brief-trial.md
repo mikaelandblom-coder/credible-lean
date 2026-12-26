@@ -112,3 +112,7 @@ Entry:
   - *Ran `brief.py`:* no. The skill was loaded in the same step as the first pull, so the copy shown did not have the line on the script; seen only at the end. Pull before loading the skill.
   - *Still read:* `DampedTable.lean` whole, parts of `Core.lean`, `Blup.lean`, `Weights.lean`, `Blend.lean`, the note on 132.
   - *Wrong, cut or missing:* not tried.
+- **2026-12-26, session_01XPXm15XNjxL7D8RFThYBNn, Finding 197** (skewness and the random `τ̂²`, left open by 195). A fourth entry, the second chat that ran the script.
+  - *Ran `brief.py`:* yes, `195`, before the first Lean write.
+  - *Still read after it:* `FittedTwo.lean` and `FittedAnyLaw.lean` whole (254 lines), for proofs to copy; the S240 script and output.
+  - *Wrong, cut or missing:* the output is over the tool's limit in one go, so only a preview came and the first 140 lines of the saved file were read in a second call.

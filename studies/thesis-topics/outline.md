@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-26) Finding 197: replaces "how skewed claims may be" in the line on 195. Open and self-contained: a kurtosis cap under which `max(own, 2·best)` holds (search: fails from 6, normal is 3); `σ̂²` from the same claims.
 - [ ] (2026-12-25) Finding 196: open and self-contained: how much damping keeps the blend with a GLS average from ever losing (one pooled correlation, unequal volumes).
 - [ ] (2026-12-25) Finding 195: the bound for the random `τ̂²` (below) is done for two cohorts and equal volumes. Open and self-contained: unequal volumes with `J ≥ 3`; how skewed claims may be before `max(own, 2·best)` fails.
 - [ ] (2026-12-25) Finding 194: open and self-contained: the sharp constant for Bühlmann–Straub at the expected `τ̂²` with `J ≥ 3` equally correlated cohorts (found: 1.635 at `J = 3`, `r = 0.5`; proved: at most 4), and a bound for the random `τ̂²`.

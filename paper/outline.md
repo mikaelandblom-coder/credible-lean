@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-26) Finding 197: in the lines on 195, replace "skewed claims are outside" by "heavy-tailed claims, also symmetric ones, are outside"; one sentence on 5/2.
 - [ ] (2026-12-25) Finding 196: where the damped table (132) is used, one sentence: the guarantee is for the BLUP; for the blend it needs an average weighted by credibility.
 - [ ] (2026-12-25) Finding 195: §3, after the bounds at the expected `τ̂²`: what is proved for the random one (two cohorts, equal volumes), that skewed claims are outside the good constants, and that no constant exists for very unequal volumes. Then a line in `CHANGELOG.md`.
 - [ ] (2026-12-25) Finding 192: with 191 in §11, one sentence: near full pooling the skewness of the level against that of the claims decides; larger pulls stay open.

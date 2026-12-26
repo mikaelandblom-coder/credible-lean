@@ -10,7 +10,9 @@ independent cohorts. Nothing is asked of skewness, tails, or how the variance de
   common to both cohorts is allowed.
 * `two_fitted_lt_indep`: the case of independent noise.
 
-`s` must not be tied to the own noise: `σ²` known, or estimated from other data. With skewed claims a `σ̂²` from the same claims is tied to it.
+Limits. `s` must not be tied to the own noise: `σ²` known, or estimated from other data; with skewed claims a `σ̂²` from the same claims is tied to it.
+Its mean must not exceed `w₁v₁`: a pooled estimate that is too high for a quieter cohort is outside. `v₁` is the whole own error, a shared shock included,
+and everything is a mean over the levels: no bound for a cohort given its level.
 -/
 
 open Finset Matrix MeasureTheory ProbabilityTheory

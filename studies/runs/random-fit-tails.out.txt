@@ -1,0 +1,31 @@
+A  worst error over own experience (lower limit) | proved bound min(1 + 3r, 2.2 + 0.3r) | any law, 2(1 + r)
+   r = 0.05: 1.107 (u = 1.10) | 1.150 | 2.100
+   r = 0.1 : 1.199 (u = 1.20) | 1.300 | 2.200
+   r = 0.2 : 1.357 (u = 1.30) | 1.600 | 2.400
+   r = 0.3 : 1.505 (u = 1.30) | 1.900 | 2.600
+   r = 0.5 : 1.773 (u = 1.40) | 2.350 | 3.000
+   r = 0.7 : 2.027 (u = 1.40) | 2.410 | 3.400
+   r = 0.9 : 2.268 (u = 1.50) | 2.470 | 3.800
+   r = 1   : 2.388 (u = 1.50) | 2.500 | 4.000
+B  noise +-1, remainder +-2: 2.2222
+C  own noise 0 or +-3 (kurtosis 9), other +-0.1, levels +-0.5: error 1.1429, 2 best 0.6755
+C  own noise 0 or +-5 (kurtosis 25), other +-0.1, levels +-0.5: error 1.3136, 2 best 0.6755
+C  own noise 0 or +-10 (kurtosis 100), other +-0.1, levels +-0.5: error 1.3859, 2 best 0.6755
+C  own noise 0 or +-30 (kurtosis 900), other +-0.1, levels +-0.5: error 1.4073, 2 best 0.6755
+D  largest error / max(own, 2 best) found, levels with one law, all independent; values on a grid up to 6 standard deviations
+   symmetric     kurtosis <= 3   : 0.832 (error 0.836, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 5   : 0.976 (error 0.981, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 6   : 1.047 (error 1.052, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 7   : 1.096 (error 1.101, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 8   : 1.135 (error 1.140, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 12  : 1.237 (error 1.243, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= 20  : 1.328 (error 1.334, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   symmetric     kurtosis <= None: 1.386 (error 1.392, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   any skewness  kurtosis <= 3   : 0.851 (error 0.855, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   any skewness  kurtosis <= 5   : 0.968 (error 0.973, best 0.502, v2/v1 0.01, tau^2/v1 0.5)
+   any skewness  kurtosis <= 6   : 1.048 (error 1.048, best 0.415, v2/v1 0.01, tau^2/v1 0.35)
+   any skewness  kurtosis <= 7   : 1.104 (error 1.104, best 0.415, v2/v1 0.01, tau^2/v1 0.35)
+   any skewness  kurtosis <= 8   : 1.148 (error 1.148, best 0.415, v2/v1 0.01, tau^2/v1 0.35)
+   any skewness  kurtosis <= 12  : 1.255 (error 1.255, best 0.415, v2/v1 0.01, tau^2/v1 0.35)
+   any skewness  kurtosis <= 20  : 1.344 (error 1.344, best 0.415, v2/v1 0.01, tau^2/v1 0.35)
+   any skewness  kurtosis <= None: 1.403 (error 1.403, best 0.415, v2/v1 0.01, tau^2/v1 0.35)

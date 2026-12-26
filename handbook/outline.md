@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-26) Finding 197: together with 195: two cohorts, claims unbiased given the risk and `σ²` from other data: under 5/2 times own experience, any skewness. The better bound needs light tails, not symmetry. With its limits (whole own error, mean over levels, `σ̂²` from the same claims excluded). Appendix line.
 - [ ] (2026-12-25) Finding 196: appendix line, and a caveat beside `sumMse_damped_indep_le_of_half` and its neighbour: they are for the fitted rate (BLUP), not for the blend with a GLS average; there the losses found are small, and the protected average is often dearer.
 - [ ] (2026-12-25) Finding 195: **correct** the caveat of `res:pseudoTrue` ("no bound for it is proved"): there is one for two cohorts and for equal volumes. A result for an actuary: under 4 times own experience for any claims law, at most `4/ρ` times the best (equal volumes); better constants for normal-like claims only; none for a small cohort beside a large one. Appendix line.
 - [ ] (2026-12-25) Finding 193: appendix line, with 192: for half pooling or the own variance alone a condition exists only for extreme claims, and equal moments can give opposite answers.

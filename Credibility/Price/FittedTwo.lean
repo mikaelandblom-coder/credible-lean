@@ -7,7 +7,7 @@ import Credibility.Price.FittedAgainstBest
 
 Not covered: `c > v₁` (the larger of two strongly correlated cohorts) and `c < 0`. It needs more than second moments: `hreg`, which normal
 claims give (`Distribution/FittedBestNormal`) but independent right-skewed claims with equally distributed levels never do; for some of those the bound
-is false (computed, Finding 195). For any claims law: `FittedAnyLaw`. A bound by the best rule alone does not exist (`Distribution/FittedNoBound`).
+is false (computed, Finding 195). For any claims law: `FittedAnyLaw`, `FittedUnbiased`. A bound by the best rule alone does not exist (`Distribution/FittedNoBound`).
 -/
 
 open Finset Matrix MeasureTheory
