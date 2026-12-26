@@ -399,7 +399,7 @@ Agreed with the owner 2026-12-26.
    sentences changed on 2026-12-26, the checklist in `paper/journal/ALPHAXIV.md` §3, the owner's own read.
 2. **Article 1, version 2:** when SSRN has approved version 1; everything in `paper/journal/article1-next-version.md` at once.
 3. **Our own code library** (before the app page, and in place of an R version, 2d): the open package items in `studies/PLAN.md`. First the stated errors that leave
-   out the price of fitting (Findings 144, 165), then a range beside the fitted `k` and what its ends would cost (Finding 141).
+   out the price of fitting (Finding 165; the jackknife extension of Finding 144 was tried 2026-12-26 and not adopted, S248), then a range beside the fitted `k` and what its ends would cost (Finding 141).
 4. **Article 2:** post about a month after article 3.
 5. **Document catch-ups** when the SessionStart hook says one is due.
 6. **Later:** public data sets in the app (U1b–U1d, 2a) and its handbook link (2c), the short Core results (2b), the research questions (3) when a study or

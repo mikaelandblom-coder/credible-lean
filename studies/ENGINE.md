@@ -161,8 +161,15 @@ Not errors of rates (standard errors of parameters or diagnostics, where the pri
 
 How far this goes:
 
-- No default was changed. The plug-ins are too small on average wherever they were measured (S18: 0.50–0.87 of
-  the true error for `corrBS` as it was then).
+- No default was changed. The level errors are too small on average (S18: 0.50–0.87 of the true error for `corrBS`
+  as it was then; S248, median over worlds: BS 0.70, balanced BLUP 0.80–0.88 by skewness). *Corrected 2026-12-26:* this said the
+  plug-ins are too small "wherever they were measured". S248 found the portfolio readouts and the group effects too
+  large in many worlds (group effects in 12 of 24).
+- **The jackknife was not extended (S248, rule fixed beforehand): all seven errors without one failed.** For BS it
+  removes the bias (0.70 → 0.94, closer in 93 of 96 worlds) but is worse for the data set in hand in 34 of 96 (limit 19).
+  For balanced BLUP, the fit's portfolio readout and group levels it overshoots and is worse for the data set in hand
+  in almost every world. So read a plug-in level error as usually too low (BS: typically about 30 % too small in
+  squared error, at `T` = 3 to 8), not as a safe one.
 - Finding 144's proof of the sign needs unbiased moments, `K̂ ≻ 0` and a fixed class of rules. The app's `ρ̂`,
   `σ̃ⱼ²` and `τ̂²` are clipped, shrunk or truncated, and a blend re-estimates its average `b` on `K̂`: for these
   fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large; for a cut `τ̂²` or a refitted average alone Finding 158 bounds by how much.
