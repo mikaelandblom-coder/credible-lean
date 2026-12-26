@@ -107,7 +107,7 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
   `ĝᵀQĝ`, `ĝ = ΔK d̂ − Δℓ`, for any working model; the others bound it for particular `ΔK`. The
   *fitted* Bühlmann–Straub with three or more correlated cohorts, `τ̂²` at its expected value: at most `A/a` (194, `c̄ ≥ 0`). Open: the
   sharp constant (about a third of `A/a` for many equally correlated cohorts, numerical). The random `τ̂²`: bounded for two cohorts and for equal volumes, no constant for
-  very unequal volumes (195; the good constants need normal-like claims). Skewness is not the condition, tails are; unbiased claims with `σ²` from elsewhere: 5/2 instead of 4 (197). Open: three or more correlated cohorts of unequal volume; a kurtosis cap.
+  very unequal volumes (195; the good constants need normal-like claims). Skewness is not the condition, tails are; unbiased claims with `σ²` from elsewhere: 5/2 instead of 4 (197). Open: three or more correlated cohorts of unequal volume; a kurtosis cap. **Parked** (owner, 2026-12-26).
 - **(d) Is the fitted rate worth it?** (Findings 127, 128, 129, 131, 132.) Exact for balanced data (127, 128), a limit for any
   noise covariance (129, normal data). A whole estimated table: 131 (exact moments for any
   `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). 132 (a), (b) are in Lean; the blend: 196 (the condition holds for an average weighted by credibility, and for no other). Open: a bound for finite `J`.
