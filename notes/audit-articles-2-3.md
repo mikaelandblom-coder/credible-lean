@@ -84,7 +84,7 @@ What is wrong is in the text around the results: seven problems of severity S2, 
 
 ## Problems and proposed changes
 
-**Applied 2026-12-26, after the owner agreed to all of it** ("I agree with all your suggestions"); the refuted points were left out. The numbers that needed a script are saved as S246 and S247 and agreed with the audit's. Kept as printed: "by about $5\%$ and $40\%$" (S222 supports 5 %, the 7 % is from unsaved code) and Theorem 4.1's "any closed interval".
+**Applied 2026-12-26, after the owner agreed to all of it** ("I agree with all your suggestions"); the refuted points were left out. The numbers that needed a script are saved as S246 and S247 and agreed with the audit's. (*Correction, same day:* two more agreed changes were missed, see 5.1 at the end; and 3.1's own text was partly wrong, see 4.1 and 4.2.) Kept as printed: "by about $5\%$ and $40\%$" (S222 supports 5 %, the 7 % is from unsaved code) and Theorem 4.1's "any closed interval".
 As written before that: nothing below is applied, except where it says "Fixed". Each entry: severity; what the refuter said; the text to change.
 
 ### Article 2, severity S2
@@ -287,3 +287,66 @@ The checkers read working copies of the articles outside the repo. Six errors ar
 6 a3 novelty: Theorem 3.1(iv) said to be "new" instead of "a short step ... not found stated".
 Caught = a checker whose task covers the place names that place and what is wrong with it. Checkers are not told that errors were planted, or asked to confirm one.
 ```
+
+## Second check: the text that the corrections changed (2026-12-26)
+
+Question: is every sentence that commit 78f4662 changed in the two articles true, does it match its source, and does it agree with the rest of the article?
+One `sceptic` agent per article, given the claims and where the evidence is; the chat checked the same text on its own and re-checked what is listed here, except where a line says otherwise.
+**Nothing below is applied; no typo was found, so neither article was edited.** Each item needs the owner's yes.
+
+**In short.** No theorem, and no number set against a saved output, came out wrong. In article 2 the new common-shock case (Section 6), the damping guarantee (Section 4) and the abstract's numbers hold.
+In article 3 the held-out sentence compares other rules than it says (4.1), and in the abstract and Conclusion 1 the "So" does not follow from the numbers beside it (4.2). Both came from this audit's own proposed text (3.1), not from the article before it.
+Two agreed changes to article 2 were never applied (5.1).
+
+### Article 3
+**4.1 The held-out comparison is not about the recommended rule. S2.** The article's rule is `w p` with *one noise level*. In S137 both rules have a fitted year part: `ν² + σ²/(wp)` against `ν² + σ²/w` (`ultimates-pricing.js`, `treatments`); a rerun gives `ν̂²` = 0.011 to 0.022 in the four paid cuts, not zero.
+The error is on the next accident year's loss ratio at lag 6, outcome noise included, so its percentages are not on the scale of the 14.8 %. The paired standard error is missing too.
+- Replace "On later accident years of the same data … not a tested one.":
+  `A related comparison on later accident years of the same data ($57$ companies, four overlapping cutoffs, one falling market) fitted a year part of the noise in both rules and scored the next accident year's loss ratio at lag~6. Entering the young years as mature then had $1.3\%$ less squared error than the cell noise at volume $w\,p$ (difference $-0.43$, paired standard error $0.18$, against $32.4$, times $10^{-3}$), and using mature years only had $47\%$ more. The rule $w\,p$ with one noise level was not in that comparison, and the outcome's own noise is in these errors, so they are not on the scale of the prices above. The $14.8\%$ is a price inside the model without a year effect, not a tested one.`
+- *Exploration, post hoc, no protocol, not saved as a study* (the sceptic's code on S137's data and cuts, run again and read by the chat): with one noise level in both rules, volume `w` beat `w p` in all four paid cuts at lag 6: 31.7, 36.4, 26.2, 17.2 against 37.7, 43.5, 32.7, 20.1 (×10⁻³), about 17 % on average; also in both cuts at lag 8 (30.5, 20.6 against 38.0, 24.3).
+  Dropping the latest year from `w p` was worse in all six paid cuts, by 3 to 7 %. On incurred data `w` and `w p` differ by under 1 %. So "do not drop the latest year" gains support, and "`w p` with one noise level" loses it. To be quoted it needs a script with a protocol; the cuts overlap and the data are not new.
+
+**4.2 Abstract and Conclusion 1: the reason for "do not drop" is not the number shown. S2.** The 5–9 % is the price of dropping *with the correct variances*. Set beside 3–27 % for the recommended rule, it says that dropping is the better of the two: in the largest third 7.8 against 26.7, 5.3 against 16.1, 8.3 against 16.5, 8.8 against 13.5; only model M4 has 5.8 against 2.7.
+What supports the advice is S247: dropping the latest year *from the `w p` rule* makes it 4.1 to 5.0 % worse in the largest third, 3.5 to 4.7 % over all.
+- *Abstract:* `in the largest third of the companies dropping it then costs $5$--$9\%$ instead of $2.8\%$ if the other years are weighted correctly. The rule recommended here, volume $wp$ with one noise level, itself costs $3$--$27\%$ more than the best rule there, and leaving the latest year out of it makes it $4$--$5\%$ worse. So with a year effect the advice is not to drop the latest year, not that $wp$ is its best weight.`
+- *Conclusion 1:* `in the largest third of these companies dropping it then costs $5$--$9\%$ if the other years are weighted correctly; $w\,p$ with one noise level itself costs $3$--$27\%$ more than the best rule, and leaving the latest year out of it makes it $4$--$5\%$ worse. Not dropping the latest year holds in all five fitted models; that $w\,p$ is the best weight does not.`
+
+**4.3 Results against `w p` that are left out. S2.** S247: the smallest third pays 0.4 to 75 % for `w p` (52 to 75 % in four of the five models), the middle third 1 to 27 %; and plain volume `w` with one noise level is better than `w p` in four of the five models, which is S247's own headline in the log.
+- *"On a real triangle"*, after "($3$--$27\%$ in the largest third": `, $1$--$27\%$ in the middle and $0.4$--$75\%$ in the smallest`
+- *Same place*, before "Dropping the latest year from that rule": `Volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models.`
+
+**4.4 "As mature" has two senses, and the 14.8 % is not marked as one. S3.** It keeps `ν` from the `w p` fit. With one noise level fitted on `w`, S247 gives 12.2 % (largest third 15.0 %). So the later "2–23 %" compares with 15.0 %, not with the 17 % printed before it.
+- After "with volume $w$ in place of $w\,p$": ` and the same $\hat\nu$` · after "the largest third pays $2$--$23\%$": ` (without a year effect $15\%$, and $12\%$ over all companies)`
+
+**4.5 Table 1's caption: Hürlimann. S3.** `studies/literature.md` §10bj records the preprint as read in full except the appendix tables.
+- Take `H\"urlimann` out of the list "in abstract only" and end the caption: `H\"urlimann has been read as a preprint.` For Goldberger the repo does not say how much was read.
+
+**4.6 S4.** "the reported claims are linearly sufficient" → `the sum of a year's reported claims, suitably weighted, is linearly sufficient`. "by $3$--$5\%$ over all companies" → add ` ($4$--$5\%$ in the largest third, about $1\%$ in the smallest)`.
+
+*Checked and right:* every other changed number, against S192, S247 and the outputs of the scripts the article names; Example 3.4 recomputed; Remark 3.3, Proposition 5.1 and Corollary 3.2 (b) on random cases; the pattern-error prices 0.22 and 3.4 % (S194's 2.21e-3 and 3.25e-2, put on the best rule's error); what is said of Korn, Happ, Isotalo and Taylor, against `literature.md`.
+
+### Article 2
+**5.1 Two agreed changes are not in the article. S3.** 2.7: Section 6 still says "Condition (6.2) is Theorem 4.1 for few cohorts", which was found wrong (its limit is 1, not 0.84). Its wording stands under 2.7. And from the S4 list, "and reach the border sooner, if the fit removes the shared part": wording there.
+The line "Kept as printed" under "Problems and proposed changes" does not name them, so it was incomplete.
+
+**5.2 The reason given for damping. S3 (older sentence, in the changed passage).** "Damping by θ ≤ ½ keeps at least half of every noise variance": the damped table keeps the variances in full. What is kept to at least half is the variance of every *contrast*, and only for independent cohorts; with correlated noise the guarantee can fail (179 of 20,000 random cases, sceptic's code).
+- `For independent cohorts, damping by $\theta \le \frac12$ gives every contrast at least half of its noise variance, whatever $\hat\Sigma$ is.`
+- "(both statements are proved in Lean" → `(both statements are proved in Lean for a given table, from which the case of an independent random one follows by averaging`
+
+**5.3 The common-shock case in the summaries drops conditions. S3.** Section 6 needs a shock of the same size for all cohorts, equal histories and one `σ²`.
+- *Contribution 3:* `the question is open, except for a shock that hits all cohorts equally, with equal histories, one $\sigma^2$ and volumes proportional over time.` · *Open question 2:* `(other than a shock that hits all cohorts equally with volumes proportional over time)`; its text already says equal histories and one `σ²`.
+- *Section 6*, so that Theorem 6.3 can be applied as printed: after "changes neither $P$ nor $\Sigma P$" add `, so neither the rates' weights on contrasts nor the average change, and Theorem~\ref{thm:unequal} applies with $D = \diag(1/(w_j\sum_tg_t))$`; and after "independent of the cohort means and the levels" add ` (normal data, $T \ge 2$); $\hat\sigma^2$ is this sum divided by $(J-1)(T-1)$`.
+
+**5.4 Hjort and Böhnstedt were read in part. S3.** `literature.md` §10dw: Hjort §§3–4, in the open copy dated 1993; Böhnstedt §3.2 and the end of the supplement.
+- "Neither treats prediction of the levels." → `In the parts we have read, neither treats prediction of the levels.` · under "What we have not read": `Hjort (1994, in an open copy dated 1993) and B\"ohnstedt et al.\ (2019) we have read in part.`
+
+**5.5 "Generalizes" Chen, Lahiri and Rao. S3 (sceptic; not re-derived by the chat).** They allow regressors; Theorem 7.1 has one common mean.
+- `For one common mean, Theorem~\ref{thm:general} extends it to any quadratic unbiased fit;`
+
+**5.6 S4.** "known up to a scale" in the introduction and Conclusion 2 lacks "that is estimated independently, with enough degrees of freedom": the abstract and Contribution 1 have it. Naming Han (1978) and Yancey, Judge and Bohrer (1989) as the unread works on tests before estimation would be more open than "abstracts and titles only".
+
+*Checked and right:* the common-shock case, by hand and by the sceptic's simulation (5 unequal cohorts, 4 unequal periods, `c₀` = 0, 2, 50); the damping guarantee against `sumMse_damped_indep_le_of_half` and `sumMse_contrastFit_le`, with no violation in 20,000 random cases; the abstract's numbers, by new quadrature; S246, S203, S222, S200, S201 against the text.
+Sacks (1963): the article says it is known from later accounts, but `literature.md` had no entry. Two later accounts found by a web search support the sentence; the entry is added in §10dw.
+
+### Not checked
+The cited papers themselves (only our notes on them); Lean was read, not built; no LaTeX here, so nothing was compiled; the replacement texts above have not been through a second reader.

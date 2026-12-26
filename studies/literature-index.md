@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-694 papers: 158 full text, 397 abstract only, 105 not read, 34 not stated; 147 in references.tex.
+695 papers: 158 full text, 397 abstract only, 106 not read, 34 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -556,6 +556,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Rosset & Tibshirani | 2017 | From Fixed-X to Random-X Regression: Bias-Variance Decompositions, Covariance Penalties, and Prediction Error Estimation | §10be | abstract only | no |
 | Rosset & Tibshirani | 2018 | Excess optimism: how biased is the apparent error of an estimator tuned by SURE? | §10di, §10dk | abstract only | no |
 | Röhr | 2016 | Chain ladder and error propagation | §10ay, §10ba | abstract only | no |
+| Sacks | 1963 | Generalized Bayes solutions in estimation problems | §10dw | not read | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
 | Sadoun et al. | 2017 | On Bayesian Premium Estimators for Gamma Lindley Model under Squared Error Loss Function and Linex Loss Function | §10bu | abstract only | no |
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
