@@ -25,6 +25,7 @@ host=$(printf '%s' "$url" | sed -E 's#^https?://([^/:]+).*#\1#' | tr 'A-Z' 'a-z'
 # Publisher and paywalled library sites: never fetched by this script.
 # Exception (owner, 2026-12-09): cambridge.org, because Cambridge Core serves the ASTIN Bulletin back
 # issues (and other actuarial papers) free of charge; fetch only articles that open without a login.
+# The same holds for projecteuclid.org (owner, 2026-12-26).
 case "$host" in
   *sciencedirect.com|*elsevier.com|*tandfonline.com|*springer.com|*wiley.com|\
   *jstor.org|*oup.com|*sagepub.com|*ieee.org|*acm.org|*aimsciences.org|\

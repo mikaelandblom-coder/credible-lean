@@ -13,6 +13,9 @@ Nothing.
 - (2026-12-25) Article 3 still cites the retired article 8 (`Andblom 2026c`, three lines); `SERIES.md` says where to point instead.
 
 ## Decided
+- 2026-12-26: **Three from the app catch-up.** (1) The default fit says when its total is off and names `E.keepTotal`, only without a fitted correlation (Finding 198); no rate
+  changes. (2) Bühlmann–Straub with a year-centred `σ̂²` (Finding 143) is built as an opt-in fit, with a study protocol first. (3) Articles that Project Euclid serves free
+  may be fetched. Agreed with Claude's reasons.
 - 2026-12-26: **`check.py` and `new_finding.py` are dropped**, not built. Agreed with Claude's reason: bookkeeping and checks are about 4 % of what the last five Lean chats
   read and 8 % of their calls. A new tool only when a chat shows a cost that keeps coming back.
 - 2026-12-26: **`scripts/brief.py` is removed** after its trial (`notes/brief-trial.md`, "Result" and "Verdict"). Agreed with Claude's reason: the reading bar was missed

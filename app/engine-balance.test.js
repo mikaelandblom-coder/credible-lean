@@ -166,3 +166,20 @@ test('Balance priced on the yearly cells (BalanceCost.integral_sq_cellLin_sub, b
   assert.ok(raw.blup.bias.mean < -3 * raw.blup.bias.se, `unbalanced prices low with varying volumes: ${raw.blup.bias.mean} ± ${raw.blup.bias.se}`);
   assert.ok(Math.abs(cf.blup.bias.mean) < 4 * cf.blup.bias.se, `cross-fitted unbiased with varying volumes: ${cf.blup.bias.mean} ± ${cf.blup.bias.se}`);
 });
+
+test('the off-balance note without a fitted correlation gives the shortfall and E.keepTotal removes it (Finding 198)', () => {
+  let low = 0, corr = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const r = E.rng(seed), rho = seed % 2 ? 0 : 0.6, { data } = E.draw(E.makeWorld({ rho }), r), f = E.fitVC(data);
+    const wt = data.w.map((x) => x.reduce((a, b) => a + b, 0)), tot = (x) => wt.reduce((s, w, j) => s + w * x[j], 0), gap = 1 - tot(f.rates) / tot(f.means);
+    const note = f.notes.concat(f.warnings).filter((t) => /off-balance/.test(t));
+    assert.equal(note.length, Math.abs(gap) > 0.01 ? 1 : 0);
+    if (!note.length) continue;
+    if (f.rho > 0) { corr++; assert.ok(!/keepTotal/.test(note[0]), 'with a correlation balance can cost, so no advice to balance'); continue; }
+    low++;
+    assert.ok(note[0].includes(`${Math.abs(100 * gap).toFixed(1)}% ${gap > 0 ? 'below' : 'above'} own experience`) && /keepTotal/.test(note[0]) && !/more error/.test(note[0]));
+    const k = E.keepTotal(f, data);
+    assert.ok(Math.abs(tot(k.rates) / tot(f.means) - 1) < 1e-9 && !k.notes.some((t) => /off-balance/.test(t)));
+  }
+  assert.ok(low > 0 && corr > 0, `both cases seen: ${low}, ${corr}`);
+});

@@ -42,8 +42,9 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   PDFs re-hosted), fetched by URL; the site may refuse automated fetches, then the owner
   downloads the PDF and attaches it to the chat.
 - Fetch open-access copies only (preprints, theses, repositories; never
-  library or publisher PDFs; exception, owner 2026-12-09: free ASTIN Bulletin articles on
-  `cambridge.org`, article page → `citation_pdf_url`): `bash scripts/fetch_paper.sh <url> [name]`
+  library or publisher PDFs; exceptions: free ASTIN Bulletin articles on
+  `cambridge.org`, article page → `citation_pdf_url`, owner 2026-12-09; articles that Project Euclid,
+  `projecteuclid.org`, serves free without a login, owner 2026-12-26): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
   propose adding it to the environment.
 - Never commit other people's papers (PDFs, full text, long extracts) to the repo,

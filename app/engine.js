@@ -1937,7 +1937,9 @@
       zNeg: () => `z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`,
       bNeg: () => `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
         (expected.bNeg ? '; the best weights for the true K have negative entries too' : ''),
-      offBalance: () => `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
+      // No fitted correlation: Finding 198 (a) gives the gap exactly, and one constant on every rate gives it back (balanced_rate_eq).
+      offBalance: () => (p.rho === 0 && !pooled) ? `off-balance: the rates' total is ${Math.abs(100 * offBal).toFixed(1)}% ${offBal > 0 ? 'below' : 'above'} own experience's, because the regions with the larger fitted noise variances have the ${offBal > 0 ? 'higher' : 'lower'} means${offBal > 0 ? ' (usual when claims arrive one by one)' : ''} (Finding 198). To keep the total, add the same constant to every rate: E.keepTotal, or exposure balance` :
+        `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
         (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about 40% more error' : ''),
     };
     const warnings = [], notes = [];
