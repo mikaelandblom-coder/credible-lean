@@ -53,4 +53,34 @@ limitation the article already states where the claim is made.
 At most 40 agents. No Lean builds, no `.lean` edits.
 
 ## Results
-*(not started)*
+*(interim, 2026-12-26: 19 of 20 checkers have reported, A5 has not; no reported problem has been tried by a refuter yet)*
+
+### Per item (checkers)
+
+| Id | Verdict of the checker | Evidence | Not checked |
+|---|---|---|---|
+| A1 | Theorem 4.1 true, proof holds | derived blind; 8 families of covariance matrices, up to 250+ cohorts; exact quadrature for J = 2 | |
+| A2 | Theorem 5.1 true, proof holds | derived blind; 141,393 points for (c); Table 1 recomputed | |
+| A3 | Theorem 6.1 true; the printed proof has a gap for J ≤ 3 (P8) | derived blind; new code | |
+| A4 | Theorem 6.2 true, proof holds; Tables 3 and 4 right | derived blind; new code | |
+| A5 | *(running)* | | |
+| A6 | estimated table, damping and Remark 4.2: three sentences reported (P1–P3) | new code; Lean read | |
+| A7 | Theorems 3.1, 3.2, Remark 3.3, Proposition 3.4 hold | proof read step by step; new code | |
+| A8 | Theorem 7.1, Corollary 7.2, Theorem 7.3 hold; Table 5 reproduced | proof read; new code | |
+| A9 | all 35 declarations exist, no `sorry` or axiom in them | text search and reading | no build |
+| A10 | summaries: scope of the advice reported (P5, P6 and others) | article read against its results | |
+| A11 | numbers right except P9 and small ones | saved outputs; a sample recomputed | |
+| B1 | Lemmas 2.1–2.3, Theorem 3.1, Corollary 3.2 hold; one sentence of Remark 3.3 reported | over 3,600 exact cases | |
+| B2 | §5: all results hold | 400 + 200 random instances | |
+| B3 | no Lean statement contradicts the article; hand steps missing from the concordance | statements read | no build |
+| B4 | headline advice: a result against it is not reported in the article (P4) | the article's own saved output | |
+| B5 | numbers right except rounding and wording | saved outputs; a sample recomputed | |
+| F1, F2 | no Finding 164–198 contradicts a numbered result; some touch sentences | each Finding read against both articles | |
+| N1 | a2: no false citation; the 0.84 threshold not found elsewhere in a short search | literature notes, short search | works not open to us |
+| N2 | a3: earlier work not cited | open copies | works not open to us |
+
+### Problems reported (short; wording and verdicts follow when the refuters are done)
+P1 a2 Remark 4.2, the example as worded lacks the stated property. P2 a2 §4, "never above that of the average" for damped tables. P3 a2 open question 1,
+gamma levels cannot reach the h quoted. P4 a3, the volume w·p rule under a year effect. P5 a2, always fitting has a large relative loss when differences are small.
+P6 a2 introduction drops "many cohorts". P7 a2 §7.4 and "a shock cancels" lack a condition. P8 a2 Theorem 6.1, J ≤ 3. P9 a2, 23 % is a grid edge.
+P10 a3, uncited earlier work. About 45 smaller ones.
