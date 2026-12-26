@@ -1,18 +1,17 @@
 <!doctype html>
 <!-- The theory map. Three views of the blueprint on one canvas: the tree (every statement grows out of
-     what it uses, around the covariance matrix K), the chapters (reading order) and a flowchart of what
+     what it uses, around three centres), the chapters (reading order) and a flowchart of what
      any one statement rests on and leads to. The data (data.json) is written by scripts/blueprint_map.py
-     from the blueprint; the layout is computed here. Only CENTRE below names a statement. -->
+     from the blueprint; the layout is computed here. Nothing here names a statement; the centres are in the script. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theory map</title>
-<meta name="claude:search" content="Interactive map of a Lean blueprint, drawn like a game skill tree: every theorem, lemma and definition is a light on a dark canvas, growing out from the covariance matrix K. Tap one to light up everything it rests on, read it with its proof and prior work, or open a flowchart. A dependency graph explorer.">
+<meta name="claude:search" content="Interactive map of a Lean blueprint, drawn like a game skill tree: every theorem, lemma and definition is a light on a dark canvas, growing out from three centres: the data, the best rule and the estimates. Tap one to light up everything it rests on, read it with its proof and prior work, or open a flowchart. A dependency graph explorer.">
 <style>
 :root{color-scheme:dark;--bg:#0b0d14;--panel:#171a24;--ink:#edeae2;--dim:#a3a5ae;--line:#363b4a;--block:#141722;--card:#1f2430;
- --hot:#ffc94d;--link:#ffd37a;--up:#ffc94d;--down:#7cc7ff;
- --p0:#6aa9f0;--p1:#ef8f52;--p2:#93cf63;--p3:#c58af0;--p4:#f0708c;--p5:#4fd0c8;--p6:#dfd06a}
+ --hot:#ffc94d;--link:#ffd37a;--up:#ffc94d;--down:#9fd4ff}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -84,7 +83,7 @@ window.MathJax={loader:{load:['[tex]/mathtools']},tex:{packages:{'[+]':['mathtoo
 {
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),root=document.documentElement;
 const CW=150,CH=46,GX=10,GY=10,COLS=6,PAD=16,BW=COLS*(CW+GX)-GX+2*PAD,STEEP=170;
-const CENTRE={id:'def:K',glyph:'K'};         // the emblem in the middle of the tree
+let cls=-1,mix=null;                         // chosen centre; which centres each statement rests on (bits)
 let T=null,view='tree',lens=false,born=0,lit=0; // tree layout, view, prior-work lens, start of the two animations
 let D,N,ch,up,down,anc,des,rank;            // data, nodes, chapters, neighbours, reach
 let X,Y,home=[],vis=null,flow=null;          // positions now, on the map; what the flowchart shows
@@ -98,6 +97,7 @@ function prepare(d){
  up=N.map(n=>[...n.u,...n.p]);down=N.map(()=>[]);
  up.forEach((us,i)=>us.forEach(u=>down[u].push(i)));
  des=N.map((_,i)=>reach(down,i));anc=N.map((_,i)=>reach(up,i));
+ mix=N.map(()=>0);d.centres.forEach((c,k)=>{c.all=new Set(c.ids);for(const i of c.ids)for(const v of des[i])c.all.add(v);for(const i of c.all)mix[i]|=1<<k});
  rank=N.map((_,i)=>i).sort((a,b)=>des[b].size-des[a].size||a-b);
  const m={};for(const k in d.macros)m[k]=d.macros[k];
  if(window.MathJax&&!MathJax.version)MathJax.tex.macros=m;
@@ -128,8 +128,10 @@ function layoutMap(){
 
 /* ---------- the tree ---------- */
 /* Every statement hangs on one main link: the deepest statement it uses, in its own chapter if there is one.
-   A chapter owns a sector of the disc. Inside it, statements that build on more sit further out; the angle
-   follows the branches. A short relaxation then keeps the lights apart and pulls linked ones together. */
+   A chapter goes to the centre that most of its statements rest on, as an arm that leans towards the other
+   centres they rest on; a chapter where fewer than a fifth rest on any centre goes to the loose group. In an
+   arm, statements that build on more sit further out; the angle follows the branches. A short relaxation
+   then keeps the lights apart and pulls linked ones together. */
 function layoutTree(){
  const n=N.length,lev=new Int16Array(n).fill(-1),L=i=>{if(lev[i]<0){lev[i]=0;for(const u of up[i])lev[i]=Math.max(lev[i],L(u)+1)}return lev[i]};
  for(let i=0;i<n;i++)L(i);
@@ -138,19 +140,33 @@ function layoutTree(){
  const main=new Int32Array(n).fill(-1);
  for(let i=0;i<n;i++){let b=-1,q=-1;for(const u of up[i]){const s=lev[u]+(N[u].c===N[i].c?100:0);if(s>q){q=s;b=u}}main[i]=b}
  const kids=N.map(()=>[]);main.forEach((m,i)=>{if(m>=0&&N[m].c===N[i].c)kids[m].push(i)});
- const share=ch.map(c=>c.n.length**.72+3),gap=1.5,all=share.reduce((a,b)=>a+b,0)+D.parts.length*gap*3;
- const px=new Float64Array(n),py=new Float64Array(n),R0=330,A=9000,sec=[];
- let a=-Math.PI/2-share[0]/all*Math.PI*2,part=-1;
- ch.forEach((c,k)=>{
-  if(c.part!==part){part=c.part;a+=gap*3/all*Math.PI*2}
-  const w=share[k]/all*Math.PI*2,mid=a+w/2,hw=w*.43;sec.push([mid,hw]);a+=w;
-  const order=[],roots=c.n.filter(i=>main[i]<0||N[main[i]].c!==k),size=new Map(),sz=i=>{let s=1;for(const j of kids[i])s+=sz(j);size.set(i,s);return s};
-  roots.forEach(sz);const at=new Map();let slot=0,total=c.n.length;
-  const put=(i,from)=>{at.set(i,from+size.get(i)/2);let f=from+.5;for(const j of kids[i]){put(j,f);f+=size.get(j)}};
-  for(const i of roots){put(i,slot);slot+=size.get(i)}
-  const by=[...c.n].sort((x,y)=>lev[x]-lev[y]||at.get(x)-at.get(y));
-  by.forEach((i,q)=>{const r=Math.sqrt(R0*R0+(q+.5)*A/w*2),t=mid+(at.get(i)/total-.5)*2*hw;px[i]=r*Math.cos(t);py[i]=r*Math.sin(t)});
- });
+ const M=D.centres.length,A=9000,px=new Float64Array(n),py=new Float64Array(n);
+ const part=ch.map(c=>D.centres.map((_,k)=>c.n.filter(i=>mix[i]>>k&1).length/c.n.length));
+ const G=Array.from({length:M+1},(_,k)=>({k,ch:[],R0:k<M?300:90}));
+ ch.forEach((c,q)=>{const m=Math.max(...part[q]);c.g=m<.2?M:part[q].indexOf(m);G[c.g].ch.push(q)});
+ for(const o of G){o.w=o.ch.map(q=>ch[q].n.length**.72+4);o.all=o.w.reduce((a,b)=>a+b,0)||1;
+  o.R=Math.max(o.R0,...o.ch.map((q,j)=>Math.sqrt(o.R0**2+ch[q].n.length*A/(o.w[j]/o.all*2*Math.PI)*2)))}
+ // discs side by side, touching: the third below the first two, the loose group in the outer corner
+ const touch=(p,q,r,side)=>{const a=p.R+r,b=q.R+r,dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy),t=(a*a-b*b+d*d)/2/d,h=Math.sqrt(Math.max(0,a*a-t*t))*side;return[p.x+dx*t/d-dy*h/d,p.y+dy*t/d+dx*h/d]};
+ const [ga,gb,gc,gz]=G,sq=.9;for(const o of G)o.R*=sq;
+ ga.x=0;ga.y=0;gc.x=ga.R+gc.R;gc.y=0;[gb.x,gb.y]=touch(ga,gc,gb.R,1);[gz.x,gz.y]=touch(gc,gb,gz.R+60,-1);if(gz.x<gb.x)[gz.x,gz.y]=touch(gc,gb,gz.R+60,1);
+ for(const o of G)o.R/=sq;
+ const mid=[(ga.x+gb.x+gc.x)/3,(ga.y+gb.y+gc.y)/3],angles=[];
+ for(const o of G){
+  const out=Math.hypot(o.x-mid[0],o.y-mid[1])||1;
+  o.ch=o.ch.map((q,j)=>{let x=(o.x-mid[0])/out*.22,y=(o.y-mid[1])/out*.22;for(const p of G.slice(0,M))if(p!==o){const d=Math.hypot(p.x-o.x,p.y-o.y);x+=(p.x-o.x)/d*part[q][p.k];y+=(p.y-o.y)/d*part[q][p.k]}
+   return{q,w:o.w[j]/o.all*2*Math.PI,want:Math.atan2(y,x)}}).sort((a,b)=>a.want-b.want);
+  // the rotation that brings the arms closest to where they lean
+  let best=1e9,turn=0;for(let k=0;k<120;k++){const t=k/120*2*Math.PI;let a=t,e=0;for(const c of o.ch){e+=(1-Math.cos(a+c.w/2-c.want))*c.w;a+=c.w}if(e<best){best=e;turn=t}}
+  let a=turn;
+  for(const {q,w} of o.ch){const c=ch[q],m=a+w/2,hw=w*.43;a+=w;
+   const roots=c.n.filter(i=>main[i]<0||N[main[i]].c!==q),size=new Map(),sz=i=>{let s=1;for(const j of kids[i])s+=sz(j);size.set(i,s);return s};
+   roots.forEach(sz);const at=new Map();let slot=0;
+   const put=(i,from)=>{at.set(i,from+size.get(i)/2);let f=from+.5;for(const j of kids[i]){put(j,f);f+=size.get(j)}};
+   for(const i of roots){put(i,slot);slot+=size.get(i)}
+   [...c.n].sort((x,y)=>lev[x]-lev[y]||at.get(x)-at.get(y)).forEach((i,k)=>{const r=Math.sqrt(o.R0**2+(k+.5)*A/w*2),t=m+(at.get(i)/c.n.length-.5)*2*hw;px[i]=o.x+r*Math.cos(t);py[i]=o.y+r*Math.sin(t)})}
+ }
+ const disc=N.map(q=>G[ch[q.c].g]);
  const rad=Float64Array.from({length:n},(_,i)=>7+Math.min(26,Math.sqrt(des[i].size)*1.45)+(N[i].k==='theorem'?3:0));
  const tx=px.slice(),ty=py.slice(),cell=120,box=new Map();
  for(let it=0;it<90;it++){
@@ -163,14 +179,12 @@ function layoutTree(){
    for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const b=box.get((gx+u)*4096+gy+v);if(b)for(const j of b)if(j>i){
     let dx=px[j]-px[i],dy=py[j]-py[i],d=Math.hypot(dx,dy);if(d<.01){dx=1;dy=.3;d=1}
     const want=rad[i]+rad[j]+(N[i].c===N[j].c?38:62);if(d<want){const p=(want-d)/d*.42;px[i]-=dx*p;py[i]-=dy*p;px[j]+=dx*p;py[j]+=dy*p}}}
-   const r=Math.hypot(px[i],py[i]);if(r<270){px[i]*=270/r;py[i]*=270/r}}
+   for(let k=0;k<M;k++){const o=G[k],dx=px[i]-o.x,dy=py[i]-o.y,r=Math.hypot(dx,dy)||1;if(r<250){px[i]=o.x+dx*250/r;py[i]=o.y+dy*250/r}}}
  }
- let R=0;for(let i=0;i<n;i++)R=Math.max(R,Math.hypot(px[i],py[i])+rad[i]);
  const mean=l=>{let x=0,y=0;for(const i of l){x+=px[i];y+=py[i]}return[x/l.length,y/l.length]};
  const top=l=>[...l].sort((p,q)=>des[q].size-des[p].size)[0];
- const C=ch.map((c,k)=>({at:mean(c.n),gate:top(c.n),r:Math.sqrt(c.n.length)*62+120}));
- const P=D.parts.map((t,p)=>{const l=ch.flatMap(c=>c.part===p?c.n:[]);return{t:t.replace(/^[A-Z]\. /,''),at:mean(l),n:l.length}});
- T={main,lev,rad,C,P,R,max:Math.max(...lev)};
+ const C=ch.map((c,k)=>({at:mean(c.n),gate:top(c.n),r:Math.sqrt(c.n.length)*62+120,hue:LIGHT[c.g<M?1<<c.g:0]}));
+ T={main,lev,rad,C,G,disc,mid,loose:gz,max:Math.max(...lev)};
  let a0=0,b0=0,a1=0,b1=0;for(let i=0;i<n;i++){a0=Math.min(a0,px[i]);a1=Math.max(a1,px[i]);b0=Math.min(b0,py[i]);b1=Math.max(b1,py[i])}
  return{w:{x:a0-60,y:b0-60,w:a1-a0+120,h:b1-b0+120},p:[Float32Array.from(px,v=>v-CW/2),Float32Array.from(py,v=>v-CH/2)]};
 }
@@ -180,13 +194,14 @@ function halo(c,x,y,r,a){let s=glow[c];if(!s){s=glow[c]=document.createElement('
  g.globalAlpha=a;g.globalCompositeOperation='lighter';g.drawImage(s,x-r,y-r,2*r,2*r);g.globalCompositeOperation='source-over';g.globalAlpha=1}
 const mx=i=>X[i]+CW/2,my=i=>Y[i]+CH/2;
 function limb(u,v){ // bends along the ring, as if the branch grew outwards
- const x0=mx(u),y0=my(u),x1=mx(v),y1=my(v),r0=Math.hypot(x0,y0),r1=Math.hypot(x1,y1);g.moveTo(x0,y0);
- const hx=x0/r0+x1/r1,hy=y0/r0+y1/r1,h=Math.hypot(hx,hy);
- if(h<.25)g.lineTo(x1,y1);else{const r=r0*.4+r1*.6;g.quadraticCurveTo(hx/h*r*.6+(x0+x1)*.2,hy/h*r*.6+(y0+y1)*.2,x1,y1)}}
+ const x0=mx(u),y0=my(u),x1=mx(v),y1=my(v),same=T.disc[u]===T.disc[v],ox=same?T.disc[u].x:T.mid[0],oy=same?T.disc[u].y:T.mid[1];g.moveTo(x0,y0);
+ if(!same){g.quadraticCurveTo((x0+x1)*.38+ox*.24,(y0+y1)*.38+oy*.24,x1,y1);return}
+ const r0=Math.hypot(x0-ox,y0-oy),r1=Math.hypot(x1-ox,y1-oy),hx=(x0-ox)/r0+(x1-ox)/r1,hy=(y0-oy)/r0+(y1-oy)/r1,h=Math.hypot(hx,hy);
+ if(h<.25)g.lineTo(x1,y1);else{const r=r0*.4+r1*.6;g.quadraticCurveTo((ox+hx/h*r)*.6+(x0+x1)*.2,(oy+hy/h*r)*.6+(y0+y1)*.2,x1,y1)}}
 const origin=n=>n.cite.length?'cite':n.thesis.length?'thesis':n.r.some(r=>D.remarks[r].nov.length)?'claim':'';
 const LENS={cite:'rgb(255, 201, 77)',thesis:'rgb(124, 199, 255)',claim:'rgb(255, 128, 168)'};
 function star(i,o={}){
- const n=N[i],x=mx(i),y=my(i),r=T.rad[i],s=cam.s,c=o.c||col['p'+ch[n.c].part%7],a=o.a??1;
+ const n=N[i],x=mx(i),y=my(i),r=T.rad[i],s=cam.s,c=o.c||tint(i),a=o.a??1;
  if(o.glow!==0&&(r>17||o.glow))halo(c,x,y,r*(o.glow||2.6),a*.75);
  g.globalAlpha=a;
  if(r*s<2.2){const q=Math.max(r,1.05/s);g.fillStyle=c;g.beginPath();g.arc(x,y,q,0,7);g.fill();g.globalAlpha=1;return}
@@ -201,16 +216,18 @@ function treeFrame(now,on,s,x0,y0,r){
  const age=born?(now-born)/2600:1,grown=age>=1?1e9:age*age*(3-2*age)*(T.max+2);if(age<1)draw();else born=0;
  const seen=i=>T.lev[i]<=grown;
  const run=hi?Math.min(1,(now-lit)/900):1;if(hi&&run<1)draw();const front=hi?run*(T.lev[sel]+.001):0;
- for(const[k,c]of T.C.entries())halo(col['p'+ch[k].part%7],c.at[0],c.at[1],c.r*1.7,(hi||lens?.05:.16)*Math.min(1,age*1.5));
+ for(const c of T.C)halo(c.hue,c.at[0],c.at[1],c.r*1.7,(hi||lens||cls>=0?.05:.13)*Math.min(1,age*1.5));
  // the emblem and the ways in
- g.lineCap='round';g.strokeStyle=col.ink;g.lineWidth=Math.max(2,.7/s);g.globalAlpha=.16;g.setLineDash([4,14]);g.beginPath();
- for(const c of T.C){const q=Math.hypot(...c.at),e=Math.max(200,Math.min(q*.72,430));g.moveTo(c.at[0]/q*150,c.at[1]/q*150);g.lineTo(c.at[0]/q*e,c.at[1]/q*e)}g.stroke();g.setLineDash([]);g.globalAlpha=1;
- halo(col.hot,0,0,330,.5);g.fillStyle=col.block;g.strokeStyle=col.hot;g.lineWidth=7;g.beginPath();g.arc(0,0,128,0,7);g.fill();g.stroke();g.lineWidth=2;g.beginPath();g.arc(0,0,146,0,7);g.stroke();
- g.fillStyle=col.hot;g.font='italic 170px "STIX Two Text",Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(CENTRE.glyph,-4,8);
- // main links, one stroke per part
- for(let p=0;p<7;p++){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&ch[N[i].c].part%7===p&&seen(i)&&N[m].c===N[i].c)limb(m,i)}
-  g.strokeStyle=col['p'+p];g.lineWidth=Math.max(2.4,.55/s);g.globalAlpha=hi||lens?.1:.5;g.stroke()}
- if(!hi&&!lens){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&seen(i)&&N[m].c!==N[i].c)limb(m,i)}g.strokeStyle=col.ink;g.lineWidth=Math.max(1.6,.4/s);g.globalAlpha=.17;g.stroke()}
+ g.lineCap='round';
+ D.centres.forEach((c,k)=>{const o=T.G[k],x=o.x,y=o.y,z=LIGHT[1<<k],off=hi&&!(mix[sel]>>k&1)||cls>=0&&cls!==k;
+  g.strokeStyle=z;g.lineWidth=Math.max(2,.7/s);g.globalAlpha=off?.06:.28;g.setLineDash([4,14]);g.beginPath();
+  for(const i of c.ids){const dx=mx(i)-x,dy=my(i)-y,d=Math.hypot(dx,dy);g.moveTo(x+dx/d*150,y+dy/d*150);g.lineTo(mx(i),my(i))}g.stroke();g.setLineDash([]);
+  halo(z,x,y,350,off?.12:.55);g.globalAlpha=off?.35:1;g.fillStyle=col.block;g.strokeStyle=z;g.lineWidth=cls===k?14:7;g.beginPath();g.arc(x,y,128,0,7);g.fill();g.stroke();g.lineWidth=2;g.beginPath();g.arc(x,y,146,0,7);g.stroke();
+  g.fillStyle=z;g.font='italic 140px "STIX Two Text",Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(c.glyph,-4+x,8+y);g.globalAlpha=1});
+ // main links, one stroke per colour
+ for(let p=0;p<8;p++){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&mix[i]===p&&seen(i)&&N[m].c===N[i].c)limb(m,i)}
+  g.strokeStyle=LIGHT[p];g.lineWidth=Math.max(2.4,.55/s);g.globalAlpha=hi||lens||cls>=0&&!(p>>cls&1)?.07:.5;g.stroke()}
+ if(!hi&&!lens&&cls<0){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&seen(i)&&N[m].c!==N[i].c)limb(m,i)}g.strokeStyle=col.ink;g.lineWidth=Math.max(1.6,.4/s);g.globalAlpha=.17;g.stroke()}
  g.globalAlpha=1;
  if(hi){
   g.beginPath();for(const v of hi.d)for(const u of up[v])if(u===sel||hi.d.has(u))limb(u,v);g.strokeStyle=col.down;g.lineWidth=Math.max(1.6,.5/s);g.globalAlpha=.22*run;g.stroke();
@@ -218,6 +235,7 @@ function treeFrame(now,on,s,x0,y0,r){
  for(let i=0;i<N.length;i++){if(!seen(i)||!on(i)&&T.rad[i]<20)continue;
   if(hi){if(i===sel)continue;if(hi.a.has(i))star(i,T.lev[i]<=front?{c:col.up,glow:2.8}:{a:.35});else if(hi.d.has(i))star(i,{c:col.down,a:.3+.6*run,glow:0});else star(i,{a:.16,glow:0})}
   else if(lens){const o=origin(N[i]);star(i,o?{c:LENS[o],glow:3.4}:{a:.2,glow:0})}
+  else if(cls>=0)star(i,mix[i]>>cls&1?{}:{a:.14,glow:0});
   else star(i)}
  if(hi)star(sel,{c:'rgb(255, 255, 255)',glow:4.5});
  // names, in screen size
@@ -225,15 +243,15 @@ function treeFrame(now,on,s,x0,y0,r){
  const name=(t,wx,wy,px,c,max,dy=0,al=1,must)=>{g.font=`600 ${px}px ${FONT}`;const l=wrap(t,max,3),w=Math.max(...l.map(q=>g.measureText(q).width)),h=l.length*px*1.2,x=(wx-x0)*s,y=(wy-y0)*s+dy-(dy?0:h/2);
   if(x+w/2<0||x-w/2>W||y+h<0||y>H)return;if(!must&&taken.some(b=>x-w/2<b[0]+b[2]+6&&x+w/2+6>b[0]&&y<b[1]+b[3]+3&&y+h+3>b[1]))return;
   taken.push([x-w/2,y,w,h]);g.globalAlpha=al;l.forEach((q,k)=>label(q,x,y+px*.95+k*px*1.2,px,c,'center'));g.globalAlpha=1;return true};
- taken.push([(-150-x0)*s,(-150-y0)*s,300*s,300*s]);
+ for(let k=0;k<D.centres.length;k++)taken.push([(T.G[k].x-150-x0)*s,(T.G[k].y-150-y0)*s,300*s,300*s]);
  if(hi){name(N[sel].t,mx(sel),my(sel),13.5,'#fff',190,T.rad[sel]*s*1.5+6,1,true);
   let k=0;for(const i of rank)if(hi.a.has(i)&&T.lev[i]<=front&&on(i)&&name(N[i].t,mx(i),my(i),11.5,col.up,130,T.rad[i]*s*1.45+4)&&++k>(s<.25?5:40))break;
   if(s>.45){k=0;for(const i of rank)if(hi.d.has(i)&&on(i)&&name(N[i].t,mx(i),my(i),11.5,col.down,130,T.rad[i]*s*1.45+4)&&++k>30)break}
   return}
  const fade=Math.min(1,Math.max(0,age*2-1));
- if(s<.17){const wide=W<700?86:150;for(const p of T.P)name(p.t,p.at[0],p.at[1],W<700?12.5:16,col.ink,wide,0,fade,true)}
- else for(const[k,c]of T.C.entries())if(s<1.1)name(ch[k].t.replace(/^Extension: /,'').replace(/^./,q=>q.toUpperCase()),c.at[0],c.at[1],s<.3?12.5:15,col['p'+ch[k].part%7],s<.3?120:210);
- if(s>.22){let k=0;for(const i of rank){if(!on(i)||lens&&!origin(N[i]))continue;if(s<.6&&T.rad[i]<17&&!lens)continue;if(name(N[i].t,mx(i),my(i),T.rad[i]>17?12.5:11.5,T.rad[i]>17?col.ink:col.dim,s>.9?140:115,T.rad[i]*s*1.45+4)&&++k>70)break}}
+ if(s<.17){const z=W<700?14:19;D.centres.forEach((c,k)=>name(c.name,T.G[k].x,T.G[k].y+150,z,LIGHT[1<<k],220,6,fade,true));if(cls<0)name('Not attached to a centre',T.loose.x,T.loose.y,W<700?12:14,col.dim,110,0,fade,true)}
+ else for(const[k,c]of T.C.entries())if(s<1.1)name(ch[k].t.replace(/^Extension: /,'').replace(/^./,q=>q.toUpperCase()),c.at[0],c.at[1],s<.3?12.5:15,col.ink,s<.3?120:210);
+ if(s>.22){let k=0;for(const i of rank){if(!on(i)||lens&&!origin(N[i])||cls>=0&&!(mix[i]>>cls&1))continue;if(s<.6&&T.rad[i]<17&&!lens)continue;if(name(N[i].t,mx(i),my(i),T.rad[i]>17?12.5:11.5,T.rad[i]>17?col.ink:col.dim,s>.9?140:115,T.rad[i]*s*1.45+4)&&++k>70)break}}
 }
 
 
@@ -300,8 +318,11 @@ function zoom(k,px,py){const lo=Math.min(W/world.w,H/world.h)*.7,s=Math.max(lo,M
 
 /* ---------- drawing ---------- */
 function colours(){const s=getComputedStyle(root),probe=document.createElement('i');document.body.append(probe);
- for(const k of['bg','ink','dim','line','block','card','hot','up','down','p0','p1','p2','p3','p4','p5','p6']){probe.style.color=`var(--${k})`;col[k]=getComputedStyle(probe).color}
+ for(const k of['bg','ink','dim','line','block','card','hot','up','down']){probe.style.color=`var(--${k})`;col[k]=getComputedStyle(probe).color}
  probe.remove();draw()}
+// each centre is a colour of light; a statement resting on two or three has their mixture
+const LIGHT=['rgb(139, 145, 160)','rgb(84, 150, 255)','rgb(255, 98, 78)','rgb(226, 112, 235)','rgb(78, 208, 112)','rgb(70, 214, 226)','rgb(240, 208, 74)','rgb(250, 246, 238)'];
+const tint=i=>LIGHT[mix[i]];
 const FONT='Geist,system-ui,-apple-system,"Segoe UI",sans-serif';
 function wrap(t,w,max){const out=[];let l='';for(const q of t.split(' ')){const n=l?l+' '+q:q;if(l&&g.measureText(n).width>w){out.push(l);l=q}else l=n}out.push(l);
  if(out.length>max){out.length=max;out[max-1]+=' …'}
@@ -310,7 +331,7 @@ const lines=[];
 function draw(){if(world&&!due){due=true;requestAnimationFrame(frame)}}
 function box(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
 function card(i,o){
- const n=N[i],x=X[i],y=Y[i],s=cam.s,def=n.k==='definition',c=o.c||col['p'+ch[n.c].part%7];
+ const n=N[i],x=X[i],y=Y[i],s=cam.s,def=n.k==='definition',c=o.c||tint(i);
  g.globalAlpha=o.a??1;
  if(CH*s<11&&!o.big){g.fillStyle=c;g.globalAlpha*=n.k==='theorem'?.95:def?.4:.6;g.fillRect(x,y,CW,CH);g.globalAlpha=1;return}
  box(x,y,CW,CH,def?CH/2:7);g.fillStyle=o.fill||col.card;g.fill();g.lineWidth=o.lw||(n.k==='theorem'?1.8:1);g.strokeStyle=c;g.stroke();
@@ -362,7 +383,7 @@ function frame(now){
   const inBand=s>.3||hh<L.length*lh+8,ty=s>.3?Math.min(top+hh-L.length*lh-4,Math.max(top+6,free().y)):top+Math.max(3,Math.min(8,(hh-L.length*lh)/2));
   if(s<=.3){g.globalAlpha=.82;g.fillStyle=col.block;const tw=Math.max(...L.map(t=>g.measureText(t).width));box(sx-3,ty-1,tw+6,Math.min(hh,L.length*lh+4),4);g.fill();g.globalAlpha=1}
   if(inBand&&s<=.3)L.length=Math.max(1,Math.min(L.length,Math.floor((hh+10)/lh)));
-  L.forEach((t,k)=>label(t,sx,ty+px*.95+k*lh,px,col['p'+c.part%7]));
+  L.forEach((t,k)=>label(t,sx,ty+px*.95+k*lh,px,col.ink));
   taken.push([sx-4,ty-2,w,L.length*lh+6])}
  if(CH*s<26&&s>.3&&!focus){let k=0;
   for(const i of rank){if(!on(i))continue;g.font=`600 12px ${FONT}`;
@@ -377,7 +398,7 @@ const KIND={theorem:'Theorem',lemma:'Lemma',definition:'Definition',corollary:'C
 function list(ids,cap,key){const more=ids.length-cap;return'<div class="list">'+ids.slice(0,cap).map(v=>`<button data-n="${v}">${esc(N[v].t)} <small>${KIND[N[v].k]} ${N[v].n}</small></button>`).join('')+(more>0?`<button data-all="${key}">Show ${more} more</button>`:'')+'</div>'}
 function sheet(full={}){
  const n=N[sel],b=$('body');$('ttl').textContent=n.t;
- $('sub').textContent=`${KIND[n.k]} ${n.n} · ${ch[n.c].t}`+(n.ok?'':' · not proved yet')+(anc[sel].size?` · rests on ${anc[sel].size} others`:'');
+ $('sub').textContent=`${KIND[n.k]} ${n.n} · ${ch[n.c].t}`+(n.ok?'':' · not proved yet')+(anc[sel].size?` · rests on ${anc[sel].size} others`:'')+(mix[sel]?' · '+D.centres.filter((_,k)=>mix[sel]>>k&1).map(c=>c.name.toLowerCase()).join(' + '):' · not attached to a centre');
  const use=[...up[sel]].sort((a,c)=>des[c].size-des[a].size),by=[...down[sel]].sort((a,c)=>des[c].size-des[a].size);
  b.innerHTML=`<div id="acts"><button id="mode" class="main">${flow?(view==='tree'?'Back to the tree':'Back to the chapters'):'Show flowchart'}</button></div>
  <div class="tex">${n.st}</div>${n.pf?`<h2>Proof</h2><div class="tex">${n.pf}</div>`:''}
@@ -401,14 +422,19 @@ let job=Promise.resolve();
 function typeset(el){if(!window.MathJax?.typesetPromise)return;job=job.then(()=>{MathJax.typesetClear([el]);return MathJax.typesetPromise([...el.querySelectorAll('.tex')])}).catch(()=>{})}
 function pick(i,o={}){
  if(!o.back&&sel>=0&&sel!==i)trail.push(sel);
- const same=sel===i;sel=i;hi={a:anc[i],d:des[i]};wide={};lit=performance.now();born=0;$('cap').hidden=true;$('back').disabled=!trail.length;
+ const same=sel===i;sel=i;cls=-1;hi={a:anc[i],d:des[i]};wide={};lit=performance.now();born=0;$('cap').hidden=true;$('back').disabled=!trail.length;
  try{history.replaceState(null,'','#'+N[i].id)}catch{}
  if(!same||$('sheet').hidden)sheet();if(!same)$('body').scrollTop=0;
  if(flow)toFlow();else if(view==='tree')go(pathView(i));else if(o.move)go(spot(i));else draw()}
+function centre(k){cls=k;sel=-1;hi=null;born=0;if(lens){lens=false;$('lens').setAttribute('aria-pressed',false)}
+ const c=D.centres[k],n=c.all.size,both=[...c.all].filter(i=>mix[i]!==1<<k).length,f=x=>x.toLocaleString('en');
+ $('ttl').textContent=c.name;$('sub').textContent=`${f(n)} statements rest on it, ${f(both)} of them also on another centre`;
+ $('body').innerHTML=`<div class="tex">${c.say}</div><h2>Where it starts</h2>${list(c.ids,99,'x')}`;$('body').scrollTop=0;
+ $('sheet').hidden=false;$('cap').hidden=true;typeset($('body'));go(fit(world))}
 function pathView(i){let a=mx(i),b=my(i),c=a,d=b;for(const v of hi.a){a=Math.min(a,mx(v));b=Math.min(b,my(v));c=Math.max(c,mx(v));d=Math.max(d,my(v))}
  return fit({x:a-160,y:b-120,w:c-a+320,h:d-b+400},.9,.09,[mx(i),my(i)])}
 function spot(i){const f=free(),s=Math.max(cam.s,.75);if(view==='tree'&&hi)return pathView(i);return{s,x:home[0][i]+CW/2-f.w/2/s,y:home[1][i]+CH/2-(f.y+f.h/2)/s}}
-function clear(){sel=-1;hi=null;$('sheet').hidden=true;$('cap').hidden=false;if(flow)toMap(false);else draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+function clear(){cls=-1;sel=-1;hi=null;$('sheet').hidden=true;$('cap').hidden=false;if(flow)toMap(false);else draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
 function toFlow(){
  const was=!!flow;if(!was)steps=2;
  const next=layoutFlow(sel),hold=next.at.get(sel);
@@ -422,17 +448,17 @@ function toMap(stay){flow=null;$('flowbar').hidden=true;$('bar').hidden=false;li
  // put the cards back, moving the camera with the chosen one so that nothing jumps
  if(sel>=0||stay){const i=sel,dx=home[0][i]-X[i],dy=home[1][i]-Y[i];cam.x+=dx;cam.y+=dy}
  X.set(home[0]);Y.set(home[1]);if(sel>=0){sheet();go(spot(sel))}else go(fit(world))}
-function whole(){flow=null;$('flowbar').hidden=true;$('bar').hidden=false;$('cap').hidden=false;X.set(home[0]);Y.set(home[1]);sel=-1;hi=null;$('sheet').hidden=true;go(fit(world))}
+function whole(){flow=null;$('flowbar').hidden=true;$('bar').hidden=false;$('cap').hidden=false;X.set(home[0]);Y.set(home[1]);cls=-1;sel=-1;hi=null;$('sheet').hidden=true;go(fit(world))}
 function tap(px,py){
  const x=cam.x+px/cam.s,y=cam.y+py/cam.s,inside=i=>x>=X[i]-3&&x<=X[i]+CW+3&&y>=Y[i]-4&&y<=Y[i]+CH+4;
  if(flow){
   for(const m of flow.more)if(x>m.x&&x<m.x+CW&&y>m.y-6&&y<m.y+38){wide[m.tag]=(wide[m.tag]||12)*3;return toFlow()}
   for(const v of flow.at.keys())if(inside(v))return v===sel?fold(false):pick(v);
   return}
- if(view==='tree'){let b=-1,q=20/cam.s;if(Math.hypot(x,y)<150){b=N.findIndex(n=>n.id===CENTRE.id);if(b>=0)return pick(b)}
+ if(view==='tree'){let b=-1,q=20/cam.s;const e=D.centres.findIndex((_,k)=>Math.hypot(x-T.G[k].x,y-T.G[k].y)<Math.max(150,22/cam.s));if(e>=0)return centre(e);
   for(let i=0;i<N.length;i++){const d=Math.hypot(mx(i)-x,my(i)-y)-T.rad[i];if(d<q){q=d;b=i}}
   if(cam.s<.2&&sel<0){const s=W<700?.42:.5,f=free();return go({s,x:x-f.w/2/s,y:y-(f.y+f.h/2)/s})}
-  if(b>=0)return pick(b);if(sel>=0)clear();return}
+  if(b>=0)return pick(b);if(sel>=0||cls>=0)clear();return}
  const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);
  if(CH*cam.s>=20){const i=c&&c.n.find(inside);if(i!==undefined)return pick(i);if(sel>=0)return clear();return}
  if(c){if(sel>=0)clear();const f=free(),s=Math.max(.62,Math.min(1,(f.w-16)/BW));
@@ -459,7 +485,7 @@ const lift=e=>{if(!P.delete(e.pointerId)||P.size)return;
  const t=e.timeStamp,r=last.filter(a=>t-a[0]<80);if(r.length>1&&!pinch&&!calm.matches){const k=r.length;glide={x:r.reduce((a,b)=>a+b[1],0)/k,y:r.reduce((a,b)=>a+b[2],0)/k};draw()}};
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 function over(px,py){const x=cam.x+px/cam.s,y=cam.y+py/cam.s;if(flow)return[...flow.at.keys()].some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH);
- if(view==='tree'){for(let i=0;i<N.length;i++)if(Math.hypot(mx(i)-x,my(i)-y)<T.rad[i]+8/cam.s)return true;return Math.hypot(x,y)<150}
+ if(view==='tree'){for(let i=0;i<N.length;i++)if(Math.hypot(mx(i)-x,my(i)-y)<T.rad[i]+8/cam.s)return true;return T.G.some((o,k)=>k<D.centres.length&&Math.hypot(x-o.x,y-o.y)<150)}
  const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);return c&&(CH*cam.s<20||c.n.some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH))}
 // a mouse wheel or a trackpad pinch zooms; two fingers on a trackpad pan
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!world)return;anim=null;cancelGlide();
@@ -467,7 +493,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(!world)return;anim=null;ca
  if(mouse)zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.01:.0018)),e.clientX,e.clientY);else{cam.x+=e.deltaX/cam.s;cam.y+=e.deltaY/cam.s;draw()}},{passive:false});
 cv.addEventListener('keydown',e=>{if(!world)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
  if(k){cam.x+=k[0]*80/cam.s;cam.y+=k[1]*80/cam.s;draw()}else if(e.key==='+'||e.key==='=')zoom(1.25,W/2,H/2);else if(e.key==='-')zoom(.8,W/2,H/2);else return;e.preventDefault()});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&world){if(!$('hits').hidden)$('hits').hidden=true;else if(flow)toMap(true);else if(sel>=0)clear()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&world){if(!$('hits').hidden)$('hits').hidden=true;else if(flow)toMap(true);else if(sel>=0||cls>=0)clear()}});
 
 /* ---------- controls ---------- */
 $('home').onclick=whole;$('shut').onclick=clear;$('fold').onclick=()=>{fold();if(flow)toFlow()};
@@ -485,14 +511,14 @@ $('q').addEventListener('input',()=>{const w=flat($('q').value).split(/\s+/).fil
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()});
 $('hits').addEventListener('click',e=>{const a=e.target.closest('[data-n]');if(!a)return;$('hits').hidden=true;$('q').value='';$('q').blur();pick(+a.dataset.n,{move:1})});
 
-function setView(v){const t=v==='tree'?Vt:Vm;view=v;world=t.w;home=t.p;$('vtree').setAttribute('aria-pressed',v==='tree');$('vmap').setAttribute('aria-pressed',v!=='tree');
+function setView(v){if(cls>=0)clear();const t=v==='tree'?Vt:Vm;view=v;world=t.w;home=t.p;$('vtree').setAttribute('aria-pressed',v==='tree');$('vmap').setAttribute('aria-pressed',v!=='tree');
  X.set(home[0]);Y.set(home[1]);caption();cam=fit(world);if(sel>=0)cam=spot(sel);draw()}
 $('vtree').onclick=()=>setView('tree');$('vmap').onclick=()=>setView('map');
-$('lens').onclick=()=>{lens=!lens;$('lens').setAttribute('aria-pressed',lens);if(lens&&sel>=0)clear();caption();draw()};
+$('lens').onclick=()=>{lens=!lens;$('lens').setAttribute('aria-pressed',lens);if(lens&&(sel>=0||cls>=0))clear();caption();draw()};
 function caption(){const k={cite:0,thesis:0,claim:0,'':0};N.forEach(n=>k[origin(n)]++);
  const f=x=>x.toLocaleString('en'),e=up.reduce((a,u)=>a+u.length,0),ok=N.every(n=>n.ok);
  $('cap').innerHTML=lens?`<b style="color:${LENS.cite}">${f(k.cite)} name a source</b>, <b style="color:${LENS.thesis}">${f(k.thesis)} the 2023 thesis</b>, <b style="color:${LENS.claim}">${f(k.claim)} belong to a claim we searched for</b>. For the other ${f(k[''])} no source is recorded yet, which does not make them new.`
- :`<b>${f(N.length)} statements, ${f(e)} logical links${ok?', every theorem proved in Lean':''}.</b> `+(view==='tree'?D.parts.length+' parts arranged around the covariance matrix K. Each branch grows outwards from what it uses. Tap to zoom in, then tap a light to see everything it rests on.':'Every statement in reading order. Tap a chapter to zoom in.')}
+ :`<b>${f(N.length)} statements, ${f(e)} logical links${ok?', every theorem proved in Lean':''}.</b> `+(view==='tree'?`Coloured by what they rest on: ${D.centres.map((c,k)=>`<b style="color:${LIGHT[1<<k]}">${c.name.toLowerCase()}</b>`).join(', ')}. The colours mix like light; grey rests on none (${f(mix.filter(m=>!m).length)}). Tap a centre, or zoom in and tap a light.`:'Every statement in reading order. Tap a chapter to zoom in.')}
 let Vt,Vm;
 function layouts(){Vm=layoutMap();Vt=layoutTree();const t=view==='tree'?Vt:Vm;world=t.w;home=t.p;X.set(home[0]);Y.set(home[1])}
 
@@ -507,7 +533,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).the
  prepare(d);const t0=performance.now();layouts();const took=performance.now()-t0;caption();cam=fit(world);if(!calm.matches)born=performance.now();$('msg').hidden=true;size();colours();
  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js';s.onload=()=>MathJax.startup.promise.then(()=>{if(sel>=0)typeset($('body'))});document.head.append(s);
  const h=decodeURIComponent(location.hash.slice(1)),i=N.findIndex(n=>n.id===h);if(i>=0)pick(i,{move:1});
- window.theoryMap={pick,toFlow,whole,state:()=>({sel,flow:!!flow,s:cam.s,n:N.length,took,view}),setView,at:i=>[(mx(i)-cam.x)*cam.s,(my(i)-cam.y)*cam.s]}; // for the browser test
+ window.theoryMap={centre,pick,toFlow,whole,state:()=>({sel,cls,flow:!!flow,s:cam.s,n:N.length,took,view}),setView,at:i=>[(mx(i)-cam.x)*cam.s,(my(i)-cam.y)*cam.s]}; // for the browser test
 }).catch(e=>{$('msg').textContent='The map data did not load ('+e.message+'). Reload the page to try again.'});
 }
 </script>

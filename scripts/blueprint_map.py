@@ -41,6 +41,21 @@ TOKEN = re.compile(r"\\(part|chapter|section)\s*\{|\\begin\{(" + KINDS + r")\}(.
 MATH = re.compile(
     r"\$((?:\\text\{[^{}]*\}|\\\$|[^$])*)\$|\\\[(.*?)\\\]|\\\((.*?)\\\)"
     r"|(\\begin\{(align\*?|equation\*?)\}.*?\\end\{\5\})", re.S)
+# The centres of the tree: the only statements named by hand (notes/theory-map.md says how they were
+# chosen). What rests on each is computed from \\uses. A label that disappears gives a warning.
+CENTRES = [
+    {"name": "The data", "glyph": "X", "ids": ["def:Model", "def:invVarWeight", "def:Unequal", "def:Shock_Cells", "def:Factor_Cells"],
+     "say": "What the world looks like: cohorts, years, volumes, shocks and shared factors. A model of the data fixes two "
+            "things: \\(K\\), how the observations vary together, and \\(\\ell\\), how they move with what we want to predict."},
+    {"name": "The best rule", "glyph": "d*", "ids": ["def:Blup", "def:Core_blup", "def:bestZ", "def:glsWeight", "def:errVar"],
+     "say": "What to do if \\(K\\) and \\(\\ell\\) are known: the weights \\(d^*\\) that predict best. For unbiased weights, every "
+            "other rule costs exactly its distance to it, "
+            "\\[\\mathrm{mse}(d) = \\mathrm{mse}(d^*) + (d - d^*)^\\top K\\,(d - d^*).\\]"},
+    {"name": "The estimates", "glyph": "K\u0302", "ids": ["def:core_unbiased_mean", "def:estimators", "def:henderson", "def:varQuad",
+                                                   "def:covQuad", "lem:cumulants_integrable", "def:hasFourthCumulant"],
+     "say": "What to do when \\(K\\) is not known: estimate it from the same data. Which estimators are right on average, "
+            "and how much do they vary?"},
+]
 warnings = []
 
 
@@ -310,7 +325,11 @@ def build():
         node["cite"], node["quote"] = sorted(set(cites)), list(dict.fromkeys(quotes))
         node["thesis"] = sorted(set(thesis), key=int)
         node["r"] = sorted(set(about.get(me, [])))
-    return {"macros": {k: v for k, v in defs.items() if k != "eqth"}, "parts": parts, "chapters": chapters,
+    ids = {n["id"]: i for i, n in enumerate(nodes)}
+    for c in CENTRES:
+        warnings.extend(f"centre {c['name']}: no statement {i}" for i in c["ids"] if i not in ids)
+    centres = [dict(c, ids=[ids[i] for i in c["ids"] if i in ids]) for c in CENTRES]
+    return {"centres": centres, "macros": {k: v for k, v in defs.items() if k != "eqth"}, "parts": parts, "chapters": chapters,
             "remarks": notes, "claims": {t: claims[t] for r in notes for t in r["nov"]}, "nodes": nodes}
 
 
