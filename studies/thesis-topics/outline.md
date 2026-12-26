@@ -11,6 +11,7 @@ when a result changes what a student should derive or check.
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
 - [ ] (2026-12-26) Finding 200: open and self-contained: repaired tables fitted from the same unbalanced data; which of the two projections predicts better, and when; damping after projecting.
+- [ ] (2026-12-26) Finding 201: open and self-contained: `w` against `w·p` for the whole rate when companies have different years or growing premiums; when a year part can be estimated well enough to use.
 - [ ] (2026-12-26) Finding 198: open and self-contained: the sign with `τ̂²` from the same claims; how uneven yearly volumes may be before it turns (Poisson counts: not up to 3 to 1 in the cases computed).
 - [ ] (2026-12-26) Finding 197: replaces "how skewed claims may be" in the line on 195. Open and self-contained: a kurtosis cap under which `max(own, 2·best)` holds (search: fails from 6, normal is 3); `σ̂²` from the same claims.
 - [ ] (2026-12-25) Finding 196: open and self-contained: how much damping keeps the blend with a GLS average from ever losing (one pooled correlation, unequal volumes).

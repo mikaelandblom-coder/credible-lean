@@ -66,6 +66,7 @@ import Credibility.Reserving.BenktanderPooledMoments
 import Credibility.Reserving.BenktanderMinque
 import Credibility.Reserving.UltimateSE
 import Credibility.Reserving.UltimatesPricing
+import Credibility.Reserving.VolumeRule
 import Credibility.Reserving.UltimateBF
 import Credibility.Reserving.PooledPattern
 import Credibility.Core.TwoCohorts

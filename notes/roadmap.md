@@ -341,23 +341,26 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
    and no condition in those moments decides every case for `W` = 1/2 or 1 (an example with equal moments and opposite answers, not of Poisson claims; for those only computed).
    *Left.* Opposite answers for Poisson claims as a proof; a threshold that ordinary portfolios can meet, if there is one (both low value for practice). The whole fit with `τ̂²` and average fitted, skewed claims.
 
-### 2r. When is volume `w` better than `w·p` for young years? (2026-12-26, owner's question)
-**Goal:** a statement for every development pattern and claims law, in place of rankings in fitted or simulated worlds. Behind it: article 3's advice (volume `w·p`, one noise level) loses to plain volume `w` in four of five fitted
-year-effect models (S247) and in an unsaved, post hoc rerun on S137's data (`notes/audit-articles-2-3.md`, "Second check", 4.1).
+### 2r. When is volume `w` better than `w·p` for young years? (2026-12-26, owner's question; answered in Lean the same day, Finding 201)
+**Setting.** One company, chain-ladder ultimates of years `t` with developed shares `p_t`; noise variance of a year about the company's level `A + φ/(w_t p_t)`, uncorrelated between years.
 
-**Setting.** One company, chain-ladder ultimates of years `t` with developed shares `p_t`; noise variance of a year about the company's level `s_t = A + φ/(w_t p_t)`, uncorrelated between years: `A` the year's own part, the rest cell noise.
+**Answers** (Finding 201 has the statements, limits and Lean names).
+1. *The hand result* for equal premiums is right. Any premiums: `w` is better for the company's mean iff `φ(J(w) − J(wp)) < A(H(wp) − H(w))`, `H(v) = Σv²/(Σv)²`, `J(v) = Σv²/(wp)/(Σv)²`. There may be no border: with the CAS workers' compensation pattern over ten years it goes from 2.93 (level premiums) to 9.4 (5 % yearly growth), and from 7.6 % growth `w·p` is never worse. **2.93 is not a general threshold.**
+2. *The whole rate:* no border in `A·w/φ` and the pattern alone (two counterexamples). With equal premiums over the years and the same years for all, `w·p` gives every company more credibility than `w`, and `w` is at least as good for companies of at least average size above their border.
+3. *Safer?* Not in every sense. `w·p` has the smaller worst case of the mean when most years are developed; `w` always gives less credibility, which helps large companies and hurts small ones. Safe against `w·p`, for the mean: weights `1/(q + 1/(wp))` with a guess `q` of `A/φ` that is not too high.
 
-**By hand, not in Lean, no literature search (2026-12-26).** Equal premiums `w`, `B = φ/w`, `m₁`, `m₂` the means of `p` and `p²`, `T` years. Error variance of the company's mean: equal weights (volume `w`) `(A + B·mean(1/p))/T`; weights `∝ p` (volume `w·p`) `(A·m₂/m₁² + B/m₁)/T`. So `w` is better iff
-`A/B > (mean(1/p) − 1/m₁)/(m₂/m₁² − 1)`, when `p` is not constant. Second moments only. Checked on 20,000 random patterns, no mismatch (code not saved). CAS paid workers' compensation pattern, ten years: the border is 2.93.
-In S247's model M2 (`A` = 0.0233, `φ` = 0.041) `A/B` is 0.5, 3.2 and 19.7 at the median premium of the three size thirds (0.9, 5.6, 34.7 $M): size decides, because `B` falls with the premium.
+**What article 3 should say** (not edited; for a Default chat with the owner's yes). It has not been checked whether the article is posted; if it is, it is frozen and this goes to the next version.
+- *Section 5, after "Volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models."* add: "Neither rule is better in general. Let the noise of a year be $A+\varphi/(w_tp_t)$, uncorrelated between years. With $H(v)=\sum v_t^2/(\sum v_t)^2$ and $J(v)=\sum v_t^2(w_tp_t)^{-1}/(\sum v_t)^2$, weights $w$ give the company's mean the smaller error variance exactly when $\varphi\,(J(w)-J(wp))<A\,(H(wp)-H(w))$. If the volumes $wp$ are spread over the years at least as evenly as the premiums, $H(wp)\le H(w)$, then $wp$ is never worse, however large the year part; with this triangle's development pattern over ten years that happens from about $8\%$ yearly premium growth. For the whole credibility rate, with one noise level for all companies, the answer depends also on $\tau^2$ and on the mix of company sizes."
+- *Same place, next sentence:* "If a year part common in size to all years is suspected, the weights $1/(q+1/(w_tp_t))$ with a cautious guess $q\le A/\varphi$ are never worse for the company's mean than $wp$ (proved in Lean, for known $p$)."
+- *Conclusion 1, replace* "that $w\,p$ is the best weight does not." *by* "that $w\,p$ is the best weight does not: whether $w$ or $w\,p$ is better depends on the size of the year part, the premium growth, the pattern and the company's size."
+- *Credit, where the rule with one noise level is first named:* "In meta-analysis this rule is known as unrestricted weighted least squares (Stanley and Doucouliagos 2015)." Read the paper first (only its abstract and a 2026 follow-up have been read). *Concordance:* `VolumeRule.meanVar_volume_lt_iff`, `VolumeRule.meanVar_volume_mul_le_of_le`, `VolumeRule.meanVar_lowGuess_le`.
 
-**Not covered.** Unequal premiums. The credibility factor: a rule with one noise level also gets the variance of each company's mean wrong, and that was more than half of `w·p`'s loss in four of the five models (S247, rows "best factor"). Year effects shared by companies or correlated over time.
-A target that is next year's loss ratio and not the level.
-
-**What practice needs.** `w` and `w·p` are the two ends of the weight `1/(A + φ/(w p))`, never worse than either when `A` and `φ` are known. So: which end is safer when `A/B` is not known, and when are there enough data to estimate it?
-
-**Real data, after the general statement** (Default, protocol first): predict from early years which companies are above the border, score on later years; companies above it that do no better with `w` count against it. Workers' compensation has been used to find the pattern and cannot confirm it.
-`studies/data/cas-comauto.csv` and `cas-othliab.csv` hold lag 10 only, and S126 and S127 used them; the earlier lags are not in the repo and would have to be built from the CAS files. The lines share calendar years, so they are not independent tests.
+**Left.**
+- *Literature (Default):* read Cochran (1954), Biometrics 10, 101–129, for the border of the mean, and Stanley and Doucouliagos (2015); then update N74.
+- *Lean:* a worst case for the whole rate; companies with different years, where the order of the credibility factors can turn; unequal premiums in (c); the noise level as a random estimate; year effects shared by companies or correlated over time; next year's loss ratio as target.
+- *When are there enough data to estimate `A/φ`?* Not touched. By (f) an estimate that is too low does no harm against `w·p`, so a lower confidence limit is a candidate rule (an idea, not studied).
+- *Real data* (Default, protocol first): predict from early years which companies are above **their own** border (premiums included), score on later years; companies above it that do no better with `w` count against it. Workers' compensation has been used to find the pattern and cannot confirm it.
+  `studies/data/cas-comauto.csv` and `cas-othliab.csv` hold lag 10 only, and S126 and S127 used them; the earlier lags are not in the repo and would have to be built from the CAS files. The lines share calendar years, so they are not independent tests.
 
 ## 3. Open problems (research questions)
 

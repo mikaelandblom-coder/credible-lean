@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-703 papers: 158 full text, 403 abstract only, 108 not read, 34 not stated; 147 in references.tex.
+709 papers: 158 full text, 408 abstract only, 109 not read, 34 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -135,6 +135,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Clark | 2011 | Credibility for a tower of excess layers | §10af, §10bh, §10cm | full text | no |
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
+| Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
+| Cochran | 1954 | The combination of estimates from different experiments | §10dz | abstract only | no |
 | Cockroft | 2004 | Bayesian credibility for excess of loss reinsurance rating | §10af | not stated | no |
 | Consonni & Veronese | 1992 | , JASA 87: a conjugate prior on the | §10aq, §10bi | abstract only | yes |
 | Copas | 1983 | Regression, prediction and shrinkage | §10ah, §10bi | abstract only | yes |
@@ -309,6 +311,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hirose & Lahiri | 2018 | Estimating variance of random effects to solve multiple problems simultaneously | §10bg | abstract only | no |
 | Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw | not read | no |
 | Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
+| Hong & Reed | 2026 | Is UWLS Really Better for Medical Research? | §10dz | abstract only | no |
 | Hore & Barber | 2025 | Conformal prediction with local weights: randomization enables robust guarantees | §10cc | abstract only | no |
 | Horn, Horn & Duncan | 1975 | Estimating heteroscedastic variances in linear models | §10dk | abstract only | no |
 | Houdré, Pérez-Abreu & Surgailis | 1998 | Interpolation, correlation identities, and inequalities for infinitely divisible variables | §10dv | not read | no |
@@ -477,7 +480,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Morris | 1983 | Natural exponential families with quadratic variance functions: statistical theory | §10l | not read | no |
 | Morris and Tang | 2011 | Estimating random effects via adjustment for density maximization | §10cz | full text | no |
 | Morris and Lysy | 2012 | Shrinkage estimation in multilevel Normal models | §10cz | full text | no |
-| Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au, §10cf, §10cz | full text | yes |
+| Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au, §10cf, §10cz, §10dz | full text | yes |
 | Murphy | 1994 | Unbiased loss development factors | §10bk, §10bm | full text | yes |
 | Nahi & Weiss | 1978 | Bounding filter: a simple solution to lack of exact a priori statistics | §10cs | abstract only | no |
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
@@ -598,6 +601,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Shinozaki & Chang | 1993 | Minimaxity of empirical Bayes estimators of the means of independent normal variables with unequal variances | §10dh, §10dx | abstract only | no |
 | Shinozaki & Chang | 1996 | Minimaxity of empirical Bayes estimators shrinking toward the grand mean when variances are unequal | §10dh | abstract only | no |
 | Shumway & Stoffer | 1982 | An approach to time series smoothing and forecasting using the EM algorithm | §10h | abstract only | no |
+| Shuster | 2010 | Empirical vs natural weighting in random effects meta-analysis | §10dz | abstract only | no |
 | Sidik & Jonkman | 2019 | A note on the empirical Bayes heterogeneity variance estimator in meta-analysis | §10dh | abstract only | no |
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Singh | 2026 | The mean-median midpoint estimator: exact risk geometry, sharp class constants, and unexpected gains from equal weighting | §10dc, §10dd | abstract only | no |
@@ -606,6 +610,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Spokoiny & Willrich | 2019 | Bootstrap tuning in Gaussian ordered model selection | §10dj | not read | no |
 | Srivastava & Kubokawa | 1999 | Improved nonnegative estimation of multivariate components of variance | §10dy | not read | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
+| Stanley & Doucouliagos | 2015 | Neither fixed nor random: weighted least squares meta-analysis | §10dz | abstract only | no |
+| Stanley, Ioannidis, Maier et al. | 2026 | Why the unrestricted weighted least squares should be routinely reported in medical meta-analyses | §10dz | not read | no |
 | Statistics, and Farebrother | 1984 | The restricted least squares estimator and ridge regression | §10cv, §10da | full text | yes |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5, §10di | not read | yes |

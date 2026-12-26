@@ -519,6 +519,125 @@ estimate.
   apply Theorem~\ref{thm:bf_mse_true}.
 \end{proof}
 
+\section*{Weighting young years by $w$ or by $wp$}
+
+\begin{definition}[A year's noise and the error of a weighted mean]\label{def:vr_meanVar}
+  \lean{Credibility.VolumeRule.meanVar,
+        Credibility.VolumeRule.bestVar,
+        Credibility.VolumeRule.yearVar,
+        Credibility.VolumeRule.within}
+  \leanok
+  Year $t$ of a company has premium $w_t > 0$, developed share $p_t > 0$ and noise variance
+  $s_t = A + \varphi/(w_tp_t)$. Put $M_v(s) = \sum v_t^2s_t/(\sum v_t)^2$ for weights $v$, the best value
+  $1/\sum s_t^{-1}$, and $(\sum v_ts_t - \sum v_t\,M_v(s))/(T - 1)$ for the within-company estimate.
+\end{definition}
+
+\begin{lemma}[They are the moments of random variables]\label{lem:vr_moments}
+  \lean{Credibility.VolumeRule.variance_weightedSum,
+        Credibility.VolumeRule.variance_weightedMean,
+        Credibility.VolumeRule.integral_withinSS}
+  \leanok
+  \uses{def:vr_meanVar}
+  For square-integrable $X_t$ with one mean, uncorrelated, with variances $s_t$: the weighted mean has variance
+  $M_v(s)$, and $\sum v_t(X_t - \bar X)^2/(T - 1)$ has the mean of Definition~\ref{def:vr_meanVar}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand around the common mean; the covariances between years vanish.
+\end{proof}
+
+\begin{theorem}[Finding 201 (a), (b): the border for the company's mean]\label{thm:vr_border}
+  \lean{Credibility.VolumeRule.meanVar_add,
+        Credibility.VolumeRule.meanVar_yearVar,
+        Credibility.VolumeRule.meanVar_lt_iff,
+        Credibility.VolumeRule.bestVar_le_meanVar,
+        Credibility.VolumeRule.meanVar_inv,
+        Credibility.VolumeRule.meanVar_volume_mul_cell_le,
+        Credibility.VolumeRule.meanVar_volume_lt_iff,
+        Credibility.VolumeRule.meanVar_volume_mul_le_of_le,
+        Credibility.VolumeRule.sum_sq_volume_le_of_monovary,
+        Credibility.VolumeRule.growing_company,
+        Credibility.VolumeRule.meanVar_volume_invVolume_le,
+        Credibility.VolumeRule.meanVar_const,
+        Credibility.VolumeRule.meanVar_const_mul,
+        Credibility.VolumeRule.inv_card_le_meanVar_one,
+        Credibility.VolumeRule.meanVar_const_lt_iff}
+  \leanok
+  \uses{def:vr_meanVar}
+  $M_w(s) < M_{wp}(s)$ iff $\varphi\,(M_w(\tfrac1{wp}) - M_{wp}(\tfrac1{wp})) < A\,(M_{wp}(1) - M_w(1))$.
+  If $M_{wp}(1) \le M_w(1)$ then $M_{wp}(s) \le M_w(s)$ for all $A, \varphi \ge 0$; premiums $1, 2$ with
+  shares $1, \tfrac12$ are an example. If $w$ and $p$ are similarly ordered, $M_w(1) \le M_{wp}(1)$.
+  For a year part $a/w_t$, $w$ is the best rule on it. Equal premiums $w$ and $p$ not constant, with
+  $m_1, m_2$ the means of $p, p^2$: iff $A/(\varphi/w) > (\overline{1/p} - 1/m_1)/(m_2/m_1^2 - 1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $M_v$ is linear in $s$. Weights $1/s$ are best by Cauchy--Schwarz. The ordering is Chebyshev's sum
+  inequality with weights $w$, then Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}[Finding 201 (c), (d): the whole rate with one noise level]\label{thm:vr_rate}
+  \lean{Credibility.VolumeRule.rateErr,
+        Credibility.VolumeRule.rateErr_eq_errVar,
+        Credibility.VolumeRule.rateErr_le_of_stated_le,
+        Credibility.VolumeRule.within_const,
+        Credibility.VolumeRule.within_volume_mul,
+        Credibility.VolumeRule.within_volume_mul_le,
+        Credibility.VolumeRule.oneLevel,
+        Credibility.VolumeRule.oneLevelZ,
+        Credibility.VolumeRule.oneLevel_volume,
+        Credibility.VolumeRule.oneLevel_volume_mul,
+        Credibility.VolumeRule.stated_volume_mul_le,
+        Credibility.VolumeRule.oneLevelZ_volume_le,
+        Credibility.VolumeRule.rateErr_volume_le,
+        Credibility.VolumeRule.small_company,
+        Credibility.VolumeRule.below_border}
+  \leanok
+  \uses{def:vr_meanVar, thm:vr_border, thm:noiseMisstated, def:errVar}
+  Companies with premiums $W_j$, equal over the same $T \ge 2$ years, and one pattern; $\nu$ the average of
+  the within-company estimates' means; $\tau^2$ and the portfolio mean known; $z = \tau^2/(\tau^2 + \nu/V)$.
+  Then $z$ is at least as large with $wp$ as with $w$ for every company. For a company with $W_k$ at least the
+  average and $M_w(s) \le M_{wp}(s)$, the error $(1 - z)^2\tau^2 + z^2M(s)$ with $w$ is at most that with $wp$.
+  For equal weights $\nu/V$ of a company alone is $M(s)$ for every $s$; for $wp$ it is at most $M_{wp}(s)$.
+  Both restrictions are needed: a small company above its border can be better with $wp$, and companies of
+  one size below the border better with $w$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With $b \le a \le E_0 \le E_1$, the factor for stated error $b$ is above the one for $a$, which is
+  above the best for $E_0$; the error rises with the factor there, and with $E$. The stated
+  errors are compared by $\sum v^2/(\sum v)^2 \ge 1/T$ and the harmonic mean.
+\end{proof}
+
+\begin{theorem}[Finding 201 (e), (f): the ratio $A/\varphi$ not known]\label{thm:vr_unknown}
+  \lean{Credibility.VolumeRule.bestVar_add_le,
+        Credibility.VolumeRule.meanVar_le_mul_bestVar_iff,
+        Credibility.VolumeRule.worst_volume_iff,
+        Credibility.VolumeRule.worst_sub_worst,
+        Credibility.VolumeRule.worst_volume_mul_le,
+        Credibility.VolumeRule.worst_mostly_young,
+        Credibility.VolumeRule.meanVar_guess_le,
+        Credibility.VolumeRule.meanVar_lowGuess_le}
+  \leanok
+  \uses{def:vr_meanVar, thm:vr_border}
+  $M_v(s) \le C/\sum s_t^{-1}$ for all $A, \varphi \ge 0$ iff it holds at $\varphi = 0$ and at $A = 0$. For equal
+  premiums the ends give $m_1\overline{1/p}$ for $w$ and $m_2/m_1^2$ for $wp$, with difference
+  $\overline{d^4/(1 + d)} - \overline{d^3}$, $d = p/m_1 - 1$: not negative if $\overline{d^3} \le 0$, negative for
+  shares $1, \tfrac15, \tfrac15, \tfrac15$. Weights $1/(q + 1/(wp))$ with $0 \le q \le A/\varphi$ are never worse than
+  $wp$; a guess nearer the truth from the same side is never worse.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The best error variance of a sum of two parts is at least the sum of the best ones. For the guess: the weights
+  for $q$ minimise $qM_v(1) + M_v(1/(wp))$; compare the two minima.
+\end{proof}
+
+\begin{remark}[Finding 201: neither rule is safer in every sense]
+  $wp$ has the smaller worst case of the mean when most years are developed; $w$ always gives less
+  credibility, right on average for companies of one size, too little for smaller ones. The shares, $\tau^2$ and
+  the portfolio mean are known here, and nothing is shared between companies or years.
+\end{remark}
+
 \section*{A plug-in weight for a paid triangle}
 
 \begin{lemma}[Plugging fitted parameters into a linear combination of table entries]\label{lem:henderson_plugIn}
