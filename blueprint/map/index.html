@@ -1,0 +1,369 @@
+<!doctype html>
+<!-- The theory map: every statement of the blueprint on one canvas, and a flowchart of what any one
+     of them rests on and leads to. The data (data.json) is written by scripts/blueprint_map.py from
+     the blueprint chapters; the layout is computed here. Nothing in this file names a theorem. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory map</title>
+<meta name="claude:search" content="Interactive map of a Lean blueprint: every theorem, lemma and definition on one zoomable canvas, grouped by chapter. Tap a statement to read it with its proof, and open a flowchart of what it uses and what uses it. A dependency graph explorer.">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1f2124);--ink:light-dark(#16181b,#eceef0);--dim:light-dark(#5a5f66,#a0a6ad);
+ --line:light-dark(#c3c7cc,#3a3e44);--block:light-dark(#f6f7f8,#1b1d20);--card:light-dark(#fff,#282b2f);
+ --hot:#ff4f00;--link:light-dark(#b53800,#ff8a50);--up:light-dark(#1565c8,#6db1ff);--down:light-dark(#a01f86,#ef86d6);
+ --p0:light-dark(#2f6fb0,#6fa8dc);--p1:light-dark(#b0622a,#dd9a63);--p2:light-dark(#5e7f33,#a2c26d);--p3:light-dark(#8a4fa3,#c48fdb);
+ --p4:light-dark(#b03a55,#e8839a);--p5:light-dark(#1d8383,#5cc4c4);--p6:light-dark(#7a6a2c,#c9b566)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+#top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+#find{position:relative;flex:1;max-width:420px}
+#q{width:100%;height:44px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}
+#hits{position:absolute;top:50px;left:0;right:0;max-height:50vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+#hits button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:8px 14px;line-height:1.3}
+#hits button:hover{background:var(--block)}
+small{color:var(--dim);font-size:13px}
+#hits small{display:block}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;text-align:center}
+#flowbar{position:fixed;top:62px;left:10px;display:flex;gap:8px;align-items:center;font-size:14px}
+#flowbar button{min-height:44px;padding:0 12px}
+#sheet{position:fixed;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;
+ left:0;right:0;bottom:0;max-height:48vh;border-radius:16px 16px 0 0;border-width:1px 0 0}
+#sheet.low #body{display:none}
+#head{display:flex;gap:10px;padding:12px 12px 10px 16px;align-items:flex-start}
+#head div{flex:1}
+#head button{flex:none;width:44px;padding:0;font-size:20px;line-height:1}
+h1{font-size:18px;line-height:1.25;margin:0;font-weight:600;overflow-wrap:anywhere}
+#body{overflow:auto;padding:0 16px 24px;overscroll-behavior:contain}
+#acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#acts .main{background:var(--hot);border-color:var(--hot);color:#160700;font-weight:600}
+h2{font-size:15px;margin:18px 0 6px;font-weight:600}
+h2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+a{color:var(--link)}
+code{font-size:.88em;overflow-wrap:anywhere}
+.tex{overflow-x:auto;overflow-y:hidden}
+.list button{display:block;width:100%;text-align:left;border-width:1px 0 0;border-radius:0;padding:9px 0;line-height:1.3;background:none}
+.lean a{display:block;padding:5px 0;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+@media(min-width:800px){
+ #sheet{left:auto;top:10px;right:10px;bottom:10px;width:400px;max-height:none;border-radius:14px;border-width:1px}
+ #sheet.low{bottom:auto}
+ #top{right:430px}
+}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Map of all statements. Use the search box to reach any statement by keyboard."></canvas>
+<p id="msg">Loading the blueprint…</p>
+<div id="top">
+ <div id="find"><input id="q" type="search" placeholder="Search theorems" aria-label="Search theorems" autocomplete="off"><div id="hits" hidden></div></div>
+ <button id="back" disabled aria-label="Back to the previous statement">Back</button>
+ <button id="home" aria-label="Show the whole map">Map</button>
+</div>
+<div id="flowbar" hidden><button id="less" aria-label="Fewer steps">−</button><span id="depth"></span><button id="more" aria-label="More steps">+</button></div>
+<section id="sheet" hidden aria-live="polite">
+ <div id="head"><div><h1 id="ttl"></h1><small id="sub"></small></div>
+ <button id="fold" aria-label="Fold or unfold the text">▾</button><button id="shut" aria-label="Close">×</button></div>
+ <div id="body"></div>
+</section>
+<script>
+window.MathJax={loader:{load:['[tex]/mathtools']},tex:{packages:{'[+]':['mathtools']},macros:{}},startup:{typeset:false}};
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),root=document.documentElement;
+const CW=150,CH=46,GX=10,GY=10,COLS=6,PAD=16,BW=COLS*(CW+GX)-GX+2*PAD,STEEP=170;
+let D,N,ch,up,down,anc,des,rank;            // data, nodes, chapters, neighbours, reach
+let X,Y,home=[],vis=null,flow=null;          // positions now, on the map; what the flowchart shows
+let sel=-1,trail=[],steps=2,wide={},hi=null,W=0,H=0,cam={x:0,y:0,s:1},anim=null,col={},due=false,world;
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- data ---------- */
+function reach(next,i){const seen=new Set(),todo=[i];while(todo.length)for(const v of next[todo.pop()])if(!seen.has(v)){seen.add(v);todo.push(v)}seen.delete(i);return seen}
+function prepare(d){
+ D=d;N=d.nodes;ch=d.chapters;
+ up=N.map(n=>[...n.u,...n.p]);down=N.map(()=>[]);
+ up.forEach((us,i)=>us.forEach(u=>down[u].push(i)));
+ des=N.map((_,i)=>reach(down,i));anc=N.map((_,i)=>reach(up,i));
+ rank=N.map((_,i)=>i).sort((a,b)=>des[b].size-des[a].size||a-b);
+ const m={};for(const k in d.macros)m[k]=d.macros[k];
+ if(window.MathJax&&!MathJax.version)MathJax.tex.macros=m;
+}
+/* The map: chapters keep the reading order, filled column by column like a newspaper. */
+function layoutMap(){
+ X=new Float32Array(N.length);Y=new Float32Array(N.length);
+ ch.forEach(c=>{c.n=[];c.heads=[]});N.forEach((n,i)=>ch[n.c].n.push(i));
+ for(const c of ch){
+  let y=STEEP,k=0,s=-1;
+  for(const i of c.n){
+   if(N[i].s!==s){s=N[i].s;if(k)y+=CH+GY;k=0;c.heads.push([y+13,c.s[s]]);y+=22}
+   else if(k===COLS){k=0;y+=CH+GY}
+   X[i]=PAD+k*(CW+GX);Y[i]=y;k++;
+  }
+  c.h=y+CH+PAD;
+ }
+ const total=ch.reduce((a,c)=>a+c.h+40,0),want=Math.max(.45,Math.min(2.2,free().w/free().h));
+ const cols=Math.max(2,Math.round(Math.sqrt(total*want/(BW+40))));
+ let x=0,y=0,done=0,k=1,bottom=0;
+ for(const c of ch){
+  if(y&&k<cols&&done+c.h/2>total*k/cols){x+=BW+40;y=0;k++}
+  c.x=x;c.y=y;y+=c.h+40;done+=c.h+40;bottom=Math.max(bottom,y-40);
+  for(const i of c.n){X[i]+=c.x;Y[i]+=c.y}
+ }
+ world={x:0,y:0,w:x+BW,h:bottom};home=[X.slice(),Y.slice()];
+}
+
+/* ---------- flowchart ---------- */
+/* Shown: up to `steps` links up and down from the centre. Each statement sits below everything shown
+   that it uses (longest path), so every arrow points down. Rows with many statements show the most
+   used ones first and a "more" card. */
+function layoutFlow(i){
+ const show=new Set([i]),hidden={up:new Set,down:new Set};
+ const grow=(next,tag)=>{let ring=[i];const seen=new Set([i]);
+  for(let d=1;d<=steps;d++){const nx=[...new Set(ring.flatMap(v=>next[v]))].filter(v=>!seen.has(v)).sort((a,b)=>des[b].size-des[a].size);
+   const cap=wide[tag]||(d===1?12:8);nx.slice(0,cap).forEach(v=>{seen.add(v);show.add(v)});
+   nx.slice(cap).forEach(v=>hidden[tag].add(v));ring=nx.slice(0,cap)}};
+ grow(up,'up');grow(down,'down');
+ const lev=new Map([[i,0]]);
+ const far=(next,v,ok)=>{if(lev.has(v))return Math.abs(lev.get(v));let m=1;for(const w of next[v])if(ok(w))m=Math.max(m,1+far(next,w,ok));return m};
+ const A=[...show].filter(v=>anc[i].has(v)),B=[...show].filter(v=>des[i].has(v)),sa=new Set(A),sb=new Set(B);
+ const la=new Map(A.map(v=>[v,-far(down,v,w=>sa.has(w))])),lb=new Map(B.map(v=>[v,far(up,v,w=>sb.has(w))]));
+ for(const[v,l]of[...la,...lb])lev.set(v,l);
+ const per=Math.max(2,Math.min(6,Math.floor((free().w-10)/(CW+GX)/.8))),rows=new Map();
+ for(const[v,l]of lev)rows.has(l)?rows.get(l).push(v):rows.set(l,[v]);
+ const pos=new Map([[i,[0,0]]]),put=(l,sgn,y0)=>{
+  const r=rows.get(l),near=v=>{const t=(sgn<0?down:up)[v].filter(w=>pos.has(w));return t.length?t.reduce((a,w)=>a+pos.get(w)[0],0)/t.length:0};
+  const o=r.map(v=>[near(v),v]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),nr=Math.ceil(o.length/per);
+  for(let q=0;q<nr;q++){const line=o.slice(Math.floor(q*o.length/nr),Math.floor((q+1)*o.length/nr));
+   line.forEach((v,k)=>pos.set(v,[(k-(line.length-1)/2)*(CW+GX+8),y0+sgn*q*(CH+18)]))}
+  return y0+sgn*((nr-1)*(CH+18)+CH+54)};
+ const ls=[...rows.keys()];let y=-(CH+54);for(const l of ls.filter(l=>l<0).sort((a,b)=>b-a))y=put(l,-1,y);
+ const topY=y+54;y=CH+54;for(const l of ls.filter(l=>l>0).sort((a,b)=>a-b))y=put(l,1,y);
+ const more=[],left=t=>[...hidden[t]].filter(v=>!show.has(v)).length,nu=left('up'),nd=left('down');
+ const ox=X[i],oy=Y[i];
+ if(nu)more.push({tag:'up',n:nu,x:ox,y:oy+topY-CH-8});if(nd)more.push({tag:'down',n:nd,x:ox,y:oy+y-54+18});
+ const at=new Map([...pos].map(([v,[a,b]])=>[v,[ox+a,oy+b]]));
+ const E=[];for(const v of show)for(const u of up[v])if(show.has(u)){
+  // a link that a longer shown route already implies is drawn faint
+  const long=up[v].some(w=>w!==u&&show.has(w)&&anc[w].has(u)&&route(u,w,show));E.push([u,v,long])}
+ return{i,at,E,more,far:Math.max(...ls.map(Math.abs))};
+}
+function route(u,w,show){const seen=new Set([w]),t=[w];while(t.length){const v=t.pop();if(v===u)return true;for(const z of up[v])if(show.has(z)&&!seen.has(z)&&(z===u||anc[z].has(u))){seen.add(z);t.push(z)}}return false}
+
+/* ---------- camera ---------- */
+function free(){ // the part of the screen the sheet leaves free
+ const s=$('sheet');let w=W,h=H,t=flow?112:62;
+ if(!s.hidden){const r=s.getBoundingClientRect();if(W>=800){if(!s.classList.contains('low'))w=r.left}else h=r.top}
+ return{x:0,y:t,w:Math.max(120,w),h:Math.max(120,h-t)}}
+function fit(b,max=1.15,min=0,at){const f=free(),s=Math.max(min,Math.min(max,(f.w-24)/b.w,(f.h-20)/b.h));
+ const cx=b.x+b.w/2,cy=b.y+b.h/2;let x=cx,y=cy;
+ if(at){ // too large to fit: near the chosen card, but no empty space past the edge
+  const keep=(p,lo,len,room)=>Math.max(lo+room/2/s-10,Math.min(lo+len-room/2/s+10,p));
+  if(b.w*s>f.w)x=keep(at[0],b.x,b.w,f.w);if(b.h*s>f.h)y=keep(at[1],b.y,b.h,f.h)}
+ return{s,x:x-(f.x+f.w/2)/s,y:y-(f.y+f.h/2)/s}}
+function go(target,moves){
+ cancelGlide();const from={...cam},t0=performance.now(),T=calm.matches?1:420;
+ const f=free(),mx=f.w/2,my=f.y+f.h/2; // travel along the centre, zoom geometrically
+ const c0=[from.x+mx/from.s,from.y+my/from.s],c1=[target.x+mx/target.s,target.y+my/target.s];
+ const old=moves&&[...moves].map(([v,p])=>[v,X[v],Y[v],p[0],p[1]]);
+ anim=now=>{const u=Math.min(1,(now-t0)/T),e=u<.5?4*u*u*u:1-(-2*u+2)**3/2;
+  const s=from.s*(target.s/from.s)**e,r=Math.abs(target.s/from.s-1)<.01?e:(1/from.s-1/s)/(1/from.s-1/target.s);
+  cam.s=s;cam.x=c0[0]+(c1[0]-c0[0])*r-mx/s;cam.y=c0[1]+(c1[1]-c0[1])*r-my/s;
+  if(old)for(const[v,a,b,c,d]of old){X[v]=a+(c-a)*e;Y[v]=b+(d-b)*e}
+  if(u===1)anim=null};
+ draw()}
+function zoom(k,px,py){const lo=Math.min(W/world.w,H/world.h)*.6,s=Math.max(lo,Math.min(4,cam.s*k));cam.x+=px/cam.s-px/s;cam.y+=py/cam.s-py/s;cam.s=s;draw()}
+
+/* ---------- drawing ---------- */
+function colours(){const s=getComputedStyle(root),probe=document.createElement('i');document.body.append(probe);
+ for(const k of['bg','ink','dim','line','block','card','hot','up','down','p0','p1','p2','p3','p4','p5','p6']){probe.style.color=`var(--${k})`;col[k]=getComputedStyle(probe).color}
+ probe.remove();draw()}
+const FONT='Geist,system-ui,-apple-system,"Segoe UI",sans-serif';
+function wrap(t,w,max){const out=[];let l='';for(const q of t.split(' ')){const n=l?l+' '+q:q;if(l&&g.measureText(n).width>w){out.push(l);l=q}else l=n}out.push(l);
+ if(out.length>max){out.length=max;out[max-1]+=' …'}
+ return out.map(s=>{if(g.measureText(s).width<=w)return s;while(s.length>2&&g.measureText(s+'…').width>w)s=s.slice(0,-1);return s+'…'})}
+const lines=[];
+function draw(){if(world&&!due){due=true;requestAnimationFrame(frame)}}
+function box(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function card(i,o){
+ const n=N[i],x=X[i],y=Y[i],s=cam.s,def=n.k==='definition',c=o.c||col['p'+ch[n.c].part%7];
+ g.globalAlpha=o.a??1;
+ if(CH*s<11&&!o.big){g.fillStyle=c;g.globalAlpha*=n.k==='theorem'?.95:def?.4:.6;g.fillRect(x,y,CW,CH);g.globalAlpha=1;return}
+ box(x,y,CW,CH,def?CH/2:7);g.fillStyle=o.fill||col.card;g.fill();g.lineWidth=o.lw||(n.k==='theorem'?1.8:1);g.strokeStyle=c;g.stroke();
+ if(CH*s>=26){g.font='11.5px '+FONT;if(!lines[i])lines[i]=wrap(n.t,CW-22,2);
+  g.fillStyle=o.ink||col.ink;g.textAlign='center';g.textBaseline='middle';
+  const L=lines[i];L.forEach((t,k)=>g.fillText(t,x+CW/2,y+CH/2+(k-(L.length-1)/2)*14.5+.5))}
+ g.globalAlpha=1}
+function curve(u,v,colr,a,w,dash){const x0=X[u]+CW/2,y0=Y[u]+CH,x1=X[v]+CW/2,y1=Y[v],dy=Math.max(18,Math.abs(y1-y0)/2);
+ g.globalAlpha=a;g.strokeStyle=colr;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y0);g.bezierCurveTo(x0,y0+dy,x1,y1-dy,x1,y1);g.stroke();
+ if(!dash){g.setLineDash([]);g.fillStyle=colr;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-4,y1-7);g.lineTo(x1+4,y1-7);g.fill()}
+ g.setLineDash([]);g.globalAlpha=1}
+function label(t,x,y,px,c,align='left'){g.font=`600 ${px}px ${FONT}`;g.textAlign=align;g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=col.block;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+function frame(now){
+ due=false;if(anim){anim(now);draw()}if(glide)glideStep();
+ const r=devicePixelRatio||1,s=cam.s,x0=cam.x,y0=cam.y,x1=x0+W/s,y1=y0+H/s;
+ g.setTransform(r,0,0,r,0,0);g.fillStyle=col.bg;g.fillRect(0,0,W,H);
+ g.setTransform(r*s,0,0,r*s,-x0*s*r,-y0*s*r);
+ const on=i=>X[i]<x1&&X[i]+CW>x0&&Y[i]<y1&&Y[i]+CH>y0;
+ if(flow){
+  for(const[u,v,f]of flow.E)if(f)curve(u,v,col.dim,.35,1,[4,4]);
+  for(const[u,v,f]of flow.E)if(!f){const a=u===flow.i||v===flow.i;curve(u,v,a?(v===flow.i?col.up:col.down):col.dim,a?.95:.65,a?1.8:1.2)}
+  for(const v of flow.at.keys())if(on(v))card(v,v===flow.i?{c:col.hot,lw:3,big:1}:{big:1});
+  for(const m of flow.more){box(m.x+15,m.y,CW-30,32,16);g.fillStyle=col.bg;g.fill();g.strokeStyle=col.dim;g.lineWidth=1;g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
+   g.font='12px '+FONT;g.fillStyle=col.ink;g.textAlign='center';g.textBaseline='middle';g.fillText(`+${m.n} more`,m.x+CW/2,m.y+16.5)}
+  return}
+ const boxes=[];
+ for(const c of ch){
+  if(c.x>x1||c.x+BW<x0||c.y>y1||c.y+c.h<y0)continue;boxes.push(c);
+  box(c.x,c.y,BW,c.h,18);g.fillStyle=col.block;g.fill();
+  if(s>.3){g.font='600 13px '+FONT;g.fillStyle=col.dim;g.textAlign='left';g.textBaseline='alphabetic';for(const[y,t]of c.heads)if(t&&14*s>5)g.fillText(wrap(t,BW-2*PAD,1)[0],c.x+PAD,c.y+y)}
+ }
+ const focus=hi;
+ for(const c of boxes)for(const i of c.n)if(on(i)){
+  if(!focus)card(i,{});
+  else if(i===sel)continue;
+  else if(focus.a.has(i))card(i,{c:col.up});else if(focus.d.has(i))card(i,{c:col.down});
+  else card(i,{a:.22,c:col.dim});}
+ if(focus){for(const u of up[sel])curve(u,sel,col.up,.9,Math.max(1.6,1.3/s));for(const v of down[sel])curve(sel,v,col.down,.55,Math.max(1.2,1/s));
+  if(s<.3){g.fillStyle=col.hot;const k=9/s;g.beginPath();g.arc(X[sel]+CW/2,Y[sel]+CH/2,k,0,7);g.fill()}else card(sel,{c:col.hot,lw:3})}
+ // names in screen size: chapters always, the most used statements when the cards are too small to read
+ g.setTransform(r,0,0,r,0,0);
+ const taken=[];
+ for(const c of boxes){
+  const w=BW*s,px=Math.max(11.5,Math.min(30,w/17));g.font=`600 ${px}px ${FONT}`;
+  const key=Math.round(w)+'|'+px;if(c.key!==key){c.key=key;c.lines=wrap(c.t.replace(/^Extension: /,'').replace(/^./,q=>q.toUpperCase()),w-16*Math.min(1,s*3)-6,2)}
+  const L=c.lines,lh=px*1.18,hh=c.h*s,sx=(c.x-x0)*s+Math.max(5,PAD*s),top=(c.y-y0)*s;
+  const inBand=s>.3||hh<L.length*lh+8,ty=s>.3?Math.min(top+hh-L.length*lh-4,Math.max(top+6,free().y)):top+Math.max(3,Math.min(8,(hh-L.length*lh)/2));
+  if(s<=.3){g.globalAlpha=.82;g.fillStyle=col.block;const tw=Math.max(...L.map(t=>g.measureText(t).width));box(sx-3,ty-1,tw+6,Math.min(hh,L.length*lh+4),4);g.fill();g.globalAlpha=1}
+  if(inBand&&s<=.3)L.length=Math.max(1,Math.min(L.length,Math.floor((hh+10)/lh)));
+  L.forEach((t,k)=>label(t,sx,ty+px*.95+k*lh,px,col['p'+c.part%7]));
+  taken.push([sx-4,ty-2,w,L.length*lh+6])}
+ if(CH*s<26&&s>.3&&!focus){let k=0;
+  for(const i of rank){if(!on(i))continue;g.font=`600 12px ${FONT}`;
+   const t=N[i].t.length>34?N[i].t.slice(0,32)+'…':N[i].t,w=g.measureText(t).width,x=(X[i]+CW/2-x0)*s-w/2,y=(Y[i]+CH/2-y0)*s-8;
+   if(taken.some(b=>x<b[0]+b[2]+8&&x+w+8>b[0]&&y<b[1]+b[3]+5&&y+21>b[1]))continue;
+   taken.push([x,y,w,16]);label(t,x,y+12,12,col.ink);if(++k>26)break}}
+}
+
+/* ---------- choosing ---------- */
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const KIND={theorem:'Theorem',lemma:'Lemma',definition:'Definition',corollary:'Corollary',proposition:'Proposition'};
+function list(ids,cap,key){const more=ids.length-cap;return'<div class="list">'+ids.slice(0,cap).map(v=>`<button data-n="${v}">${esc(N[v].t)} <small>${KIND[N[v].k]} ${N[v].n}</small></button>`).join('')+(more>0?`<button data-all="${key}">Show ${more} more</button>`:'')+'</div>'}
+function sheet(full={}){
+ const n=N[sel],b=$('body');$('ttl').textContent=n.t;
+ $('sub').textContent=`${KIND[n.k]} ${n.n} · ${ch[n.c].t}`+(n.ok?'':' · not proved yet');
+ const use=[...up[sel]].sort((a,c)=>des[c].size-des[a].size),by=[...down[sel]].sort((a,c)=>des[c].size-des[a].size);
+ b.innerHTML=`<div id="acts"><button id="mode" class="main">${flow?'Show on map':'Show flowchart'}</button></div>
+ <div class="tex">${n.st}</div>${n.pf?`<h2>Proof</h2><div class="tex">${n.pf}</div>`:''}
+ ${use.length?`<h2><i style="background:var(--up)"></i>Uses ${use.length}${anc[sel].size>use.length?`, ${anc[sel].size} in all`:''}</h2>${list(use,full.up?1e4:6,'up')}`:''}
+ ${by.length?`<h2><i style="background:var(--down)"></i>Used by ${by.length}${des[sel].size>by.length?`, ${des[sel].size} in all`:''}</h2>${list(by,full.down?1e4:6,'down')}`:''}
+ <h2>Source</h2><div class="lean">${n.lean.map(([a,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.replace(/^Credibility\./,''))}</a>`:`<code>${esc(a)}</code>`).join('')}</div>
+ <a href="${esc(n.url)}" target="_blank" rel="noopener">Read it in the blueprint</a>`;
+ $('mode').onclick=()=>flow?toMap(true):toFlow();
+ $('sheet').hidden=false;typeset(b)}
+let job=Promise.resolve();
+function typeset(el){if(!window.MathJax?.typesetPromise)return;job=job.then(()=>{MathJax.typesetClear([el]);return MathJax.typesetPromise([...el.querySelectorAll('.tex')])}).catch(()=>{})}
+function pick(i,o={}){
+ if(!o.back&&sel>=0&&sel!==i)trail.push(sel);
+ const same=sel===i;sel=i;hi={a:anc[i],d:des[i]};wide={};$('back').disabled=!trail.length;
+ try{history.replaceState(null,'','#'+N[i].id)}catch{}
+ if(!same||$('sheet').hidden)sheet();if(!same)$('body').scrollTop=0;
+ if(flow)toFlow();else if(o.move)go(spot(i));else draw()}
+function spot(i){const f=free(),s=Math.max(cam.s,.75);return{s,x:home[0][i]+CW/2-f.w/2/s,y:home[1][i]+CH/2-(f.y+f.h/2)/s}}
+function clear(){sel=-1;hi=null;$('sheet').hidden=true;if(flow)toMap(false);else draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+function toFlow(){
+ const was=!!flow;if(!was)steps=2;
+ const next=layoutFlow(sel),hold=next.at.get(sel);
+ // statements that were not on screen start from the centre
+ if(was)for(const v of next.at.keys())if(!flow.at.has(v)){X[v]=hold[0];Y[v]=hold[1]}
+ flow=next;$('flowbar').hidden=false;$('depth').textContent=steps===1?'1 step':steps+' steps';$('less').disabled=steps<2;$('more').disabled=steps>5;
+ let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of[...next.at.values(),...next.more.map(m=>[m.x,m.y])]){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+CW);d=Math.max(d,y+CH)}
+ if(!was)sheet();
+ go(fit({x:a,y:b,w:c-a,h:d-b},1.15,.62,[hold[0]+CW/2,hold[1]+CH/2]),next.at)}
+function toMap(stay){flow=null;$('flowbar').hidden=true;
+ // put the cards back, moving the camera with the chosen one so that nothing jumps
+ if(sel>=0||stay){const i=sel,dx=home[0][i]-X[i],dy=home[1][i]-Y[i];cam.x+=dx;cam.y+=dy}
+ X.set(home[0]);Y.set(home[1]);if(sel>=0){sheet();go(spot(sel))}else go(fit(world))}
+function whole(){flow=null;$('flowbar').hidden=true;X.set(home[0]);Y.set(home[1]);sel=-1;hi=null;$('sheet').hidden=true;go(fit(world))}
+function tap(px,py){
+ const x=cam.x+px/cam.s,y=cam.y+py/cam.s,inside=i=>x>=X[i]-3&&x<=X[i]+CW+3&&y>=Y[i]-4&&y<=Y[i]+CH+4;
+ if(flow){
+  for(const m of flow.more)if(x>m.x&&x<m.x+CW&&y>m.y-6&&y<m.y+38){wide[m.tag]=(wide[m.tag]||12)*3;return toFlow()}
+  for(const v of flow.at.keys())if(inside(v))return v===sel?fold(false):pick(v);
+  return}
+ const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);
+ if(CH*cam.s>=20){const i=c&&c.n.find(inside);if(i!==undefined)return pick(i);if(sel>=0)return clear();return}
+ if(c){if(sel>=0)clear();const f=free(),s=Math.max(.62,Math.min(1,(f.w-16)/BW));
+  // zoom to where the finger was, inside the chapter
+  const vw=f.w/s,vh=f.h/s,cx=BW<=vw?c.x+BW/2:Math.max(c.x+vw/2-8,Math.min(c.x+BW-vw/2+8,x)),cy=c.h<=vh?c.y+vh/2-10:Math.max(c.y+vh/2-10,Math.min(c.y+c.h-vh/2+10,y));
+  go({s,x:cx-f.w/2/s,y:cy-(f.y+f.h/2)/s})}
+ else if(sel>=0)clear()}
+function fold(low){const s=$('sheet'),v=low??!s.classList.contains('low');s.classList.toggle('low',v);$('fold').textContent=v?'▴':'▾'}
+
+/* ---------- fingers, mouse, wheel ---------- */
+const P=new Map();let moved=0,glide=null,last=[],pinch=0;
+function cancelGlide(){glide=null}
+function glideStep(){cam.x-=glide.x/cam.s;cam.y-=glide.y/cam.s;glide.x*=.93;glide.y*=.93;if(Math.hypot(glide.x,glide.y)<.3)glide=null;else draw()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!P.size){moved=0;pinch=0}P.set(e.pointerId,[e.clientX,e.clientY]);anim=null;if(X&&flow)for(const[v,p]of flow.at){X[v]=p[0];Y[v]=p[1]}cancelGlide();last=[];if(P.size>1)pinch=1;$('hits').hidden=true;$('q').blur()});
+cv.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);
+ if(!p){if(world&&e.pointerType==='mouse')cv.style.cursor=over(e.clientX,e.clientY)?'pointer':'grab';return}
+ const q=[e.clientX,e.clientY];
+ if(P.size===1){const dx=q[0]-p[0],dy=q[1]-p[1];moved+=Math.hypot(dx,dy);if(moved>6||pinch){cam.x-=dx/cam.s;cam.y-=dy/cam.s;last.push([e.timeStamp,dx,dy]);draw()}}
+ else if(P.size===2){const o=[...P].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(q[0]-o[0],q[1]-o[1]);
+  const mx=(q[0]+o[0])/2,my=(q[1]+o[1])/2;cam.x-=(q[0]-p[0])/2/cam.s;cam.y-=(q[1]-p[1])/2/cam.s;zoom(d1/Math.max(1,d0),mx,my)}
+ P.set(e.pointerId,q)});
+const lift=e=>{if(!P.delete(e.pointerId)||P.size)return;
+ if(e.type==='pointerup'&&moved<=6&&!pinch){if(world)tap(e.clientX,e.clientY);return}
+ const t=e.timeStamp,r=last.filter(a=>t-a[0]<80);if(r.length>1&&!pinch&&!calm.matches){const k=r.length;glide={x:r.reduce((a,b)=>a+b[1],0)/k,y:r.reduce((a,b)=>a+b[2],0)/k};draw()}};
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+function over(px,py){const x=cam.x+px/cam.s,y=cam.y+py/cam.s;if(flow)return[...flow.at.keys()].some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH);
+ const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);return c&&(CH*cam.s<20||c.n.some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH))}
+// a mouse wheel or a trackpad pinch zooms; two fingers on a trackpad pan
+cv.addEventListener('wheel',e=>{e.preventDefault();if(!world)return;anim=null;cancelGlide();
+ const mouse=e.ctrlKey||e.deltaMode||(!e.deltaX&&Math.abs(e.deltaY)>=60);
+ if(mouse)zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:e.ctrlKey?.01:.0018)),e.clientX,e.clientY);else{cam.x+=e.deltaX/cam.s;cam.y+=e.deltaY/cam.s;draw()}},{passive:false});
+cv.addEventListener('keydown',e=>{if(!world)return;const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+ if(k){cam.x+=k[0]*80/cam.s;cam.y+=k[1]*80/cam.s;draw()}else if(e.key==='+'||e.key==='=')zoom(1.25,W/2,H/2);else if(e.key==='-')zoom(.8,W/2,H/2);else return;e.preventDefault()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&world){if(!$('hits').hidden)$('hits').hidden=true;else if(flow)toMap(true);else if(sel>=0)clear()}});
+
+/* ---------- controls ---------- */
+$('home').onclick=whole;$('shut').onclick=clear;$('fold').onclick=()=>{fold();if(flow)toFlow()};
+$('back').onclick=()=>{if(trail.length)pick(trail.pop(),{back:1,move:1})};
+$('less').onclick=()=>{steps--;toFlow()};$('more').onclick=()=>{steps++;toFlow()};
+$('body').addEventListener('click',e=>{const a=e.target.closest('[data-n],[data-all]');if(!a)return;e.preventDefault();
+ if(a.dataset.all)sheet({up:a.dataset.all==='up'||!$('body').querySelector('[data-all=up]'),down:a.dataset.all==='down'||!$('body').querySelector('[data-all=down]')});else pick(+a.dataset.n,{move:1})});
+const flat=t=>t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-');
+let hay;
+$('q').addEventListener('input',()=>{const w=flat($('q').value).split(/\s+/).filter(Boolean),h=$('hits');if(!w.length||!N){h.hidden=true;return}
+ hay??=N.map(n=>[flat(n.t),flat(n.id+' '+n.lean.map(l=>l[0]).join(' ')+' '+n.n+' '+ch[n.c].t)]);
+ const r=[];hay.forEach(([t,o],i)=>{if(w.every(q=>t.includes(q)||o.includes(q)))r.push([w.filter(q=>t.includes(q)).length,i])});
+ r.sort((a,b)=>b[0]-a[0]||des[b[1]].size-des[a[1]].size);
+ h.innerHTML=r.slice(0,40).map(([,i])=>`<button data-n="${i}">${esc(N[i].t)}<small>${KIND[N[i].k]} ${N[i].n} · ${esc(ch[N[i].c].t)}</small></button>`).join('')||'<p style="margin:12px 14px">No statement matches.</p>';h.hidden=false});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()});
+$('hits').addEventListener('click',e=>{const a=e.target.closest('[data-n]');if(!a)return;$('hits').hidden=true;$('q').value='';$('q').blur();pick(+a.dataset.n,{move:1})});
+
+/* ---------- start ---------- */
+function size(){const ow=W;W=innerWidth;H=innerHeight;const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;
+ if(world&&ow!==W&&!flow&&sel<0){layoutMap();cam=fit(world)}draw()}
+addEventListener('resize',size);
+new MutationObserver(colours).observe(root,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
+W=innerWidth;H=innerHeight;
+fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
+ prepare(d);layoutMap();cam=fit(world);$('msg').hidden=true;size();colours();
+ const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js';s.onload=()=>MathJax.startup.promise.then(()=>{if(sel>=0)typeset($('body'))});document.head.append(s);
+ const h=decodeURIComponent(location.hash.slice(1)),i=N.findIndex(n=>n.id===h);if(i>=0)pick(i,{move:1});
+ window.theoryMap={pick,toFlow,whole,state:()=>({sel,flow:!!flow,s:cam.s,n:N.length})}; // for the browser test
+}).catch(e=>{$('msg').textContent='The map data did not load ('+e.message+'). Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
