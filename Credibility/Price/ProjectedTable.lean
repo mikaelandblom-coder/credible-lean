@@ -20,16 +20,19 @@ projected ones only when `Σ̂ + R ≻ 0`; otherwise the raw rates are not the B
 * **Projecting the contrast table never hurts** (`volLoss_le_of_isPosPart`), for any truth, with the
   gain exactly `2 tr(DA) + tr(D(A + 1)D)` (`volLoss_sub_of_isPosPart`), and the projected rates'
   loss is bounded (`volLoss_le_card_add_trace`).
-* Known tariff and equal volumes: that is the app's projection (`volLoss_le_of_equal`).
-* **Projecting the whole table can hurt**: with a fitted mean, even for equal volumes
-  (`lt_volLoss_fitted_mean`); with unequal volumes, even for a known tariff (`lt_volLoss_unequal`). One
+* Known tariff, noise uncorrelated with the same variance everywhere: that is the app's projection
+  (`volLoss_le_of_equal`). Equal volumes are not enough if the noise differs, e.g. between coverages.
+* **Projecting the whole table can hurt**: with a fitted mean, even for equal noise
+  (`lt_volLoss_fitted_mean`); with unequal noise, even for a known tariff (`lt_volLoss_unequal`). One
   cohort can lose when the sum gains (`lt_predMse_one_cohort`).
-* The same algebra for a table of the *noise* (`sumMse_contrastFit_le_of_isPosPart`; volumes free).
+* The same algebra for a table of the *noise* (`sumMse_contrastFit_le_of_isPosPart`; volumes free),
+  **with the average held fixed**. The BLUP's own average has weights that change with the table, and its
+  error can rise by more than the rest falls (numerical example in Finding 200).
 * A table fitted from the same data, balanced case (`trace_sq_sub_le_of_isPosPart`): for each data set
   the projected rates are nearer to the best rule's.
 
 `Σ̂` is a given table; if it is fitted on data independent of `y`, the statements hold given it, hence on
-average. Second moments only.
+average over the tables with `Σ̂ + R ≻ 0`. Second moments only.
 -/
 
 open Finset Matrix
@@ -574,7 +577,7 @@ theorem volLoss_le_card_add_trace (hr : ∀ j, 0 < r j) (hS : S.PosSemidef)
   rw [i1]
   linarith
 
-/-- **The app's projection, known tariff, equal volumes**: setting the negative eigenvalues of the
+/-- **The app's projection, known tariff, equal and uncorrelated noise**: setting the negative eigenvalues of the
 whole table to zero never hurts the sum of the mean squared errors. -/
 theorem volLoss_le_of_equal {c : ℝ} (hc : 0 < c) (hS : S.PosSemidef)
     (hT : (T + diagonal fun _ => c).PosDef) (h : IsPosPart T T') :
@@ -597,9 +600,10 @@ theorem volLoss_le_of_equal {c : ℝ} (hc : 0 < c) (hS : S.PosSemidef)
   rw [e, e]
   exact h.smul (by positivity)
 
-/-- **Equal volumes, fitted coefficients**: the app's projection of the whole table does not hurt
+/-- **Equal noise, fitted coefficients**: the app's projection of the whole table does not hurt
 either when the part it removes respects the contrasts of the design. A table `Λ̂ ⊗ I` (the same
-coverage table for each of many cohorts, one mean per coverage) is such a case. -/
+coverage table for each of many cohorts, one mean per coverage) is such a case, but only if every coverage
+has the same noise variance and their noises are uncorrelated. -/
 theorem volLoss_le_of_commute {c : ℝ} (hc : 0 < c) (hS : S.PosSemidef)
     (hX : Function.Injective X.mulVec) (hN : IsContrastBasis X (diagonal fun _ => c) N)
     (hT : (T + diagonal fun _ => c).PosDef) (h : IsPosPart T T')
@@ -613,16 +617,16 @@ end Rates
 /-! ### The table of the noise -/
 
 /-- **Projecting a table of the noise**: levels `τ²I`, `Cov y = V + τ²I`, rates `aᵀy + t̂P̂y` on
-`K̂ = V̂ + t̂I` (Finding 132; `a = glsWeight K̂` is the BLUP). If the contrast table of `V̂'` is the positive
-part of that of `V̂`, the summed mean squared error does not rise, for any volumes and any `t̂ > 0`. -/
+`K̂ = V̂ + t̂I` (Finding 132), with a **fixed** average `a`. If the contrast table of `V̂'` is the positive part of
+that of `V̂`, the summed mean squared error does not rise, for any volumes and any `t̂ > 0`. Not for the
+BLUP, `a = glsWeight K̂`: there `a` changes with the table too, and the sum can rise. -/
 theorem sumMse_contrastFit_le_of_isPosPart [Nonempty n] {V T T' : Matrix n n ℝ} {τ2 t : ℝ}
     (hV : V.PosSemidef) (hτ : 0 ≤ τ2) (ht : 0 < t) {N : Matrix n m ℝ}
     (hN : IsContrastBasis (replicateCol Unit (1 : n → ℝ)) (1 : Matrix n n ℝ) N)
     (hT : (T + t • 1).PosDef) (hT' : (T' + t • 1).PosDef)
-    (h : IsPosPart (Nᵀ * T * N) (Nᵀ * T' * N)) (a a' : n → ℝ) :
-    sumMse (V + τ2 • 1) τ2 (contrastFit (T' + t • 1) t a) - sumMse (V + τ2 • 1) τ2 (fun _ => a)
-      ≤ sumMse (V + τ2 • 1) τ2 (contrastFit (T + t • 1) t a')
-        - sumMse (V + τ2 • 1) τ2 (fun _ => a') := by
+    (h : IsPosPart (Nᵀ * T * N) (Nᵀ * T' * N)) (a : n → ℝ) :
+    sumMse (V + τ2 • 1) τ2 (contrastFit (T' + t • 1) t a)
+      ≤ sumMse (V + τ2 • 1) τ2 (contrastFit (T + t • 1) t a) := by
   have hNN : Nᵀ * N = 1 := by simpa using hN.noise
   have hinj : Function.Injective N.mulVec := fun a b h => by
     have := congrArg (fun v => Nᵀ *ᵥ v) h
@@ -649,7 +653,8 @@ theorem sumMse_contrastFit_le_of_isPosPart [Nonempty n] {V T T' : Matrix n n ℝ
           = N * (G * (Nᵀ * (V + τ2 • 1) * N) * G) * Nᵀ by simp only [Matrix.mul_assoc],
         trace_mul_comm, ← Matrix.mul_assoc, hNN, Matrix.one_mul]
     rw [hR, t1, t2]
-  rw [sumMse_contrastFit_sub hT, sumMse_contrastFit_sub hT', val hT, val hT']
+  rw [← sub_le_sub_iff_right (sumMse (V + τ2 • 1) τ2 fun _ => a), sumMse_contrastFit_sub hT,
+    sumMse_contrastFit_sub hT', val hT, val hT']
   refine h.quad_le ht (pd hT) ?_ hτ
   simpa [conjTranspose_eq_transpose_of_trivial] using hV.conjTranspose_mul_mul_same N
 
@@ -664,7 +669,7 @@ lemma volLoss_eq_of_inv {S T : Matrix n n ℝ} {r : n → ℝ} (hr : ∀ j, 0 < 
       = Fintype.card n - 2 * G.trace + (G * (Nᵀ * S * N + 1) * G).trace := by
   rw [volLoss_eq hr hS hX hT hN (posDef_contrast hN hT), inv_eq_right_inv hG]
 
-/-- **With a fitted mean the app's projection can hurt, also for equal volumes.** Two cohorts, noise `1/2`
+/-- **With a fitted mean the app's projection can hurt, also for equal noise.** Two cohorts, noise `1/2`
 each, true table `I/8`, fitted table `diag(1/2, -1/4)`: its difference of the cohorts is exactly right, so
 the raw rates are the best ones. The projection `diag(1/2, 0)` makes the difference twice as variable:
 loss `6/5` raw, `11/9` projected. -/

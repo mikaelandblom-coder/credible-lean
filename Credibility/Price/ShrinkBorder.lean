@@ -1,4 +1,4 @@
-import Credibility.Price.NoiseShrink
+import Credibility.Price.SafeShrink
 import Credibility.Selection.PortfolioRegret
 /-!
 # When shrinking the noise variances pays, pool and weight from the same data (Finding 163) [E]
@@ -57,14 +57,7 @@ theorem shrink_pool_lt_iff_data [DecidableEq J] {s : J → Ω → ℝ} (hs : ∀
     simp; ring
   have main : ∀ j, ∫ x, (ω * s j x + (1 - ω) * ∑ k, a k * s k x - v j) ^ 2 ∂P = ∫ x, (s j x - v j) ^ 2 ∂P
       + (1 - ω) * ((1 - ω) * ∫ x, (s j x - ∑ k, a k * s k x) ^ 2 ∂P - 2 * ((1 - a j) * (κ j * v j ^ 2))) := fun j => by
-    have e : ∀ x, (ω * s j x + (1 - ω) * ∑ k, a k * s k x - v j) ^ 2 = ((s j x - v j) ^ 2
-        + (1 - ω) ^ 2 * (s j x - ∑ k, a k * s k x) ^ 2) - 2 * (1 - ω) * ((s j x - ∑ k, a k * s k x) * (s j x - v j)) :=
-      fun x => by ring
-    have i1 := (hd j).integrable_sq.const_mul ((1 - ω) ^ 2)
-    have i2 := ((hd j).integrable_mul (hc j)).const_mul (2 * (1 - ω))
-    simp only [e]
-    rw [integral_sub (by exact (hc j).integrable_sq.add i1) (by exact i2), integral_add (hc j).integrable_sq i1,
-      integral_const_mul, integral_const_mul, cross]
+    rw [integral_sq_mix (hs j) hp, cross]
     ring
   simp only [main, sq]
   have e1 : ∀ D : J → ℝ, ∑ j, q j * (∫ x, (s j x - v j) ^ 2 ∂P + (1 - ω) * ((1 - ω) * D j - 2 * ((1 - a j) * (κ j * v j ^ 2))))

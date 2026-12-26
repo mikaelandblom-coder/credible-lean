@@ -355,22 +355,46 @@ section Border
 
 variable {Ω J : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] [Fintype J]
 
-/-- `E(ωZ + (1 − ω)p − θ)²` in noise, bias and distance. -/
+/-- `E(ωZ + (1 − ω)Y − θ)²` for a random pool `Y`, e.g. one fitted from the same data. -/
+lemma integral_sq_mix {Z Y : Ω → ℝ} (hZ : MemLp Z 2 P) (hY : MemLp Y 2 P) (θ ω : ℝ) :
+    P[fun x => (ω * Z x + (1 - ω) * Y x - θ) ^ 2]
+      = P[fun x => (Z x - θ) ^ 2] + (1 - ω) ^ 2 * P[fun x => (Z x - Y x) ^ 2]
+        - 2 * (1 - ω) * P[fun x => (Z x - Y x) * (Z x - θ)] := by
+  have hc : MemLp (fun x => Z x - θ) 2 P := hZ.sub (memLp_const θ)
+  have hd : MemLp (fun x => Z x - Y x) 2 P := hZ.sub hY
+  have e : ∀ x, (ω * Z x + (1 - ω) * Y x - θ) ^ 2 = ((Z x - θ) ^ 2
+      + (1 - ω) ^ 2 * (Z x - Y x) ^ 2) - 2 * (1 - ω) * ((Z x - Y x) * (Z x - θ)) := fun x => by ring
+  have i1 := hd.integrable_sq.const_mul ((1 - ω) ^ 2)
+  have i2 := (hd.integrable_mul hc).const_mul (2 * (1 - ω))
+  simp only [e]
+  rw [integral_sub (by exact hc.integrable_sq.add i1) (by exact i2),
+    integral_add hc.integrable_sq i1, integral_const_mul, integral_const_mul]
+
+/-- `E(ωZ + (1 − ω)p − θ)²` in noise, bias and distance: `integral_sq_mix` for a pool `p` that is a
+number. -/
 lemma integral_sq_shrink {Z : Ω → ℝ} (hZ : MemLp Z 2 P) (θ p ω : ℝ) :
     P[fun x => (ω * Z x + (1 - ω) * p - θ) ^ 2]
       = ω ^ 2 * P[fun x => (Z x - θ) ^ 2] + 2 * ω * (1 - ω) * (p - θ) * (P[Z] - θ)
         + (1 - ω) ^ 2 * (p - θ) ^ 2 := by
   have h1 : MemLp (fun x => Z x - θ) 2 P := hZ.sub (memLp_const θ)
-  have i1 := h1.integrable_sq.const_mul (ω ^ 2)
-  have i2 := (h1.integrable one_le_two).const_mul (2 * ω * (1 - ω) * (p - θ))
-  have e : (fun x => (ω * Z x + (1 - ω) * p - θ) ^ 2)
-      = fun x => ω ^ 2 * (Z x - θ) ^ 2 + 2 * ω * (1 - ω) * (p - θ) * (Z x - θ)
-        + (1 - ω) ^ 2 * (p - θ) ^ 2 := by funext x; ring
-  have i3 : Integrable (fun x => ω ^ 2 * (Z x - θ) ^ 2
-      + 2 * ω * (1 - ω) * (p - θ) * (Z x - θ)) P := i1.add i2
-  rw [e, integral_add i3 (integrable_const _), integral_add i1 i2, integral_const_mul,
-    integral_const_mul, integral_sub (hZ.integrable one_le_two) (integrable_const _)]
-  simp
+  have i0 := h1.integrable one_le_two
+  have m0 : P[fun x => Z x - θ] = P[Z] - θ := by
+    rw [integral_sub (hZ.integrable one_le_two) (integrable_const _)]; simp
+  have e1 : P[fun x => (Z x - p) * (Z x - θ)]
+      = P[fun x => (Z x - θ) ^ 2] + (θ - p) * (P[Z] - θ) := by
+    have : ∀ x, (Z x - p) * (Z x - θ) = (Z x - θ) ^ 2 + (θ - p) * (Z x - θ) := fun x => by ring
+    simp only [this]
+    rw [integral_add h1.integrable_sq (i0.const_mul _), integral_const_mul, m0]
+  have e2 : P[fun x => (Z x - p) ^ 2]
+      = P[fun x => (Z x - θ) ^ 2] + 2 * (θ - p) * (P[Z] - θ) + (θ - p) ^ 2 := by
+    have : ∀ x, (Z x - p) ^ 2 = (Z x - θ) ^ 2 + 2 * (θ - p) * (Z x - θ) + (θ - p) ^ 2 :=
+      fun x => by ring
+    simp only [this]
+    rw [integral_add (by exact h1.integrable_sq.add (i0.const_mul _)) (integrable_const _),
+      integral_add h1.integrable_sq (i0.const_mul _), integral_const_mul, m0]
+    simp
+  rw [integral_sq_mix hZ (memLp_const p), e1, e2]
+  ring
 
 /-- **When shrinking pays**: for estimates `Zⱼ` of `θⱼ`, any laws, cohort weights `qⱼ`, a pool `p` and weight
 `ω < 1` on the own estimate. -/
