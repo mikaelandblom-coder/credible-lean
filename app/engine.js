@@ -832,6 +832,76 @@
     ]);
   }
 
+  /**
+   * The residual sum of squares of the weighted two-way fit Xⱼₜ = aⱼ + eₜ (weights wⱼₜ, observed cells only) and its
+   * degrees of freedom: cells − cohorts − observed years + the number of parts the cohort–year table falls into (a
+   * part shares no year with another). Adding any year effect to the data leaves it unchanged, for any volumes. With
+   * wⱼₜ = vⱼuₜ and no empty cell it is (J − 1)(T − 1) times Finding 143's σ̂²_c (YearShift.contrastVar_eq_centred).
+   */
+  function twoWayResidual(data) {
+    const { wt, m } = cohortMeans(data), J = data.X.length, T = data.X[0].length;
+    const years = data.w[0].map((_, t) => t).filter((t) => data.w.some((row) => row[t] > 0)), Y = years.length;
+    // parts of the table: union-find over the years a cohort links
+    const root = years.map((_, a) => a), find = (a) => { while (root[a] !== a) a = root[a] = root[root[a]]; return a; };
+    let cells = 0;
+    for (let j = 0; j < J; j++) {
+      let first = -1;
+      years.forEach((t, a) => { if (!(data.w[j][t] > 0)) return; cells++; if (first < 0) first = a; else root[find(a)] = find(first); });
+    }
+    // normal equations of the year effects after the cohort effects are solved out; one year of each part is 0
+    const free = years.map((_, a) => a).filter((a) => find(a) !== a), parts = Y - free.length;
+    const M = free.map((a) => free.map((c) => (a === c ? sum(data.w.map((row) => row[years[a]])) : 0) - sum(data.w.map((row, j) => row[years[a]] * row[years[c]] / wt[j]))));
+    const rhs = free.map((a) => sum(data.w.map((row, j) => (row[years[a]] > 0 ? row[years[a]] * (data.X[j][years[a]] - m[j]) : 0))));
+    const sol = free.length ? solve(M, rhs) : [], e = new Array(T).fill(0);
+    free.forEach((a, i) => { e[years[a]] = sol[i]; });
+    let rss = 0;
+    for (let j = 0; j < J; j++) {
+      const w = data.w[j], ebar = sum(w.map((x, t) => x * e[t])) / wt[j];
+      for (let t = 0; t < T; t++) if (w[t] > 0) rss += w[t] * (data.X[j][t] - m[j] - e[t] + ebar) ** 2;
+    }
+    return { rss, df: cells - J - Y + parts, parts, years };
+  }
+
+  /**
+   * How far the volumes are from wⱼₜ = vⱼuₜ: the largest share of a cohort's volume that would have to move to another
+   * year to give it the portfolio's year profile (0 exactly in proportion; a year a cohort lacks counts).
+   */
+  function profileGap(data) {
+    const wt = data.w.map(sum), wall = sum(wt), u = data.w[0].map((_, t) => sum(data.w.map((row) => row[t])) / wall);
+    return Math.max(...data.w.map((row, j) => sum(row.map((x, t) => Math.abs(x / wt[j] - u[t]))) / 2));
+  }
+
+  /**
+   * Bühlmann–Straub with a year-centred noise variance (Finding 143; opt-in, named fit BSy/1): σ̂² is the residual
+   * variance after a cohort effect and a year effect, so a common year effect is not booked as noise. Means, τ̂²
+   * (eq. (13), cut at 0), z, b and rates as in fitBS. Proved only for complete data with volumes vⱼuₜ; elsewhere the
+   * fit still runs and its `notes` say what is not proved.
+   */
+  function fitBSYear(data) {
+    const J = data.X.length;
+    requireYears(data);
+    const { wt, m } = cohortMeans(data), r = twoWayResidual(data);
+    if (!(r.df > 0)) throw new Error('BS with a year-centred noise variance needs a degree of freedom left after one effect per cohort and per year: at least two cohorts that share at least two years');
+    const sigma2 = r.rss / r.df;
+    const wall = sum(wt), mw = sum(m.map((x, j) => wt[j] * x)) / wall;
+    const tauRaw = (sum(m.map((x, j) => wt[j] * (x - mw) * (x - mw))) - (J - 1) * sigma2) /
+      (wall - sum(wt.map((x) => x * x)) / wall);
+    const warnings = [], gap = profileGap(data), proportional = gap <= 1e-9;
+    let tau2 = tauRaw;
+    if (tauRaw <= 0) { tau2 = 0; warnings.push('τ̂² ≤ 0, set to 0 (Bühlmann’s truncation): no credibility, every region gets the portfolio level'); }
+    const z = wt.map((x) => tau2 > 0 ? x / (x + sigma2 / tau2) : 0);
+    const zs = sum(z);
+    const b = zs > 0 ? z.map((x) => x / zs) : wt.map((x) => x / wall);
+    const res = blend(m, z, b);
+    const notes = ['σ̂² leaves out the swings from year to year that all cohorts share: a stated error of next year’s result lacks them, and the rates are on the average level of the years fitted on.'];
+    if (!proportional) notes.push(`A year effect is not proved harmless here: the volumes are not in proportion (a cohort’s share of volume by year differs from the portfolio’s by up to ${(100 * gap).toFixed(1)}%, or a year is missing). σ̂² still does not see a year effect, but the cohort means take different amounts of it, so τ̂², z and the differences between rates can move with it (Finding 143 (g)).`);
+    if (r.parts > 1) warnings.push(`the cohorts fall into ${r.parts} groups with no year in common: their means are on different years, so a year effect goes straight into the differences between the groups`);
+    return {
+      means: m, z, b, mu: res.mu, rates: res.rates, warnings, notes, flags: { tauNeg: tauRaw <= 0, proportional }, theta: 0,
+      sigma2, tau2, tauRaw, df: r.df, profileGap: gap, K: wt.map((x, i) => wt.map((_, j) => (i === j ? sigma2 / x + tau2 : 0))), steps: [],
+    };
+  }
+
   /** Each region on its own: z = 1. */
   function fitOwn(data) {
     const { m } = cohortMeans(data);
@@ -2405,9 +2475,10 @@
    *   corrBS/2, BLUP/2  Wⱼ from the volumes, τ̂² by eq. (39): until 2026-12-13 (S167)
    *   corrBS/3, BLUP/3  Wⱼ from the volumes, τ̂² by one-step MINQUE
    *   thesis/1          the thesis's full K̂ with its damping (fitCorr)
+   *   BSy/1             BS/1 with the noise variance left after cohort and year effects (fitBSYear, Finding 143); opt-in, not on the page
    */
   const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' } };
-  const FITS = { 'own/1': fitOwn, 'pool/1': fitPool, 'BS/1': fitBS, 'thesis/1': (d) => fitCorr(d) };
+  const FITS = { 'own/1': fitOwn, 'pool/1': fitPool, 'BS/1': fitBS, 'BSy/1': fitBSYear, 'thesis/1': (d) => fitCorr(d) };
   for (const v in FIT_OPTS) { FITS[`corrBS/${v}`] = (d) => fitVC(d, FIT_OPTS[v]); FITS[`BLUP/${v}`] = (d) => fitBLUP(d, FIT_OPTS[v]); }
   for (const id in FITS) { const f = FITS[id]; FITS[id] = (d) => onObserved(d, f); }
 
@@ -3354,7 +3425,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,

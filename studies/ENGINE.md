@@ -11,9 +11,26 @@ are the app's own (`L.E` = `app/engine.js`), so a study and the page always agre
 Every named fit takes this and returns at least `{ rates, z, mu }` (`z` is null for the BLUPs, `mu` for the fit without a collective, `own/1`). A unit with no observed year gets the
 portfolio level; one with a single year gets the others' pooled noise variance.
 
-**Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `thesis/1` (the thesis's full
+**Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `BSy/1` (see below), `thesis/1` (the thesis's full
 covariance table), `corrBS/1`, `/2`, `/3` and `BLUP/1`, `/2`, `/3`; the highest number is the app's fit today. What the numbers mean:
 the comment above `FITS` in `app/engine.js`.
+
+### `BSy/1`: Bühlmann–Straub with a year-centred noise variance (opt-in, `E.fitBSYear`)
+
+`BS/1` with one change: `σ̂²` is the weighted residual variance after a cohort effect *and a year effect*
+(`Xⱼₜ = aⱼ + eₜ`, observed cells), so a bad year for everyone is not booked as noise. Means, `τ̂²` (cut at 0),
+`z`, `b` and rates are `BS/1`'s. Not on the page and no default. `app/bs-year.test.js`.
+
+| Data | What holds |
+|---|---|
+| Complete, `wⱼₜ = vⱼuₜ` (same share of volume per year) | Proved (Finding 143): `σ̂²` is `(J−1)(T−1)`-degrees-of-freedom centred residuals, `τ̂²` that of eq. (39); a year effect moves neither, moves every rate by its average, and leaves all differences |
+| Other volumes, or a cell missing | `σ̂²` still does not move under a year effect (the two-way fit absorbs it; computed in the tests, not in Lean). The means, `τ̂²`, `z` and the differences **can** move; the fit's `notes` say so and give the departure from proportion (`profileGap`) |
+| Groups of cohorts with no year in common | A warning: a year effect goes into the differences between the groups |
+| A cohort without any year; with one year | Left out and given the portfolio level (`onObserved`, named fit only); a single year adds a mean but nothing to `σ̂²` |
+| One cohort, no cohort with two years, or no degree of freedom | An error that says which |
+
+The rates are on the average level of the years fitted on, and `σ̂²` leaves out the shared yearly swings, so a stated
+error for next year from this fit's `K` lacks them.
 
 ## A simulated study
 
