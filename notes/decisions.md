@@ -13,10 +13,12 @@ Nothing.
 - (2026-12-25) Article 3 still cites the retired article 8 (`Andblom 2026c`, three lines); `SERIES.md` says where to point instead.
 
 ## Decided
+- 2026-12-26: **`scripts/brief.py` is removed** after its trial (`notes/brief-trial.md`, "Result" and "Verdict"). Agreed with Claude's reason: the reading bar was missed
+  (median 106,421 characters against 100,000, whichever chats are counted), and the most it could save was 2 to 3 % of a chat.
 - 2026-12-26: **The random `τ̂²` thread is parked** (Findings 194, 195, 197; `notes/roadmap.md` 2g (c)). Agreed with Claude's reason: what is left (three or more correlated
   cohorts of unequal volume, a kurtosis cap, sharp constants) is narrow and unlikely to change what an actuary does.
 - 2026-12-25: **The lean-lsp tools are removed** after their trial (`notes/lean-lsp-trial.md`, "Verdict"). **`scripts/brief.py` is built instead**: one page on a finding, with Lean
-  statements but no proofs. Agreed with Claude's reason: the cost is reading and re-reading, not Lean's output. `check.py` and `new_finding.py` wait until it has been judged.
+  statements but no proofs. Agreed with Claude's reason: the cost is reading and re-reading, not Lean's output. `check.py` and `new_finding.py` wait until it has been judged. *(Judged and removed 2026-12-26.)*
 - 2026-12-25: **The theory of what it costs to choose `k` is parked** (Findings 164–190, `notes/roadmap.md` 2m–2p). Agreed with Claude's reasons: the practical gain so
   far is the warning that the default has no guarantee and the budget that gives one (170, 186); the gain test says yes on none of ten real tables (S237).
 - 2026-12-25: **The budget becomes an option in the package, not the default**, with a line in the report when it binds (`studies/PLAN.md`, item "Findings 170, 186, S234"). Agreed

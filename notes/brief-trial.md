@@ -139,3 +139,8 @@ Median 25 % below the baseline (141,751), but the range with the script, 72,000 
 direct follow-up on one Finding, the highest a topic new to the last chats. So: no clear effect seen, and not shown that there is none.
 
 Files outlined by a brief and then read whole or nearly so before the first write: none (194), two in one output of 16,314 characters (197), one, most of an output of 22,838 (198). After the first write: not counted.
+
+## Verdict (owner, 2026-12-26): removed
+
+The script missed criterion 2, and the bar said "keep if all of these hold". `scripts/brief.py`, `notes/brief_count.py` and the line in the `lean` skill are gone;
+both files are in git at commit `4c9a30b`. The commands named above no longer work.
