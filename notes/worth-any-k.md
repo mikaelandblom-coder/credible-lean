@@ -67,10 +67,12 @@ relative error `O(n^{−1/2})` of `σ̂²` in `X` is of lower order. This covers
 - *Not proved:* that the cross term vanishes for skewed **correlated** data (in S202 the MSE ratios behaved as for normal data).
 
 **Counterexample: "every cohort, any correlation, any law" is false.** If `corr(τ̂², Xⱼ) → r ≠ 0`, the limit for cohort `j` is `R(h) + r²E[(max(h+Z,0) − h)²(Z² − 1)]/h²`. That needs skewed claims and a cohort whose correction is spread over many cohorts:
-`y₀ = ζ₀`; `yᵢ = ζᵢ − cζ₀`, `ζᵢ` skewed for half of the others; `yᵢ = ζᵢ` normal for the rest; `c²J = 12`, so `κ → 0`. Gamma errors with skewness 2.8 give `r = 0.42` and limit 1.28 instead of 1 at `h = 0.84`.
+`y₀ = ζ₀`; `yᵢ = ζᵢ − cζ₀`, `ζᵢ` skewed for half of the others; `yᵢ = ζᵢ` normal for the rest; `c²J = 12`, so `κ → 0`. Gamma errors with skewness 2.8 give `r = 0.42` and limit 1.28 instead of 1 at `h = 0.84`. (**Corrected 2026-12-26:** these are the values at `J = 100 000`; the limits are 0.43 and 1.30.)
 It is an asymptotic corner: simulated ratio 0.68 (`J = 2500`), 0.94 (`20 000`), 1.10 (`100 000`); normal errors 0.74, 0.92, 0.95. Logged, not chased.
 
 ## The usable version: what a rule with an estimated `h` promises
+
+**Prior art (2026-12-26):** Hjort (1994, §§3–4) has this one-dimensional problem, with 0.8399 as the border and the risk of a rule that tests first (`studies/literature.md` §10dw).
 
 By Theorem A the choice is, in the limit, a known one-dimensional problem: `T = τ̂²/ŝ ~ N(h, 1)`, `h ≥ 0`; a rule replaces `h` by `a(T)`; its price in units of `s²vⱼ²` is `E(a(T) − h)²`. Average `a = 0`, fit `a = max(T, 0)`,
 switch at `c`: `a = T·1{T > c}`, a pre-test (hard threshold) estimator. For normal data `ŝ² = 2tr(AK̂AK̂)`, `K̂ = Σ + τ̂²₊I`, has `ŝ/s → 1` (relative error at most `τ̂²‖P‖`), so estimating the standard error does not change the limit.
@@ -89,7 +91,7 @@ switch at `c`: `a = T·1{T > c}`, a pre-test (hard threshold) estimator. For nor
 
 The best cut-off by the last column is 1.12, with 0.42: hardly better than 0.50. (All numerical, from the closed form.)
 
-**With few cohorts** (S203, independent, volumes 1:10): always fitting cost at most 0.46 more than the average, at `h = 0`, for `J = 30, 100, 300`, normal and skewed. From `h = 0.5` up switching at 0.84 was no better than always fitting in any row.
+**With few cohorts** (S203, independent, volumes 1:10): always fitting cost at most 0.46 more than the average, at `h = 0`, for `J = 30, 100, 300`, normal and skewed. From `h = 0.5` up switching at 0.84 was no better than always fitting in any row. (**Corrected 2026-12-26:** three skewed rows show nothing. With gamma levels `h` cannot exceed 0.99 in the portfolio of 30 and 1.72 in that of 100, so the rows "30, `h = 1`", "30, `h = 2`" and "100, `h = 2`" ran at another `h`; `worth-limit.py` does not check this.)
 **The standard error is the weak point for skewed claims.** With skewness 2.8 the robust one (independent cohorts: the squared cohort contributions) had median 0.3–0.6, 0.6 and 0.8 times the real sd at `J = 30, 100, 300`. For correlated skewed data there is no standard error here at all. "Always fit" does not need one.
 
 ## Independent check (2026-12-22, by another session of the same AI)

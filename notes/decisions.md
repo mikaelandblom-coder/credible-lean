@@ -6,11 +6,10 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-25, at commit c173429.
 
 ## Open: waiting for the owner
-Nothing.
+- (2026-12-26) **Audit of articles 2 and 3** (`notes/audit-articles-2-3.md`): seven S2 problems to settle before either is posted (2.1–2.5, 3.1, 3.2), then the S3 and S4 lists. Exact wordings are there; none is applied.
 
 ## To do, no decision needed
-- (2026-12-25) Check Findings 164–190 against articles 2 and 3 and note the result in `paper/journal/SERIES.md` ("Where recent results go"); no such record was found. Before article 3 is posted.
-- (2026-12-25) Article 3 still cites the retired article 8 (`Andblom 2026c`, three lines); `SERIES.md` says where to point instead.
+- (2026-12-26) Save scripts for the new numbers in the audit's wordings (2.2, 2.11, 2.15, 2.19, 3.1) before they are printed.
 
 ## Decided
 - 2026-12-26: **Three from the app catch-up.** (1) The default fit says when its total is off and names `E.keepTotal`, only without a fitted correlation (Finding 198); no rate

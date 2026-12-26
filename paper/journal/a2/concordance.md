@@ -29,7 +29,7 @@ The estimators, the repair of `K̂` and the one-correlation fit left the article
 | Table 4 test first, few cohorts | — | S206 (`studies/runs/test-first.py`) |
 | §6 own mean | — | Finding 128 (d); `studies/runs/peixoto-harville-check.py` |
 | Theorem 7.1 covariance and cross term | `Cumulants.covariance_henderson`, `Cumulants.covariance_henderson_mul`, `Cumulants.crossTerm_henderson`, `Cumulants.crossTerm_henderson_of_orth`, `Core.Target.crossTerm_blup`, `Core.Target.crossTerm_blup_deriv` | exact for `B₁`; that `B ≈ B₁` is not bounded, in Lean or by hand |
-| §7.1 independent sources independent sources | `Cumulants.sum_kappa4_sources` | |
+| §7.1 independent sources | `Cumulants.sum_kappa4_sources` | |
 | Corollary 7.2 depends on the fit | `Core.Target.crossTerm_fit_eq`, `Core.Target.crossTerm_fit_sub`, `Core.Target.crossTerm_fit_surj` | |
 | §7.1 example, two fits under a shock | `YearShock.crossTerm_yearShock`, `YearShock.crossTerm_yearShock_balanced`, `YearShock.crossTerm_yearShock_balanced_minque` | numbers: `studies/runs/yearshock-forms.out.txt` |
 | Theorem 7.3 price of Bühlmann–Straub | `Cumulants.bsPrice_of_balanced`, `Cumulants.bsPrice_le_of_balanced`, `Cumulants.bsPrice_of_balanced_cells`, `Cumulants.bsPrice_of_balanced_cumulants`, `Cumulants.crossTerm_of_balanced_cumulants` | the Lean versions of the estimation term assume zero third cumulants; the proof in the article does not need it |

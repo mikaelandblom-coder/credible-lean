@@ -178,6 +178,8 @@ Table~\ref{tab:novelty} sets each contribution against the closest work we know 
   \bottomrule
 \end{tabular}
 \caption{The contributions against the closest prior work.}
+% novelty: N71 2026-12-25
+% novelty: N72 2026-12-25
 \label{tab:novelty}
 \end{table}
 
@@ -187,7 +189,7 @@ in Lean, are listed in the concordance at
 \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a3/concordance.md}.
 
 \paragraph{Outline.}
-Section~\ref{sec:setting} fixes the setting and one lemma. Section~\ref{sec:cost} proves the price of a
+Section~\ref{sec:setting} fixes the setting and three lemmas. Section~\ref{sec:cost} proves the price of a
 restricted rule and applies it to cohort means. Section~\ref{sec:reading} says how to read it. Section~\ref{sec:immature} treats
 immature years. Section~\ref{sec:conclusion} lists what is not settled.
 
@@ -595,10 +597,10 @@ weight: $0.49$--$0.96$ of it for the latest year at the median premium of the la
 The triangle completed to lag~10 supports the direction, not the whole model. Over its ten accident years a lag-1 ultimate shows about $65\%$ of a large company's year deviation, not all of it.
 By inverse variance a lag-1 year weighs $0.66$ of a mature one in the largest third (95\% interval $0.47$--$0.99$), $0.44$ ($0.23$--$0.78$) in the middle and $0.11$ ($0.05$--$0.30$) in the smallest; these three weights were worked out after the comparison was seen.
 About half of a large company's year deviation is common to all companies, and with that part removed no gap is established. The year effect in the five fitted models is specific to the company and the accident year: its variance is added to each ultimate's noise, the rows of a company are uncorrelated, and nothing is shared between companies, so a market-wide calendar effect is not estimated. The five forms of the variance of an ultimate about its company's level, with $v=w\,p$ the volume, are $c+\varphi/v$ (a constant year part), $c+\nu_0/(w^\kappa p)$ (the same with the size law of the cell noise), $(a+\varphi/p)/w$ (the year part inversely proportional to the premium), $a/w^{\kappa_A}+\varphi/v$ (the year part with a fitted premium exponent) and $a\,c_j^{1-\kappa_A}/w+\varphi/v$ (the year part inversely proportional to the premium within a company, with a fitted exponent on the company's mean premium $c_j$ between companies). And the volume rule holds within a company but not between companies: the rescaled noise grows with the premium ($0.05$, $0.22$, $1.04$ in the
-thirds of the cells by premium), so a large company's year is less noisy than a small one's, but by less than its premium says; article~8 (Andblom 2026c)
+thirds of the cells by premium), so a large company's year is less noisy than a small one's, but by less than its premium says; the living paper (Andblom 2026c, Section~8)
 explains why this belongs in the credibility factor rather than in the year weights.
 (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.
-Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.js}, \texttt{article3-yeareffect.js}, \texttt{article3-yearprice.js}, \texttt{article8-lag-year.js}.)
+Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.js}, \texttt{article3-yeareffect.js}, \texttt{article3-yearprice.js}, \texttt{article3-sizenoise.js}, \texttt{article8-lag-year.js}.)
 
 \begin{proposition}[A Bornhuetter--Ferguson ultimate used as independent data is mis-weighted]\label{prop:bf}
   Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
@@ -777,9 +779,9 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
   \item \emph{Do the cells still beat the means when the cell covariance is fitted?} Every price here uses true moments on both sides. The only data we tried are
     Hachemeister's five states, where the price is too small to tell. The estimation error of the fitted cell rule under (M2), set against the price of Theorem~\ref{thm:price}, would settle when the cells pay;
     so would held-out periods from portfolios whose volume shares cross.
-  \item \emph{How much is a large company's youngest year worth on other lines?} One paid workers' compensation triangle says more than its developed share, but not once the part of the year effect that all companies share is removed. The figure also depends on how the year effect is modelled.
+  \item \emph{How much is a large company's youngest year worth on other lines?} On one paid workers' compensation triangle it is worth more than its developed share, but not once the part of the year effect that all companies share is removed. The figure also depends on how the year effect is modelled.
     The other lines of the Schedule P data, completed to lag~10, would show whether this is general.
-  \item \emph{Fitted pattern.} What fitting the development pattern on the very triangles being priced costs beyond first order is not covered (Section~\ref{sec:immature} has the first order). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests. How the noise depends on company size is the subject of article~8 (Andblom 2026c).
+  \item \emph{Fitted pattern.} What fitting the development pattern on the very triangles being priced costs beyond first order is not covered (Section~\ref{sec:immature} has the first order). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests. What company size means for the credibility factor and the year weights is treated in the living paper (Andblom 2026c, Section~8).
   \item \emph{Necessity for one target.} Corollary~\ref{cor:free} is an equivalence for every target at once: its conditions are necessary as well as sufficient.
     For a single target they are not necessary in general (noise correlated across periods inside a cohort gives a counterexample), and Theorem~\ref{thm:price}(iii) is the exact test.
     Whether fewer than $J$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
@@ -829,8 +831,8 @@ Issues of the repository named on the title page.
   source (frozen): \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/article.tex}; Lean concordance:
   \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/concordance.md}.} % TODO: add the SSRN DOI once assigned
 \bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
-\bib{Andblom, M. (2026c). B\"uhlmann--Straub credibility with correlated cohorts: company size belongs in the factor, not in the year weights. Draft. PDF:
-  \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-8}.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026c). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Living version of 25 December 2026 (later than the archived version 4.0.0):
+  \url{https://github.com/mikaelandblom-coder/credible-lean/blob/d1e4d37/paper/paper.tex}.} % the cited paragraph, "Size belongs in the factor ...", is not in 4.0.0; cite the next release here if there is one before posting
 \bib{Andblom, M. (in preparation). B\"uhlmann--Straub credibility with correlated cohorts: what fitting costs, and why not to test first. Article~2 of the series.}
 \bib{Baksalary, J. K. and Kala, R. (1981). Linear transformations preserving best linear unbiased estimators in a general Gauss--Markoff model. \emph{Ann.\ Statist.} 9(4), 913--916.}
 \bib{Benktander, G. (1976). An approach to credibility in calculating IBNR for casualty excess reinsurance. \emph{The Actuarial Review}, April 1976, 7.}

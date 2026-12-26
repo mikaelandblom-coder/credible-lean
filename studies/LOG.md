@@ -3343,6 +3343,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **limit** (closed form): switching at `h`-estimate 0.84 / 1.645 / 2.48 beats always fitting only for `h < 0.28 / 0.51 / 0.70`; largest price 1.14 / 1.95 / 3.59 against 1.00.
   **rule** (independent, volumes 1:10, `J = 30, 100, 300`): always fitting cost at most 0.46 `sd²` units more than the average; for `h ≥ 0.5` switching at 0.84 was never better than always fitting. Skewed claims: the robust standard error is too small (median 0.3–0.6 of the sd at `J = 30`, 0.8 at 300).
   *Watch out:* skewed, `J = 30`, `h ≥ 1` means `τ²` as large as the noise, far from the limit; those rows only say the fit wins.
+  **Corrected 2026-12-26** (audit, `notes/audit-articles-2-3.md`): with gamma levels `h` is bounded (0.99 in the portfolio drawn for `J = 30`, 1.72 for 100, 2.99 for 300). The rows skewed `J = 30`, `h = 1` and `2` and `J = 100`, `h = 2` did not run at the stated `h` (the solver for `τ²` ran away) and are no evidence. In **driver**, 0.42 and 1.28 are values at `J = 100 000`; the limits are 0.43 and 1.30.
   *General:* partly: the limit and the cut-offs are Finding 129 (by hand); the finite-`J` ratios are the worlds visited.
 
 - S204. *[simulation; published data]* **Test for heterogeneity first, or always fit? A published example** (2026-12-22; Finding 129, `studies/literature.md` §10co).

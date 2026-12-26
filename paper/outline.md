@@ -128,6 +128,8 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-26) §5, "You do not know z …" (Finding 129): credit Hjort (1994) for the number 0.84 and the one-dimensional comparison (`studies/literature.md` §10dw); say that always fitting has the larger *relative* loss when the cohorts hardly differ. Also check how the damping guarantee (Finding 132) is worded here and in the handbook: it is against the fit's own average (audit, `notes/audit-articles-2-3.md`, P3).
+- [ ] (2026-12-26) §8, reserving: credit Korn (2015) and Happ, Maier and Merz (2014) for volume `w·p` in pricing and one vector per accident year (`studies/literature.md` §10dw).
 - [ ] (2026-12-26) Finding 198: **correct** "with right-skewed claims a cohort …" (Estimated weights and skewed claims) and the appendix table's row on 35: skew alone does not give the sign; state the proved case with its conditions (sizes that do not move with the level, even years, `τ²` known). §11: the open question on own noise variances becomes "with `τ̂²` from the same claims".
 - [ ] (2026-12-26) Finding 197: in the lines on 195, replace "skewed claims are outside" by "heavy-tailed claims, also symmetric ones, are outside"; one sentence on 5/2.
 - [ ] (2026-12-25) Finding 196: where the damped table (132) is used, one sentence: the guarantee is for the BLUP; for the blend it needs an average weighted by credibility.

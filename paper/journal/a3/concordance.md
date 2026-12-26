@@ -85,7 +85,7 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 89 estimated ultimates as pricing data (`w·p`) | Proposition 5.1 and the paragraph on mature-noise weights; its numerical part (CAS paid, fitted order lost at three-year histories) is **not** reproduced: fitted moments are outside the article |
 | 76 BF, chain ladder, Benktander are one blend | Proposition 5.2 (BF as a recode); the Benktander `Z* = pCov(V,R)/((1−p)Var R)` form is not stated (reserving) |
 | 113 a year's ultimate: BF with the credibility prior (Mack) | Corollary 5.3 |
-| 91 a pooled pattern is a common factor | Proposition 5.4 (exact case, pattern fitted outside the pricing cells); the in-sample first-order case and the sign under the chain-ladder mean are not stated |
+| 91 a pooled pattern is a common factor | Remark 5.4 (exact case, pattern fitted outside the pricing cells); the in-sample first-order case and the sign under the chain-ladder mean are not stated |
 | 90 a fitted market factor in the pricing BLUP | not used: numerical, no ranking for every world, needs fitting |
 | 88, 97 standard error of ultimates; delta-method covariance | not used: reserving, out of scope (stated in Section 5 and the conclusion) |
 | 77–80 fitting `Z*` on a triangle | not used: estimation (article 2) |
