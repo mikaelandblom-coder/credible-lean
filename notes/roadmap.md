@@ -341,6 +341,24 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
    and no condition in those moments decides every case for `W` = 1/2 or 1 (an example with equal moments and opposite answers, not of Poisson claims; for those only computed).
    *Left.* Opposite answers for Poisson claims as a proof; a threshold that ordinary portfolios can meet, if there is one (both low value for practice). The whole fit with `τ̂²` and average fitted, skewed claims.
 
+### 2r. When is volume `w` better than `w·p` for young years? (2026-12-26, owner's question)
+**Goal:** a statement for every development pattern and claims law, in place of rankings in fitted or simulated worlds. Behind it: article 3's advice (volume `w·p`, one noise level) loses to plain volume `w` in four of five fitted
+year-effect models (S247) and in an unsaved, post hoc rerun on S137's data (`notes/audit-articles-2-3.md`, "Second check", 4.1).
+
+**Setting.** One company, chain-ladder ultimates of years `t` with developed shares `p_t`; noise variance of a year about the company's level `s_t = A + φ/(w_t p_t)`, uncorrelated between years: `A` the year's own part, the rest cell noise.
+
+**By hand, not in Lean, no literature search (2026-12-26).** Equal premiums `w`, `B = φ/w`, `m₁`, `m₂` the means of `p` and `p²`, `T` years. Error variance of the company's mean: equal weights (volume `w`) `(A + B·mean(1/p))/T`; weights `∝ p` (volume `w·p`) `(A·m₂/m₁² + B/m₁)/T`. So `w` is better iff
+`A/B > (mean(1/p) − 1/m₁)/(m₂/m₁² − 1)`, when `p` is not constant. Second moments only. Checked on 20,000 random patterns, no mismatch (code not saved). CAS paid workers' compensation pattern, ten years: the border is 2.93.
+In S247's model M2 (`A` = 0.0233, `φ` = 0.041) `A/B` is 0.5, 3.2 and 19.7 at the median premium of the three size thirds (0.9, 5.6, 34.7 $M): size decides, because `B` falls with the premium.
+
+**Not covered.** Unequal premiums. The credibility factor: a rule with one noise level also gets the variance of each company's mean wrong, and that was more than half of `w·p`'s loss in four of the five models (S247, rows "best factor"). Year effects shared by companies or correlated over time.
+A target that is next year's loss ratio and not the level.
+
+**What practice needs.** `w` and `w·p` are the two ends of the weight `1/(A + φ/(w p))`, never worse than either when `A` and `φ` are known. So: which end is safer when `A/B` is not known, and when are there enough data to estimate it?
+
+**Real data, after the general statement** (Default, protocol first): predict from early years which companies are above the border, score on later years; companies above it that do no better with `w` count against it. Workers' compensation has been used to find the pattern and cannot confirm it.
+`studies/data/cas-comauto.csv` and `cas-othliab.csv` hold lag 10 only, and S126 and S127 used them; the earlier lags are not in the repo and would have to be built from the CAS files. The lines share calendar years, so they are not independent tests.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
