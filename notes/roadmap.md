@@ -3,7 +3,7 @@
 The one document for future points; the README links here. It is a map, not a
 plan: each thread says in a few lines where it stands and points to the file
 that holds the detail (so nothing is restated). Rewritten 2026-12-13 (§1, §2, §5; earlier
-2026-12-07). Finished work lives in `PROGRESS.md` (every theorem) and `FINDINGS.md` (every result that
+2026-12-07); §1 brought up to date 2026-12-26. Finished work lives in `PROGRESS.md` (every theorem) and `FINDINGS.md` (every result that
 went beyond the thesis); the document queues are in `studies/PLAN.md`,
 `handbook/outline.md`, `paper/outline.md` and `studies/thesis-topics/outline.md`.
 
@@ -13,8 +13,9 @@ where possible, illustrated in the app.
 
 ## 1. Where the project stands
 
-The thesis model and everything built on it is proved, with no `sorry`
-(2,173 theorems, `PROGRESS.md`; 132 Findings, `FINDINGS.md`; 210 studies, `studies/LOG.md`).
+Every theorem in the Lean library is proved, with no `sorry`. Current counts are in the
+files themselves: theorems in `PROGRESS.md`, Findings with their status (proved, partly,
+numerical, remark) in `FINDINGS.md`, studies in `studies/LOG.md`.
 One spine, seven parts A–G (`unification.md` §2): predict a target from data with
 `E x = Xβ`, `Cov x = K`; every rule costs its `K`-distance to the best one.
 - **Folders by part** (`layout.md`, done U5/U5b, 2026-12-13): `Credibility/` has `Models/` (A),
@@ -35,10 +36,15 @@ One spine, seven parts A–G (`unification.md` §2): predict a target from data 
   (`Fitting/`); plug-in against true moments, BLUP's first-order price (`Price/`); held-out and
   data-chosen cuts (`Selection/`); k-means bridge, Kalman form, tariff blend, claim-size layers,
   BF / chain ladder / Benktander (`Reserving/`).
-- **Documents:** handbook, paper, blueprint (24 chapters), app (`/app/`), thesis proposal.
+- **Safety of fitted rates** (§2h, §2k–§2p; Findings 157–190, mostly `Selection/`): which fits have a
+  guarantee against own experience, what choosing `k` costs, what the data can show about a gain,
+  and one rule with one bound for a realistic portfolio (Finding 184).
+- **Documents:** handbook, paper, blueprint, app (`/app/`), thesis proposal, the companion
+  "The 2023 thesis, formalized" (frozen), and the article series (`paper/journal/`: article 1
+  posted, 2 and 3 drafts, 8 and 10 retired).
   Their queues are the "Pending" lists (`SessionStart` prints their state).
-- **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30); v4.0.0 drafted in
-  [`release-v4.md`](release-v4.md), released only after the journal paper's external review (2f).
+- **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30), v4.0.0 (2026-12-19,
+  [`release-v4.md`](release-v4.md)).
 
 ## 2. Open threads
 

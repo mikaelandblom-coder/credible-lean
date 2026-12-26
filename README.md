@@ -34,7 +34,9 @@ situation is a new `K` for the same machinery.
   actual mean squared error (finding 11).
 - **The cost of ignoring correlation is bounded.** Bühlmann–Straub on
   correlated cohorts costs at most a factor `1/(1 − δ²)` in mean squared
-  error (findings 19, 20).
+  error when the variances are known (finding 20). With the between-cohort
+  variance fitted from the same data there are bounds for two cohorts and for
+  equal volumes, but no such constant for very unequal volumes (finding 195).
 - **Fitting without hand-set parameters, and its price.** The models are
   fitted from the data alone; what fitting from the same data costs is
   proved exactly and to first order, also for skewed and heavy-tailed
@@ -56,11 +58,25 @@ situation is a new `K` for the same machinery.
 - **Reserving and pricing with one covariance matrix.** Benktander, Bornhuetter–Ferguson
   and chain-ladder weights as best linear predictors, their plug-in and pooled fits, and
   ultimates entering the pricing blend (findings 76–91; plan in `studies/PLAN-ultimates.md`).
-- **A real portfolio.** The Wisconsin local government property fund as a
-  worked case study in the paper.
+- **When is a fitted rate safe?** Some usual fits, the app's default among
+  them, have no guarantee against a cohort's own experience (findings 164,
+  186). Scaling the adjustments back to a budget keeps the mean total error
+  within four times own experience's, for any fit, any correlation between
+  cohorts and any claims law with a variance, if the budget is on average at
+  most own experience's error (finding 170). This caps a loss for the total,
+  not for each cohort, and does not show a gain. What the data can
+  show about a gain, and what they cannot, is in findings 173, 174, 179, 180
+  and 185.
+- **Public data.** The paper fits four data sets: Hachemeister's states,
+  workers' compensation classes, the Wisconsin local government property fund
+  and US crop insurance. On the crop data, noise shared by neighbouring counties
+  triples the squared error of a total over them, but modelling it does not
+  improve next year's rate for a county. A further comparison asks how well the
+  credibility constant `k` is known in seven public portfolios.
 
-All findings, including where the thesis needed an extra hypothesis, are
-in **[FINDINGS.md](FINDINGS.md)**.
+This is a selection. All findings, including where the thesis needed an extra
+hypothesis, are in **[FINDINGS.md](FINDINGS.md)**, each marked as proved, partly
+proved, numerical or a remark.
 
 ## Where to read
 
@@ -73,13 +89,18 @@ in **[FINDINGS.md](FINDINGS.md)**.
 | **[Thesis proposal](https://mikaelandblom-coder.github.io/credible-lean/latest/?thesis-proposal)** | a master thesis: extensions of the 2023 thesis to derive, review and test on card data (draft for discussion) | `studies/thesis-topics/` |
 | **[Blueprint](https://mikaelandblom-coder.github.io/credible-lean/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?blueprint)) | checking: every statement linked to its Lean proof, with a dependency graph | `blueprint/` |
 
+Short self-contained articles are split off from the paper: article 1, *Factor,
+efficiency and balance*, is posted, and others are drafts. The list with PDFs is on
+the page below; the sources are in [`paper/journal/`](paper/journal/README.md).
+
 All PDFs, always the newest version: [latest/](https://mikaelandblom-coder.github.io/credible-lean/latest/) (bookmark it rather than a PDF, which browsers and phone viewers cache).
 
 The handbook and paper link each result to its Lean proof.
 
 ## Status
 
-Every result is proved, with no `sorry`.
+Every theorem in the Lean library is proved, with no `sorry`. Some findings also
+rest on exact computation, simulation or data; `FINDINGS.md` marks which.
 **[PROGRESS.md](PROGRESS.md)** lists each theorem (regenerate it with `python3 scripts/progress.py`). CI
 checks that no proved result depends on `sorry` or on axioms beyond Lean's
 standard three.
@@ -91,9 +112,9 @@ threads (it points to the detailed plans, including the app's `studies/PLAN.md`)
 
 | Path | Contents |
 |---|---|
-| `Credibility/` | the Lean files: the thesis §2.1–2.9, then the extensions (the list from thesis section to file is in [`CLAUDE.md`](CLAUDE.md)) |
+| `Credibility/` | the Lean files: the thesis §2.1–2.9, then the extensions (which file holds which topic: [`notes/layout.md`](notes/layout.md)) |
 | `FINDINGS.md` | gaps in the thesis and new results, a dated log |
-| `paper/`, `handbook/`, `blueprint/` | the three documents above (LaTeX) |
+| `paper/`, `handbook/`, `blueprint/` | the paper (with the articles in `paper/journal/`), handbook and blueprint (LaTeX) |
 | `app/` | the app (`engine.js`, Node tests, `index.html`) |
 | `notes/` | working notes on extensions, and the roadmap |
 | `studies/` | the app plan, simulation studies, literature |
@@ -132,8 +153,8 @@ App tests: `node --test app/*.test.js`.
 
 Step-by-step for each part (app, studies, Lean, scripts, PDFs), e.g. from the Zenodo zip: [`notes/local-setup.md`](notes/local-setup.md).
 
-CI (`.github/workflows/blueprint.yml`) builds the blueprint, handbook and
-paper, tests the app, and deploys all five documents above to GitHub Pages on every push to
+CI (`.github/workflows/blueprint.yml`) checks the Lean proofs, builds the documents
+above and the articles, tests the app, and deploys them to GitHub Pages on every push to
 `main`. The **lean** cloud environment runs `scripts/fetch_mathlib.sh --build`
 (installs elan, fetches the Mathlib cache, builds the project);
 `setup-script.sh` is a reference copy of that setup script. [`CLAUDE.md`](CLAUDE.md)
