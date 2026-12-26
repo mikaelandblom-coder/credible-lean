@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-683 papers: 161 full text, 388 abstract only, 102 not read, 32 not stated; 147 in references.tex.
+683 papers: 162 full text, 387 abstract only, 102 not read, 32 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -675,7 +675,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Yatracos | 2005 | Artificially augmented samples, shrinkage, and mean squared error reduction | §10dk | abstract only | no |
 | Ye | 1998 | On Measuring and Correcting the Effects of Data Mining and Model Selection | §10x, §10bq | abstract only | no |
 | Yeo & Valdez | 2006 | Claim dependence with common effects in credibility models | §3, §10q, §10aj, §10dk | full text | yes |
-| Yilmaz & Heckel | 2022 | Regularization-wise double descent: why it occurs and how to eliminate it | §10di | abstract only | no |
+| Yilmaz & Heckel | 2022 | Regularization-wise double descent: why it occurs and how to eliminate it | §10di | full text | no |
 | Yip & Yau | 2005 | On modeling claim frequency data in general insurance with extra zeros | §10aq | abstract only | no |
 | Yong, Zeng & Zhang | 2025 | Credibility theory for variance premium principle | §10an | abstract only | no |
 | You & Chapman | 2006 | Bell (2008, | §10an, §10by | full text | no |
