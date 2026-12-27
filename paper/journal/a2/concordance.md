@@ -41,4 +41,5 @@ The estimators, the repair of `K̂` and the one-correlation fit left the article
 | §9 open questions | — | seen in S246 (rare large claims), S203 `rule`, S201 part 4, S222, S180, S209; nothing proved |
 | Appendix C, designs | — | S180, S200, S201, S203 |
 | §7.4 two cohorts, classical fit (bound only) | `TwoCohorts.linMse_pseudoTrue_le` | for `τ̂²` at its expected value, as the article says; not a limit for long histories, since two cohorts show one squared difference however many years (corrected 2026-12-25); `article2-check.py` part 5 |
+| Figure 1 | — | (a) the two limits of Theorem 4.1; (b) exact calculation, balanced and independent, `T = 5`: `studies/runs/article2-figure.py` |
 | §1 example (gain and price at `J = 10`) | — | `studies/runs/article2-reading.py` part 2 |

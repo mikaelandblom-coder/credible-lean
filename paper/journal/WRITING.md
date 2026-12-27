@@ -70,7 +70,7 @@ true, but it needs rule 3 below to be readable.
 
 ## Example: article 2's abstract
 
-An illustration of rules 3 and 4, 247 words instead of 452. **Not applied, and not yet checked against the theorems.**
+An illustration of rules 3 and 4, 247 words instead of 452. Applied to article 2 on 2026-12-27 in a changed wording, checked against the theorems: use the abstract in `a2/article.tex`, not this one.
 
 > A credibility factor is estimated from the same few years of data that are being priced. When is the fitted rate still better than the
 > portfolio average, and should one test for differences between the cohorts first? We study normal data with a *known noise pattern*:

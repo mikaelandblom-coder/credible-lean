@@ -79,6 +79,8 @@ and the blueprint; the others point to it. Don't restate across them.
   one; `scripts/journal_check.py` (CI) fails on a changed hash. A new version is deliberate
   (`--refreeze`). The posted PDFs link to `concordance.md` on `main`: never move it. A new
   episode: `scripts/journal_new.py`. Draft PDFs at `/latest/?article-<n>`.
+  Before drafting or rewriting an article, read `paper/journal/WRITING.md`: how we write for the reader (one point, named conditions,
+  abstract of 200 to 250 words, example first, a figure for the main result, rewrite instead of patching). `SERIES.md` holds what goes in and the lessons on correctness.
 - **Blueprint** (`leanblueprint`): the proof ledger (statements, proofs,
   dependency graph, findings as remarks), a condensed §2 of the thesis. One
   file per chapter in `blueprint/src/chapters/` (`NN-topic.tex`, in reading

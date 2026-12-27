@@ -9,6 +9,9 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.16}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\hmu}{\hat\mu}
@@ -36,83 +39,133 @@
   {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
 % Fixed version line (no CI-written file): change it by hand for each version.
 % Plan: SERIES.md, "Article 2: a more ambitious lead". Statement check by AI: a2/statement-check.md. External review comes before posting.
-% Numbers: Section 4 S203 (worth-limit.py), Section 5 S203, S204 (hospitals.py), Section 6 S201 (article2-worth.py), S206 (test-first.py), Section 7 S180 (article2-numbers.js, --blocks); Theorem 6.3 S222 (article10-same-data.py).
+% Numbers: abstract, Section 1 and Figure 1 article2-figure.py; Section 4 S203 (worth-limit.py), Section 5 S203, S204 (hospitals.py), Section 6 S201 (article2-worth.py), S206 (test-first.py), Section 7 S180 (article2-numbers.js, --blocks); Theorem 6.3 S222 (article10-same-data.py).
 \date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
   Draft, not yet posted.\\[0.5ex]
   Comments and corrections are welcome in the Discussions or Issues of the repository above.}
 \maketitle
 
 \begin{abstract}
-A credibility factor is estimated from the same few years of data that are being priced, and that estimate has a price. When is the fitted
-rate still better than charging every cohort the portfolio average, and should one test for differences between the cohorts before using it?
-(1)~For normal data we show that one number decides when there are many cohorts and no cohort, and no combination of cohorts, dominates the estimate: the variance $\tau^2$ between the cohorts' true levels, divided by
-the standard error of its estimate. The fitted rate, with negative variance estimates set to zero, beats the average when this ratio is above $0.84$. The number is the same for every
-cohort, for any volumes and any correlation that leave no combination dominant, if the noise covariances are known, or known up to one scale that is estimated independently of the cohort means with enough degrees of freedom (at least in proportion to the number of cohorts).
-(2)~The ratio is not known, and testing for it does not help much. In the same limit, a rule that falls back on the average when the estimated ratio is
-small beats always fitting only when the true ratio is well below its own cut-off. There always fitting never costs more than the average by more than a fixed amount, half of its own largest price, and a strict test can cost several times that amount.
-(3)~For normal data and a known pattern of the noise, price over gain is an exact formula for any number of cohorts and any volumes. For a balanced portfolio we evaluate it. With six independent cohorts and five periods, testing at the $5\%$ level first makes the mean squared error up to $27\%$
-larger than always fitting, and is better only for true factors below $0.22$, by up to $23\%$; if the cohorts do not differ at all, always fitting has an error about $69\%$ larger than the average, and the $5\%$ test about $30\%$ larger; a mild test at the $20\%$ level is nearly the same as always fitting. (4)~Without normality the price has a second part, a cross term that
-depends on which unbiased estimators are used. The advice to always fit is known from simulations in small-area estimation; the number $0.84$ is known from the choice between two nested models (Hjort 1994).
+A credibility factor is estimated from the same few years of data that it prices. When does the fitted rate beat the portfolio average, and should one test first?
+We study normal data with a \emph{known noise pattern}: noise covariances known, at least up to one scale, estimated separately and well.
+
+With many cohorts, none dominating the estimate alone or combined, one number decides: the variance between the cohorts' true levels, divided by the standard error of its estimate. In the limit the fitted rate beats the average when this ratio is above $0.84$, for every cohort that fitting moves and for all volumes and correlations.
+No cut-off for a test beats always fitting at every ratio, and a strict one can cost much more than it saves.
+
+For few cohorts the comparison is an exact formula. With six independent, equal cohorts and five periods, a $5\%$ test for differences makes the mean squared error up to $27\%$ larger than always fitting, and helps only for true factors below $0.22$.
+If the cohorts do not differ, always fitting has an error $69\%$ above the average's, and the test $30\%$.
+
+We advise to fit, set a negative variance to zero and quote the rate, unless outside knowledge says cohorts hardly differ.
+The number $0.84$ is known from model selection, the advice from small-area simulations.
 % novelty: N24 2026-12-26
-That it decides between fitted rate and average for every cohort, volume and correlation, and that no cut-off dominates always fitting, we have not found in print.
-Part of the results is machine-checked in Lean~4; (1) to (3) are proved by hand. Written with an AI assistant under the author's direction (statement at the end).
+We have not found in print that it serves all cohorts, volumes and correlations. Proofs are by hand, some in Lean~4; written with an AI assistant.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A credibility rate blends a cohort's own experience with the portfolio's. With the variances known, the best blend
-is never worse than the portfolio average, and usually better. They are never known. They are fitted from the data that are priced: a
-handful of periods and a handful or a few dozen cohorts. The fitted rate pays for that, and with few cohorts that differ little it pays more than it gains.
+A credibility rate blends a cohort's own experience with the portfolio's. If the variances were known, the best blend
+would never be worse than the portfolio average, and usually better. They are not known. They are fitted from the data that are priced: a
+handful of periods, and a handful or a few dozen cohorts. The fitted rate pays for that.
 
 \paragraph{An example.}
-Ten independent cohorts of equal size have five years of normal data, and the true credibility factor is $z = 0.2$: a cohort's own mean is
-mostly noise. The rate with the true parameters gains $0.18$ over the portfolio average, in units of the variance
-$\tau^2$ between the cohorts' levels. Fitting the factor, with a negative $\hat\tau^2$ set to zero, costs $0.30$. The portfolio average is the better rate.
-At $z = 0.5$ the gain is $0.45$ and the cost $0.09$, and the fitted rate is clearly better. The border is at $z = 0.25$ (Table~\ref{tab:worth}).
+Ten independent cohorts of equal size have five years of normal data. The true credibility factor is $z = 0.2$, so a cohort's own mean is mostly noise.
+With the true parameters, the credibility rate has a mean squared error that is $0.18$ below that of the portfolio average, in units of the variance $\tau^2$ between the cohorts' true levels.
+Fitting the factor, with a negative estimate of $\tau^2$ set to zero, adds $0.30$. The average is the better rate.
+At $z = 0.5$ the two numbers are $0.45$ and $0.09$, and the fitted rate is clearly better. The border is at $z = 0.25$ (Table~\ref{tab:worth}).
 
-That suggests a habit many of us have: test first whether the cohorts differ, and use credibility only if they do. The habit looks prudent, but
-the test is made on the same few data as the fit. This article asks two questions. \emph{When is the fitted rate better than the average?} And, since the answer depends on a number that is not known,
-\emph{should the data be used to choose between the two?} For normal data, and either many cohorts with noise covariances that are known up to a scale (estimated independently, with enough degrees of freedom) or a balanced portfolio, the answer to the second is, in short, no: fit, set a negative variance estimate to zero, and quote the result. A mild test does little harm. A strict one does.
-
-Cohorts can be correlated within a period, through a storm, a hard winter or a burst of claims inflation. The first article of this series
-(Andblom 2026a; ``article~1'') derives the best rates for a known covariance matrix $K$ of the cohorts' own estimates. It leaves open what fitting costs. The answers here hold for correlated cohorts too. With many cohorts and known noise covariances, correlation
-enters them only through the standard error of $\hat\tau^2$.
+This suggests a habit many of us have: test first whether the cohorts differ, and use credibility only if they do. The habit looks prudent, but the test reads the same few data as the fit. So there are two questions.
+\emph{When is the fitted rate better than the average?} The answer depends on a number that is not known. \emph{Should the data then be used to choose between the two?}
 
 \paragraph{Words.}
-Throughout, the \emph{error} of a rate is its mean squared error against the cohort's true level.
-The \emph{price of fitting}, or \emph{price}, of a rule is its error with fitted parameters
-minus the error of \emph{the same rule} with the true ones. The \emph{gain} is what the best rule with true parameters gains over the portfolio average. Fitting is worth it when the price is below the gain.
+The \emph{error} of a rate is its mean squared error against the cohort's true level. The \emph{price of fitting}, or \emph{price}, is the error of a rule with fitted parameters minus the error of the same rule with the true ones.
+The \emph{gain} is the error of the portfolio average minus the error of the best rule with true parameters. Fitting that best rule is worth it if the price is below the gain.
+Two conditions return throughout, and we give them names.
+\begin{itemize}
+  \item \emph{Known noise pattern.} The covariances of the noise in the cohorts' own means are known, or known up to one common scale. The scale is then estimated independently of these means and of the true levels. When we let the number of cohorts grow, the degrees of freedom of that estimate grow at least in proportion to it.
+    The classical model of B\"uhlmann and Straub, with independent cohorts and one variance per unit of volume, is of this kind.
+  \item \emph{No dominant cohort.} As the number of cohorts grows, the share of each cohort, and of each combination of cohorts, in the estimate of $\tau^2$ goes to zero. Section~\ref{sec:many} and Appendix~\ref{app:limit} give the exact condition.
+\end{itemize}
+The cohorts may be correlated within a period, through a storm, a hard winter or a burst of claims inflation. The first article of this series (Andblom 2026a; ``article~1'') derives the best rates when the covariances are known. It leaves open what fitting costs.
 
-\paragraph{Contributions.}
-\begin{enumerate}
-  \item \emph{One threshold} (Section~\ref{sec:many}). For normal data, many cohorts and a noise covariance matrix that is known, or known up to one independently estimated scale with degrees of freedom at least in proportion to the number of cohorts, price and gain of every cohort are two fixed functions of $h = \tau^2/\mathrm{sd}(\hat\tau^2)$, times one common factor. The truncated fit wins for $h > 0.84$. The estimate $\hat\tau^2$ is a quadratic one, locally best or classical, and no
-    cohort, and no combination of cohorts, may dominate it.
-  \item \emph{Always fit, or test first} (Section~\ref{sec:test}). In the same limit no cut-off on the estimated $h$ gives a rule that dominates always fitting. We give the range where each cut-off helps, and what it costs outside it.
-  \item \emph{Few cohorts} (Section~\ref{sec:few}). For balanced portfolios and normal data the condition is in closed form for the untruncated fit, the same for independent and for equally correlated cohorts, and the test-first rules are computed exactly. For unequal volumes and a known noise pattern, price over gain is a weighted mean of one-dimensional expectations. With a fitted correlation and unequal volumes the question is open, except for a shock that hits all cohorts equally, with equal histories, one $\sigma^2$ and volumes proportional over time.
-  \item \emph{Beyond normal data} (Section~\ref{sec:price}). The error of a fitted rule splits exactly into three terms for every distribution. We give the cross term to first order for any quadratic unbiased fit and show
-    that with heavy tails it belongs to the estimator and not to the model. Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term for independent areas with known sampling variances and a moment estimate of $\tau^2$.
-    For one common mean, Theorem~\ref{thm:general} extends it to any quadratic unbiased fit; the moments of quadratic forms behind it are standard, and we have not read Rao and Kleffe (1988), who may have more of it.
-\end{enumerate}
+\paragraph{The main result, informally.}
+Let $h$ be the true $\tau^2$ divided by the standard deviation of its estimate $\hat\tau^2$. \emph{For normal data with a known noise pattern and no dominant cohort, the price divided by the gain tends to a fixed function of $h$ as the number of cohorts grows. This function is below one exactly when $h > 0.84$.}
+It is the same for every cohort that fitting moves at all, whatever the volumes and the correlation; these enter only through $h$. The estimate of $\tau^2$ is the classical one, or the one that is best when $\tau^2$ is small. The exact statement is Theorem~\ref{thm:limit}, and Figure~\ref{fig:threshold} shows it.
 
-\paragraph{What is known.}
-The split of the error of a fitted predictor and its vanishing cross term under normality are due to Kackar
-and Harville (1984); the first-order price is that of Prasad and Rao (1990) and Das, Jiang
-and Rao (2004). For the balanced portfolio, which is the balanced one-way random model, Peixoto and Harville (1986) give exact errors with and without truncation, and Peixoto (1988) extends them to models with
-period effects; the condition for beating the average is a short step from their formulas.
+The limit is approached slowly. In our example the border $z = 0.25$ corresponds to $h = 0.51$, not $0.84$. In the portfolios of equal cohorts that we computed, with five periods, the fitted rate wins from a lower ratio than $0.84$. For unequal volumes we know no such rule.
 
-Testing first has been studied in small-area estimation, where the regression without area effects plays the part of our portfolio average. Datta, Hall and Mandal (2011) recommend it, with a test at the $20\%$ level. Molina, Rao
-and Datta (2015) and Marhuenda, Morales and Pardo (2016) simulate the resulting predictor. The former find it practically equal to always fitting for tests at $20\%$ and above, for $15$ areas, and conclude that one might always fit. So
+% Coordinates: studies/runs/article2-figure.out.txt (exact calculation). Grey and dashes only, so that it reads in black and white.
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.7cm}, width=7.6cm, height=6.4cm,
+        axis lines=left, tick align=outside, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+        title style={font=\small}, every axis plot/.append style={line width=0.9pt, no markers, smooth}]
+      \nextgroupplot[title={(a) Many cohorts, the limit}, xmin=0, xmax=1.5, ymin=0, ymax=1.6,
+        xlabel={true ratio $h$}, ylabel={error above that of the best rate}]
+      \addplot[black] coordinates {(0.00,0.5000) (0.05,0.5012) (0.10,0.5047) (0.15,0.5103) (0.20,0.5179) (0.25,0.5271) (0.30,0.5379) (0.35,0.5500) (0.40,0.5633) (0.45,0.5775) (0.50,0.5926) (0.55,0.6083) (0.60,0.6245) (0.65,0.6412) (0.70,0.6580) (0.75,0.6750) (0.80,0.6920) (0.85,0.7089) (0.90,0.7256) (0.95,0.7420) (1.00,0.7580) (1.05,0.7737) (1.10,0.7889) (1.15,0.8035) (1.20,0.8176) (1.25,0.8311) (1.30,0.8440) (1.35,0.8563) (1.40,0.8679) (1.45,0.8789) (1.50,0.8892)};
+      \addplot[black, dashed] coordinates {(0.00,0.0000) (0.05,0.0025) (0.10,0.0100) (0.15,0.0225) (0.20,0.0400) (0.25,0.0625) (0.30,0.0900) (0.35,0.1225) (0.40,0.1600) (0.45,0.2025) (0.50,0.2500) (0.55,0.3025) (0.60,0.3600) (0.65,0.4225) (0.70,0.4900) (0.75,0.5625) (0.80,0.6400) (0.85,0.7225) (0.90,0.8100) (0.95,0.9025) (1.00,1.0000) (1.05,1.1025) (1.10,1.2100) (1.15,1.3225) (1.20,1.4400) (1.25,1.5625)};
+      \draw[gray, thin] (axis cs:0.84,0) -- (axis cs:0.84,0.7055);
+      \fill (axis cs:0.84,0.7055) circle[radius=1.6pt];
+      \node[font=\footnotesize, anchor=west] at (axis cs:0.86,0.12) {$h = 0.84$};
+      \node[font=\footnotesize, anchor=south west] at (axis cs:0.02,0.57) {fitted rate};
+      \node[font=\footnotesize, anchor=east] at (axis cs:1.09,1.25) {portfolio average};
+      \nextgroupplot[title={(b) Equal cohorts, five periods}, xmin=0.3, xmax=1.5, ymin=0, ymax=3,
+        xlabel={true ratio $h$}, ylabel={price of fitting / gain},
+        legend style={font=\footnotesize, draw=none, fill=none, at={(0.98,0.98)}, anchor=north east}, legend cell align=left]
+      \addplot[black] coordinates {(0.30,5.9765) (0.35,4.4897) (0.40,3.5203) (0.45,2.8518) (0.50,2.3703) (0.55,2.0109) (0.60,1.7348) (0.65,1.5175) (0.70,1.3429) (0.75,1.2000) (0.80,1.0812) (0.85,0.9811) (0.90,0.8957) (0.95,0.8221) (1.00,0.7580) (1.05,0.7017) (1.10,0.6519) (1.15,0.6076) (1.20,0.5678) (1.25,0.5319) (1.30,0.4994) (1.35,0.4698) (1.40,0.4428) (1.45,0.4180) (1.50,0.3952)}; \addlegendentry{limit}
+      \addplot[black, dash pattern=on 6pt off 2pt] coordinates {(0.30,4.8295) (0.35,3.5932) (0.40,2.7916) (0.45,2.2417) (0.50,1.8475) (0.55,1.5546) (0.60,1.3305) (0.65,1.1547) (0.70,1.0138) (0.75,0.8988) (0.80,0.8034) (0.85,0.7232) (0.90,0.6548) (0.95,0.5959) (1.00,0.5446) (1.05,0.4996) (1.10,0.4598) (1.15,0.4243) (1.20,0.3925) (1.25,0.3639) (1.30,0.3379) (1.35,0.3143) (1.40,0.2927) (1.45,0.2730) (1.50,0.2548)}; \addlegendentry{100 cohorts}
+      \addplot[black, dash pattern=on 3pt off 2pt] coordinates {(0.30,4.0577) (0.35,2.9912) (0.40,2.3032) (0.45,1.8335) (0.50,1.4984) (0.55,1.2503) (0.60,1.0613) (0.65,0.9134) (0.70,0.7952) (0.75,0.6990) (0.80,0.6193) (0.85,0.5523) (0.90,0.4953) (0.95,0.4462) (1.00,0.4034) (1.05,0.3660) (1.10,0.3328) (1.15,0.3032) (1.20,0.2767) (1.25,0.2529) (1.30,0.2313) (1.35,0.2116) (1.40,0.1938) (1.45,0.1774) (1.50,0.1624)}; \addlegendentry{30 cohorts}
+      \addplot[black, dash pattern=on 0.8pt off 1.6pt] coordinates {(0.30,2.4109) (0.35,1.7144) (0.40,1.2734) (0.45,0.9779) (0.50,0.7705) (0.55,0.6194) (0.60,0.5058) (0.65,0.4180) (0.70,0.3484) (0.75,0.2922) (0.80,0.2459) (0.85,0.2071) (0.90,0.1741) (0.95,0.1458) (1.00,0.1212) (1.05,0.0998) (1.10,0.0810) (1.15,0.0646) (1.20,0.0502) (1.25,0.0378) (1.30,0.0272) (1.35,0.0183) (1.40,0.0112) (1.45,0.0058) (1.50,0.0022)}; \addlegendentry{6 cohorts}
+      \draw[gray, thin] (axis cs:0.3,1) -- (axis cs:1.5,1);
+      \node[font=\scriptsize, anchor=south east] at (axis cs:1.5,1.0) {average better};
+      \node[font=\scriptsize, anchor=north east] at (axis cs:1.5,1.0) {fitted rate better};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{When the fitted rate beats the portfolio average. The ratio $h$ is the true variance between the cohorts, divided by the standard deviation of its estimate; negative estimates are set to zero, and the data are normal.
+    (a)~The mean squared error of each rate above that of the best rate with true parameters, in the limit of many cohorts with no dominant cohort and a known noise pattern (Theorem~\ref{thm:limit}). The unit is the same for both curves. They cross at $h = 0.84$ for every cohort, volume and correlation.
+    (b)~The first curve of (a) divided by the second, and the same quotient computed exactly for $6$, $30$ and $100$ independent cohorts of equal size over five periods. It falls below one at $h = 0.45$, $0.62$ and $0.71$: there the fitted rate wins earlier than in the limit.}
+  \label{fig:threshold}
+\end{figure}
+
+\paragraph{Test first, or always fit?}
+The ratio $h$ is unknown, but it can be estimated. A test uses the fitted rate if the estimated ratio passes a cut-off, and the average otherwise. In the same limit, no cut-off gives a rule that is better than always fitting for all $h$ (Theorem~\ref{thm:switch}).
+Each cut-off helps only if the true ratio is less than half of it. Always fitting never costs more than the average by more than a fixed amount there, which is half of its own largest price. A strict test can cost several times that amount. A mild one, at the $20\%$ level, is close to always fitting.
+
+This weighs losses in a fixed unit. Another yardstick turns the order. In the balanced portfolios of six, ten and thirty cohorts that we computed, the largest loss \emph{relative} to the better of the average and always fitting is smaller for a $5\%$ test than for always fitting (Section~\ref{sec:conclusion}).
+
+The reverse is also true: if the cohorts hardly differ, the average is better than the fitted rate, and so is each test. That is a reason to quote the average for an actuary who knows from the market, or from earlier years, that the differences are small. A test on the same data does not give that knowledge.
+
+\paragraph{Few cohorts.}
+For a known noise pattern the price over the gain is an exact expression for each number of cohorts and all volumes (Theorem~\ref{thm:unequal}). In a small portfolio of unequal cohorts the border can then differ between them.
+For more than three equal cohorts, independent or equally correlated, Theorem~\ref{thm:worth} gives a closed condition for the untruncated fit. With truncation the condition is sufficient. We compute the tests exactly for independent ones (Table~\ref{tab:testfirst}).
+If a correlation is fitted from the same data and the volumes are unequal, the question is open except for one kind of common shock (Section~\ref{sec:few}).
+
+\paragraph{Without normal data.}
+The error of a fitted rule splits exactly into three terms, for every distribution, if the variances are finite (Theorem~\ref{thm:split}). One of them, a cross term, is zero for normal data under a condition that Theorem~\ref{thm:normal} gives.
+For other distributions with four moments we give it to first order for every quadratic unbiased fit (Theorem~\ref{thm:general}). To that order it depends on which estimators are used, and not only on the model. We do not know whether always fitting still beats testing first for skewed claims (Section~\ref{sec:open}).
+
+\paragraph{The closest work.}
+\emph{The number $0.84$} is Hjort's (1994). He compares a model with a wider one that has one more, nonnegative parameter, and finds that in the limit the narrow model is better up to $0.8399$ standard errors.
+He also gives the error of the rule that tests first, and suggests that number as its cut-off. B\"ohnstedt et al.\ (2019) use the same number for the variance of a random effect. In the parts that we have read (of Hjort in an open copy dated 1993), neither predicts the levels, which is what a rate does.
 % novelty: N24 2026-12-26
-the advice of this article is not new there. What we have not found, there or in the credibility literature, is a theorem: that one threshold holds for the fitted rate, the same for all volumes, correlations and cohorts, and that no cut-off dominates always fitting. The regime we use, a variance of the size of its own standard error, is that of
-Stern and Welsh (2000), who credit it to Moran (1971). They give the limit law of the truncated likelihood estimate, a normal law with its negative part moved to zero, and use it for confidence intervals and tests. They do not consider prediction. The limit problem, estimating a normal mean known to be nonnegative from one observation, is classical: Katz (1961) gives the error of the truncated estimate and shows that its largest value cannot be improved on. He does not compare it with using zero, nor with testing first.
-Hjort (1994) does, for the choice between a model and a wider one with one more, nonnegative parameter: in the limit the narrow model is better up to $0.8399$ standard errors, the number of Theorem~\ref{thm:limit}, and he gives the error of the rule that tests first and suggests that number as its cut-off. B\"ohnstedt et al.\ (2019) use the same number for a random-effect variance. In the parts we have read, neither treats prediction of the levels.
-Of the older work on estimators after a preliminary test we have seen abstracts and titles only, among it Han (1978) and Yancey, Judge and Bohrer (1989).
+What we have not found in print is the step from one parameter to a portfolio: the same border holds for the fitted rate of every cohort, for all volumes and correlations. Nor have we found that no cut-off is better than always fitting for all $h$.
 
-\emph{What we have not read.} We have not read Moran (1971), Efron and Morris (1973) or B\"uhlmann and Straub (1970). Kackar and Harville (1981, 1984), Prasad and Rao (1990) and Marhuenda et al.\ (2016) we know from abstracts, excerpts and later accounts, and Das, Jiang and Rao (2004) in part. Hjort (1994, in an open copy dated 1993) and B\"ohnstedt et al.\ (2019) we have read in part.
+\emph{The limit problem} is to estimate a normal mean that is known to be nonnegative from one observation. Katz (1961) gives the error of the truncated estimate and shows that no rule has a smaller largest error. He does not compare it with using zero, or with testing first.
+The regime, a variance of the size of its own standard error, is that of Stern and Welsh (2000), who credit it to Moran (1971), which we have not read. They use it for confidence intervals and tests, not for prediction.
+
+\emph{The advice to always fit} is known in small-area estimation, where a regression without area effects plays the part of our average. Datta, Hall and Mandal (2011) recommend a test first, at the $20\%$ level.
+Molina, Rao and Datta (2015) simulate the resulting predictor for $15$ areas. They find it practically equal to always fitting for tests at $20\%$ and above, and conclude that one might always fit. They have no theorem on the error of either rule.
+Marhuenda, Morales and Pardo (2016), whom we know from the abstract, excerpts and later accounts, simulate it too. Of the older work on estimators after a preliminary test we have seen abstracts and titles only, among it Han (1978) and Yancey, Judge and Bohrer (1989).
+
+\emph{The exact errors for equal cohorts} are those of Peixoto and Harville (1986), with and without truncation, and of Peixoto (1988) for models with period effects. The condition for beating the average is a short step from their formulas; our formula for unequal volumes is not in them.
+
+\emph{The split of the error}, and the vanishing cross term for normal data, are due to Kackar and Harville (1984). The first-order price is that of Prasad and Rao (1990) and of Das, Jiang and Rao (2004). We know the first two, and Kackar and Harville (1981), from abstracts, excerpts and later accounts, and have read the third in part.
+Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term for independent areas with known sampling variances and a moment estimate of $\tau^2$. For one common mean, Theorem~\ref{thm:general} extends it to every quadratic unbiased fit.
+The moments of quadratic forms behind that are standard. We have not read Rao and Kleffe (1988), who may have more of it.
 
 \paragraph{Formalization.}
-Some results are also proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib
-Community 2020), others by hand only, among them all numbered results of Sections~\ref{sec:many} to~\ref{sec:few}. The concordance lists each result with its declaration or says that it has none:
+The numbered results of Sections~\ref{sec:many} to~\ref{sec:few} are proved by hand only. Some of the others are also proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib
+Community 2020). The concordance lists each result with its declaration, or says that it has none:
 \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a2/concordance.md}.
 The companion paper (Andblom 2026b) treats the wider family of models, and the estimators for unequal histories under both noise models used here.
 
@@ -275,7 +328,7 @@ Let $s$ be the standard deviation of $\hat\tau^2$ and
   h = \frac{\tau^2}{s}, \qquad \kappa = \frac{\|P\|^2}{\tr P^2}, \qquad \rho(h) = \mathrm E\bigl(\max(h + Z, 0) - h\bigr)^2 = h^2\Phi(-h) + \Phi(h) - h\varphi(h) ,
 \]
 where $Z$ is standard normal with density $\varphi$ and distribution function $\Phi$, and $\|P\|$ is the largest eigenvalue. The number $1/\kappa$ is an \emph{effective number of cohorts}: it is $J - 1$ for independent cohorts of equal size, about $\sum_jw_{j*}^2/\max_jw_{j*}^2$ for many
-independent cohorts of different volumes $w_{j*} = \sum_tw_{jt}$ with one $\sigma^2$, and small if one cohort dominates.
+independent cohorts of different volumes $w_{j*} = \sum_tw_{jt}$ with one $\sigma^2$, and small if one cohort dominates. A small $\kappa$ is what Section~\ref{sec:intro} calls no dominant cohort.
 
 \begin{theorem}[One threshold]\label{thm:limit}
   Let levels and noise be normal. For every $H > 0$ there is a function $\varepsilon_H$ with $\varepsilon_H(\kappa) \to 0$ as $\kappa \to 0$, such that for every number of cohorts $J \ge 2$, every $\Sigma$, every $\tau^2 \geq 0$ with $h \le H$, and every cohort $j$,
@@ -286,7 +339,7 @@ independent cohorts of different volumes $w_{j*} = \sum_tw_{jt}$ with one $\sigm
   where $v_j^2$ is the variance of $(\Sigma P^2\hmu)_j$. So $\mathrm{price}_j/\mathrm{gain}_j \to \rho(h)/h^2$, uniformly over cohorts with $v_j > 0$, for $h$ in any closed interval in $(0, \infty)$. The limit is below one if and only if $h > h^*$, where $h^* = 0.8399\ldots$ solves $\rho(h) = h^2$.
 \end{theorem}
 
-The proof is in Appendix~\ref{app:limit}. In words: the fitted rate beats the average when $\tau^2$ is more than $0.84$ standard errors of its own estimate. If $v_j = 0$ the fit does not move cohort $j$ at all, and price and gain are both zero. Five remarks.
+The proof is in Appendix~\ref{app:limit}. In words: the fitted rate beats the average when $\tau^2$ is more than $0.84$ standard errors of its own estimate. If $v_j = 0$ the fit does not move cohort $j$ at all, and price and gain are both zero. Figure~\ref{fig:threshold} shows the two limits. Five remarks.
 
 \emph{Correlation and volumes} enter only through $s$ and $\kappa$. A shock that hits all cohorts alike cancels if all cohorts weight the periods alike ($a_{jt} = a_t$): it then adds a multiple of $\one\one^\top$ to $\Sigma$, which does not change $P$. With unequal histories, or volume weights that shift against each other, it does not cancel in full and must be kept in $\Sigma$. Other shared noise makes the differences between cohorts, and so $\hat\tau^2$, more or less precise, and $h$ records that.
 
@@ -294,7 +347,7 @@ The proof is in Appendix~\ref{app:limit}. In words: the fitted rate beats the av
 
 \emph{An estimated scale.} The theorem also holds if $\Sigma = \sigma^2D$ with $D$ known and $\hat\sigma^2$ is an estimate with $n\hat\sigma^2/\sigma^2$ chi-square that is independent of the cohort means and of the true levels, when $n \to \infty$ and $s\|P\| \to 0$ as well; $s$ is then the standard deviation of $\hat\tau^2$ with $\hat\sigma^2$ inserted (Appendix~\ref{app:limit}).
 With $\kappa \to 0$ the second condition follows from $(J-1)\kappa/n \to 0$, so it holds if $n$ grows at least in proportion to $J$. This is the classical
-situation of B\"uhlmann and Straub (1970; see B\"uhlmann and Gisler 2005), where $n = J(T-1)$. An estimate from the residuals $r_{jt}$ is independent of the cohort means for independent cohorts under (M2), and for correlated ones under the conditions of Theorem~\ref{thm:normal}(c); with volumes that shift against each other it is not.
+situation of B\"uhlmann and Straub (1970, which we have not read; see B\"uhlmann and Gisler 2005), where $n = J(T-1)$. An estimate from the residuals $r_{jt}$ is independent of the cohort means for independent cohorts under (M2), and for correlated ones under the conditions of Theorem~\ref{thm:normal}(c); with volumes that shift against each other it is not.
 
 \emph{A whole estimated table} $\hat\Sigma$ is not covered, and it changes the answer. If $n\hat\Sigma$ has a Wishart distribution with $n = T - 1 > J$ degrees of freedom, independent of the cohort means, for small $\tau^2$ the fitted step per unit of $\tau^2$ has $n/(n-J)$ times the right length on average, for every $\Sigma$: the fit overshoots, and more cohorts make it
 worse (proof in the repository, \ld{notes/worth-estimated-table.md}). So the threshold is not one for a plugged-in full table. Damping, that is, multiplying the estimated covariances between cohorts by a factor $\theta < 1$, gives a guarantee under stronger assumptions, and only against the average that the fit itself uses, with weights from the damped table with $\tau^2$ added, not against $f(0)$: for independent cohorts with known $\tau^2 > 0$ and noise variances, a positive semidefinite $\hat\Sigma$ that has these variances on its diagonal and is independent of the cohort means and the levels together, and $0 \le \theta \le \frac12$, the mean squared error summed over the cohorts is never above that of this average. This average pays for the estimated weights too, so the fit can still lose to $f(0)$ when $\tau^2$ is small. The reason is a condition that holds for every $\Sigma$ and every law: with known $\tau^2 > 0$ and a table independent of the cohort means and the levels together, the fitted rate is no worse than its own average, in the same sum, if no contrast $c^\top\hmu$, $\sum_jc_j = 0$, such as the difference between two cohorts, has more than twice the variance that the table used in the fit, with $\tau^2$ added, gives it. For independent cohorts, damping by $\theta \le \frac12$ gives every contrast at least half of its noise variance, whatever $\hat\Sigma$ is (both statements are proved in Lean for a given table, from which the case of an independent random one follows by averaging; see the concordance; \ld{notes/worth-damped-table.md}). A fit with one correlation is taken up in Section~\ref{sec:few}.
@@ -898,6 +951,8 @@ Under (M2), with sums over $t \in T_{ij}$, $S_{ij} = \sum_t\sqrt{w_{it}w_{jt}}$ 
   \hat c_{ij} = \frac{\sum_t\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}}{|T_{ij}| - \omega_{ij} - \omega_{ji} + S_{ij}^2/(w_{i*}w_{j*})} .
 \]
 Under (S), $\hat C_{ij} = \sum_tr_{it}r_{jt}/\sum_t\bigl(1 - a_{it} - a_{jt} + \sum_{u \in T_{ij}}a_{iu}a_{ju}\bigr)$ for $i \ne j$, and $\hat C_{jj}$ and $\hat s_j^2$ solve the two equations that set $\sum_tr_{jt}^2$ and $\sum_tw_{jt}r_{jt}^2$ equal to their expectations. All of these are unbiased.
+
+\paragraph{Figure~\ref{fig:threshold}(b), no simulation.} In case (I) of Section~\ref{sec:few} with $T = 5$, the price is $\frac{J-1}J\mathrm E[(\hat z_+ - z)^2S^2]$ and the gain is $\frac{J-1}Jz^2(\tau^2 + v')$ (proofs of Theorems~\ref{thm:bsexact} and~\ref{thm:worth}). The expectation is a numerical integral over the two independent chi-square laws of $\hat D$ and $S^2$. The ratio is $h = \tau^2\big/\sqrt{2(\tau^2 + v')^2/(J-1) + 2v'^2/n}$ with $n = J(T-1)$.
 
 \paragraph{Section~\ref{sec:split}, the cross term.} The example has $400\,000$ data sets and the target is the first cohort. The $3000$ random portfolios have $\tau^2 = 1$, $J$ from $2$ to $4$, $T$ from $3$ to $6$, volumes $e^{N(0,1)}$ independently for each cell, one variance $\sigma^2 = e^{N(0,1)}$ for all cohorts, and random correlation matrices.
 

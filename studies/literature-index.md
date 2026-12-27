@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-713 papers: 158 full text, 410 abstract only, 111 not read, 34 not stated; 147 in references.tex.
+713 papers: 158 full text, 410 abstract only, 111 not read, 34 not stated; 151 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -217,7 +217,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
 | Fourdrinier & Wells | 2012 | On improved loss estimation for shrinkage estimators | §10dj | abstract only | no |
-| Frahm & Memmel | 2008 | Dominating estimators for the global minimum variance portfolio | §10ea | not read | no |
+| Frahm & Memmel | 2008 | Dominating estimators for the global minimum variance portfolio | §10ea | not read | yes |
 | Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1, §10ea | abstract only | yes |
 | Frees, Young and Luo | 1999 | A longitudinal data analysis interpretation of credibility models | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
@@ -311,7 +311,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
 | Hirose & Lahiri | 2017 | A new model variance estimator for an area-level small area model | §10ao | abstract only | no |
 | Hirose & Lahiri | 2018 | Estimating variance of random effects to solve multiple problems simultaneously | §10bg | abstract only | no |
-| Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw | not read | no |
+| Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw | not read | yes |
 | Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
 | Hong & Reed | 2026 | Is UWLS Really Better for Medical Research? | §10dz | abstract only | no |
 | Hore & Barber | 2025 | Conformal prediction with local weights: randomization enables robust guarantees | §10cc | abstract only | no |
@@ -358,7 +358,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Katz | 1961 | Admissible and minimax estimates of parameters in truncated spaces | §10co | full text | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
-| Kempf & Memmel | 2006 |  | §10ea | not read | no |
+| Kempf & Memmel | 2006 |  | §10ea | not read | yes |
 | Ker & Goodwin | 2000 | Nonparametric Estimation of Crop Insurance Rates Revisited | §10ai | not read | no |
 | Ker, Tolhurst & Liu | 2016 | Bayesian Estimation of Possibly Similar Yield Densities: Implications for Rating Crop Insurance Contracts | §10by | abstract only | no |
 | Khaitan et al. | 2026 | Improving semantic equivalence in research-level math formalization | §10bx | full text | no |
@@ -373,7 +373,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Klugman | 1992 | Bayesian Statistics in Actuarial Science: with Emphasis on Credibility | §10ab | not read | yes |
 | Kneip | 1994 | Ordered linear smoothers | §10de, §10di, §10dj, §10dx | abstract only | no |
 | Koenker & Mizera | 2014 | Convex Optimization, Shape Constraints, Compound Decisions, and Empirical Bayes Rules | §10bq | abstract only | no |
-| Korn | 2015 | Credibility for Pricing Loss Ratios and Loss Costs | §10dw | not read | no |
+| Korn | 2015 | Credibility for Pricing Loss Ratios and Loss Costs | §10dw | not read | yes |
 | Korn | 2020 |  | §10cm | abstract only | no |
 | Kou & Yang | 2015 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10cf, §10de | abstract only | no |
 | Kou & Yang | 2017 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10dl | abstract only | no |

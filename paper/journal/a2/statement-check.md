@@ -1,4 +1,38 @@
-# Statement check of article 2 (PLAN-2 step 6)
+# Statement check of article 2
+
+## Abstract and introduction, sentence by sentence (2026-12-27)
+
+**Who:** the assistant that rewrote them, in the same session: a self-check, **not a human check and not an independent review.**
+**How:** each claim read next to its theorem, table or script output, condition by condition. Numbers recomputed by `studies/runs/article2-figure.py`
+(quadrature as in S206, so not an independent method) or read in the outputs named. Theorem numbers are the current ones.
+The proofs were not redone. What the cited papers say was compared with the earlier text and `studies/literature.md`, not read again.
+
+| Claim | Source | Conditions, and where the text carries them |
+|---|---|---|
+| Fitted rate beats the average above 0.84 | Thm 4.1 | normal data; `Σ` known or up to an independent scale with `n` at least proportional to `J` ("separately and well"; in full in §1, Words); `κ → 0` ("none dominating, alone or combined"); limit ("In the limit"); `v_j > 0` ("every cohort that fitting moves"); truncated ("set a negative variance to zero") |
+| No cut-off beats always fitting at every ratio | Thm 5.1 (c) | same limit |
+| A strict test costs much more than it saves | Table 1; `ρ_c − ρ` recomputed | in units of `s²v_j²`: 5 %: costs up to 0.99, saves up to 0.28; 0.7 %: 2.59 and 0.45. At 20 %: 0.22 and 0.06, so "strict" is needed |
+| Exact formula for few cohorts | Thm 6.3 | normal, `D` known, `τ² > 0`, `v_j > 0`; covers a test that reads only the squares `η_i²` and an independent `σ̂²` |
+| 27 %, 0.22, 69 %, 30 % | S206, S246, recomputed: 26.7 %, 0.224, 68.8 %, 29.5 % | independent, equal volumes, `J = 6`, `T = 5`, *F* test; "do not differ" is the limit `z → 0` |
+| §1 example: 0.18, 0.30, 0.45, 0.09, border 0.25, `h` = 0.51 | recomputed: 0.180, 0.303, 0.450, 0.091, 0.254, 0.509 | `J = 10`, `T = 5`, truncated |
+| "wins from a lower ratio than 0.84" | §4, "The limit is slow" | only for the balanced portfolios computed, five periods; the text says so and that unequal volumes have no such rule |
+| Each cut-off helps only below half of it | Thm 5.1 (c), `h_c < c/2` | limit |
+| Always fitting costs at most a fixed amount more, half its largest price | Thm 5.1 (b) | limit |
+| Another yardstick turns the order | §8 item 1, S246 | balanced, 6, 10, 30 cohorts, five periods, 5 % test |
+| Few cohorts, equal: closed condition | Thm 6.2 | `J > 3` ("more than three"); cases (I) and (C); only sufficient when truncated |
+| Border differs between unequal cohorts | §6 example (simulated) | the text of §6 says "need not be the same" and gives the example |
+| Fitted correlation, unequal volumes: open but for one shock | §6, "A fitted correlation" | |
+| Three terms for every distribution | Thm 3.1 | second moments and `E B² < ∞` ("if the variances are finite") |
+| Cross term zero for normal data under a condition | Thm 3.2 (b), (c) | |
+| Cross term to first order, depends on the estimators | Thm 7.1, Cor 7.2 | four moments; one common mean (said under "The closest work"); first order only |
+| Hand proofs in §§4–6 | `concordance.md` | |
+
+**Corrected while checking:** the guide's example abstract said "for every cohort"; a cohort the fit does not move ties. It also left out that the 5 % test does
+better than always fitting when the cohorts do not differ (30 % against 69 %), and the other yardstick was missing from the introduction.
+
+**Left out of the abstract on purpose** (they stand in §1 or later): the slow limit, the 20 % test, the bound on what always fitting can cost, the cross term.
+
+# The check of 2026-12-22 (PLAN-2 step 6)
 
 **Who:** an AI, Claude Opus, in a separate session (2026-12-22), at the owner's request instead of the owner. It is the
 same assistant family that helped write the article: **not a human check and not an independent external review.**
