@@ -355,6 +355,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Unrelated typo: eq. (13) averages the Bühlmann–Straub `σ̂ⱼ²` with `1/T`,
    but there are `J` of them, so it should be `σ̂² = (1/J) Σⱼ σ̂ⱼ²`. Lean
    does not touch eq. (13); `sigRhoHat_self` only uses `σ̂ⱼ²`.
+   *Credit:* known (unbiasedness of the pair estimators of eq. (39), equal histories: Poon (2013), Thm 4.5; Poon and Lu (2015), Thm 3.5). The sample sizes and the typo are remarks on the thesis.
 
 8. **Unequal lengths keep `K` positive definite (new).** With
    cohort `j` observed in `Tⱼ ⊆ T` (an open goal at the time; notes in
@@ -666,6 +667,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    of them; with `L = I ⊗ Λ` it is small. As Bühlmann (1974) found for one risk, restricted
    predictors are not ordered: don't claim an order between the vector and separate blends.
    With one collective shared by the components the order holds (Finding 52).
+   *Credit:* not assessed. Closest read: Bühlmann (1974), whose single-statistic predictors have no order.
 
 23. **A common period shock does not shrink with volume; the thesis's fixed `ρᵢⱼ` makes it
    shrink (new; modelling remark, no Lean statement affected).** Eq. (16) gives
@@ -745,6 +747,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    cohorts that condition does not carry over. Practice: negative weights are a feature of the
    best predictor here, not a fitting error; a predictor restricted to nonnegative weights
    (like the thesis blend) gives this up.
+   *Credit:* not assessed. Closest read: Pinquet (2020), one series only.
 
 26. **The shock fit absorbs only part of a persistent factor (new; `notes/card-data.md`
    Step 5, literature §10h item 3).** Fitting `Shock` (`Ĉ` from within-card residuals
@@ -1232,6 +1235,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven, ten of them a tenth of the target's volume (S239, simulated). The random `τ̂²`, cut at
    zero, is often positive where its expected value is zero, and that helps. So these bounds are neither above nor below the real fit in general; no bound for it is proved.
    *(Since then: bounds for the random `τ̂²`, two cohorts or equal volumes, in Finding 195.)*
+   *Credit:* not assessed. Closest read: Poon and Lu (2015), one simulation that shows the mechanism.
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:
@@ -1269,7 +1273,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    old one does not.
 
 52. **Claim-size layers: the matrix blend beats both split and unsplit credibility in every world;
-   split and unsplit have no fixed order (new; proved: `Layers.matrix_le_split`, `matrix_le_unsplit`,
+   split and unsplit have no fixed order (short step, see *Credit*; proved: `Layers.matrix_le_split`, `matrix_le_unsplit`,
    `split_lt_unsplit_example`, `unsplit_lt_split_example`).** Owner's idea (2026-11-29): cut claims into given
    layers and blend each. A cohort's level is then a vector (one pure premium per layer), and three blends of
    the total are: *unsplit*, one `z` on the total (`Z = zI`); *split*, one `zℓ` per layer (`Z = diag z`, the
@@ -1288,6 +1292,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    restrictions of the matrix blend, which is never worse; his negative or inverted split credibilities are
    the optimal *diagonal* `Z` for the total, a further restriction. Layers are taken as given here; where to
    cut them is a separate question (PLAN).
+   *Credit:* short step (Bühlmann and Gisler (2005), ch. 7: the matrix blend is the best of its class, and both others are in it; no order between two restrictions, as in Bühlmann (1974) for counts and totals).
 
 53. **Claim-size bands of one cell are uncorrelated iff the claim count is equidispersed; layer slices
    never are (new; proved: `LayerMoments.covariance_csum`, `covariance_csum_disjoint`, `bestZ_bands_of_equidispersed`).** Owner's question
@@ -1564,6 +1569,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `gislerMse_lt_iff` (break-even). Not covered: the moments' estimation error as a function of `c` (Finding
    63's price, by cut), the split cap's derivative (extra `λ_LE` terms), and the overdispersed noise part of
    `Cov(X̄_L, N̄_c)` (argued, not in Lean).
+   *Credit:* not assessed. Closest read: Gisler (1980), through Künsch (1992), who minimises the error over the cut numerically.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.
 
@@ -2785,6 +2791,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (Pinquet assumes stationarity)**; the sign result itself in the stationary case is not new. Pinquet does not treat
    several cohorts or a vector state. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (done: Finding 104), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
    (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.
+   *Credit:* short step (Pinquet (2020), Props. 1, 3, 8, for the sign in the stationary case; the recursion is Gerber and Jones (1975)).
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
    and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/Models/KalmanMean.lean`).**
@@ -2950,6 +2957,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    New here: `Γ` written out for arbitrary fourth cumulants (they do so only for elliptical `t`), the
    `κ₃`-free statement made explicit, the per-source form, and the Lean proof. Rao & Kleffe (1988) not read.
    **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself (now Finding 109); a fitted `κ₄`.
+   *Credit:* short step (Teunissen and Amiri-Simkooei (2008), Cor. 2, for the sandwich; Γ then follows from the covariance of two quadratic forms).
 
 109. **The plug-in's first-order cross term for any `K` linear in its parameters, fitted by Henderson III /
    MINQUE: `2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ quadProdCov(Qₖ, a, gₗ)`; for the BLUP only the fourth cumulants
@@ -3192,6 +3200,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    update. New here: the exact identity in the cell model for any `G` with the prior a correlated BLUP, and the
    loss of plain BF. **Not claimed:** anything about reserves' standard errors (article §9 keeps reserving out),
    an estimated pattern (Prop 9.3), a calendar effect in the cells (it leaves Prop 9.1's setting).
+   *Credit:* short step (Mack (2000), Thms 2–3, for one year with an independent prior; then the usual sequential BLUP update).
 
 114. **Two cohorts under a shock with loadings: the factor exceeds one exactly when the shared noise is above the
    cohort's own noise, which needs the cohort hit less by the shock than the other; equal loadings keep every
@@ -3323,7 +3332,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    with no variance–level link (p = 0: −1.4 to −2.6 %).
 
 118. **A client blended with a market that contains it can get negative credibility with true moments; the
-   leave-one-out market gives the same premium with a factor in `[0, 1)` (new; Lean `Core/ClientMarket.lean`:
+   leave-one-out market gives the same premium with a factor in `[0, 1)` (short step, see *Credit*; Lean `Core/ClientMarket.lean`:
    `BlendMoments.bestZ_clientMarket_lt_one`, `neg_div_le_bestZ_clientMarket`, `bestZ_clientMarket_neg_iff`,
    `bestZ_clientMarket_ex`, `bestZ_reanchor_clientMarket_mem`, `bestZ_clientMarket_neg_iff_reanchor`; general step
    `BlendMoments.bestZ_reanchor` in `Core/Blend.lean`; source `studies/literature.md` §10cb; → 36, 3).**
@@ -3356,6 +3365,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    clip the market-anchored `Z` at 0, which for a dominant client discards the rest of the market's information.
    **Not claimed:** the plug-in behaviour (their Table 4 instability of `σ̂_h²`), or a model in which `φ_m` is the
    exposure-weighted average of the true client premiums.
+   *Credit:* short step (Parodi and Bonche (2010), Prop. 1, with the market's covariances put in).
 
 119. **Under a common shock the cohort means are lossless only when each cohort's weighted cell variance is flat in time;
    proportional volumes are not enough** (2026-12-20, article 3 draft, S179; Lean `Models/ShockCells.lean`:
@@ -3476,12 +3486,14 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Claim** (by hand). Balanced, normal, `J > 3`, `ẑ = 1 − v̂/S²` not truncated: the excess error is exactly `(J−1)/(J−3) · (2/J)(1 + (J−1)/(J(T−1)))(1−z)/z · (1−z)τ²`, infinite for `J ≤ 3`. Proof: the cross term is zero, `E B² = (1 − 1/J) E[(ẑ − z)²S²]`, `v̂` and `S²` are independent scaled chi-squares and `E[1/χ²_{J−1}] = 1/(J−3)`. With `ẑ₊ = max(ẑ, 0)` the price is smaller, as `|ẑ₊ − z| ≤ |ẑ − z|` in every data set. The `J − 3` is that of Efron and Morris (1973). **Not new:** Peixoto & Harville (1986), eq. (3.10), and (3.12) in closed form for the truncated fit; Peixoto (1988) with period effects (read in full, `studies/literature.md` §10cn; checked in `studies/runs/peixoto-harville-check.py`).
    **Numbers** (`T = 5`; % of `(1−z)τ²`; first order / untruncated / truncated): `J = 6`: `z = 0.2` 161 / 269 / 51, `z = 0.5` 40 / 67 / 23, `z = 0.8` 10.1 / 16.8 / 11.9; `J = 30`, `z = 0.5`: 8.3 / 8.9 / 8.4. The truncated values agree with simulation.
    *For practice:* with few cohorts and small `z` the first-order price can be three times too high for the fit in use; at large `z` slightly too low. The true-parameter rate gains `(1 − 1/J) z τ²` over the portfolio average, so the fitted rate beats the average iff `P(1−z) < (1 − 1/J) z`, `P` the truncated price relative to `(1−z)τ²`: it loses at `J = 6, 10`, `z = 0.2`, `T = 5` (article 2 §7, `studies/runs/article2-reading.py`). *General:* balanced and normal only. **Lean:** not done (needs chi-square moments; distribution layer).
+   *Credit:* known (Peixoto and Harville (1986), eqs. (3.10) and (3.12); Peixoto (1988) with period effects).
 
 128. **When the fitted rate beats the portfolio average** (2026-12-22; S201; → 126, 127).
    **Claim** (by hand). (a) `(y, Y)` jointly normal, `d̂` invariant, `x` fixed weights with sum one: the fitted rule beats `xᵀy` iff `E((d̂ − d°)ᵀy)² < Var((x − d°)ᵀy)`, for any `K`, volumes, histories, truncation or damping (Finding 126 (a), used twice). (b) Balanced, normal, `J > 3`, untruncated `ẑ = 1 − D̂/S²`: iff `τ²/v' > √(2c/(J − 3))`, i.e. `z > 1/(1 + √((J − 3)/(2c)))`, `c = 1 + (J − 1)/n`. Independent cohorts, classical fit: `v' = σ²/(wT)`, `n = J(T − 1)`. One correlation `ρ`, or a common shock with equal loadings, average covariance subtracted: `v' = (1 − ρ)σ²/(wT)` or `s²/(wT)`, `n = (J − 1)(T − 1)`. Finding 127's price holds there too with this `c`. (c) Sufficient for the truncated fit. (d) Against the cohort's *own mean* the untruncated fit wins for every `z` iff `n(J − 5) > 2(J − 1)`, and the truncated fit then does too (Peixoto & Harville 1986): for independent cohorts from `J = 6`, `T = 3` or `J = 7`, `T = 2`.
    *Proof of (b):* both rates are `μ̄ + q(μ̂ⱼ − μ̄)`; the excess over the best rule is `(1 − 1/J)E[(q − z)²S²]`, `τ⁴/s` for `q = 0` and `(v'²/s)·2c/(J − 3)` for `q = ẑ`. Shared noise cancels from all cohort differences.
    **Numbers** (`T = 5`, independent; untruncated / truncated threshold in `z`): `J = 6` 0.47 / 0.30, `J = 10` 0.37 / 0.25, `J = 30` 0.23 / 0.18.
    *For practice:* with few cohorts and a small `z` *known from outside these data*, quote the average; do not decide it by a test (Finding 129). Unequal volumes (48 simulated worlds): (b) was safe for a truncated fit that models the correlation (crossing at most 0.69 of it); the classical fit exceeded it in 3 (`J = 30`, `ρ = 0.6`), by up to 46 %. The true `z` is not known: this is not a test. *General:* (a) every normal world; (b) balanced only. **Lean:** the identity behind (a) (`Core.Target.plugIn_mse_of_normal`); (b) not done (chi-square moments).
+   *Credit:* short step (Peixoto and Harville (1986), eqs. (3.5) and (3.10), for (b); (a) is Finding 126 (a) used twice).
 
 129. **One threshold for any noise covariance, and why not to test for it** (2026-12-22; S202, S203; → 128, 126, 43).
    <!-- novelty: N24 2026-12-26 -->

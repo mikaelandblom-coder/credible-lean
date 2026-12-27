@@ -26,9 +26,9 @@ A new claim gets a row and a tag in the same commit.
 | N11 | Closed-form price of the fitted matrix blend against split slices (63) | not found | 2026-12-23 | abstracts | — | Datta, Day and Basawa (1999) |
 | N12 | Split frequency × severity against totals; the bound outside the conjugate case (71–73) | not found | 2026-12-23 | abstracts | — | Diaconis and Ylvisaker (1979) |
 | N13 | BF, CL and Benktander as one blend with exact `Z*`; estimating it from one triangle (76–80) | not found | 2026-12-23 | part | — | Mack (2000), Hürlimann (2009) |
-| N14 | A pooled development pattern is read as a common shock by a fitted correlation (91) | not found | 2026-12-23 | part | — | Avanzi, Taylor and Wong (2016) |
+| N14 | A pooled development pattern is read as a common shock by a fitted correlation (91) | not found | 2026-12-23 | part | — | Avanzi, Taylor and Wong (2016). The cross term that shared chain-ladder factors put between accident years is in Mack (1993) and Merz and Wüthrich (2007) |
 | N15 | Bound on what a better level estimate can win held out (65) | not found | 2026-12-23 | part | — | Afshartous and de Leeuw (2005) |
-| N16 | `k` within a factor two is safe against the average and own experience, whole portfolio (133, 134 (c)) | short step | 2026-12-23b | full | — | Two lines from Farebrother (1984), §10da. One cohort: Meyers (1985), Morris and Lysy (2012) |
+| N16 | `k` within a factor two is safe against the average and own experience, whole portfolio (133, 134 (c)) | short step | 2026-12-23b | full | — | Two lines from Farebrother (1984), §10da. One cohort: Meyers (1985), Morris and Lysy (2012). Own-experience half, special case: Theobald (1974) |
 | N17 | A fitted factor under a common shock: no condition on second moments suffices; the repair (135 (b)–(e)) | not found | 2026-12-23 | part | — | (a) is Brown and Cohen (1974) for normal data |
 | N18 | One cohort against the average with the rule's own weights: `k̂ ≥ ¾k` (136) | not found | 2026-12-23 | abstracts | — | |
 | N19 | Several level variances need only be misjudged alike (137) | not found | 2026-12-23 | abstracts | — | Counterpart for own experience: Tamaschke et al. (1997) |
