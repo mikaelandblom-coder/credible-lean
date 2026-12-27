@@ -808,7 +808,7 @@ different.
   \item \emph{Simulation}, in code written separately from the Lean proofs: it checks that the split of the error adds up, the closed forms of the price against the general formula, the exact price, the comparison with the average and Theorem~\ref{thm:unequal} against simulated data, and the
     limit of Theorem~\ref{thm:limit} for up to $1600$ cohorts.
   \item \emph{A check by the same AI.} The assistant that helped write the article (the same family of models, in a separate session)
-    compared an earlier version with the Lean statements and went through its hand proofs, and later re-derived the proofs of Theorems~\ref{thm:limit} and~\ref{thm:switch} and tested their identities and inequalities numerically with new code. It found and corrected
+    compared an earlier version with the Lean statements and went through its hand proofs, and later re-derived the proofs of Theorems~\ref{thm:limit} and~\ref{thm:switch} (of part (c) an earlier, longer proof) and tested their identities and inequalities numerically with new code. It found and corrected
     errors, among them an incomplete step behind Remark~\ref{rem:skewed}. This is
     neither a human check nor an independent external review: a reader from the same family shares the writer's blind spots.
   \item \emph{AI review} by systems from other vendors (Deep Review from Google; ChatGPT from OpenAI) read drafts of this article. The first found rounding errors and scopes stated too widely, the second asked for a clearer scope and contribution; neither reported a wrong theorem. Neither gave a line-by-line check of the proofs, and they are not peer review.
@@ -886,10 +886,17 @@ independence of $X_j$ and $\hat\tau^2$ is needed for the sum, and it is what fai
 
   (c) Let $h \ge 0$. The two rules differ when $0 < \hat h \le c$, and there the squared errors are $h^2$ and $(\hat h - h)^2$. So
   \[
-    \rho_c(h) - \rho(h) = \mathrm E\bigl[\hat h(2h - \hat h)\,1\{0 < \hat h \le c\}\bigr] ,
+    \rho_c(h) - \rho(h) = \mathrm E\bigl[\hat h(2h - \hat h)\,1\{0 < \hat h \le c\}\bigr] .
   \]
-  which has the sign of $2h - m(h)$, where $m(h)$ is the mean of the probability density on $(0, c)$ proportional to $x\varphi(x)e^{hx}$. The derivative $m'(h)$ is the variance of that density. The second derivative of its logarithm is $-1 - x^{-2} \le -1$, so the variance is at most one (Brascamp and Lieb 1976).
-  Hence $2h - m(h)$ is strictly increasing. It is negative at $h = 0$, and at $h = c/2$ it is $c - m(c/2) > 0$. So it has exactly one zero, and that lies in $(0, c/2)$.
+  The density of $\hat h$ at $x$ is $\varphi(x - h) = \varphi(h)e^{hx - x^2/2}$, so the difference is $\varphi(h)F(h)$ with
+  \[
+    \begin{split}
+      F(h) &= \int_0^c x(2h - x)\,e^{hx - x^2/2}\,dx , \\
+      F'(h) &= \int_0^c (2x + 2hx^2 - x^3)\,e^{hx - x^2/2}\,dx = c^2e^{hc - c^2/2} + h\int_0^c x^2e^{hx - x^2/2}\,dx .
+    \end{split}
+  \]
+  The last step uses that $x^2e^{hx - x^2/2}$ has the derivative $(2x + hx^2 - x^3)e^{hx - x^2/2}$ in $x$. So $F'(h) > 0$ for $h \ge 0$, and $F$ is strictly increasing there.
+  It is negative at $h = 0$, where the integrand is $-x^2e^{-x^2/2}$, and positive at $h = c/2$, where the integrand is $x(c - x)e^{hx - x^2/2}$. So it has exactly one zero for $h \ge 0$, and that lies in $(0, c/2)$.
 \end{proof}
 
 \section{Proofs for Section~\ref{sec:price}}\label{app:proofs}
@@ -1017,7 +1024,6 @@ $\hat C_{jj}$ and $\hat s_j^2$ to zero, and with them the covariances of such a 
 \bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. SSRN working paper.} % TODO: add the SSRN DOI once assigned
 \bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
 \bib{B\"ohnstedt, M., Putter, H., Ouellette, N., Claeskens, G. and Gampe, J. (2019). Shifting attention to old age: Detecting mortality deceleration using focused model selection. Working paper, arXiv:1905.05760.}
-\bib{Brascamp, H. J. and Lieb, E. H. (1976). On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation. \emph{J. Funct.\ Anal.} 22(4), 366--389.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
 \bib{Chen, S., Lahiri, P. and Rao, J. N. K. (2025). Mean squared prediction error estimators of the empirical best linear unbiased predictor of a small area mean under a semi-parametric Fay--Herriot model. \emph{Survey Methodology} 51(1), 233--250.}
