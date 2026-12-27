@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-713 papers: 156 full text, 412 abstract only, 111 not read, 34 not stated; 152 in references.tex.
+715 papers: 158 full text, 412 abstract only, 111 not read, 34 not stated; 152 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -389,6 +389,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kubokawa & Srivastava | 2003 | Improved Empirical Bayes Ridge Regression Estimators under Multicollinearity | §10dx | not stated | no |
 | Kudryavtsev | 2010 | Credibility and other shrinkage estimators | §10ao | abstract only | no |
 | Kulinskaya & Dollinger | 2018 | Contribution to the discussion of "When should meta-analysis avoid making hidden normality assumptions?" | §10dv | abstract only | no |
+| Kézdi | 2004 | Robust standard error estimation in fixed-effects panel models | §9 | full text | no |
 | Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an | full text | yes |
 | Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di, §10dj | abstract only | no |
 | Lahiri & Rao | 1995 | Robust estimation of mean squared error of small area estimators | §10m, §10n | abstract only | yes |
@@ -576,6 +577,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
 | Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | not read | no |
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
+| Saville & Herring | 2009 | Testing random effects in the linear mixed model using approximate Bayes factors | §10co | full text | no |
 | Schaible | 1978 | Choosing weights for composite estimators for small area statistics | §10cz, §10da | not read | no |
 | Schmidt & Schnaus | 1996 | An extension of Mack's model for the chain ladder method | §10bm | full text | no |
 | Schmitter | 2004 | The sample size needed for the calculation of a GLM tariff | §10ca | not read | no |
