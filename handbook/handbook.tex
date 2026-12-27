@@ -1217,7 +1217,8 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   \lean{Credibility.YearShift.tauHat_addYear}
   \lean{Credibility.YearShift.tauHatBS_addYear_tendsto}
 \end{result}
-\use Raw data with good and bad years for everyone: use $\hat\sigma^2_c$. The price without an effect is one cohort's degrees of freedom in $J$.
+\use If the effect is a common shift and the volumes are in proportion, $\hat\sigma^2_c$ and $\widehat{\tau^2}$ do not move with it, at the price of one cohort's degrees of freedom in $J$ without an effect. This is what is proved; it has not been shown to help on data.
+\noindent\textit{Correction 2026-12-27:} this entry advised using $\hat\sigma^2_c$ on raw data with good and bad years. That rested on the theorem and one simulated world. On raw crop data it did not predict better than plain Bühlmann--Straub (error of relativities $103.8$ against $99.8$, pool $= 100$, difference $4.0 \pm 2.6$, five fit years) and did not beat the pool (S245; volumes not in proportion there; one data set, used before).
 \begin{caveat}
   This makes the \emph{differences} between cohorts immune, not the portfolio level. With different year profiles the effect is in the cohort means themselves; only a mean per year in the model removes it.
   \lean{Credibility.YearShift.muHat_addYear_iff}
