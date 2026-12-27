@@ -1,0 +1,9 @@
+point: drop latest 2.27, as mature 14.85
+drop latest  95% percentile interval 1.5 - 2.9
+as mature    95% percentile interval 11.7 - 16.7
+premium share of the five largest companies 53.9%
+later years, 1000 x squared error; difference to the fitted wp rule (paired SE as in the article; clustered by company)
+  fitted year part, volume wp  32.33
+  one noise level, w           27.88  diff -4.45  se 1.38  clustered 1.13
+  one noise level, wp          33.51  diff 1.18  se 1.34  clustered 1.14
+  collective mean only         44.07  diff 11.74  se 5.56  clustered 5.11

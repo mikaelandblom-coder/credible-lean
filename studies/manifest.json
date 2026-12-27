@@ -22,6 +22,7 @@
 {"out": "article3-heldout", "script": "article3-heldout.js", "runs": [[]], "S": ["S182"], "seed": "", "commit": "ee2d837", "basis": "inferred", "sha": "dbda4a1ed73e", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
 {"out": "article3-midtercile", "script": "article3-midtercile.js", "runs": [[]], "S": ["S190"], "seed": "", "commit": "01c3432", "basis": "inferred", "sha": "a902d12e5a5d", "today": {"commit": "fd43e48", "result": "identical", "secs": 57}},
 {"out": "article3-numbers", "script": "article3-numbers.js", "runs": [[]], "S": ["S179"], "seed": "", "commit": "df8a5a4", "basis": "inferred", "sha": "54594bff5baf", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
+{"out": "article3-outside-post", "script": "article3-outside-post.py", "runs": [[]], "S": [], "seed": "", "commit": "58cdc56", "basis": "saved", "sha": "18f3b2dff166"},
 {"out": "article3-outside", "script": "article3-outside.py", "runs": [[]], "S": [], "seed": "", "commit": "4f85cbc", "basis": "saved", "sha": "a37ce46b76bc"},
 {"out": "article3-pattern-price", "script": "article3-pattern-price.js", "runs": [[]], "S": ["S194"], "seed": "", "commit": "5aeb79b", "basis": "inferred", "sha": "04bb0ad6b8cf", "today": {"commit": "fd43e48", "result": "identical", "secs": 4}},
 {"out": "article3-pattern-size", "script": "article3-pattern-size.js", "runs": [[]], "S": ["S193"], "seed": "", "commit": "3b2f2f7", "basis": "inferred", "sha": "0b4605bdf02e", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
