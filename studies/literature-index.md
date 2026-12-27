@@ -33,7 +33,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Arlot & Bach | 2009 | Data-driven calibration of linear estimators with minimal penalties | §10dg | abstract only | no |
 | Arlot & Celisse | 2010 | A survey of cross-validation procedures for model selection | §10ah | not read | no |
 | Armstrong, Kolesár & Plagborg-Møller | 2022 | Robust Empirical Bayes Confidence Intervals | §10bt | abstract only | no |
-| Asimit, Chen & Lassance | 2026 | , abstract only. Shrinkage of means without normality. For us: compare (173): no stated error for the data at hand seen. - | §10dj, §10dn | abstract only | no |
+| Asimit, Chen & Lassance | 2026 | , abstract only. Shrinkage of means without normality. For us: compare (173): no stated error for the data at hand seen. Credits: none. - | §10dj, §10dn | abstract only | no |
 | Atanasiu | 2007 | Insurance problems obtained using the software package CRAC 2.0 | §10ao | abstract only | no |
 | Atiqullah | 1962 | On the effect of non-normality on the estimation of components of variance | §10l | not read | no |
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
@@ -57,7 +57,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak | abstract only | yes |
 | Bellec & Yang | 2019 | The cost-free nature of optimally tuning Tikhonov regularizers and other ordered smoothers | §10de, §10di | abstract only | no |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
-| Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. - | §10dj | abstract only | no |
+| Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. Credits: Finding 173 (closest). - | §10dj | abstract only | no |
 | Beran & Dümbgen | 1998 | Modulation of estimators and confidence sets | §10dj | abstract only | no |
 | Berg & Fuller | 2018 | Benchmarked small area prediction | §10ak | not read | no |
 | Berger | 1976 |  | §10dh | abstract only | no |

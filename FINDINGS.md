@@ -277,6 +277,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `τ² > 0` and the correlations `ρ` form a positive-semidefinite matrix
    (`Model.K_posDef`).
    *Contained in Finding 8* (2026-12-22): `Model` is `Unequal` with every period observed, and `Model.K_posDef` is proved from it.
+   *Credit:* short step (Schur (1911): the entrywise product of positive semidefinite matrices is positive semidefinite, and `τ²I` is added).
 2. **At least two cohorts.** With `J = 1` we get `b = 1` and `s² = τ² + σ²`,
    so eq. (26) is `0/0`. The thesis never assumes `J ≥ 2`, but the reduction
    to Bühlmann–Straub (`bs_z`, end of §2.6) needs it.
@@ -320,6 +321,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    (on paper, not in Lean): with equal `σⱼ`,
    any correlation matrix with equal row sums gives `b = z/z_* = u/J`
    (e.g. `J = 4`, off-diagonal covariances `0.5, -0.1, 0.2, 0.2, -0.1, 0.5`).
+   *Credit:* not assessed. Closest work logged: Wen, Wang & Yu (2009).
 6. **Equal credibility is not grouping (discussion, no Lean).** Under
    equal covariances (Finding 5), `bⱼ = zⱼ/z_*`, so cohorts with the same `z`
    get the same weight. The collective estimate `μ̂ = Σ bⱼ μ̂ⱼ` then sees them
@@ -365,6 +367,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    form a PSD block (`Unequal.K_posDef`). That is weaker than `ρ ⪰ 0`: with
    `T₁ = {1}`, `T₂ = {1,2}`, `T₃ = {2}`, `ρ₁₂ = ρ₂₃ = 0.9`, `ρ₁₃ = −0.9`,
    `ρ` is not PSD but `K` is PD. *Proved* (`K_posDef`, `K_posDef_of_posSemidef`).
+   *Correction 2026-12-27:* this entry said "new"; see the credit line.
+   *Credit:* short step (Schur (1911), block by block over the periods, plus `τ²I`; Oppenheim (1930) for the strict form).
 9. **The `T − 2` of eq. (39) becomes a volume-weighted per-pair count
    (new).** With unequal lengths the unbiased denominator of the
    `σ²ᵢⱼρᵢⱼ` estimator is `Sᵢⱼ + nᵢⱼwᵢ*wⱼ*/Sᵢⱼ` (sums over `Tᵢⱼ = Tᵢ ∩ Tⱼ`)
@@ -751,7 +755,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    cohorts that condition does not carry over. Practice: negative weights are a feature of the
    best predictor here, not a fitting error; a predictor restricted to nonnegative weights
    (like the thesis blend) gives this up.
-   *Credit:* not assessed. Closest read: Pinquet (2020), one series only.
+   *Credit:* not assessed. Closest read: Pinquet (2020), one series only; closest work logged: Pinquet, Guillén & Bolancé (2001).
 
 26. **The shock fit absorbs only part of a persistent factor (new; `notes/card-data.md`
    Step 5, literature §10h item 3).** Fitting `Shock` (`Ĉ` from within-card residuals
@@ -865,6 +869,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    residuals are necessary for a gain from joint prediction, not sufficient. With frequency
    weighted by cards and severity by claim counts the cohort structures differ, so the gain is
    expected in practice; measure it rather than infer it from the correlation.
+   *Correction 2026-12-27:* this entry said "new"; see the credit line.
+   *Credit:* short step (Zellner (1962) and Kruskal (1968): with identical regressors and `K = K_c ⊗ S` equation-by-equation prediction is the joint one, so cross-correlation alone gives no gain; Kruskal as recalled, not read).
 
 33. **The bias of the product of frequency and severity predictions is exact, no delta method
    (new; `notes/card-data.md` Step 6).** Expected: the bias of `φ̂ψ̂` needs a delta-method
@@ -1072,6 +1078,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    applies (proved: `group_optimal_contiguous`, via `groupLoss_eq`). Consequence: a grouping should use a common `τ²`. But choosing the cut of
    the sorted *estimates* by SURE on the same data is 2–74% worse than one group (S61, `studies/LOG.md`):
    the fit needs a selection-aware criterion first. Details: `notes/group-variances.md`.
+   *Credit:* not assessed. Closest work logged: Maranzano, Mattera & Sugasawa (2026).
 
 42. **The analysis-of-variance estimators of crossed-classification credibility are biased when the
    noise is correlated across cells (proved: `Model.anovaStat_row_unbiasedMean`).** Goulet (1998,
@@ -1115,6 +1122,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    (`sinh_div_strictAntiOn`), so positive then negative. Remedy: choose on a held-out year,
    whose score is unbiased for the chosen rule's error for every distribution
    (`CrossFit.integral_heldOutScore`).
+   *Credit:* not assessed. Probably classical pre-test theory: Bancroft (1944) and Judge and Bock (1978), both logged from memory, not read.
 
 44. **A 2×2 crossed table cannot estimate its variances, at any volume (new; proved:
    `CrossedSmall.sq_le_trace_row`, `_col`, `_cell`, `two_mul_sq_le_variance_cell`).** The four cell means
@@ -1148,6 +1156,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under gamma noise the raw BLUP lost only +6 there (S74), so the cross term was about −25 points (with today's corrBS it gains 2 and 8 there), and a
    bootstrapped gain-against-price verdict picks no better than always-BLUP (S74). S72's loss of the
    balanced BLUP is mostly the balance switch's own cost (S74).
+   *Correction 2026-12-27:* this entry said "new"; see the credit line.
+   *Credit:* short step (Das, Jiang and Rao (2004), eq. (3.4), for the price of each family, after Prasad and Rao (1990); that the difference has no sign is our numerical check).
 
 46. **Balancing trades the fit's portfolio level for the target's, and with unequal noise variances the
    app's target is the worse one (new; proved: `integral_sum_sq_shift`, `Core.Estimates.balance_blup_cost`).**
@@ -1241,7 +1251,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven, ten of them a tenth of the target's volume (S239, simulated). The random `τ̂²`, cut at
    zero, is often positive where its expected value is zero, and that helps. So these bounds are neither above nor below the real fit in general; no bound for it is proved.
    *(Since then: bounds for the random `τ̂²`, two cohorts or equal volumes, in Finding 195.)*
-   *Credit:* not assessed. Closest read: Poon and Lu (2015), one simulation that shows the mechanism.
+   *Credit:* not assessed. Closest read: Poon and Lu (2015), one simulation that shows the mechanism; closest work logged: Yang & Wang (2022).
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:
@@ -1298,7 +1308,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    restrictions of the matrix blend, which is never worse; his negative or inverted split credibilities are
    the optimal *diagonal* `Z` for the total, a further restriction. Layers are taken as given here; where to
    cut them is a separate question (PLAN).
-   *Credit:* short step (Bühlmann and Gisler (2005), ch. 7: the matrix blend is the best of its class, and both others are in it; no order between two restrictions, as in Bühlmann (1974) for counts and totals).
+   *Credit:* short step (Bühlmann and Gisler (2005), ch. 7: the matrix blend is the best of its class, and both others are in it; no order between two restrictions, as in Bühlmann (1974) for counts and totals); closest work logged: Clark (2011), Robbin (2013).
 
 53. **Claim-size bands of one cell are uncorrelated iff the claim count is equidispersed; layer slices
    never are (new; proved: `LayerMoments.covariance_csum`, `covariance_csum_disjoint`, `bestZ_bands_of_equidispersed`).** Owner's question
@@ -1326,6 +1336,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `cov(N_a, N_b) = (Var N − E N)p_a p_b`. Practical check: the within-cohort correlation of band claim counts
    (S93: 0.019 / −0.004 / −0.005). With uncorrelated noise and levels, the best blend is one Bühlmann `z` per band
    (`bestZ_diagonal`).
+   *Correction 2026-12-27:* this entry said "new"; see the credit line.
+   *Credit:* short step (Lindskog and McNeil (2003), Prop. 7: for common Poisson shocks the band covariance is the count covariance times the sizes' moment; other count laws by the law of total covariance).
 
 55. **Tariff first, then experience, is the joint BLUP; Copas' shrinkage is its moment estimator; a tariff cell
    that shares year shocks needs the year-to-year spread (combination of known pieces, new here: the last part;
@@ -1538,6 +1550,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    of the latter's level error, or that square times the level share. *Conditions:* common mean, levels uncorrelated with variance `τ² > 0`; `δ₋ < 1` and `δ₊`
    bound the noise's quadratic form against its diagonal (not the single correlations); held-out noise with mean zero and *uncorrelated* with estimates and
    levels, which is weaker than the independence used before, since both rules are linear. Both rules use the true moments.
+   *Credit:* not found (register N15); closest work logged: Harville (1985), Afshartous & de Leeuw (2002).
 
 66. **Where to put a large-loss cap: the count above the cut decides (Lean: the pathwise slope, the derivative
    and its moment form, the two-cut break-even, in `LayerCut.lean`; checked exactly on data, S112).** A cap at `c` is the layer split at `c` with the top layer at `z = 0`
@@ -1595,7 +1608,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    for the rates; independence understates a 6-county total's variance about threefold. Literature: Miranda &
    Glauber (1997) on crop insurers' systemic risk. Not covered: the variance of a fitted correlation and the
    predictive distribution (quantiles) of a total.
-   *Credit:* short step (Kish 1965, the design effect `1 + (m − 1)ρ`; textbook, cited from memory and search abstracts, not read, `studies/literature.md` §10am). The measurement on the crop data is ours. Closest on real data: Frees and Shi (2026), working paper, flood tracts.
+   *Credit:* short step (Kish 1965, the design effect `1 + (m − 1)ρ`; textbook, cited from memory and search abstracts, not read, `studies/literature.md` §10am). The measurement on the crop data is ours. Closest on real data: Frees and Shi (2026), working paper, flood tracts; closest work logged: Miranda & Glauber (1997).
 
 68. **A cohort's variance gains precision from volume only through its mean (proved; Lean
    `Credibility/HigherMoments/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
@@ -1625,6 +1638,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    severity; the joint blend has `ρ ≈ 0` there). With tail index `α ≤ 4`, `κ₄ = ∞` and the joint blend
    predicts `σⱼ²` from `X̄ⱼ` alone. **Prior art to check:** Yong, Zeng & Zhang (2025, NAAJ) blend the mean
    and the process variance jointly (abstract only). Not yet tested: whether `γ̂` is stable on data.
+   *Credit:* not assessed. Closest work logged: Jewell & Schnieper (1985), Yong, Zeng & Zhang (2025), Wen & Liu (2026).
 69. **A variance that depends on the level does not change the best linear weights (proved; Lean
    `VarianceBlend.mse_affine_of_levelNoise`, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`; S115, `notes/variance-blend.md` §7).**
    Exploration, owner 2026-12-04. One class, cells `Xₜ = μⱼ + eₜ` with `E[eₜ | μⱼ, σⱼ²] = 0` and
@@ -1649,6 +1663,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Σᵢ dᵢ μ̂ᵢ` (`dᵢ = Σₜ cᵢₜ`) plus within-class noise contrasts `R = Σ (cᵢₜ − dᵢwᵢₜ/Wᵢ) eᵢₜ`, uncorrelated with
    every level and weighted mean, so its MSE is the cohort one plus `E R²`. For a linear pricer, the weighted
    means are sufficient however `σⱼ²` depends on `μⱼ`.
+   *Credit:* known (Bühlmann and Straub (1970): the variance depends on the unobserved risk level and only its mean enters; Mack (2000), Thm 5, states it in that form).
 70. **The variance helps the mean only where the total is not sufficient (proved for the joint blend; Lean
    `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_fin_two_zero_lt_bs_iff`,
    `errVar_bestZ_lt_bs_frequency`, `bs_counts_lt_totals`; `notes/variance-blend.md` §8, literature §10ap).** Exploration, owner 2026-12-04.
@@ -1676,6 +1691,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    non-constant severity qualifies. The number-level `errVar_bestZ_lt_bs_frequency` keeps its hypothesis `m₂² ≠ m₁m₃`.
    Proved afterwards (`bs_counts_lt_totals`, any volumes, `J ≥ 2`, `m₁² < m₂`): BS on counts × m₁ has the totals' noise divided by
    `r₂ = m₂/m₁²`, so every cohort's `z` is strictly higher and the known-collective MSE is smaller by a factor in `(1, r₂]`.
+   *Credit:* not assessed. Closest work logged: Jewell (1974).
 71. **The MSE of the pure premium `φ̂ψ̂` needs the severity's moments only given the counts (proved
    formula; Lean `FreqSev.mse_purePremium`, `integral_sq_mul_sub_mul`, `condExp_sq_portLin_sub`;
    `notes/card-data.md` "MSE of the pure premium").** Refines Finding 33, which expected third and fourth moments
@@ -1778,6 +1794,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    With 10 years it is ahead: 0.72 against 0.86 (J 200), 0.82 against 0.90 at J 1000 (Δ −0.084 ± 0.022). With the true
    rates in h it beats the product at every size, so the gap is the noise of the counts target. For practice: the
    product on typical portfolios; the closed-form span only with thousands of cohort-years of policy-level counts.
+   *Credit:* not found (register N12); closest work logged: Boucher & Denuit (2008).
 73. **Split frequency × severity loses to BS on the totals by at most the severity's heterogeneity times the
    frequency credibility's miss of the Bayes frequency, for every count law (proved; Lean
    `FreqSev.split_le_totals_add`, `integral_sq_mul_bsSev_sub_le`, `integral_sq_sub_condExp_le_affine`, file
@@ -1896,6 +1913,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Literature (§10ax): Mack (2000) and Hürlimann (2009) give `Z` in closed form under their scaling; Saluz, Bühlmann &
    Gisler (2014) estimate still-to-come shares and a credibility CL/BF weight jointly; none checked for a
    distribution-free unbiased moment plug-in of this kind (abstracts only).
+   *Correction 2026-12-27:* the weight `Z*` and the reading of BF, CL and Benktander as one blend are **not ours**. Mack (2000),
+   Theorem 2, gives `c* = (p/q)(cov(C, R) + pq Var U₀)/(Var C + p² Var U₀)` from second moments only; with a fixed prior
+   (`Var U₀ = 0`) that is `Z*`. The register had the whole blend as "not found" (N13), although our note on Mack of
+   2026-12-09 (`studies/literature.md` §10bk) already gave the formula. What stays open as ours is the moment plug-in from a triangle.
+   *Credit:* known (the weight `Z*`, and BF, CL and Benktander as cases of one blend: Mack (2000), Theorem 2 with `Var U₀ = 0`; Neuhaus (2026), eq. (8), for the Bühlmann–Straub case); not found (the unbiased moment plug-in from a triangle, register N13).
 
 77. **On a paid triangle the plug-in `Z*` of Finding 76 has no nonsingular Henderson system (proved; Lean
    `Factor.hendersonMat_triangle_det_eq_zero`, `hendersonMat_shape_det_eq_zero_of_const_on`,
@@ -2171,6 +2193,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **For practice:** on incurred built from reported claims, fit the noise variance over maturity as `scale·p^γ/(volume·p)`
    with one exponent per segment, not `1/(volume·p)`: the credibility fits then halve their error and get close to Cape
    Cod at 18 months, ahead of it when segments differ much in level.
+   *Credit:* not assessed. Closest work logged: Maples, Bell & Huang (2009).
 88. **A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid
    data (study S136, `studies/runs/ultimate-se.js`, `notes/ultimate-se.md`; closed form exact, coverage numerical; Lean: T4 proved,
    `Benktander.errVar_noise_add`; the delta-method covariance exact for affine estimators, `UltimateSE.cov_err_affine`, → 97).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
@@ -2191,7 +2214,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    that no model here has. **For practice:** compute the SE per homogeneous segment and add; on real data report it with its backtest
    coverage, not as a calibrated interval. **Not covered:** correlated parts (Braun 2004's cross terms); a data-driven inflation
    from the company's own past diagonals (U7); the unexpired part of the current year (U2) has no SE yet.
-   *Credit:* not assessed. Closest read for the formulas: Buchwalder et al. (2006); Mack, Quarg and Braun (2006); Merz, Wüthrich and Hashorva (2013), Gaussian and Bayesian.
+   *Credit:* not assessed. Closest read for the formulas: Buchwalder et al. (2006); Mack, Quarg and Braun (2006); Merz, Wüthrich and Hashorva (2013), Gaussian and Bayesian; closest work logged: Mack (2008), Röhr (2016), Delong & Szatkowski (2025).
 89. **Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it
    (derivation `notes/ultimates-pricing.md`; exact under the additive model with a known pattern, first order with an
    estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; T5
@@ -2233,6 +2256,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Qualified again by S138 (2026-12-07, `studies/runs/ultimates-persist.js`, target T7):** pricing with the Core BLUP whose `K = K_level(φ̂) + diag(σ̂²/(w p̂))`, φ̂ fitted from the triangles (variogram, no hand-set number), beats both exchangeable CL `w·p` and "as exact"
    in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
    but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.
+   *Credit:* short step (register N71); not found (register N72); closest work logged: Saluz, Bühlmann & Gisler (2014), Su, Stein & Robertson (2023), Neuhaus (2026).
 
 90. **A market factor in the pricing BLUP: no fitted ranking for every world** (2026-12-07, study S139, `studies/runs/ultimates-market.js`; PLAN-ultimates U5 / T7 follow-up; → 89).
    *Question.* S138 found the CAS gain of a fitted year-persistence to be mostly a market movement common to companies. Does pricing with a fitted market term
@@ -2256,6 +2280,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **For practice:** with peers' or segments' triangles, add the market as a fitted local level (the robust choice: −12% to −56% where the market drifts, +1% to +3%
    where there is none, +4% to +23% in an 8-year cycle). Add a company persistence when it fits at its ceiling. Do not extrapolate a fitted market trend from ten years
    (Venezian 1985: trend ratemaking produces cycles). Which of these wins is a statement about the market's covariance, which one history cannot settle.
+   *Credit:* not assessed. Closest work logged: Ledolter & Lee (1993).
 
 91. **A development pattern pooled over cohorts is a common factor in their chain-ladder loss ratios; a fitted `Ĉ` (or `ρ̂`) reads part of it** (2026-12-07, study S143, `studies/runs/pattern-shock.js`; derivation below and `notes/ultimates-pricing.md` §7; → 23, 26, 89).
    *Question* (paper, "What is not settled"): when cohorts' newest periods are CL loss ratios from one pattern fitted on the whole portfolio, does the pattern error act as a
@@ -2465,6 +2490,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Core.blup_add_of_mem_range` (any `G₀` with `K + XG₀Xᵀ ≻ 0`), of which `blup_add_rankOne_of_mem_range` is now a corollary. (2) `PooledPattern.blup_pooledPattern`
    (`Reserving/PooledPattern.lean`, blueprint `thm:pooled_pattern_tilt`): with BS blocks `τ²[same company] + diag(ν/W)` on any set of cells, one common mean and a target
    constant on each company's cells, `d'*_i = (W_i/ν)(κ_{k(i)} − δ_{t(i)})`, `δ = GAᵀd'*`. The bounds of the entry (shape error, `ε/(1+ε)`) are not in Lean.
+   *Credit:* not found (register N14); closest work logged: Hesselager & Witting (1988), Delong & Szatkowski (2025).
 
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/Core/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
@@ -2585,6 +2611,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    is ×10–1000 off; a rank chosen by the data (eigenvalues of the whitened `B − Ŝ/T` above the Marchenko–Pastur edge) needs
    no hand-set number and stays within 0–6 points of free for `J ≥ 60`, but never beats it by more than 1.7 on the total. So
    the free PSD-projected fit stays the recommendation; a rank-`r` price is parked, no Lean target.
+   *Credit:* short step (sufficiency under conjugacy: Jewell (1974); Ohlsson and Johansson (2006), for the redundancy of the layers); the scale-family tests are our numerics.
 
 99. **A data-chosen cut has a floor: it gains at least the squared mean absolute deviation, so with no groups it
    costs about `(2/π)(n − 1)` degrees of freedom, not one (proved: `CutCurse.sq_sum_abs_le_cutGain`,
@@ -2969,7 +2996,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    New here: `Γ` written out for arbitrary fourth cumulants (they do so only for elliptical `t`), the
    `κ₃`-free statement made explicit, the per-source form, and the Lean proof. Rao & Kleffe (1988) not read.
    **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself (now Finding 109); a fitted `κ₄`.
-   *Credit:* short step (Teunissen and Amiri-Simkooei (2008), Cor. 2, for the sandwich; Γ then follows from the covariance of two quadratic forms).
+   *Credit:* short step (Teunissen and Amiri-Simkooei (2008), Cor. 2, for the sandwich; Γ then follows from the covariance of two quadratic forms); closest work logged: Rao & Kleffe (1988).
 
 109. **The plug-in's first-order cross term for any `K` linear in its parameters, fitted by Henderson III /
    MINQUE: `2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ quadProdCov(Qₖ, a, gₗ)`; for the BLUP only the fourth cumulants
@@ -3298,6 +3325,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Not claimed:** that `τ̂² = 0` follows for every portfolio (it depends on how many cohorts lie below the mean and on
    their variances); that the level-index estimator beats one pooled Z in general (S174 is one data pair; held-out years
    do not separate them).
+   *Credit:* not assessed. Closest work logged: You & Chapman (2006), Gao & Wakefield (2023).
 117. **With a noise variance that grows with the level, weights built from per-cohort variances put the portfolio level below `E μ`; pooled variance does not (general statement proved: Lean `Core.Estimates.integral_randomLin_sub_of_condExp`, `integral_randomLin_tilt_sub_nonpos`, `integral_randomLin_tilt_sub_eq_zero_iff`; sizes numerical, S175, S176; review B2; → 69, 116).**
    Numerical, 2026-12-19. **Counterexample world:** `μⱼ` lognormal (CV 0.8, mean 1), `σⱼ² = φ μⱼ^p`, `p ∈ {1, 1.5, 2}`, volumes lognormal CV 1,
    `T = 6`, `J = 10` or `30`, noise independent across cohorts, gamma(4) shape. The app's corrBS (`E.fitVC` default, credibility-weighted
@@ -3428,6 +3456,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    with `ℓ = Bl` and every target mean iff `KA = BM` (equivalently `K⁻¹B = AC`); Lean `Core.blup_eq_mulVec_blup_aggregate_forall_iff`,
    article 3, Theorem 3.1(iv). The converse above now goes through it (the `m` targets, with `X = 1`, reach every `(Bl, x₀)` by
    linearity); chain-ladder ultimates (Finding 89) are its other instance. With `q > 1` it needs every mean `x₀`, as parked above.
+   *Credit:* short step (register N27); closest work logged: Baksalary & Kala (1981).
 
 121. **Size belongs in `z`, not in the within-company year weights: a wrong noise exponent on the cell's premium fixes the factor and pays in the weights** (2026-12-20; Lean `VarianceBlend.LevelNoisePortfolio.mse_vRule`, `estVar_le_noiseV`, `noiseV_eq_estVar_iff`; evidence S188, S189; note `notes/size-exponent.md` §2, §6; → 69, 66).
    *Question:* with a company noise that depends on size, `σⱼ² = σ²(cⱼ/c*)^{1−κ_B}`, where should size enter: in the year weights or in the credibility factor?
@@ -3443,7 +3472,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** the level drift that over-credits large companies (`notes/size-exponent.md` §4, item 2; its exact form is Finding 122); an estimated collective mean adds `O(1/J)` cross terms, not written out.
    **Practice:** keep the year weights `w p` inside each company; let the noise level depend on company size only through `z`.
    *The error formula is contained in Finding 122* (2026-12-22): `Y = μⱼ`, `ρ = 1`.
-   *Credit:* not assessed. Closest read: Meyers (1985), where the variance of experience falls slower than one over size and the factor is `E/(EJ + K)`.
+   *Credit:* not assessed. Closest read: Meyers (1985), where the variance of experience falls slower than one over size and the factor is `E/(EJ + K)`; closest work logged: Gillam (1992).
 
 122. **A drifting level moves the best factor to `ρz*`: the right size factor can lose held-out where the volume rule's factor is already close** (2026-12-20; evidence S190; note `notes/size-exponent.md` §4; → 121).
    *Question:* Proposition 5.5 of article 3 (Finding 121) says the rule with year weights `w p` and the right factor `z*` beats every other rule at known moments. On the CAS triangle it loses +10 % in one size tercile of one split (S188). Can a rule that puts the right size dependence only in the factor lose against the volume rule, and when?
@@ -3456,6 +3485,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Lean** (2026-12-20): `VarianceBlend.LevelNoisePortfolio.mse_vRule_drift` (the claim; `Y` any square-integrable target with the two covariances, any mean), `mse_vRule_drift_lt_iff` (the consequence, for year weights with `Nᵛ = N*`, i.e. `v ∝ w`; with other weights `(z*² − z₁²)(Nᵛ − N*)` enters the comparison too) and `abs_sub_vertex_lt_iff` (`z₁ > (2ρ − 1)z*`).
    **Open:** the estimated `ρ` and why 1988–90 persists weakly (period effect or a transient company component counted in τ̂², which falls with the window: 0.0106, 0.0074, 0.0047).
    **Practice:** a held-out loss of a size-aware factor in one size band is not evidence against size in `z` unless the held-out scale of the factor (the slope of held-out on training deviations) is near 1 there; check the drift first. With a drifting level, a factor fitted on a short window over-credits; an evolutionary model (§10c) is the full treatment.
+   *Credit:* not assessed. Closest work logged: Mahler (1998).
 
 123. **A young ultimate's noise splits into a year part and a development part; the lag-1 gap of the CAS triangle is the year part of large companies, not company size through a power law** (2026-12-20; evidence S191; review `paper/reviews/2026-12-20-deepreview-article3-review.md` §B "0.19 vs 0.44"; → 121; article 3 Proposition 5.1, article 8 Section 4).
    *Question:* rescaled by `w p`, the noise of the youngest chain-ladder ultimates is 0.19 against 0.44 over all years (S183). Is that company size (S184's `ν₀/(w^κ p)`), a composition effect, or a noise that scales with `p` otherwise than `1/p`, against the constant noise ratio of article 3's Proposition 5.1?
@@ -3468,6 +3498,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** how `A` scales with premium (descriptively answered in S192; S188's within-company exponent near 1 suggests `A ∝ 1/w` within a company, a constant `c` over-predicts the large companies' mature noise); whether the year part is an accident-year or a calendar-year (diagonal) effect; S181's prices with a year effect in the fitted model.
    **Correction (2026-12-23, S217, whole 10 × 10 square, protocol first):** the algebra (a)–(d) stands, but its assumption that `δ` is carried whole and `e` is uncorrelated with it fails on these data. In the largest third the projection error is negatively correlated with the year's final deviation (cross term −0.244 against 0.354): about 65 % of the deviation shows at lag 1. What survives: the gap is a lag effect, not accident year 1997 (ten accident years, lag 1 over lag 10: 0.37, bootstrap 0.25–0.51). What goes: `s ≈ 0.99` and "nearly a mature year's weight". By inverse variance a lag-1 year of a large company weighs about two thirds of a mature one (0.47–0.99), middle 0.44 (0.23–0.78), smallest 0.11 (0.05–0.30). About half of a large company's year deviation is common to all companies; with it removed the ratio is 0.67 (0.37–1.16), so no gap is established for the company-specific part.
    **Practice:** before discounting a young accident year to `p` of a mature year's weight, compare its rescaled noise with the mature years' in the same size band: a ratio near `p` (large companies here) means the year's deviation is partly visible at lag 1 and the young year deserves clearly more than `p` (here about two thirds of a full weight; "nearly a full weight" until the correction above).
+   *Credit:* not assessed. Closest work logged: El-Bassiouni (1991), Venter & Sahasrabuddhe (2015).
 
 124. **An omitted shared term costs the best weights a problem in the number of its columns; a common accident-year effect on CAS paid is the costly instance** (2026-12-21, exploration; `notes/shared-term-price.md`, S195 `studies/runs/shared-term-price.js`, literature §10cj; → 23, 91, 123).
    *Question:* the Core identity proved for Finding 91 (vii) (`Core.isGreatest_predMse_sub_blup_add_sandwich`: for `K, K' = K + AGAᵀ ≻ 0`, `A` of full column rank, design `X = AB`, the `K`-weights lose exactly `max over Bᵀα = 0 of 2αᵀGa* − αᵀ(G + (AᵀK⁻¹A)⁻¹)α`, `a* = Aᵀd*`) was built for a pooled pattern. Where else does it apply, and does it answer a practitioner's question?
@@ -3480,6 +3511,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    <!-- novelty: N26 2026-12-23 -->
    **Lean:** (ii) and (iii) proved 2026-12-21, together, from one statement with no rank condition on `A` (a period without cells is allowed) and any design: `Core.isGreatest_predMse_sub_blup_add_sandwich_residK` (price `= max over β of 2αᵀG(a* − g) − αᵀGα − βᵀα`, `α = AᵀPAβ`). Its two readable forms: design in the range of `A` (`Core.isGreatest_predMse_sub_blup_add_sandwich`, now with the target loading `g`) and `[A X]` of full column rank (`Core.isGreatest_predMse_sub_blup_add_sandwich_fromCols`). A mean per period, any cells and any `G` with `K' ≻ 0`: same weights, error `+ x₀ᵀGx₀` (`PooledPattern.blup_add_perMat`, `Shock.blup_cellCov_add_perDesign`; general design `Core.blup_add_of_mem_range`, `Core.predMse_blup_add_of_mem_range`). Not yet in Lean (note §6, 4–5): the balanced crossed row target; the factor's exact price.
    **Open:** the next accident year's level (the target loads the effect's next value, form (iii)), where the autocorrelation is something to use, not only to remove; the sizes on another line. (S196 closed the two earlier items: the price is refitted with iid and AR(1) `G`; about 40 % of the size-independent company-year variance is common to all companies.)
+   *Credit:* not found (register N26); closest work logged: Cantet (1997).
 
 125. **Choosing between rules costs only the noise they disagree on; balanced rules do not see a common shift** (2026-12-21; Lean `Credibility/Selection/ModelChoice.lean`; derivation and numerical check `notes/model-comparison.md` §5, `notes/model_comparison.py`; literature §10cl; → 60, 65).
    *Question:* several rules (fits) are compared on held-out periods and the best scorer is used. How much worse than the best rule can it be?
@@ -3489,6 +3521,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **(iii) Balance** (`forall_wdist_le_add_const_iff`): if all rules have the same `Σⱼ vⱼpⱼ`, a common shift of the held-out data changes no choice, in any data set, and `P1 = 0`, so the shock and a common additive change leave the added term (`integral_wdist_choice_le_of_balanced`; a common change still enters `L(p*)` itself). Without balance it fails completely: for two rules with different means some shift puts either one first, whatever the data (`exists_shift_wdist_lt`).
    *For practice:* scale or shift the fits to the same volume-weighted mean before comparing them; choose the cards' relativities that way and the portfolio's level separately. More volume makes choosing cheaper except against a common shock (only more periods help) and a change (nothing old helps).
    **Limits:** an upper bound, some fifty times the actual cost in the note's worlds. The rules are fixed given the past; rules refitted at each origin are not covered. The weights in the score and in the mean must be the same; a change proportional to the level is not a common shift.
+   *Credit:* not assessed. Closest work logged: van der Vaart, Dudoit & van der Laan (2006).
 
 126. **"Normal data: estimating can only cost" is a statement about the best rule on all the data the fit reads** (2026-12-22; found drafting article 2 §6; S200 part 4; → 37, 92, 115, 119, 120).
    `Core.Target.plugIn_mse_of_normal` is right as stated: `d*` is best for the vector `x` that the weights `d̂(x)` read. The documents also used it for the best rule on cohort *means* while the fit reads the *cells*. Then `A = d*ᵀμ̂ − Y` must be uncorrelated with the within-cohort residuals too.
@@ -3500,7 +3533,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Claim** (by hand). Balanced, normal, `J > 3`, `ẑ = 1 − v̂/S²` not truncated: the excess error is exactly `(J−1)/(J−3) · (2/J)(1 + (J−1)/(J(T−1)))(1−z)/z · (1−z)τ²`, infinite for `J ≤ 3`. Proof: the cross term is zero, `E B² = (1 − 1/J) E[(ẑ − z)²S²]`, `v̂` and `S²` are independent scaled chi-squares and `E[1/χ²_{J−1}] = 1/(J−3)`. With `ẑ₊ = max(ẑ, 0)` the price is smaller, as `|ẑ₊ − z| ≤ |ẑ − z|` in every data set. The `J − 3` is that of Efron and Morris (1973). **Not new:** Peixoto & Harville (1986), eq. (3.10), and (3.12) in closed form for the truncated fit; Peixoto (1988) with period effects (read in full, `studies/literature.md` §10cn; checked in `studies/runs/peixoto-harville-check.py`).
    **Numbers** (`T = 5`; % of `(1−z)τ²`; first order / untruncated / truncated): `J = 6`: `z = 0.2` 161 / 269 / 51, `z = 0.5` 40 / 67 / 23, `z = 0.8` 10.1 / 16.8 / 11.9; `J = 30`, `z = 0.5`: 8.3 / 8.9 / 8.4. The truncated values agree with simulation.
    *For practice:* with few cohorts and small `z` the first-order price can be three times too high for the fit in use; at large `z` slightly too low. The true-parameter rate gains `(1 − 1/J) z τ²` over the portfolio average, so the fitted rate beats the average iff `P(1−z) < (1 − 1/J) z`, `P` the truncated price relative to `(1−z)τ²`: it loses at `J = 6, 10`, `z = 0.2`, `T = 5` (article 2 §7, `studies/runs/article2-reading.py`). *General:* balanced and normal only. **Lean:** not done (needs chi-square moments; distribution layer).
-   *Credit:* known (Peixoto and Harville (1986), eqs. (3.10) and (3.12); Peixoto (1988) with period effects).
+   *Credit:* known (Peixoto and Harville (1986), eqs. (3.10) and (3.12); Peixoto (1988) with period effects); short step in part (Efron (2010)); closest work logged: Efron and Morris (1973).
 
 128. **When the fitted rate beats the portfolio average** (2026-12-22; S201; → 126, 127).
    **Claim** (by hand). (a) `(y, Y)` jointly normal, `d̂` invariant, `x` fixed weights with sum one: the fitted rule beats `xᵀy` iff `E((d̂ − d°)ᵀy)² < Var((x − d°)ᵀy)`, for any `K`, volumes, histories, truncation or damping (Finding 126 (a), used twice). (b) Balanced, normal, `J > 3`, untruncated `ẑ = 1 − D̂/S²`: iff `τ²/v' > √(2c/(J − 3))`, i.e. `z > 1/(1 + √((J − 3)/(2c)))`, `c = 1 + (J − 1)/n`. Independent cohorts, classical fit: `v' = σ²/(wT)`, `n = J(T − 1)`. One correlation `ρ`, or a common shock with equal loadings, average covariance subtracted: `v' = (1 − ρ)σ²/(wT)` or `s²/(wT)`, `n = (J − 1)(T − 1)`. Finding 127's price holds there too with this `c`. (c) Sufficient for the truncated fit. (d) Against the cohort's *own mean* the untruncated fit wins for every `z` iff `n(J − 5) > 2(J − 1)`, and the truncated fit then does too (Peixoto & Harville 1986): for independent cohorts from `J = 6`, `T = 3` or `J = 7`, `T = 2`.
@@ -3516,6 +3549,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* always use the truncated fit, do not test `τ² = 0` first (5 % test: price up to 1.95 against at most 1.00; a mild 20 % test, cut-off 0.84, is nearly a tie: 1.14). Few cohorts, balanced, `T = 5` (S206): a 5 % F test is better only for `z < 0.22` (`J = 6`) or `0.12` (`J = 30`) and up to 27 % worse above; a 20 % test at most 6 % worse. The limit is slow: with `J = 30` to `300` the fit did better than `h > 0.84` says (simulated, not proved). A whole estimated covariance table: Finding 131. *Open:* the cross term for skewed correlated claims; Prior art: Datta, Hall and Mandal (2011) read, advises the opposite (test at 20 %, then drop) without comparing the two rules; on their 23 hospitals the two are within 3 % (S204). Molina, Rao and Datta (2015) reach the advice "always fit" by simulation (15 areas); the threshold, the limit and (d) are not there. *General:* (a), (d) every `Σ`, normal; (b) as stated. **Lean** (2026-12-27, `Distribution/SwitchNormal.lean`): (d) and the threshold for the limit problem, one variable `ĥ ~ N(h, 1)`: `ρ ≤ 1`, `ρ ≤ h² + ½` (`rho_le_one`, `rho_le_sq_add_half`), `ρ(h) = h²` has one positive root and it lies in (0.8399, 0.84) (`existsUnique_rho_eq_sq`, `hStar_mem`, `rho_lt_sq_iff`), exactly one `h_c`, in `(0, c/2)` (`existsUnique_switch`; shorter than the hand proof, no Brascamp–Lieb). *Not in Lean:* that prices tend to `ρ`, `ρ_c` and `h²` as `κ → 0`, so all of (a)–(c) for portfolios; the numbers in the cut-off table; that `ρ → 1`.
    **Prior art (2026-12-26):** the number 0.8399 and the comparison of `0`, `max(T, 0)` and a test in the one-dimensional limit problem are Hjort's (1994, §§3–4; `studies/literature.md` §10dw). "The threshold … not there" above holds for the papers named there only. Not found: that this number decides for every cohort, volume and covariance when a random level is predicted, and `h_c < c/2`.
    **Corrected (2026-12-26, audit `notes/audit-articles-2-3.md`):** in the counterexample for (c), 0.42 and 1.28 are the values at `J = 100 000`; the limits are 0.43 and 1.30.
+   *Credit:* not found (register N24); known in part (Katz (1961), Hjort (1994)); closest work logged: Stern & Welsh (2000), Marhuenda, Morales & Pardo (2016).
 130. **When the own-data weight leaves `[0, 1]`, any number of cohorts: shared noise against own noise** (2026-12-22; part B;
    → 3, 17, 36, 114, 118). Lean: `Core/OwnWeight.lean` (`Core.ownWeight_eq_bestZ`, `Core.one_sub_ownWeight`,
    `Core.one_lt_ownWeight_iff`, `Core.ownWeight_neg_iff`, `Core.one_lt_portMoments_bestZ_iff`, `Core.ownWeight_glsWeight`)
@@ -3550,6 +3584,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (d) *Differences of the order of `sd(τ̂²)`, little shared noise (derivation, not a full proof):* Finding 129's threshold 0.84 rises to 1.16, 1.85 at `γ` = 0.1, 0.2 and is infinite from 0.293. Shrinking the correction by `(1 − γ)²` restores 0.84. The limit is very slow; read (c) instead.
    *For practice:* never plug in a full estimated table; damp it towards the diagonal or use few parameters, and weight `τ̂²` by volume. In S207 (volumes 1:10, 5–60 periods) the whole table beat the volume average at `z ≤ 0.3` only with 60 periods, and halfway damping beat it in 103 of 108 cases.
    *Prior art* (`literature.md` §10cp, §10ea; corrected 2026-12-27 after a finance search). **(a) is known**: the estimated minimum-variance weights lose `(d − 1)/(n − d − 1)` with `n` observations (Kempf & Memmel 2006, read as quoted by Frahm & Memmel 2008), and borders against a simple benchmark in periods per unit are known for the weights alone. **The border `1 − 1/√2` is a short step**: at small differences it is two inverse-Wishart moments, plug-in weights with a known mean against no position (§10ea; probably in Kan & Zhou 2007, unread). Not found: the comparison of the whole fitted rate with the average at `τ² > 0`; before, this line did not separate the three. *General:* (a), (b) every `Σ`, normal; (c), (d) as stated. The damped table, and (c) for general `Σ`: Finding 132. **Lean:** not done.
+   *Credit:* not found (register N20); short step (register N75); closest work logged: Chen, Lin & Reed (2010), Bodnar, Okhrin & Parolya (2018).
    <!-- novelty: N20 2026-12-27; novelty: N75 2026-12-27 -->
 
 132. **A damped covariance table: safe when no difference between cohorts has more than twice the variance the table gives it; the best damping needs the data, not a formula** (2026-12-22; S208; → 131, 129, 20).
@@ -3564,6 +3599,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* optimal ridge-type estimates of an inverse covariance and the risk of regularised discriminant analysis use the same trace formulas (`literature.md` §10cq); the comparison with the average, (a) and (b) were not found in a search mostly of abstracts. *General:* (a), (b) as stated; the comparison of rules is a ranking in the worlds visited. *Open:* skewed claims, volume-weighted MSE. The blend (the app's rate): Finding 196; the condition does **not** carry over to its GLS average.
    <!-- novelty: N20 2026-12-27 -->
    **Lean** (`Price/DampedTable.lean`, `K̂` given, second moments only): (a) `Core.sumMse_contrastFit_sub`, `Core.sumMse_contrastFit_le`, `Core.lt_sumMse_contrastFit`, `Core.sumMse_contrastFit_sub_add_const` (shared noise); (b) `Core.sumMse_damped_le` (any `Σ`), `Core.sumMse_damped_indep_le_of_half`, `Core.sumMse_damped_indep_le`, `Core.sumMse_damped_equicorr_le_of_half`, `Core.sumMse_damped_equicorr_le`, `Core.lt_sumMse_damped_equicorr` (the border). Not in Lean: sharpness as `J/n → ∞` for an estimated `Σ̂`, (c), (d), (e).
+   *Credit:* not found (register N20); closest work logged: Stein (1990), Wei & Trenkler (1995), Dobriban & Wager (2018).
 
 133. **If `k` is within a factor two of the right one, credibility is never worse than the tariff and never worse than own experience** (2026-12-22; S210; → 132, 20, 95).
    **Claim** (all in Lean, second moments only; `notes/goal-safety.md`). Data `y`, `Cov y = K`, target `θ` with `Cov(y, θ) = ℓ`, any design `X`. The rule is the BLUP on working moments `K̂ ≻ 0`, `ℓ̂`, not taken from `y`: a fixed part plus the own-data part `cᵀy`, `c = R̂ℓ̂`, `Xᵀc = 0`.
@@ -3577,6 +3613,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art* (`literature.md` §10cs, §10cv): the own-experience half is classical, the condition for ridge regression with prior information to beat least squares (Theobald 1974; Swindel 1976; Farebrother 1984), and averaged over the levels it is Theorem 3.2 of Tamaschke, Trenkler & Wei (1997); (d) with known means is Stein (1999, §3.2), for `κ = 1` also their Theorem 3.1; Mahler (1986) bounds the cost of a wrong `k` against the *best* rule. For one cohort with a known mean both halves are in print (Schaible 1978, extract only, for the weight of a composite; Morris & Lysy 2012 for own experience; §10cz). The tariff half for one insured with a known mean is Meyers (1985, `Z < 2Z_m`; §10cy); this line said "not found" until 2026-12-23. Not found: the tariff half for every cohort, total and correlation, both halves at once, and (d) with an estimated `β`. *Corrected 2026-12-23* (`literature.md` §10da, the paper now read): Farebrother (1984) also compares the rule with the restricted estimator, our average with the noise weights, for one fixed deviation; averaged over the levels his (12) and (18) give both safe halves for every target, estimated average and correlation included, in two lines. He does not state them, so "not found" holds for the statement, not for the mathematics.
    <!-- novelty: N16 2026-12-23b -->
    **Lean** (`Price/SafeFit.lean`): (a) `Core.predMse_add_sub_of_range`, `Core.forall_predMse_add_residK_le_iff`, `Core.lt_predMse_add_residK`; (b) `Core.forall_predMse_tariff_le_iff`, `Core.forall_predMse_blup_le_own_iff` (`⪰ 0` versions `Core.predMse_tariff_le`, `Core.predMse_blup_le_own_of_le`); (c) `Core.blup_eq_own_sub`, `Core.predMse_own_sub`; (d) `Core.predMse_blup_le_stated`, `Core.stated_le_predMse_blup`, `Core.predMse_blup_le_stated_level`; counterexample `Core.lt_predMse_blup_fitted_average`. Finding 132 (a) now uses the same per-target lemmas (`Core.quad_residK_le`, `Core.lt_quad_residK`).
+   *Credit:* short step (register N16); known in part (Swindel (1976), Schaible (1978), Tamaschke, Trenkler & Wei (1997)); closest work logged: Mahler and Dean (2001).
 134. **One pattern per benchmark; and the volume-weighted average is beaten cohort by cohort** (2026-12-22; S211; → 133, 76, 103).
    **Claim** (in Lean, second moments only; `K = L + V`, working moments not taken from `y`). By model: the table in `notes/goal-safety.md`.
    (a) *Tariff:* `K̂ = λL + V̂`. Only the levels' pattern must be right. Noise of any shape is safe if no contrast has its noise variance understated by more than two (`λV ⪯ 2V̂` on contrasts), for any target.
@@ -3590,6 +3627,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* judge a credibility rate against the volume-weighted average, not one with the model's own weights; and spend the care on the noise model if the alternative is own experience, on the level model if it is the tariff.
    *Prior art* (`literature.md` §10cv): (b) is classical (ridge with prior information: Swindel 1976, Farebrother 1984, as for 133); its exact condition, from 133 (a), is `νL ⪯ 2L̂ + νV` (Swindel's §6 for independent working levels, all alike; Tamaschke, Trenkler & Wei 1997, Theorem 3.2, for any), so the one stated in (b) is sufficient only. (a) is the same condition with levels and noise exchanged; neither (a), (c) nor (d) was found (a search mostly of abstracts).
    **Lean:** `Price/SafeFit.lean`: (a) `Core.predMse_tariff_le`; (b) `Core.predMse_blup_le_own_of_level`; (c) `Core.predMse_blup_le_average`, `Core.predMse_blup_le_noise_gls`; (d) `Core.predMse_blup_le_of_ref`. `Price/SafeFitModels.lean`: `Crossed.predMse_blup_crossed_le_own`, `Model.predMse_blup_groups_le_own`, `Model.predMse_neighbour_le_iff`, `Kalman.predMse_le_mean`, `Kalman.predMse_le_last_year`, `CoreVector.linMse_blupW_le_own`. `BlendMoments.errVar_le_zero_iff`, `errVar_le_one_iff`, `errVar_factorTwo`; `Benktander.mack_factorTwo`, `Benktander.errVar_bf_lt`.
+   *Credit:* short step (register N16); known in part (Swindel (1976), Tamaschke, Trenkler & Wei (1997)); closest work logged: Hull and Kolesár (2026).
 135. **A credibility factor fitted on the same portfolio: safe iff its error is no larger than the right factor; correlated cohorts break the formula, and differences between the others repair it** (2026-12-22; S212; → 133, 129, 36).
    **Claim** (in Lean, any claims law; `notes/goal-safety.md`, S3). Rule `ẑX + (1 − ẑ)R` for the level `T` of cohort `j`, `ẑ` square integrable, fitted without cohort `j`. `a = E(X − R)²`, `t = E(X − R)(T − R)`, `z* = t/a`; for a right tariff `a = τ² + vⱼ`, `t = τ²`.
    (a) *Exact, `ẑ` independent of `(X, R, T)`:* the excess over `R` is `a E ẑ² − 2t E ẑ = a(E(ẑ − z*)² − z*²)`. So no worse than the reference **iff** `E(ẑ − z*)² ≤ z*²`, i.e. `E ẑ + Var ẑ/E ẑ ≤ 2z*`; no worse than own experience **iff** `E(ẑ − z*)² ≤ (1 − z*)²`. A factor right on average is safe against the tariff iff its standard deviation is at most its mean.
@@ -3605,6 +3643,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art* (`literature.md` §10ct, §10cv, §10cz): the criterion of (a) is known (against own experience, given the factor, also Morris & Lysy 2012, §3.3.1): Brown & Cohen (1974, Lemma 2.2) have it for normal data and two unbiased estimates of a common mean, and over the cohorts the tariff is one of them; see also Seshadri (1963), Shah (1964). Ours holds for any law. Estimated forecast weights guarantee nothing in general (Claeskens et al. 2016). (b)–(e) and the counterexample were not found.
    <!-- novelty: N17 2026-12-23 -->
    **Lean:** `Moments/IndependentWeights.lean`: `Core.integral_sq_add_lin_sub` (the one identity behind all of it, any number of data values), `Core.integral_sq_add_mul_sub`, `Core.integral_sq_blend_sub_of_indep`. `Price/SafeFitFitted.lean`: (a) `FittedZ.mse_blend_sub_ref`, `FittedZ.mse_blend_le_ref_iff`, `FittedZ.mse_blend_le_ref_iff_mean`, `FittedZ.mse_blend_le_own_iff`; (b) `FittedZ.mse_blend_others`, `FittedZ.mse_blend_le_others`; (c) `FittedZ.mse_noise_seen_sub`, `FittedZ.mse_noise_seen_sub_le`; (d) `FittedZ.mse_level_seen_sub`; (e) `FittedZ.indepFun_of_contrast`; counterexamples `FittedZ.exists_shock_lt`, `FittedZ.exists_shock_gt`; Findings 133, 134 for weights fitted on other data `FittedZ.mse_lin_le_of_forall`.
+   *Credit:* not found (register N17); known in part (Seshadri (1963), Morris and Lysy (2012)); closest work logged: Dannenburg (1994), Claeskens, Magnus, Vasnev & Wang (2016), Greenshtein, Mantzura & Ritov (2019), Zhang, Ham & Jasin (2026).
 136. **One cohort against the average with the model's own weights: `k̂ ≥ ¾k` is always enough, and below that only noisy cohorts can lose** (2026-12-22; S213; → 133, 134).
    **Claim** (in Lean, second moments only, working moments not taken from `y`; `notes/goal-safety.md`, S4). `K = L + V`, `K̂ = λL + νV`, `r = ν/λ = k̂/k`. `a`: weights of the average fitted with `K̂`; `d`: weights of the rule, same `K̂`.
    (a) *Exact, any covariance, design and target `ℓ`:* `ν(MSE(d) − MSE(a)) = (λ − 2ν)(d − a)ᵀℓ − (λ − ν)(dᵀLd − aᵀLa)`. The noise has dropped out: apart from `r` everything is read off the weights and the level pattern.
@@ -3644,6 +3683,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* (a) is Henderson's method III (fitting constants; Prasad & Rao 1990 for area means) and a case of `Core.henderson_unbiased`'s forms. Ohlsson & Johansson (2004) note that their `τ̂²` is not unbiased after the fit. The exact bias of Bühlmann–Straub on residuals and its sign were not found in a short search (`literature.md` §10cu).
    <!-- novelty: N21 2026-12-23 -->
    **Lean** (`Fitting/TariffTau2.lean`): (a) `TariffTau2.unbiasedMean_resSS`, `TariffTau2.unbiasedMean_resSS_level`, `TariffTau2.integral_tau2Lev`; (b) `TariffTau2.integral_tau2BS_resid`, `TariffTau2.integral_tau2BS_resid_equal`; (c) `TariffTau2.div_le_leverage`, `TariffTau2.integral_tau2BS_resid_le`, `TariffTau2.integral_tau2BS_resid_lt`; counterexample `TariffTau2.integral_tau2BS_resid_noConst`.
+   *Credit:* not found (register N21); closest work logged: Ohlsson & Johansson (2004).
 139. **The loop between a Poisson GLM and credibility solves one negative binomial GLM** (2026-12-23; S214, H2; → 55, 138).
    **Claim** (in Lean; the score equations as such, no law for the data). Log-link tariff `m = exp(Xβ)`, rates `y`, volumes `w > 0`, `κ = σ²/τ² > 0` held fixed, `z = wm/(wm + κ)`. The loop (Ohlsson & Johansson 2004): GLM with offset `log U`, then `U = z·y/m + 1 − z`.
    (a) `y − mU = (1 − z)(y − m)` entity by entity. So `β` is a fixed point **iff** it solves the GLM without offset in the weights `w(1 − z)`, `z` at `β` itself; equivalently, **iff** in every tariff class the ratios `y/m` average to one in the credibility weights `z`.
@@ -3657,6 +3697,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* the Poisson–gamma mixture, its EM algorithm and the link to credibility are standard (McLachlan 1997; Nelder & Verrall 1997); Gning & Pierre-Loti-Viaud (2013) give a sufficient condition for existence with the shape estimated too (abstracts only, `literature.md` §10cu). That the published actuarial loop is this fit was not found stated.
    <!-- novelty: N21 2026-12-23 -->
    **Lean** (`Core/TariffLoop.lean`): (a) `TariffLoop.sub_mul_level`, `TariffLoop.loopFixed_iff_weights`, `TariffLoop.loopFixed_iff_cred`; (b) `TariffLoop.loopFixed_unique`; (c) `TariffLoop.loopFixed_iff_isMax`; (d) `TariffLoop.exists_loopFixed_iff`, `TariffLoop.exists_loopFixed_oneWay_iff`.
+   *Credit:* not found (register N21); closest work logged: Nelder & Verrall (1997), Ohlsson & Johansson (2004), Gning & Pierre-Loti-Viaud (2013).
 140. **Correlated noise carries over to the ratios to a tariff, but weaker between entities** (2026-12-23; a gap in the paper's section on ratios; → S214).
    **Claim** (in Lean, distribution layer: conditional second moments under a power variance function). Known tariff values `m, m'`, levels `U, U' ≥ 0` with any joint law, `Var(X | U) = φ(mU)ᵖ/w`, conditional correlation `ρ` between the two cells. Then
    `cov(X/m, X'/m') = cov(U, U') + ρφ E[(UU')^(p/2)]/√(w̃w̃')`, `w̃ = w m^(2 − p)`.
@@ -3677,6 +3718,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    <!-- novelty: N22 2026-12-23b -->
    *For practice:* give the range of `k` (bootstrap, leave one out), turn it into factors, square the relative error. Real data: S220, S223. The range from resampling is too narrow with few cohorts (S225: 87 % instead of 95 % with 20, `k` below it when it misses).
    *In Lean since 2026-12-23* (`Price/WrongK.lean`): (a), (b) and (d), any `L ⪰ 0`, so also cells of several years per cohort, and `k̂ = ∞` (`τ̂² = 0`) against the average; `V ≻ 0`, `X` of full column rank. For singular `L` the mixture is in factors `zᵢ ∈ [0, 1)`; the form with `dᵢ` in (a) and the weighted mean in (b) need `L ≻ 0`. Targets `wᵀθ` for levels in the data (the average side of the share bound: any target); each constant is best possible for every design that leaves a contrast. "Strictly less" needs `k̂ ≠ k` and a best rule that differs from the simple rate, against the average also `L ≻ 0`. New there: outside the factor two the error is at most `1/(4r(1 − r))` times the average's (`r = k̂/k < 1/2`) and `r²/(4(r − 1))` times own experience's (`r > 2`), best possible (`Core.predMse_blup_le_mul_average`, `Core.predMse_blup_le_mul_own`; S219 had them for one risk). Still by hand: (c), (e).
+   *Credit:* short step (register N22); closest work logged: Neuhaus (1989), Bühlmann and Bühlmann (1999), Mahler and Dean (2001), Bell (2008).
 142. **`k` fitted on the same data, the cohort itself included: exact for normal data** (2026-12-23; S222, S224; proof in `paper/journal/a10/article.tex`, Theorem 4.1, and `paper/journal/a2/article.tex`, Theorem 6.3; paper §5; handbook `res:sameData`; → 135, 129, 141).
    **Claim** (*by hand*, not in Lean; normal levels and noise). `k̂` any function of the squares of the canonical contrasts `ηᵢ` of 141 and of variables independent of the levels and the cohort means' noise. Then the share lost is the weighted mean of `E[ζᵢ²(1 − ẑᵢ/zᵢ)²]`, respectively `E[ζᵢ²(1 − (1 − ẑᵢ)/(1 − zᵢ))²]`, `ζᵢ = ηᵢ/sd`, with 141's weights: no cross terms, because every sign of `ηᵢ` is equally likely.
    *Covered:* Bühlmann–Straub's estimators (volume-weighted sum, truncated; independent cohorts, uncorrelated levels), ML and REML, iterated weights, all with known patterns and an independent within sum of squares; the unweighted sum only if the levels are uncorrelated. *Not covered:* other weights, robust fits, unweighted cross-validation, a fitted correlation table.
@@ -3698,6 +3740,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Not covered:* the app's corrBS shrinks the variances toward a common one. In one check on it with volumes in proportion, `b` levelled off instead of growing and `τ̂²` went to 0; with equal volumes it was immune once `ρ̂` was above its cut at 0 (numerical, one portfolio each). (e) does not say that MINQUE's `τ̂²` on the one-`ρ̂` table stays bounded.
    *Prior art* (`literature.md` §10db): that predicted differences do not see `u1ᵀ + 1uᵀ` is known in genetics (Strandén & Christensen 2011). Not found in the abstracts searched: the link between eq. (39) and a year-centred Bühlmann–Straub, (d), (e).
    *For practice (corrected 2026-12-26, S245):* this line said "on raw data with a year effect use Bühlmann–Straub with `σ̂²` from year-centred residuals". That was advice from the theorem and one simulated world, not tested on data. On the raw crop data (now `BSy/1`, opt-in) it did **not** predict better than plain Bühlmann–Straub (error of relativities 103.8 against 99.8, pool = 100, difference 4.0 ± 2.6, 5 fit years; 0.0 ± 0.8 with 23) and did not beat the pool by 2 SE, though it cut `τ̂²` to 0 far less often. The volumes there are not in proportion, so (b) does not apply as proved; one data set, used before. What stands: if the effect is a common shift and the volumes are in proportion, `σ̂²` and `τ̂²` do not move; the price without an effect is one cohort's degrees of freedom out of `J`.
+   *Credit:* not assessed. Closest work logged: Strandén & Christensen (2011).
 144. **The error a fitted rate states about itself is too small on average** (2026-12-23; S18, S20, S22, S25; `Price/StatedError.lean`; → 133, 126).
    *Setting:* any design, target and law. The stated error is the mean squared error computed as if the estimated moments `K̂, ℓ̂, v̂` were true. `d*` the best weights, `d̂` the fitted, `Δ = d̂ − d*`, `A` the best rule's error, `B` what the fit adds.
    **Claim** (Lean). (a) If `d̂` minimises the working error over a fixed class of rules and the working moments do not overstate `d*`'s error on average, the mean stated error is at most the error of the class's best rule (`Core.integral_stated_le`, `integral_stated_le_floor`). (b) With unbiased moments and `K̂ ≻ 0` in almost every data set the shortfall is exactly `E ΔᵀK̂Δ` (`integral_stated_add_shortfall`). (c) True minus stated is exactly `E B² + 2E[AB] + E ΔᵀK̂Δ` (`Target.integral_sq_plugIn_sub_stated`): the price `E B²` plus a second term, about the same size when `d̂` hardly depends on the data it multiplies (heuristic, not proved; the `2g₃` of Prasad & Rao). So the stated error is too small on average unless `2E[AB] < −E B²`; it is not below that for jointly normal data and target and an invariant fit.
@@ -3717,11 +3760,13 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Claim** (Lean). Extra columns `A` with coefficients `γ`; both rules are best linear unbiased for their design, same known `K`. For any target, `h` = what the small rule misses of its columns: error without minus error with is `(hᵀγ)² − hᵀ(Var γ̂)h` (`Target.mse_drop_sub_mse_keep`), `Var γ̂ = (AᵀRA)⁻¹`. One column, any target it touches (`h ≠ 0`): leave it out iff `γ² ≤ Var γ̂`, whatever the volume, credibility or year of the target. Several: safe to leave out for every target iff `γᵀ(Var γ̂)⁻¹γ ≤ 1`.
    `γ̂² − 2 Var γ̂` is unbiased for the worth, so its sign changes at `√2` standard errors, not two. This is not a theorem about a rule that *selects* by that border.
    *Not covered:* a `τ̂²` refitted without the column takes up part of it. *Prior art:* for estimation with fixed effects, one column and every linear combination: Magnus (1999, Theorem 2.1; read), who credits Toro-Vizcarrondo & Wallace (1968, not read); the version with credibility is a short corollary.
+   *Credit:* short step (register N30); closest work logged: Wallace (1972).
    <!-- novelty: N30 2026-12-24 -->
 147. **Average two rates or choose one** (2026-12-23; S50, S57, S58, S72, S74, S76, S77, S84, S101, S103, S227–S229; `Selection/ChooseOrAverage.lean`; → 153).
    **Claim** (Lean), `M₀`, `M₁` the errors, `S` the mean squared difference of the two rates (it contains no unknown level). (a) The plain average is no worse than both iff `|M₀ − M₁| ≤ S/2`. (b) Its excess over the better one is `|M₀ − M₁|/2 − S/4`, the smallest worst case of any fixed mix when the order is unknown. (c) Any data-driven choice has `√M ≤ √M₀ + √S`, and `|√M₀ − √M₁| ≤ √S`.
    **What it does not say** (the first draft did; corrected in review): that two close fits should be averaged because they are close. For nearby fits `M₁ − M₀` is of first order in their distance and `S` of second, so the condition usually *fails* unless both are near the best rule. The studies listed are not settled as rankings: the theorem says what their three numbers must satisfy.
    *Prior art:* known: Bates & Granger (1969), Krogh & Vedelsby (1995); the border itself in Singh (2026, preprint; only the abstract and a machine extract seen).
+   *Credit:* short step (register N31); closest work logged: Barnhard (2026).
    <!-- novelty: N31 2026-12-24 -->
 148. **A truly zero covariance parameter never pays against the best fit without it** (2026-12-23; S5, S6, S10, S16, S32, S54; `Fitting/SuperfluousParameters.lean`; → 111).
    **Claim** (Lean). `K` linear in its parameters; the richer model adds patterns that are truly zero. For every table of sensitivities (every target), design and volumes in which the parameters can be told apart, every unbiased invariant quadratic fit of the richer model has at least the first-order price of the best quadratic fit (MINQUE at the true `K`) of the smaller one. Needs zero fourth cumulants.
@@ -3733,6 +3778,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 150. **No fixed strength of shrinking a noise variance is safe** (2026-12-23; S229, S92, S57, S228, roadmap §2i item 2; `Price/NoiseShrink.lean`; → 51, 95; what is safe: 155).
    **Claim** (Lean), one cohort, known mean and `τ²`; a plugged-in variance `s` costs `(τ² + v)(z(s) − z(v))²`. Shrinking to a pooled variance that is *exactly* right never hurts, in no data set. But for every weight `W < 1` on the own estimate, every `C` and every `κ` there are a cohort and a pooled variance such that shrinking costs on average more than `C` times what the own estimate costs, for every law of the own estimate with relative mean squared error at most `κ` (`NoiseMisstated.exists_integral_price_lt_shrink`). The loss in absolute terms is bounded by `τ² + v`.
    *Limits:* an existence result with an extreme portfolio (pool much noisier than a cohort with `z` near one). It says that a safe weight must look at the spread of the variances, not how much spread is needed. With skewed claims `v̂` and the cohort's mean are dependent, and `E price(v̂)` is not the excess error.
+   *Credit:* not found (register N32); closest work logged: Wen & Liu (2026).
    <!-- novelty: N32 2026-12-24 -->
 151. **The loop "GLM with offset, then credibility" underprices when the GLM is Tweedie or gamma** (2026-12-23; S214 H3; `Core/TariffLoopPower.lean`, `Core/TariffLoopUnique.lean`; → 139).
    *Setting:* the loop as stated for `1 ≤ p ≤ 2` by Ohlsson & Johansson (2006); their 2004 paper has `p = 1` only. Any factor `z ∈ [0, 1]` per entity, re-estimated or not; any data.
@@ -3742,6 +3788,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *By hand:* for `p = 2` at most one, and one iff `κ` times the number of the class's entities with claims exceeds the weight of those without; that each class has claims is also necessary. *Outside the range it is false* (numerical, `κ = 1`): `p = 0.5`, `w = (0.1, 15)`, `y = (6, 0.02)` has fixed points near 0.086, 0.358, 5.11; `p = 2.5`, `w = (1, 0.01)`, `y = (1, 0.0001)` near 0.0001, 0.01, 0.98.
    Crossed tariffs with `1 < p < 2` (uniqueness) and convergence: Finding 160. *Not covered:* a level re-estimated in each round (Ohlsson 2008; balanced in S214).
    *Prior art:* that models without the canonical link lose balance is known; the sign and the size for this loop were not found (Ohlsson 2008 and the 2010 book not read).
+   *Credit:* not found (register N33); closest work logged: Boucher & Coulibaly (2025).
    <!-- novelty: N33 2026-12-24 -->
 152. **BLUP on a wrong table against any given rule** (2026-12-23; S30, S36, S50, S52, S72, S74, roadmap §2i item 3; `Price/WorkingBound.lean`; → 45, 133).
    **Claim** (Lean). Any design and target. If every combination of data and target free of `β` has between `a` and `A` times its working variance, the BLUP on the working table has at most `(a + A)²/(4aA)` times the best error. So it is no worse than any rule, a blend for instance, whose error is at least that factor times the best. `Core.linMse_blupWeight_working_le` was the case of one mean and one row per cohort.
@@ -3762,6 +3809,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits:* the constant is a guarantee, two to three times the worst case found numerically for chi-square variances with the factor of one standard error. The necessity uses a four-point law, not normal data. (c) is about the variance itself; for the rate it is first order.
    **Against us.** At short histories (c) is too hard on the default, because overstating a variance is cheap: exact cost for one cohort (exploration, 2026-12-24: chi-square variances, known `τ²`, fixed weight and pool, 15 worlds with T = 3, 5, 10) default 0.36 to 2.32 times the own estimate's, a bound of one standard error 0.66 to 1.06. The default was the better of the two in 3 of the 15 (all with T = 3) and even in one. And a bounded pull gives up the protection of cohorts without claims (`s` near 0 gives `z` near 1; Finding 51).
    *Since then:* pool and weight from the same data: Finding 163. *As a fit (S231, simulation):* a cap of one standard error beat the default in 37 of 56 worlds and lost in 11, by up to 21 points where the variances are equal and histories short; the protocol's rule keeps the default. *Prior art:* limiting how far an estimate may be moved is an old idea for means (Efron & Morris 1971, 1972); the equivalence was not found (abstracts, few searches; §10de).
+   *Credit:* not found (register N34); closest work logged: Cui, Hwang, Qiu, Blades & Churchill (2005), Tong & Wang (2007).
    <!-- novelty: N34 2026-12-24 -->
 156. **The weight error of any fit, bounded by its mismatch at the best rule** (2026-12-24; S50, S72, roadmap §2j item 2; `Price/WeightError.lean`; → 102, 109, 133, 152).
    **Claim** (Lean). `d*` the best linear unbiased weights on `(K, ℓ)`, `d̂` those on any table `(K̂ ≻ 0, ℓ̂)`, same design and target; `e = (K̂ − K)d* − (ℓ̂ − ℓ)`. Then `d̂ − d* = −R̂e` exactly, and if the true variance of every contrast is between `a` and `A` times its working variance, `a²eᵀRe ≤ (d̂ − d*)ᵀK(d̂ − d*) ≤ A²eᵀRe`. So fit 1 beats fit 2 if `A₁²e₁ᵀRe₁ < a₂²e₂ᵀRe₂`. For a table linear in its parameters the mean of `eᵀRe` is squared bias plus variance of the parameters in one metric that belongs to the portfolio; the parameters may be shrunken or truncated.
@@ -3773,11 +3821,13 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **None exists as a factor:** a rule within a fixed factor of the reference must equal it when it is exact, and then loses all of `δ²` when it is not. Against own experience alone a factor exists: within `c` own standard errors, `(1 + c)²`, any law and correlation.
    *Limits.* (b) does not cover the average of the same data as `R`, nor an estimated `N̂` ((a) does, per data set). (Finding 162 covers both on average, without `wδ²`.) Relative to own experience it needs many cohorts: normal noise, volumes over a factor 20, level spread five times the noise: bound 1.41 times own experience's error at `J = 5`, 0.35 at 20, 0.14 at 50. The real excess is much smaller (reviewer, simulated: 0.18 at `J = 5`, spread equal to the noise). (d) helps only for large portfolios and says nothing about Bühlmann–Straub's own `k̂`, which with unequal volumes and one small cohort far out exceeded own experience by 8 to 56 cohorts' noise (`J` = 5 to 50; reviewer, simulated). (Finding 164: without limit, proved.)
    *With equal volumes* and the average as reference, `N̂ = (J − 1)σ̂²` makes `ω̂` the truncated Bühlmann–Straub factor (by hand, checked numerically), so (a) covers it. *Prior art:* the method is Stein's unbiased risk estimate / Mallows' `C_L`; (d) is the argument of Li (1986) and Xie, Kou & Brown (2012). For normal data sharper bounds are known.
+   *Credit:* short step (register N36); closest work logged: Kneip (1994), Kou & Yang (2015), Bellec & Yang (2019).
    <!-- novelty: N36 2026-12-24 -->
 158. **The stated error with a cut `τ̂²`, or with a refitted average: how far too large, and a correction** (2026-12-24; S18, S22, roadmap §2j item 4; `Price/StatedErrorCorrected.lean`; → 144).
    **Claim** (Lean), otherwise unbiased moments. (a) `τ̂²` cut at zero: the mean stated error is at most a fixed rule `d`'s true error plus `E τ̂²₋·λ(d)`, `λ(d) ≥ 0` what `d` leaves of the level pattern, and `E τ̂²₋ ≤ (√(Var τ̂² + τ⁴) − τ²)/2`. (b) No cut, blend with factor in `[0, 1]` and refitted average `b̂`: at most the best blend's error plus `2(1 − z)(τ²bⱼ − E τ̂²b̂ⱼ)`. (c) **A correction:** state the error of the weights with unbiased moments *independent of the weights*, `τ̂²` cut at zero; for any rule at all it is then never too small on average.
    **The correction is not for sale cheaply.** Independent means another portfolio. *Other years of the same cohorts do not do*, as first written: the levels are shared, so `τ̂²` depends on the weights. Reviewer's counterexample (simulated, 400,000 draws): five cohorts, `τ² = 1`, noise 0.1: stated 0.090, true 0.115.
    *Limits:* (a) and (b) are treated separately; both at once: Finding 165, for the portfolio total under normal noise; a fitted `ρ̂` or shrunken variances stay open. *Prior art:* a short step from 144; Lahiri & Maiti (2006) treat non-negative error estimates in small-area estimation (abstract).
+   *Credit:* short step (register N37); closest work logged: Lahiri & Maiti (2006).
    <!-- novelty: N37 2026-12-24 -->
 159. **Totals in a two-way table are safe against the tariff; three crossed factors are not** (2026-12-24; S213, roadmap §2j item 6; `Price/CrossedTotals.lean`; → 137).
    **Claim** (Lean). Two crossed factors, known tariff, independent working noise, working moments not from the same data. If the row, column and cell variances, true over working, lie in `[σ, 2σ]` and the true noise (any shape) is at most `2σ` times the working one, the rule is never worse than the tariff for any target with weights `≥ 0`, any set of cells, balanced or not.
@@ -3804,6 +3854,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* judge a model with groups or crossed factors by the volume-weighted total. There, against the average, low level variances are the safe side (against own experience it is the other way round, (b)). For a small cohort that matters, compute (e).
    *Limits.* The weights matter: with equal weights per cohort the portfolio can lose (137, there against the tariff). The working variances are given numbers, not fitted on the same data. If the noise pattern is wrong by more than the factor two on some contrast, nothing is said.
    *Prior art* (`literature.md` §10dg): (b) is the classical ridge condition of 134 (b), summed, with the noise pattern free; (f) is 152. (a) for weighted totals and (e) were not found (one search, abstracts).
+   *Credit:* not found (register N40); closest work logged: Wei & Trenkler (1995).
    <!-- novelty: N40 2026-12-24 -->
 162. **The portfolio factor's price does not grow with the levels, and everything may come from the same data** (2026-12-24; roadmap §2k item 1; `Selection/PortfolioRegret.lean`; → 157).
    **Claim** (Lean). `yⱼ = μⱼ + εⱼ`, weights `qⱼ > 0`, reference either given in advance or any average or tariff fitted to the same data by least squares in the weights `q` (the volume-weighted average when `q` are the volumes);
@@ -3818,6 +3869,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits.* One common factor for all cohorts: with very unequal volumes the best common factor is itself far from the best rates, so this is a protection against own experience and the average, not a competitor of Bühlmann–Straub. With unequal `σⱼ²` the amount is set by the noisiest cohort per unit weight.
    With equal volumes and equally many years the factor is Bühlmann–Straub's truncated one (157, by hand), so (c) covers that; with unequal volumes a pooled `σ̂²` correlates the `sⱼ`, and only (b) applies. The fitted reference must be least squares in the same weights `q`, not the credibility model's own average.
    *Prior art* (`literature.md` §10dg): guarantees of this kind for factors chosen from normal data are classical and sharper. A version for any independent noise with fourth moments, a fitted reference and estimated variances was not found (one search, abstracts).
+   *Credit:* short step (register N41); closest work logged: Fathi, Goldstein & Reinert (2022).
    <!-- novelty: N41 2026-12-24 -->
 163. **When shrinking noise variances pays, with pool and weight from the same data** (2026-12-24; S231, S229, S92, roadmap §2k item 2; `Price/ShrinkBorder.lean`, `Distribution/ErrorEstimateNormal.lean`; → 150, 155, 162).
    Own variance estimates `sⱼ`, unbiased for `vⱼ`, `Var sⱼ = κⱼvⱼ²`. **Claim** (Lean).
@@ -3860,6 +3912,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits.* Less than four times needs `E s ≤ σ²`, more generally `νE s` at most own experience's mean loss. The guarantee is for the rates on the fitted table itself (the BLUP; for independent cohorts the usual formula). The blend with correlated noise is another rule, and a noise table with a wrong pattern changes the units: then the adjustments are bounded in the working noise only. *Since (170):* with own noise variances per cohort the factor 4 is in fact broken, and a budget on the adjustments restores it.
    *For the default:* unchanged. The trial of the larger of the root and MINQUE (S233, simulation, protocol committed before the run, `studies/runs/spread-guard.js`) failed its protocol: better than the default in all 16 far-out worlds, but worse by more than 5 points of own experience's error in 3 of 24 ordinary ones. The rule is dropped.
    *Prior art* (`literature.md` §10dh): the estimator is Fay & Herriot's (1979) and Paule & Mandel's (1982). Minimax and near-minimax empirical Bayes rules for unequal variances are a classical subject under normal noise (Shinozaki & Chang 1993, 1996; Tan 2015, 2016; abstracts only). A bound for any noise law, and the proof that Bühlmann–Straub's `τ̂²` has none, were not found (two searches, abstracts).
+   *Credit:* not found (register N43); closest work logged: Kubokawa & Srivastava (2003), Tan (2015), Maruyama, Brown & George (2022).
    <!-- novelty: N43 2026-12-24 -->
 165. **The price of Fay–Herriot credibility under normal noise, and a stated portfolio error that is on average not too small** (2026-12-24; roadmap §2l items 1 and 2; `Distribution/SpreadPriceNormal.lean`; → 144, 158, 164).
    The cap `2J + 1` in (b) never shows a gain over own experience (`J`); the border in (c) can show one from about seven cohorts on; the stated error in (d) is on average at most 4 cohorts' noise too large, so it is useful only when the true error is well above 4: many cohorts whose levels differ clearly. Setting of 164 with normal noise of any known covariance `V` (usually `σ²/wⱼ`), level pattern `L ≻ 0` (usually `1`), tariff `X` of full column rank, levels any fixed numbers, `τ̂²` the root for `ν > 0`, cut at zero, average refitted.
@@ -3901,6 +3954,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art* (`literature.md` §10di): Kneip (1994) proved the order for ordered linear smoothers, normal-type noise, given reference. *(Corrected 2026-12-26, after reading him, §10dx: we had said for known `σ²` only. His Theorems 3 and 4 also allow a `σ²` estimated from the same data, if the means are smooth enough.)* His bound falls with the best rule's own error, ours is a flat `√J`. Ours needs only fourth moments, puts no condition on the levels, fits the average and has an explicit constant: a short step. **Mixing** several `k` instead of choosing one costs a fixed number of cohorts' noise under normal noise with known `σ²` (Bellec & Yang 2019), not of order `√J`.
    *Reviewed* by an agent that had not written it: no Lean statement false; the bound held in 108 simulated settings (largest price seen 3.2 times `√J`, two-point noise); the title, the `J/4` example, the direction in "Why" and the meaning of `κ` were corrected. Not checked again: the hunters' figures above. `s ≥ 0` is not needed (by hand).
    *Later (2026-12-26, Finding 199):* with four moments only, a bound that falls to a constant with the best rule's own error is false; a term of order `log J` must stay.
+   *Credit:* short step (register N46); closest work logged: Golubev (2010), Xie, Kou & Brown (2012), Rosset & Tibshirani (2018), Bellec & Yang (2019), Adusumilli, Kasy & Wilson (2026).
    <!-- novelty: N46 2026-12-26 -->
 168. **What choosing one `k` must cost: of order `√J` cohorts' noise under normal noise; and all of `J`, for any rule on the cohorts' own means, if any claims law is allowed** (2026-12-24; roadmap §2m item 1; `Selection/KFloor.lean`, `Distribution/KFloorNormal.lean`, `Selection/LawFree.lean`; → 162, 164, 167).
    Floors: what a class of methods cannot avoid; they show no gain. (a) binds methods that choose *one* `k` for all cohorts; mixing several avoids it (167, Bellec & Yang). (b) binds any rule that sees only one mean per cohort: from that number nobody can tell a rare large claim from a bad risk. (b) holds from one cohort on with a given tariff, from two with a fitted average; (a)'s proved constant says something only from about 3600 cohorts, the computed one from about 10. Setting and *price* as in 167, noise variance **known** (so not knowing it is not the reason).
@@ -3913,6 +3967,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits.* The law in (b) is known to the reader of the theorem but not to the rule, and changes with it; the noise's size is known. In (a) the volumes are far apart; how the floor depends on the volumes in general is 169 and open.
    *Prior art:* the two-point method is standard; no lower bound for choosing one `k` was found (eight searches, abstracts).
    *Reviewed* by an agent that had not written it: no Lean statement false. As first written, (a) was said to bind every method and (b) every method whatever it sees; both were too much and are corrected, with the reviewer's counterexample.
+   *Credit:* not found (register N47); closest work logged: Bahadur & Savage (1956), Hansen (2015), Weinstein, Ma, Brown & Zhang (2018), Bellec & Yang (2019).
    <!-- novelty: N47 2026-12-24 -->
 169. **The mean error has one valley in `k` when the largest volume is at most four times the smallest; beyond four it can have two** (2026-12-24; roadmap §2m item 1; `Selection/OneValley.lean`; → 167, 168).
    A border read off the volumes, for any number of cohorts; it shows no gain, it says when the mean total error, which nobody observes, can have two valleys as a function of `k`. Independent cohorts, one noise variance per unit of volume, any claims law.
@@ -3922,6 +3977,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* real volumes usually spread by more than four. And the *score* from one data set can have two valleys below four too (reviewer: volumes 1, 1, 1, 4, 4 with standardized squares 2.9 and 0; also at ratio 3). So always search the whole curve, not only downhill from a start.
    *Prior art:* that the true error of ridge regression can have two valleys is known (Yilmaz & Heckel 2022, for features on different scales; read in part by the reviewer), and that its cross-validation loss can (Stephenson, Frangella, Udell & Broderick 2021, abstract). The border four was not found (four searches).
    *Reviewed* by an agent that had not written it: no Lean statement false, 12,000 random portfolios within a factor four without a second valley; the claim about searches for `k` and the prior art were wrong and are corrected.
+   *Credit:* not found (register N48); closest work logged: Stephenson, Frangella, Udell & Broderick (2021).
    <!-- novelty: N48 2026-12-24 -->
 170. **Own noise variances break Fay–Herriot's factor 4 for the total, and a correlation can; scaling the adjustments back to a budget restores it for any fit** (2026-12-24; roadmap §2m item 2; `Selection/OneCohort.lean`; → 164, 165).
    A cap on a loss, from two cohorts on; with own variances the factor 4 is passed from 11 cohorts (noise ±1, Lean), from 7 with normal noise (computed).
@@ -3945,6 +4001,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Can an actuary read the limit off the data?* The standard error, yes; `c`, no. It is a choice: how many times its own experience's error one is willing to risk for a cohort, `(1 + c)²`. No choice of `c` from the data is offered. The worst cost of `c = 2` is about 1 % of the cohort's own noise with known or pooled variance and normal noise, 5 % with its own five-year estimate, up to 34 % seen for heavy tails. With the Fay–Herriot root and the same `s` it never binds below six cohorts. The limited rates no longer add up to the total; one common shift *before* the limit repairs that and keeps (b) (by hand).
    *Prior art:* limited translation, Efron & Morris (1971, 1972), for normal noise and equal variances; the rule is theirs. Any law, any base rule: a few lines.
    *Reviewed* with 170: no Lean statement false; costs recomputed; the answer on reading the limit off the data was too rosy and is rewritten.
+   *Credit:* short step (register N49); closest work logged: Dey & Berger (1983).
    <!-- novelty: N49 2026-12-24 -->
 172. **Finding 165's bound `2J + 1` is false for some skewed laws, and a modified stated error is safe on average with `σ²` estimated under normal noise** (2026-12-24; roadmap §2m item 4; `Distribution/StatedErrorGamma.lean`; → 164, 165).
    Fay–Herriot credibility can cost slightly more than `2J + 1` cohorts' noise, only in extreme portfolios from 56 cohorts on; the proved cap below `4J` (164) stands for any number of cohorts. Neither shows a gain. The stated error is for any number of cohorts and useful only when the true error is well above four cohorts' noise.
@@ -3974,6 +4031,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *A `k` chosen on the same data:* Finding 179. (Corrected 2026-12-24: this line said that (d) helps only for `k` fixed in advance; (d) is about the levels, so under its condition a yes at a fixed `k₀` covers every smaller chosen `k̂` too, for the gain a fixed `k` of that size would have.) How much of the silence is unavoidable: Finding 180. For a score-chosen `k̂` 167 gives, under its kurtosis bound: mean gain at least the best fixed `k`'s minus `C(κ)√J` cohorts' noise and a constant.
    *Reviewed* by an agent that had not written it: no Lean statement false or empty; in nasty cases (eight laws, 2 to 200 cohorts, true gain just below zero) the errors stayed below the stated ones. The draft's margin in (f), its line on year shocks and its first sentences were wrong or too kind and are corrected.
    *Prior art:* Trippe, Deshpande & Broderick (2022): the same question for the realised gain with normal noise and known variance. (b) and (c) combine Cantelli's inequality with a betting bound for a mean; not searched for beyond credibility and shrinkage (§10dj).
+   *Credit:* not found (register N50); closest work logged: Liski (1982), Beran & Dümbgen (1998), Romano & Wolf (2000).
    <!-- novelty: N50 2026-12-24 -->
 174. **What no data can show about credibility's gain when the claims law is free** (2026-12-24; roadmap §2n item 1c; `Selection/GainLimits.lean`; → 168, 173).
    Impossibility, for any number of cohorts and years: no honest test, whatever it computes from the separate years, can show that a rule beat own experience **in this portfolio**, or that credibility beats **the average**, if rare large claims of any size are allowed. For the mean gain over own experience such a test exists (173); one that uses only the own means can show only part of the gain (d).
@@ -3986,6 +4044,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    For the mean gain over own experience: one common `σ²` per unit of volume. *By hand:* if own variances may differ and are unknown, a test honest at `α` for every law says yes in **any** world with probability at most `αe^{2/c − 1}` when all cohorts have the same `c` (in general `αe^{2/(c(1 − H)) − 1}` for any one cohort): `2.7α` at `c = 1`, `4.5α` at 0.8; for small `c` this says little.
    *Prior art.* Bahadur & Savage (1956): no useful test of a mean over all laws; the hiding of a rare event is theirs, the use for credibility's gain a few lines.
    *Reviewed* with 173: no Lean statement false; the draft's "never" for cohorts whose years share one law was false (a test can be honest at 6 % and say yes for one table) and is replaced by `2α`.
+   *Credit:* not found (register N50); closest work logged: Bahadur & Savage (1956), Leeb & Pötscher (2006).
    <!-- novelty: N50 2026-12-24 -->
 175. **Finding 167's repair: with each cohort's own noise estimate in the score, own noise variances are allowed, and the leading constant needs no kurtosis** (2026-12-24; roadmap §2n item 2; `Selection/ScoreOwn.lean`, `Selection/OwnYears.lean`; → 167, 170).
    A cap on a loss, never a gain. As a number it is smaller than own experience's whole error only from about 510 cohorts (five years) or 640 (two years) with equal, normal noise; about 2100 and 4300 when claims are as rare as one year in a hundred; when the noise differs `V/v_max` must reach these numbers, not `J` (all by hand). It covers methods that choose **one** `k` for all cohorts, by this score; they see each cohort's own mean and its own noise estimate from at least two years. About the mean over the claims' chance at fixed levels, not one portfolio or one cohort.
@@ -4003,6 +4062,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Since then:* Finding 178 drops the kurtosis term, at the price of a constant that grows slowly with the spread of the volumes.
    *Reviewed* by an agent that had not written it: no Lean statement false, the bound held in 1281 random settings (largest price 3 % of it); the number of cohorts for skewed claims, the comparison with 167, the bias and the correlated years were too kind in the draft and are corrected.
    *Prior art* (§10dj): 167's; for unequal unknown variances Galtchouk & Pergamenshchikov (2009), Spokoiny & Willrich (2019), abstracts only.
+   *Credit:* short step (register N51); closest work logged: Kneip (1994).
    <!-- novelty: N51 2026-12-24 -->
 176. **With the variance of its mean known, two separate years beat own experience's guarantee for every claims law: the worst price is at least 7 % lower for a cohort with a given tariff, and it adds up** (2026-12-24; roadmap §2n item 3; `Selection/YearsGuard.lean`, `Selection/OwnYears.lean`; → 168).
    Settles the reviewer's computed 0.80 of Finding 168. A smaller guaranteed loss against the best fixed credibility, for any number of cohorts from one on; it does not show that credibility gains in a portfolio, and for some cohorts the rule is worse than own experience (below). About the mean over the claims, not one portfolio's outcome. The rule sees the separate years, the given tariff and the variance of the cohort's own mean.
@@ -4016,6 +4076,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice.* Skewed claims, two or more years: common. Equal volumes every year, a known `v` and a given tariff: not common. Under normal noise (reviewer, computed) the rule lowers own experience's mean error by about 22 % for a cohort exactly at the tariff, where full weight on the tariff would remove all of it, by 3 % at two standard errors, and *raises* it by 4 to 6 % at three to five; for other laws it can be up to 19 % worse than own experience. So what falls is the worst regret against the best fixed credibility, not every cohort's error. The rule moves a cohort by at most 9 % of `√b`: a guard, not a credibility rule, and not a proposal for the default.
    *Prior art* (§10dj): shrinkage without normality needs symmetry and several means (Brandwein & Strawderman 1990; Bravo & MacGibbon 1988), abstracts only.
    *Reviewed* by an agent that had not written it: no Lean statement false, the bound not broken; what the rule costs cohorts away from the tariff, the wording of the three bounds, the fitted average and "any numbers of years" were missing or wrong in the draft.
+   *Credit:* not found (register N52); closest work logged: Bravo & MacGibbon (1988).
    <!-- novelty: N52 2026-12-24 -->
 177. **A year shock common to all cohorts leaves the price of choosing `k` as it was when the average is fitted, and breaks it with a given tariff** (2026-12-24; roadmap §2n item 4; `Selection/ShockPrice.lean`; → 154, 167, 170, 171, 175).
    A cap on a loss, never a gain; it helps from the same number of cohorts as 175 (about 500). It covers any rule whose rates all move by `a` when all own means move by `a`; the rule sees the own means and noise estimates that do not contain the shock. About the mean over the claims' chance *and over the shock*. In one year, with one shock, the differences between rules do move with `ξ` when volumes differ; `+ξ` and `−ξ` cancel only on average (computed, one cohort of volume 10⁴ at level 0 and 100 of volume 1 at level 1: price 1.3 at `ξ` = 0, 52 and 49 at −1 and +1 small-cohort standard errors against the best `k` for that shock, 1.6 averaged over ±1).
@@ -4040,6 +4101,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *What it needs.* Independent cohorts (no common year shock: 177; with residual estimates 182), equal year volumes and independent years, `sⱼ` right on average. Common in pricing data: skewness, own variances that differ, few years, unequal cohorts. Not common: equal year volumes, no year effect.
    *Reviewed* by an agent that had not written it: no Lean statement false or empty; in about 13,500 small worlds enumerated exactly (two years, two-point laws, one to four cohorts, `R` = 1, 5, 10⁴) the price was at most 9.5 % of (a) and 22 % of (b). The draft's title left out the volumes, and it named the wrong law in the example.
    *Prior art* (§10dk): 167's and 175's; a law-free constant for a tuned shrinkage was not found.
+   *Credit:* short step (register N53); closest work logged: Li, Wu & Diaz (2025), Adusumilli, Kasy & Wilson (2026).
    <!-- novelty: N53 2026-12-24 -->
 179. **A gain shown for the `k` actually used** (2026-12-24; roadmap §2o item 1; `Selection/GainChosen.lean`, `Selection/AnyLaw.lean`; → 173, 178, 180).
    It shows a gain, but for large portfolios. For the whole procedure, `k` fitted by the score with own noise estimates, the lower limit says yes at about 1000 cohorts with equal volumes and ordinary claims (normal, gamma, lognormal at a right credibility of 0.5; 0.7 needs up to 3000), 3000 to 10,000 with a 2 % rare claim; at volumes 1 to 5 not at 3000, at 10,000 for ordinary claims only at credibility 0.5, and never by 10,000 for the rare one (computed, five years, 5 % error). The gain shown is then still a small part of the true one. It covers one `k` for all cohorts; it sees the cohorts' own means and own noise estimates. The gain is the mean over the claims' chance at this portfolio's levels, summed over the cohorts, not what was realised here; it does not say which cohorts lose.
@@ -4055,6 +4117,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *What it needs.* As 173: one `σ²` per unit of volume (uncommon), no year shock (uncommon). (c) also needs independent cohorts and equal year volumes.
    *Reviewed* with 178: no Lean statement false. Worst errors found by linear programming over uncorrelated laws at a nominal 5 %, `σ²` known: (a) 4.7 % at equal volumes and 2.9 % at 1 to 5; (b) 4.97 %, so (b) is nearly sharp. The draft oversold the first sentences and misread the hunter's figures on (A) and (B).
    *Prior art* (§10dk): Trippe, Deshpande & Broderick (2022) for one fixed alternative under normal noise; Rosset & Tibshirani (2018) on what tuning hides.
+   *Credit:* not found (register N54); closest work logged: Liski (1982).
    <!-- novelty: N54 2026-12-24 -->
 180. **How far a law-free test of the mean gain can go, and why the procedure needs the separate years** (2026-12-24; roadmap §2o items 1c, 1d; `Selection/GainFloor.lean`; → 168, 173, 174, 179).
    Limits, not a bound to use: they say which portfolios no method can help. About tests that see the cohorts' own means only and even know `σ²`, honest for every claims law with that variance.
@@ -4101,6 +4164,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *What it needs.* Common: skewness, own variances that differ, few years, unequal cohorts, a year effect. Not common: equal year volumes; a shock that adds the same to every cohort (one that multiplies: 181).
    *Reviewed* by an agent that had not written it: no Lean statement broken in 6,717 small worlds enumerated exactly (errors' mean at most 1.6`v_max` against 18; the worst allowed `k̂` at 6.5 % of the bound). The draft had the weights' direction wrong, and called the usual spread harmless at 10 and 30 cohorts, which is false for rare claims.
    *Prior art* (§10dk): one variance per row of a two-way table from residuals is Grubbs (1948) and Rao (1970); that nonnegative and right on average exclude each other is LaMotte's (1973) theme, for quadratic estimates. Not found: what the residuals' errors cost in the choice of `k`.
+   *Credit:* not found (register N57); closest work logged: Brindley & Bradley (1985), Kleffe & Rao (1986), Yatracos (2005).
    <!-- novelty: N57 2026-12-24 -->
 183. **A guard that need not know the noise variance: impossible with two years, possible from three on for every claims law** (2026-12-24; roadmap §2o item 4; `Selection/YearsUnknown.lean`; → 168, 176).
    *Sharpened by 188* (2026-12-25): the same rule has price at most `0.965v`, and with half the step instead of an eighth `0.938v`. The Lean theorem now has the share as a variable; the numbers below are the first version's.
@@ -4145,6 +4209,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Which cohorts lose:* not shown; the sum may gain while single cohorts lose. Several new tables: average their evidence, do not pick the best.
    *Reviewed* by an agent that had not written it: no Lean statement false; the draft counted three years as four, averaged over `η` within the years, and hid the Poisson assumption behind the numbers.
    *Prior art* (§10dl): Henzi & Ziegel (2021), evidence values for the score difference of two forecasts of a yes/no event; betting on a bounded mean; the argument in (e) is Bahadur & Savage's (1956). Not found: the use for two rate tables with claims that need a cap only where the rate was lowered.
+   *Credit:* not found (register N60); closest work logged: Fissler, Lorentzen & Mayer (2022), Dey, Martin & Williams (2024).
    <!-- novelty: N43 2026-12-24 -->
 186. **The package's default has no guarantee against own experience, whatever the claims law; a budget on the adjustments gives one** (2026-12-25; roadmap §2p item 3; `Selection/SmallCohort.lean`; generalizes 164(a); → 170).
    For at least three cohorts. It says how badly the default *can* do, not how it does on average; for that see S234 and S237. The fit is `corrBS/3`: own noise variances from the cohorts' yearly residuals, pulled to their mean, one correlation `ρ̂`, one step of MINQUE for `τ̂²`, the blend with the best weights on that table.
@@ -4189,6 +4254,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Which is common?* A judgement, no source: regression towards the average and slow walks are both plausible in pricing, an exactly fixed level is not.
    *Reviewed* by an agent that had not written it: no Lean statement false; the draft put moving levels into the wrong term, 173 in the wrong row, and called the bound of (c) far from sharp.
    *Prior art* (§10dm): credibility with levels that change is old (Gerber & Jones 1975; Frees, Young & Luo 1999); not found: which law-free bounds on choosing `k` survive a drift.
+   *Credit:* not found (register N61); closest work logged: Jones & Copas (1987), Ledolter & Lee (1993).
 188. **The guard without a known noise variance: 6 % for any number of years, 10 % when it is divisible by three, instead of 1.8 %; a cap on what it can cost, and a tariff that may be fitted on the other cohorts** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 176).
    It needs one cohort with three or more years and no portfolio size; the guarantee is the same for normal and rare claims. Mostly a cap: a gain over own experience is proved only for a cohort within about half a standard error of its tariff. About the mean over the claims. The rule sees the cohort's separate years and the tariff.
    Setting and rule of 183: `y` the plain mean of the `T ≥ 3` independent years measured from the tariff, `v` its unknown variance, any laws with a variance, also different ones by year. Rate: `y − η·m·S/(S + m²)`, averaged over the `T` ways to cut `3⌊T/3⌋` consecutive years into three blocks (`m`, `S` the mean of the block means and its usual variance estimate); at three years `y − η·y·S/(S + y²)`. Now for any share `0 ≤ η ≤ 1/2` instead of `η = 1/8`. *Price*: mean error minus the best fixed credibility's.
@@ -4209,6 +4275,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Left.* The best rule (floors by hand 0.75 / 0.5 / 0.42 at 3 / 4 / 5 years, 183).
    *Reviewed* by an agent that had not written it: no Lean statement false, no bound broken; the draft claimed 10 % for every number of years and left out how the tariff may be weighted.
    *Prior art* (§10dn): regret of shrinking one normal mean is old (Magnus 2002; Hansen 2015); not found: a law-free one without a known variance.
+   *Credit:* not found (register N62); closest work logged: Inada (1984), Asimit, Chen & Lassance (2026).
    <!-- novelty: N62 2026-12-25 -->
 189. **The guard without a known noise variance for the volume-weighted mean: it works if the years can be cut into three blocks of nearly equal volume** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 188).
    It needs one cohort with three or more years, no portfolio, and is the same for normal and rare claims. A cap on the loss against the best fixed credibility, not a gain. About the mean over the claims. 188 is for the plain mean of the years; a tariff uses the volume-weighted one.
@@ -4284,6 +4351,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    No new default is proposed, so no protocol was written: nothing here is a rule the data can apply. A candidate for one is how much of the claims sits in few large ones.
    *Limits.* Known mean and `τ²`, one cohort at a time, `W` given: not the fitted default, whose `τ̂²`, average, `Wⱼ` and pool come from the same data (163 (d) covers those, under normal noise). (b) needs independence, which skewed claims do not have. The spread between cohorts that decides is that of the *true* variances, which few years show badly.
    *Prior art* (`literature.md` §10do): shrinking means and variances together is a large literature under normal noise; Wang & Fuller (2003) have the error with own variance estimates. That a positive excess kurtosis correlates the own variance with the own mean's squared error, and so makes it informative for shrinking the mean, is in print as a heuristic with simulations (Chen, Deb & Ignatiadis 2026, working paper): the mechanism of (d) is theirs as much as ours. *Corrected 2026-12-25:* a first version counted it as not found. Wang's thesis (2000, with Fuller; read in part) treats skewed sampling errors (the bias, Finding 35) and not this covariance, and compares no pooled with own variances; the journal version, Wang & Fuller (2003), was not read. That data on `T` yes/no trials fix only `T` moments is known (Robbins; Griffin & Krutchkoff 1971, Sivaganesan & Berger 1993). (a) is a short step (compare 152). (b), (c) and (e) were not found, nor the use of the same cumulant as noise for the variance (few searches, mostly abstracts).
+   *Credit:* not found (register N63); known in part (Chen, Deb & Ignatiadis (2026)); closest work logged: Maiti, Ren & Sinha (2014).
    <!-- novelty: N63 2026-12-25b -->
 192. **Noise that grows with the level: which skewness wins when a noise variance is pulled to the pool** (2026-12-25; roadmap §2q, first item left by 191; `Price/ShrinkProportional.lean`, `Distribution/ShrinkPoisson.lean`; → 150, 191).
    One cohort, collective mean `m` and level variance `τ²` known; its level (expected cost per unit of volume) is `m + θ ≥ 0`. Given the level the years are independent and the noise's variance, third and fourth cumulant are proportional to it, as when the level multiplies a Poisson claim count.
@@ -4377,6 +4445,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* limit large claims first; cut `τ̂²` at zero; a small cohort beside one large one may get a rate far from the best possible, though under four times own experience's error. That cap is for two cohorts or equal volumes: with three or more very unequal ones 164 shows that there is none.
    *Tried.* Exploration, no protocol: a first script (too slow, stopped), the grid and random worlds now in S240 (other seeds before), and a review (AI) that broke the first wording, which did not say that skewed claims are left out; its searches (grid, linear programme with dependent noise: (c) exceeded by up to 1.75, (d) at `J = 2`, `ρ = 0` slightly, 3.88 against 3.82) are not kept, except the counterexample. (a) and (b) were added after that review.
    *Prior art* (`literature.md` §10ds): the factor for equal volumes is the positive-part James–Stein factor; (e) at `ρ = 0` may well be in the literature on it. Not found for correlated cohorts (three searches in SciSpace, one on the web, abstracts only).
+   *Credit:* not found (register N67); closest work logged: Casella & Hwang (1982), Withers & Nadarajah (2011).
    <!-- novelty: N67 2026-12-25 -->
 
 196. **The blend on a wrong covariance table: the factor-two condition protects it only when the average is weighted by credibility** (2026-12-25; left open by 132; `Price/DampedBlend.lean`; S241; → 132, 18, 133).
@@ -4417,6 +4486,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** a proved bound under a kurtosis cap; `σ̂²` from the same claims; three or more cohorts, also for equal volumes in total.
    <!-- novelty: N69 2026-12-26b -->
    **Lean:** (a) `FittedBest.two_fitted_le_unbiased`, `FittedBest.two_fitted_lt_indep`; (b) `FittedBest.HeavyTails.skewness_free_failure`.
+   *Credit:* not found (register N69); closest work logged: Miyazaki, Judge & Yancey (1986), Dornheim & Brazauskas (2011).
 
 198. **Own noise variances and under-pricing: the sign comes from claims arriving one by one, not from skewness, and needs claim sizes that do not depend on the level** (2026-12-26; question 3 of `notes/simulation-claims.md`, left open by 35;
    `Moments/WeightSign.lean`, `Price/OwnVarianceSign.lean`, `Price/OwnVarianceOverprices.lean`, `Distribution/CompoundPoisson.lean`, `FreqSevCohort.lean`, `FreqSevUnderprice.lean`; S243, S244; → 35, 117).
@@ -4444,6 +4514,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** `τ̂²` from the same claims; how uneven the volumes may be; strictness in Lean.
    <!-- novelty: N70 2026-12-26 -->
    **Lean:** (a) `WeightSign.total_sub_own`; (b) `WeightSign.integral_rate_le`, `WeightSign.integral_rate_own_le`, `WeightSign.integral_avg_rate_shrunk_le`; (c) `FreqSev.noisyRunsHigh`, `FreqSev.integral_rate_own_le`, `FreqSev.integral_avg_rate_shrunk_le`, `WeightSign.noisyRunsHigh_of_indep_split`; (d) `WeightSign.RightSkewed.overprices`; (e) `WeightSign.UnevenYears.exists_quiet_runs_high`.
+   *Credit:* not found (register N70); closest work logged: Houdré, Pérez-Abreu & Surgailis (1998), Zhang (2007), Sen (2012), Kulinskaya & Dollinger (2018).
 199. **With four moments only, the price of a score-chosen `k` cannot fall to a constant with the best rule's own error: a term of order `log J` must stay** (2026-12-26; owner's question after reading Kneip, `literature.md` §10dx; `Selection/ScoreLog.lean`; → 167).
    Question: 167 caps the price by a constant times `√J` cohorts' noise. Can it be `C₁√(J·R) + C₂`, `R` the best `k`'s mean loss per cohort in units of `σ²`, with constants set by the kurtosis? For light tails Kneip (1994) has this. **Answer: no.** Setting, *score* and *price* as in 167 with a given tariff.
    **Claim** (Lean). For every `K` there are `J = (4^K − 1)/3` independent cohorts, volumes and claims laws with mean zero, `Var εⱼ = 1/wⱼ` (known) and `Var(wⱼεⱼ²) ≤ 2`, normal noise's value, with every level at the tariff, so that relying on the tariff alone loses 0, while **every** `k̂` with the smallest score has mean total loss at least `K/32` cohorts' noise. `K = log₄(3J + 1)`; here `R = 0`, so no `C₁`, `C₂` can work.
@@ -4455,6 +4526,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *By hand, sketches, not reviewed:* (i) with four moments `C₁√(J·R) + C₂(1 + log J)` holds, given tariff: split the `k` by the size of their mean loss, doubling each time; at each size the largest noise has mean square of that size, so each contributes a constant, and there are about `log J` sizes. (ii) With slightly more than four moments (`E|wε² − σ²|^(2+δ)` bounded) the contributions fall geometrically and Kneip's form returns.
    *Prior art:* two web searches, nothing read (`literature.md` §10di, addition of 2026-12-26); nothing is claimed as new. *General:* no, an existence result.
    **Lean:** `KPrice.exists_log_price`; `KPrice.big_le_loss` (data set by data set).
+   *Credit:* not assessed. Closest work logged: Kneip (1994).
 200. **Projecting an invalid table of the levels: nearer to the truth does not mean better rates; what counts is which table is projected and in which metric** (2026-12-26; from `notes/bridges.md`; `Price/ProjectedTable.lean`; → 30, 36, 149, 152).
    *What is compared.* Levels with true table `Σ ⪰ 0`, uncorrelated noise with variances `rⱼ`, a fitted symmetric table `Σ̂`. *Raw* rates are the BLUPs computed on `Σ̂ + diag(r)`, *projected* ones on the projected table plus `diag(r)`. The raw rates count only if `Σ̂ + diag(r) ≻ 0`; otherwise they are not the BLUP of any model and nothing is claimed against them. Loss: `Σⱼ MSEⱼ/rⱼ`, weighted by volume if `rⱼ = σ²/wⱼ`.
    **Claim** (Lean). (a) The rates see `Σ̂` only through the contrast table `Â = NᵀΣ̂N` (`XᵀN = 0`, `Nᵀdiag(r)N = I`; `X` the design, of full column rank). Setting the negative eigenvalues of `Â` to zero never raises the loss, for any `Σ`, design and volumes. The gain is exactly `2tr(DA) + tr(D(A + I)D)`, `A = NᵀΣN`, `D ⪰ 0` the change in the inverse. (b) If `Â ⪰ 0`, however wrong, the loss is at most `J + tr A`, where `J` is own experience's loss.
@@ -4470,6 +4542,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* the projection in the noise metric is Amemiya's (1985) estimate; that cutting negative eigenvalues helps selection on estimated tables is Hayes and Hill (1981, "bending"); the positive part of James–Stein is the one-dimensional case. The exact gain, the role of the contrasts and the counterexamples were not found in a search of abstracts (`literature.md` §10dy). *General:* (a), (b) any second moments; (c), (e), (f) as stated; (d) existence.
    <!-- novelty: N73 2026-12-26 -->
    **Lean:** (a) `Core.volLoss_eq`, `Core.volLoss_le_of_isPosPart`, `Core.volLoss_sub_of_isPosPart`; (b) `Core.volLoss_le_card_add_trace`; (c) `Core.isPosPart_iff_proj`, `Core.volLoss_le_of_equal`, `Core.volLoss_le_of_proj`, `Core.volLoss_le_of_commute`; (d) `Core.lt_volLoss_fitted_mean`, `Core.lt_volLoss_unequal`, `Core.lt_predMse_one_cohort`; (e) `Core.trace_sq_sub_le_of_isPosPart`; (f) `Core.sumMse_contrastFit_le_of_isPosPart`.
+   *Credit:* not found (register N73); closest work logged: Efron & Morris (1976), Srivastava & Kubokawa (1999), Koyano (2006).
 201. **Young accident years: weight by premium `w` or by `w·p`? An exact border for the mean, none for the whole rate, and a safe middle way** (2026-12-26; owner's question, `notes/roadmap.md` 2r; `Reserving/VolumeRule.lean`; → 123, 89).
    *Setting.* One company, chain-ladder ultimates of years `t` with premium `wₜ` and known developed share `pₜ`, noise variance `A + φ/(wₜpₜ)`, uncorrelated between years: `A` the year's own part, the rest cell noise. Target: the company's level. Second moments only.
    **Proved:** (a) *The mean, any premiums.* With `H(v) = Σv²/(Σv)²` (one over the "effective number of years") and `J(v) = Σv²/(wp)/(Σv)²`: `w` beats `w·p` iff `φ(J(w) − J(wp)) < A(H(wp) − H(w))`. Equal premiums: `A/(φ/w) > (mean(1/p) − 1/m₁)/(m₂/m₁² − 1)`, `m₁`, `m₂` the means of `p`, `p²`; the hand result of 2r is right.
@@ -4493,3 +4566,4 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art* (`literature.md` §10dz): `w·p` with one noise level is "unrestricted weighted least squares" in meta-analysis, `w` with equal premiums the unweighted mean; the border of (a) may be in Cochran (1954), unread. The whole-rate comparison, (e)'s skewness and (f) not found (abstracts only). *General:* yes.
    <!-- novelty: N74 2026-12-26 -->
    **Lean:** (a) `VolumeRule.meanVar_volume_lt_iff`, `VolumeRule.meanVar_const_lt_iff`, `VolumeRule.variance_weightedMean`; (b) `VolumeRule.meanVar_volume_mul_le_of_le`, `VolumeRule.growing_company`, `VolumeRule.sum_sq_volume_le_of_monovary`, `VolumeRule.meanVar_volume_invVolume_le`; (c) `VolumeRule.oneLevelZ_volume_le`, `VolumeRule.rateErr_volume_le`, `VolumeRule.within_const`, `VolumeRule.within_volume_mul_le`, `VolumeRule.integral_withinSS`; (d) `VolumeRule.below_border`, `VolumeRule.small_company`; (e) `VolumeRule.worst_volume_iff`, `VolumeRule.worst_sub_worst`, `VolumeRule.worst_volume_mul_le`, `VolumeRule.worst_mostly_young`; (f) `VolumeRule.meanVar_guess_le`, `VolumeRule.meanVar_lowGuess_le`.
+   *Credit:* not found (register N74); known in part (Stanley, Ioannidis, Maier et al. (2026)); closest work logged: Hong & Reed (2026).

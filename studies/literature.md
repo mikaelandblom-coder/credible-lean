@@ -783,17 +783,6 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   the books are not open access). The covariance of `θ̂` for any data with four moments,
   `H⁻¹ΓH⁻ᵀ`; the Gaussian form `2 tr(QₖCQₖ'C)` is Rao (1971, *Estimation of variance and covariance components: MINQUE theory*) / LaMotte (1973, "normality is assumed
   throughout", abstract). What the sources say about non-normality:
-  - Rao & Kleffe (1988), *Estimation of Variance Components and Applications*: the table of contents
-    (Bremer's review listing, SciSpace) has "Asymptotic Distribution of Quadratic Statistics" (ch. 2),
-    "Asymptotic Properties of Estimators" (ch. 10) and "Minimum Variance Quadratic Estimation"
-    (ch. 11). The earlier "ch. 5" pointer (MINQE) looks wrong; ch. 11 is where a variance with fourth
-    moments belongs (chapter numbers inferred from the listing order, not seen). The 1979 report
-    (Rao & Kleffe, "Estimation of Variance Components", abstract only) gives "locally minimum variance
-    unbiased estimators with and without invariance", MINQE, I-MINQE = ML, REML = invariant unbiased
-    I-MINQE. Bognárová, Kubáček & Volaufová (1996, *Comparison of MINQUE and LMVQUIE by simulation*; abstract): LMVQUIE "requires the third and fourth
-    moments", MINQUE does not. So the *use* of `κ₃`, `κ₄` in the variance of invariant quadratic
-    estimators is classical (Rao & Kleffe's MIVQUE theory); whether they print the closed form
-    `H⁻¹ΓH⁻ᵀ` for a MINQUE-type `θ̂ = H⁻¹(yᵀQₖy)` with `κ₃` removed by `QₖX = 0` I could not verify. Credits: Finding 108 (closest).
   - Kurtosis only, independent errors: Drygas (1972, *The estimation of residual variance in regression analysis*; abstract; residual variance in regression with
     kurtosis `β − 3 ≠ 0`); Anderson, Henderson & Pukelsheim (1984, *Statistics*; Searle co-author;
     BU-691-M, abstract): ANOVA estimators from balanced data remain uniformly minimum variance among
@@ -816,6 +805,17 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   general (non-elliptical) fourth cumulants, the per-source form `Σₛ c₄ₛ(BᵀQₖB)ₛₛ(BᵀQₖ'B)ₛₛ`, and the
   Lean proof. Rao & Kleffe (1988), ch. 11, still unread (would only move the date of "known").
   Credits: other (the moment method behind the unbiased estimators of the repo).
+- Rao & Kleffe (1988), *Estimation of Variance Components and Applications*: the table of contents
+  (Bremer's review listing, SciSpace) has "Asymptotic Distribution of Quadratic Statistics" (ch. 2),
+  "Asymptotic Properties of Estimators" (ch. 10) and "Minimum Variance Quadratic Estimation"
+  (ch. 11). The earlier "ch. 5" pointer (MINQE) looks wrong; ch. 11 is where a variance with fourth
+  moments belongs (chapter numbers inferred from the listing order, not seen). The 1979 report
+  (Rao & Kleffe, "Estimation of Variance Components", abstract only) gives "locally minimum variance
+  unbiased estimators with and without invariance", MINQE, I-MINQE = ML, REML = invariant unbiased
+  I-MINQE. Bognárová, Kubáček & Volaufová (1996, *Comparison of MINQUE and LMVQUIE by simulation*; abstract): LMVQUIE "requires the third and fourth
+  moments", MINQUE does not. So the *use* of `κ₃`, `κ₄` in the variance of invariant quadratic
+  estimators is classical (Rao & Kleffe's MIVQUE theory); whether they print the closed form
+  `H⁻¹ΓH⁻ᵀ` for a MINQUE-type `θ̂ = H⁻¹(yᵀQₖy)` with `κ₃` removed by `QₖX = 0` I could not verify. Credits: Finding 108 (closest).
 - **Teunissen & Amiri-Simkooei (2008)**, "Least-squares variance component estimation", *J. Geodesy*
   82, 65–82 (open copy supplied by the owner, read 2026-12-13). Model `E y = Ax`, `D y = Q₀ + Σₖ σₖQₖ`;
   work with the misclosures `t = Bᵀy` (`BᵀA = 0`: invariance) and `y_vh = vh(ttᵀ)`; LS-VCE
@@ -3736,7 +3736,7 @@ Question: is the limit `R(h)` or the constant 0.84 (`τ²` in standard errors of
 - **Katz (1961)**, *Admissible and minimax estimates of parameters in truncated spaces*, Ann. Math. Statist. 32(1), 136–142, doi 10.1214/aoms/1177705146. Read in full (scan from the owner, 2026-12-22, not in the repo). One observation from an exponential family, parameter bounded below, squared error. For a normal mean `h ≥ 0`: `x + φ(x)/Φ(x)` (posterior mean under a flat prior) is admissible and minimax, with risk `1 − h E[φ(X)/Φ(X)]`; `max(x, 0)` is minimax, and its risk is written out. He does not say that `max(x, 0)` is inadmissible. **No comparison with the estimate 0, no 0.84, no test-first rule.** **For us: used**, beyond article 2 too:
   - *Article 2:* the bound `ρ(h) ≤ 1` in Theorem 5.1(b) is his and now credited. Minimaxity strengthens the advice: in the limit no rule based on `ĥ`, smooth or not, has a smaller largest price than always fitting.
   - *Slip in his proof, harmless:* he calls the risk of `x + φ/Φ` increasing in `h`; it is 1 at `h = 0`, falls to 0.58 near `h = 1.05` and returns to 1 (S209). The risk is still at most 1, by his formula, and the lower bound follows from flat priors on `[0, M]`, `M → ∞`.
-  - *Open lead (app's default fit, small `τ²`):* his smooth rule beats truncation for `h > 0.64` and is twice as costly at 0 (S209). Credits: Finding 128 (known).
+  - *Open lead (app's default fit, small `τ²`):* his smooth rule beats truncation for `h > 0.64` and is twice as costly at 0 (S209). Credits: Finding 129 (known).
 - In credibility nothing was found beyond F-tests for heterogeneity and asymptotic optimality (Norberg 1980; Mashayekhi 2002; abstracts only).
 - *Verdict (2026-12-22).* Known separately: the local regime (Stern and Welsh 2000, after Moran), the bounded-mean problem, pre-tests losing in simulations. Not found: the reduction of "fitted rate against portfolio average" to that problem for any noise covariance and every cohort, the constant 0.84, the condition `‖P‖²/tr P² → 0`. Datta, Hall and Mandal (2011), read in full, and Molina, Rao and Datta (2015), both read in full, have none of these; the *advice* to always fit is in the latter, from simulation.
 
