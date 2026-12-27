@@ -97,6 +97,29 @@ All PDFs, always the newest version: [latest/](https://mikaelandblom-coder.githu
 
 The handbook and paper link each result to its Lean proof.
 
+## Is a result new, or already known?
+
+"Proved" means that Lean checked it. It says nothing about who was first. To look up the credit:
+
+- **By result, theorem name, topic or author:**
+  [Prior work, result by result](https://mikaelandblom-coder.github.io/credible-lean/prior-work/) lists every finding with its
+  Lean theorems and what we have recorded about earlier work.
+- **By topic:** the section "Related work" of the [paper](https://mikaelandblom-coder.github.io/credible-lean/paper/) credits
+  the classical results we build on and compares the paper's main claims with the closest work found.
+- **The sources behind both:** [`studies/novelty.md`](studies/novelty.md), one row per claim of novelty, and
+  [`studies/literature.md`](studies/literature.md), what we read and how ([index by author](studies/literature-index.md)).
+
+| Label | Meaning |
+|---|---|
+| Searched, no earlier source found | A report on our search, not a claim that the result is new. The label says whether the closest work was read in full, in part or only as abstracts; for most claims it was not read in full. |
+| Short step from a named source | Not seen in print as stated, but a few lines from the source named. |
+| Known, in print | Cite the source named. |
+| Not assessed | We have recorded no judgement. The result may well be known. |
+
+This record is incomplete: many findings are not assessed yet, and theorems outside the findings (textbook facts and helper
+steps among them) are not listed one by one. If you know an earlier source, please
+[open an issue](https://github.com/mikaelandblom-coder/credible-lean/issues/new/choose).
+
 ## Status
 
 Every theorem in the Lean library is proved, with no `sorry`. Some findings also

@@ -231,6 +231,11 @@ jobs:
       - name: Build the theory map
         run: python3 scripts/blueprint_map.py
 
+      # What is known of earlier work for each Finding, at /prior-work/ (from FINDINGS.md
+      # and studies/novelty.md).
+      - name: Build the prior-work page
+        run: python3 scripts/prior_work.py
+
       # The practitioner app (studies/PLAN.md), published at /app/ next to the
       # blueprint. Its tests run in the `app` job.
       - name: Add the app
