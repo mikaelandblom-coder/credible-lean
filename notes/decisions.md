@@ -6,10 +6,6 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-27, at commit ad198da.
 
 ## Open: waiting for the owner
-- 2026-12-27: **Article 3, the border for volume `w` against `w·p`** (Finding 201): add the wording of `notes/roadmap.md` 2r with a short printed proof? Asked before in the chat "Articles 2 and 3: check the
-  corrected text"; the reproducibility appendix from the same question is done, this part is not. Bears on the study asked about below: the border is now proved.
-- 2026-12-27: **Journal or not, before article 3 is posted:** a public posting may count as prior publication (`paper/journal/WRITING.md`, NAAJ; the journal has not been asked).
-- 2026-12-27: **Range for `k`:** show it on the app page, or keep it in the package only (`E.kRange`)? (asked in the chat "App catch-up")
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
@@ -18,6 +14,10 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-27: **Article 3 gets the border for volume `w` against `w·p`** (Finding 201, `notes/roadmap.md` 2r), with a short printed proof; done in a new Default chat.
+- 2026-12-27: **Article 3 goes to SSRN, if SSRN approves article 1** and the owner has read article 3 ("I'll try to read article 3 and post it on SSRN as well"). This replaces alphaXiv as the plan for article 3
+  (`paper/journal/ALPHAXIV.md`). So its date depends on SSRN's answer. Whether a journal comes later was not answered.
+- 2026-12-27: **The range for `k` stays in the package** (`E.kRange`), not on the app page. Claude's reason, which the owner chose: with few cohorts the range is too narrow.
 - 2026-12-27: **Article 1, version 2 is prepared now**, as a separate file, and uploaded after SSRN has approved version 1. The submitted version is kept as it is.
 - 2026-12-27: **Who deserves the credit is recorded by result.** Every new Finding has a credit line, every new paper entry says which Findings it bears on, and
   `scripts/credit_check.py` (CI) enforces both; the backlog may only shrink. Agreed with Claude's reason: we logged by paper, but a reader asks by result.

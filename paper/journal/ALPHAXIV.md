@@ -2,6 +2,8 @@
 
 Written 2026-12-23. First candidate: article 3, around 2027-01-19. SSRN's checklist is `SSRN.md`.
 
+**2026-12-27:** the owner now plans SSRN for article 3 too, after reading it, if SSRN approves article 1 (`notes/decisions.md`). The content checks in §3 still apply; for the form use `SSRN.md`.
+
 ## 1. Which article goes where (owner, 2026-12-23)
 
 - **The owner has read the article properly: SSRN.** Article 1 (read by the owner; submitted 2026-12-19, SSRN's review not finished).
