@@ -5,11 +5,16 @@
 # later-accident-years block and the pattern covariance G were then settled from article3-*.js / ultimates-persist.js.
 # Needs numpy. Run:
 #   curl -o wkcomp_pos.csv https://www.casact.org/sites/default/files/2021-04/wkcomp_pos.csv
-#   python3 studies/runs/article3-outside.py wkcomp_pos.csv > studies/runs/article3-outside.out.txt
+#   python3 studies/runs/article3-outside.py wkcomp_pos.csv   (no argument: the repo's extract of that file; same output)
 import csv, math, sys
 from itertools import combinations
 import numpy as np
-rows=list(csv.DictReader(open(sys.argv[1])))
+if len(sys.argv)>1: rows=list(csv.DictReader(open(sys.argv[1])))
+else:  # the repo's extract of the same file (studies/data/cas-wkcomp-lags.csv), under the public file's column names
+    import os
+    lines=[l for l in open(os.path.join(os.path.dirname(__file__),'../data/cas-wkcomp-lags.csv')) if not l.startswith('#')]
+    names={'AY':'AccidentYear','LAG':'DevelopmentLag','PREM':'EarnedPremNet_D','PAID':'CumPaidLoss_D'}
+    rows=[{names.get(k,k):v for k,v in r.items()} for r in csv.DictReader(lines)]
 D={}
 for r in rows:
     D[(r['GRCODE'],int(r['AccidentYear']),int(r['DevelopmentLag']))]=(float(r['CumPaidLoss_D']),float(r['EarnedPremNet_D']))
