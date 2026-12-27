@@ -11,6 +11,13 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-27
+- Credit, §5 and Related work: the price of estimated weights, `(J − 1)/(n − J)`, and borders against a fixed portfolio are known in finance (Kempf and Memmel 2006; Frahm and Memmel 2008); the threshold 0.84 is Hjort's (1994). §8: volume `w·p` in pricing is in Korn (2015), one vector per accident year in Happ, Maier and Merz (2014).
+- Corrected, §5: skewness alone does not decide whether a noise variance per cohort under-prices; the proved case and its conditions are stated (Finding 198), and the open question in §11 narrowed.
+- Corrected, §5: the damping guarantee is against the fit's own average, not the portfolio average in general, and is for the best linear predictor, not the blend (Findings 132, 196).
+- New in §5: measured relative to the better rule, always fitting loses more than a 5 % test when cohorts hardly differ.
+- New: bounds for Bühlmann–Straub with its own random `τ̂²` (§3; Findings 195, 197); young accident years with a year part in the noise, volume `w` against `w·p` (§8; Finding 201); projecting an invalid table and the rates (§8; Finding 200); more on pulling noise variances to the pool (§11; Findings 191–193).
+
 ## 2026-12-25
 - Corrected, §3: the sampling error of `τ̂²` does not simply come on top of the bounds for Bühlmann–Straub on correlated cohorts; the random estimate can cost more or less than its expected value (Finding 49, second correction).
 - New in §3: at the expected `τ̂²`, at most the eigenvalue ratio of the noise correlation table times the best, for any number of cohorts, when the average noise covariance is not negative (Finding 194).

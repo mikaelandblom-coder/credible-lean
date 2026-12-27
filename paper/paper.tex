@@ -1058,6 +1058,17 @@ random estimate, and that can cost more or less, so none of these numbers is a
 bound for it. Without correlation and with two cohorts, estimating $\tau^2$
 adds $10$ to $30\%$ of the best error (computed for equal volumes, normal data,
 known noise variance, $\hat\tau^2$ cut at zero and $z$ from $0.05$ to $0.9$).
+
+Some bounds are proved for the random estimate, cut at zero, with a noise estimate from the same claims that is
+not too high on average (\finding{195}). Levels are uncorrelated with one mean, and the noise variance falls with
+volume. With two cohorts, any volumes and any noise covariance, a cohort's error is less than four times that of its own
+experience. With equal volumes and one correlation $\rho > 0$, the total is at most $4/\rho$ times the best. Better
+constants (twice the best or own experience's error; $\max(2, 1/\rho)$ times the best; $3 + \rho$ times the best for
+normal claims with known variance) need that the best rule's error averages zero given the differences between the
+cohorts and the noise estimate, as for normal data. Heavy-tailed claims, also symmetric ones, are outside
+(\finding{197}). If each cohort's own noise averages zero given the rest, and the noise variance is known or
+comes from other data, two cohorts give at most $5/2$ times own experience's error, whatever the skewness and tails
+(\finding{197}). With very unequal volumes no constant times the best exists, even for normal claims.
 With correlated cohorts the random estimate can do better than its expected
 value: in one simulated example (normal data, noise variance known, two cohorts
 of equal volume, correlation $0.5$, $\tau^2 = \bar c$) it costs $1.06$ times the
@@ -1877,7 +1888,14 @@ threshold always fitting loses little: at most half a squared standard error, ti
 size of the correction. Above it the average can lose without bound. In the same units a
 test at 5\% can cost $1.95$ against at most $1.00$ for always fitting; a test at 20\% is
 nearly a tie; and no cut-off beats always fitting everywhere. So fit, truncate at zero,
-and do not test. This is by hand and numerical, not in Lean; with skewed \emph{and}
+and do not test. That is a loss in units of the rate. Measured relative to the better of always
+fitting and the average, always fitting has the larger loss when the cohorts hardly differ: in balanced
+portfolios of six, ten and thirty cohorts with five periods its largest relative loss is $69$, $79$ and $96\%$,
+against $30$, $34$ and $41\%$ for the test at 5\%. The number $0.84$, and the comparison of always fitting with a
+test in the limit problem with one unknown, are Hjort's (1994); we have
+% novelty: N24 2026-12-26
+ not found it stated that the same number
+decides for every cohort, volume and correlation. This is by hand and numerical, not in Lean; with skewed \emph{and}
 correlated claims it need not hold for every cohort (\finding{129}). It is also a limit for many cohorts.
 For few, the balanced case with five years was computed directly: always fitting loses to a 5\% test only for $z$ below
 $0.22$ with six cohorts and $0.12$ with thirty, and above that the test's error is up to 27\% and 14\% larger (\study{206}). The advice is not new: Molina, Rao and Datta (2015) reach it by simulation,
@@ -1890,7 +1908,9 @@ Here the answer is different, and more cohorts do not help. The correction to th
 uses the \emph{inverse} of the noise table, and the inverse of an estimated table is too
 large. With a table from $n = T - 1$ degrees of freedom, on normal data, the correction is
 $n/(n-J)$ times too steep on average, and the average taken with the table's weights is
-dearer by $(J-1)/(n-J)$ (\finding{131}). With many equal independent cohorts the fit
+dearer by $(J-1)/(n-J)$ (\finding{131}); this price of the weights is known in finance (Kempf and
+Memmel 2006, as quoted by Frahm and Memmel 2008), which also has borders in periods per asset for
+estimated weights against a fixed portfolio. With many equal independent cohorts the fit
 still beats the average for any size of differences if there are at least $3.4$ periods
 per cohort; with one period per cohort it needs $z > 1/3$, with few periods per cohort
 towards $1/2$. A $\tau^2$ fitted with the estimated table as weights also finds
@@ -1898,12 +1918,14 @@ differences that do not exist, so weight $\hat\tau^2$ by volume. All of this is 
 not in Lean: never plug in a full estimated table.
 
 Damping repairs it, and the reason is one sentence. With a working table independent of
-the cohort means, the fitted rate, summed over the cohorts, is no worse than the average if
+the cohort means, the fitted rate, summed over the cohorts, is no worse than its own average (the
+one with weights from that table, which pays for the estimated weights too) if
 no difference between cohorts has more than twice the variance the table gives it (the
 noise variances and $\tau^2$ included, with the right $\tau^2$ used; \finding{132}, \hb{res:tableWorth}{51}; proved in Lean).
 Damping keeps a floor under those variances. With $\tau^2$ and the noise variances known,
-halfway damping never loses for independent cohorts, whatever the estimated table; with
-one correlation $\rho$, damping up to $(1+\rho)/2$ never does (also proved). The rest is
+halfway damping never loses to that average for independent cohorts, whatever the estimated table; with
+one correlation $\rho$, damping up to $(1+\rho)/2$ never does (also proved). The guarantee is for the
+best linear predictor; for the blend it also needs an average weighted by credibility (\finding{196}). The rest is
 by hand or numerical. Estimated variances need periods too: for independent cohorts with
 very small differences even the diagonal table needs ten. The best amount of damping
 depends on the shape of the correlations, not only their size, so no formula in $J/T$ and
@@ -2229,7 +2251,13 @@ biased by exactly the sum of the covariances between each weight and the estimat
 (\hb{res:randomWeights}{65}). Fixed weights never are. With right-skewed claims a cohort
 with unlucky large claims gets a high mean and a high variance estimate together. So a fit with a separate
 estimated variance per cohort gives it less weight exactly when it is high, and to first order
-prices the portfolio too low (\finding{35}); whether always is an open question (\S\ref{sec:open}). By how much depends on the claims; in one simulated portfolio,
+prices the portfolio too low (\finding{35}). Skewness alone does not decide the sign: a right-skewed
+year's cost can make such a fit price too \emph{high}. What is proved is this (\finding{198}): claims arrive as a
+Poisson number with any size distribution that does not depend on the cohort's level, each cohort has the
+same volume every year, the cohorts are independent, no correlation is fitted and $\tau^2$ is known; then
+each rate is on average at or below the portfolio mean, for any volumes across cohorts and any law of the
+level. Claim sizes that move with the level can turn the sign (computed examples). With $\hat\tau^2$
+fitted from the same claims the sign is open (\S\ref{sec:open}). By how much depends on the claims; in one simulated portfolio,
 with four years of very skewed data, the app's fit of the time was 2.4\% of the tariff too low.
 The bias is exact but not a second moment: it depends on the third moments and on how
 the fit uses them, so it cannot be read off $\hat K$. It can still be predicted from one
@@ -3144,7 +3172,9 @@ on data with a persistent factor absorbs only part of it (\finding{26}). Unbiase
 tables need not be valid; projecting them onto the valid tables in the fit's own
 metric never takes them further from the truth in that metric, in any draw, and gives a positive definite
 $\hat K$ when every process-noise estimate is positive, not with nonnegative ones alone
-(\hb{res:valid_tables}{122}, \finding{30}, \finding{34}).
+(\hb{res:valid_tables}{122}, \finding{30}, \finding{34}). For the rates the gain is guaranteed, for a table of the
+levels' covariances over known uncorrelated noise, when the negative eigenvalues are cut from the table of
+contrasts in units of the noise; the plain projection of the whole table can raise the error (\finding{200}).
 
 \paragraph{What the fit costs, and which fit to use.} A fitted $\hat K$ has a standard
 error that needs no distribution. For $K = \sum_\ell\theta_\ell V_\ell$ fitted by Henderson III or
@@ -3684,8 +3714,15 @@ volume $w\cdot p$: not as exact, and not as a Bornhuetter--Ferguson ultimate wit
 error taken as independent. A pricing step that weights accident years' estimated
 ultimates is a predictor from the triangle's cells, so the right moments are those of the aggregate,
 not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{157}), and the volume rule $w\cdot p$ holds for any covariance of the
-years' levels and for past and current years alike; the current year's own noise enters at full
-volume in the target covariance (\finding{89}). The discount to $p$ assumes no year effect: a
+years' levels and for past and current years alike (Korn 2015 recommends these weights for pricing; Happ,
+Maier and Merz 2014 already compress an accident year to one vector for correlated portfolios); the current year's own noise enters at full
+volume in the target covariance (\finding{89}). The discount to $p$ assumes no year effect. If the noise also has a part belonging to the year, variance
+$A + \varphi/(w_tp_t)$, neither $w$ nor $w\,p$ is better in general (\finding{201}). For the company's mean, $w$
+is better exactly when $\varphi\,(J(w) - J(wp)) < A\,(H(wp) - H(w))$, where $H(v) = \sum v_t^2/(\sum v_t)^2$ and
+$J(v) = \sum v_t^2(w_tp_t)^{-1}/(\sum v_t)^2$. If $H(wp) \le H(w)$, which premium growth can bring about, $w\,p$
+is never worse, however large the year part. Weights $1/(q + 1/(w_tp_t))$ with a cautious guess
+$0 \le q \le A/\varphi$ are never worse than $w\,p$ for the mean. For the whole credibility rate, the answer
+depends also on $\tau^2$ and the mix of company sizes. A
 deviation of the accident year's own level already shows, in part, in the projection. On CAS paid workers' compensation
 a year seen at lag~1 ($p=0.24$) deserves about two thirds of a mature year's weight in the largest third of the companies
 (bootstrap $0.47$--$0.99$) and about a tenth in the smallest ($0.05$--$0.30$) (\finding{123}, \study{217}). A chain-ladder
@@ -4527,7 +4564,11 @@ about. Ledoit and Wolf (2004) introduce the constant-correlation shrinkage
 target, which is the one-correlation structure of the app's fit; Ledoit and
 Wolf (2017) derive shrinkage for the portfolio's own variance; Frahm and
 Memmel (2010) and Bodnar, Parolya and Schmid (2018) shrink the weights
-directly. \emph{Used:} the lesson, and the constant-correlation structure.
+directly. Finance also has the price of estimated weights: on normal data with $J$ assets and $n$
+degrees of freedom they cost $(J-1)/(n-J)$ times the best variance (Kempf and Memmel 2006, as quoted
+by Frahm and Memmel 2008), and borders in periods per asset below which shrunk estimated weights lose
+to a fixed portfolio (Frahm and Memmel 2008). Neither is ours (\finding{131}).
+\emph{Used:} the lesson, the constant-correlation structure and that price.
 \emph{Different here:} the error compares the rates with the levels of the
 \emph{same} history, so a rule that looks only at the error of the estimated covariances
 cannot be right for the rates (\finding{149}). The same weights are the
@@ -4605,7 +4646,7 @@ was read in full or only from an abstract or summary.
   van Rijn, Weber and Merz (2026); Fisher (1958) & They cluster credibility
   estimates with plain $k$-means & full \\
 % novelty: N8 2026-12-25
-  Skewed claims can make fits with a variance per region under-price; Bühlmann--Straub, which balances in every data set, has no portfolio bias (\finding{35}) &
+  Skewed claims can make fits with a variance per region under-price; Bühlmann--Straub, which balances in every data set, has no portfolio bias (\finding{35}); with claim counts and sizes that do not depend on the level, even years and known $\tau^2$, under-pricing is proved (\finding{198}) &
   Wang (2000), thesis, ch.~5; Wang and Fuller (2003); Hamman et al.\ (2018); Doncaster and Spake (2018) &
   Known in substance: Wang, for small-area prediction with each area's own variance, gives the bias from the third
   moment of the sampling errors and finds in simulation that restricting the predictors to the direct total removes
@@ -4841,15 +4882,23 @@ argument in this paper uses one. The first are those a pricing actuary meets mos
 \begin{enumerate}
   \item \emph{When does pulling a cohort's noise variance towards the pooled one lower the error of the fitted rates?} No fixed strength
     is safe in every portfolio (\finding{150}), the noise variances alone cannot tell (\finding{163}), and for one cohort
-    with known mean and $\tau^2$ a bounded pull is safe (\finding{155}). In 56 simulated worlds a bounded pull beat the app's rule in 37 and
+    with known mean and $\tau^2$ a bounded pull is safe (\finding{155}). For one cohort, full pooling on a pool
+    wrong by a factor $H$ costs at most $(H-1)^2/(4H)$ of the best linear error, $12.5\%$ at a factor two, for any claims
+    law (\finding{191}); one pool per kind of business keeps $H$ small. Within that the claims' law decides: when the
+    level is added to the noise, heavy tails rule out any condition in $\tau^2$, volumes and years (\finding{191}); when the
+    noise grows in proportion to the level, near full pooling the skewness of the level against that of the claims
+    decides (\finding{192}), and for larger pulls a condition exists for extreme claims only and the first few moments do not decide
+    every case (\finding{193}). In 56 simulated worlds a bounded pull beat the app's rule in 37 and
     lost in 11, the largest losses mostly with equal variances and three or five years (\study{231}). To settle it: a bound for the whole fit that uses $\tau^2$ and
     the volumes, and many real portfolios scored on later years.
   \item \emph{Do skewed claims make the fitted $k$ cost a portfolio less than the formula for normal claims says,} when each cohort's volume is even over the years?
     In $27$ simulated designs with ten to forty cohorts and five years it did (\study{222}, summed in \study{225}); single cohorts can lose more, and uneven years can raise the price (\finding{39}).
     To settle it: a proof, first to first order from \finding{38} and \finding{39}.
-  \item \emph{Do right-skewed claims always make a fit with a noise variance per cohort under-price?} The formula for the bias is
-    exact; its sign is a first-order argument, seen in the simulated worlds of \finding{35}. A second source is proved: a noise variance
-    that grows with the level lowers the total, if each cohort's noise averages zero given its weight (\finding{117}). To settle it: a proof of the sign, or total premiums against later claims on real portfolios.
+  \item \emph{Does a fit with a noise variance per cohort still under-price when $\hat\tau^2$ comes from the same claims?} With
+    $\tau^2$ known it is proved for claims counted by a Poisson number with sizes that do not depend on the level, and even yearly
+    volumes; skewness alone does not give the sign (\finding{198}). A second source is proved: a noise variance
+    that grows with the level lowers the total, if each cohort's noise averages zero given its weight (\finding{117}). To settle it: a proof with
+    $\hat\tau^2$ fitted, or total premiums against later claims on real portfolios.
   \item \emph{How wide must a range for $k$ be?} In simulated portfolios of $10$ to $80$ cohorts, with five years and normal noise, a resampled $95\%$ range held $k$ in $81$ to $92\%$ of the cases for normal levels and in
     $77$ to $88\%$ for exponential ones (\study{225}). To settle it: for normal data an exact interval, which may already be in print (Harville and Fenech 1985, not read by us); for
     skewed claims a broader study.

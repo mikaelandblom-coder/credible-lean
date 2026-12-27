@@ -128,18 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
-- Finding 131 prior art (2026-12-27, `literature.md` §10ea): in the minimum-variance paragraph and at `\finding{131}`, say the price `(J-1)/(n-J)` is known (Kempf–Memmel 2006 via Frahm–Memmel 2008) and that finance has benchmark borders for estimated weights; do not present them as ours. Kan–Zhou 2007 and DeMiguel et al. 2009 unread.
-- [ ] (2026-12-26) Finding 200: where the projection on valid tables is mentioned, one sentence on the rates (guaranteed for the contrast table in units of the noise; the plain projection can hurt). Finding 65 is now one theorem (`CrossFit.heldOut_blup_bs`).
-- [ ] (2026-12-26) Finding 201: §8, reserving: beside volume `w·p`: with a year part in the noise neither `w` nor `w·p` is better in general; the border for the mean, that growth can remove it, and the cautious guess. Wording in `notes/roadmap.md` 2r.
-- [ ] (2026-12-26) §5, "You do not know z …" (Finding 129): credit Hjort (1994) for the number 0.84 and the one-dimensional comparison (`studies/literature.md` §10dw); say that always fitting has the larger *relative* loss when the cohorts hardly differ. Also check how the damping guarantee (Finding 132) is worded here and in the handbook: it is against the fit's own average (audit, `notes/audit-articles-2-3.md`, P3).
-- [ ] (2026-12-26) §8, reserving: credit Korn (2015) and Happ, Maier and Merz (2014) for volume `w·p` in pricing and one vector per accident year (`studies/literature.md` §10dw).
-- [ ] (2026-12-26) Finding 198: **correct** "with right-skewed claims a cohort …" (Estimated weights and skewed claims) and the appendix table's row on 35: skew alone does not give the sign; state the proved case with its conditions (sizes that do not move with the level, even years, `τ²` known). §11: the open question on own noise variances becomes "with `τ̂²` from the same claims".
-- [ ] (2026-12-26) Finding 197: in the lines on 195, replace "skewed claims are outside" by "heavy-tailed claims, also symmetric ones, are outside"; one sentence on 5/2.
-- [ ] (2026-12-25) Finding 196: where the damped table (132) is used, one sentence: the guarantee is for the BLUP; for the blend it needs an average weighted by credibility.
-- [ ] (2026-12-25) Finding 195: §3, after the bounds at the expected `τ̂²`: what is proved for the random one (two cohorts, equal volumes), that skewed claims are outside the good constants, and that no constant exists for very unequal volumes. Then a line in `CHANGELOG.md`.
-- [ ] (2026-12-25) Finding 192: with 191 in §11, one sentence: near full pooling the skewness of the level against that of the claims decides; larger pulls stay open.
-- [ ] (2026-12-25) Finding 193: replaces "larger pulls stay open" in the line on 192: a condition exists for extreme claims only, and these moments do not decide every case (one sentence).
-- [ ] (2026-12-25) Finding 191: answers part of the first open question in §11 (when pulling a noise variance pays): the ceiling on full pooling, one pool per kind of business, and that the claims law decides.
+- (Cleared 2026-12-27: the finance price behind Finding 131; Findings 129 (Hjort), 132/196 (damping guarantee wording), 191–193, 195, 197, 198, 200, 201; credit for Korn and for Happ, Maier and Merz. Kan–Zhou (2007) and DeMiguel et al. (2009) are unread and not cited; the appendix's row on 35 and the §11 question were updated.)
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
