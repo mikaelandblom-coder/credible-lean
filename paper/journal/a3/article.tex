@@ -10,7 +10,8 @@
 % Every printed number is recomputed by a script in studies/runs/: article3-numbers.js (Sections 3-5, the
 % invented examples), article3-realdata.js and article3-heldout.js (Hachemeister, CAS triangle),
 % article3-bootstrap.js (the lag-1 noise in Section 5), article3-pattern-price.js (the fitted pattern, after Remark 5.4),
-% article3-figure.py (Figure 1 and the example of Remark 3.3). The company-size material is article 8 (a8/article.tex).
+% article3-figure.py (Figure 1 and the example of Remark 3.3); article3-outside.py recomputes Section 5 and Proposition on
+% volume w against wp from the public CAS file. The company-size material is article 8 (a8/article.tex).
 \documentclass[11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -66,7 +67,8 @@ Every linear rule on averaged or selected data has an exact cost.
 For young years, assume a known development pattern with positive increments, uncorrelated cell noise with variance
 proportional to the expected claims, and no calendar-year effect. Entering each accident year as its chain-ladder ultimate, with the noise of
 its exposure times its developed share, loses nothing. On the CAS workers' compensation data, fitted without a year effect and taken as true, dropping the latest year costs $2.3\%$ and entering young years as mature $14.8\%$. Fitting a year effect for each company
-makes dropping cost more, but that simple weighting with one noise level then costs $3$--$27\%$ among the largest companies.
+makes dropping cost more, but that simple weighting with one noise level then costs $3$--$27\%$ among the largest companies. Neither
+$wp$ nor the exposure $w$ is then the better year weight in general.
 
 Volume-weighted cohort means cost nothing when each cohort's volume is constant over time. With a fixed noise correlation, uncorrelated cohorts or proportional
 volumes are also enough; under a common shock that is not enough.
@@ -118,6 +120,8 @@ such rule on all the data, with the true second moments in both. A $20\%$ higher
     levels and has a variance proportional to its expected size, and there is no calendar-year effect. Each row (one accident year of one
     cohort) is then one observation with the noise of volume $wp$, where $w$ is the exposure and $p$ the developed share. The rows' own
     covariance, including any accident-year effect, stays as it is, so $wp$ is not by itself the best weight when there is one.
+  \item \emph{With a year effect and one weight per year, neither $w$ nor $wp$ is better in general} (Proposition~\ref{prop:volume}). For a
+    company's mean there is an exact condition; it can fail for every size of the year effect, as when a company grows fast enough.
   \item \emph{Volume-weighted cohort means are sometimes free} (Corollary~\ref{cor:free}). When each cohort's volume is constant over time, they cost nothing.
     With a fixed noise correlation they are also free when the cohorts are uncorrelated or their volumes move in proportion. Under a common
     shock, with volume-weighted means, neither is enough.
@@ -623,8 +627,9 @@ with the credibility blend. Against entering all available years as ultimates wi
 costs $2.3,\ 8.1,\ 17.9,\ 51\%$ of the level error (premium-weighted over the $83$ companies) ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$ and the same $\hat\nu$,
 costs $14.8\%$ ($7.2\%$ more typical error). These prices assume no year effect, so a year seen at $p=0.24$ carries a quarter of a mature year's weight. With a year effect in the true model (below) the price of dropping the latest year for the largest third rises from $2.8\%$ to $5$--$9\%$ (the latest two years: $10\%$ to $15$--$21\%$), and entering the young years as mature costs $0$--$3\%$ instead of $17\%$. For the smallest third the latest year costs $0.9$--$4.5\%$ instead of $0.4\%$ to drop, and entering the young years as mature $0.4$--$8.5\%$ instead of $4.1\%$.
 
-These prices are against the best rule of each year-effect model, and ``as mature'' there means that model's own variances with $p=1$; with volume $w$ and one noise level the largest third pays $2$--$23\%$ (without a year effect $15\%$, and $12\%$ over all companies). The rule $w\,p$ with one noise level costs $2$--$27\%$ over all companies ($3$--$27\%$ in the largest third, $1$--$27\%$ in the middle and $0.4$--$75\%$ in the smallest), more than entering the years as mature in the first sense in all five models, and $2$--$10\%$ when its year weights are combined with the best credibility factor.
-Volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models.
+These prices are against the best rule of each year-effect model, and ``as mature'' there means that model's own variances with $p=1$; with volume $w$ and one noise level the largest third pays $2$--$23\%$ (without a year effect $15\%$, and $12\%$ over all companies). The rule $w\,p$ with one noise level costs $2$--$28\%$ over all companies ($3$--$27\%$ in the largest third, $1$--$27\%$ in the middle and $0.4$--$75\%$ in the smallest), more than entering the years as mature in the first sense in all five models, and $2$--$10\%$ when its year weights are combined with the best credibility factor.
+Volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models; this is not a general ranking
+(Proposition~\ref{prop:volume}).
 Dropping the latest year from the $w\,p$ rule makes it worse in all five models, by $3$--$5\%$ over all companies ($4$--$5\%$ in the largest third, about $1\%$ in the smallest).
 
 \paragraph{On later accident years.}
@@ -642,10 +647,13 @@ weight: $0.49$--$0.96$ of it for the latest year at the median premium of the la
 \paragraph{The completed triangle.}
 The triangle completed to lag~10 supports the direction for the largest third, not the whole model. Over its ten accident years a lag-1 ultimate shows about $65\%$ of a large company's year deviation, not all of it.
 By inverse variance a lag-1 year weighs $0.66$ of a mature one in the largest third (95\% interval $0.47$--$0.99$), $0.44$ ($0.23$--$0.78$) in the middle and $0.11$ ($0.05$--$0.30$) in the smallest; these three weights were worked out after the comparison was seen. Only the largest third's interval lies above the developed share $0.24$; in the smallest third the estimate is below it, against the direction of the fitted models, though its interval contains $0.24$.
-About half of a large company's year deviation is common to all companies, and with that part removed no gap is established.
+About half of a large company's mature (lag-10) year deviation, in mean square, is common to all companies, and with that part removed no gap
+is established.
 
 \paragraph{The five year-effect models.}
-The year effect in the five fitted models is specific to the company and the accident year: its variance is added to each ultimate's noise, the rows of a company are uncorrelated, and nothing is shared between companies, so a market-wide calendar effect is not estimated. The five forms of the variance of an ultimate about its company's level, with $v=w\,p$ the volume, are $c+\varphi/v$ (a constant year part), $c+\nu_0/(w^\kappa p)$ (the same with the size law of the cell noise), $(a+\varphi/p)/w$ (the year part inversely proportional to the premium), $a/w^{\kappa_A}+\varphi/v$ (the year part with a fitted premium exponent) and $a\,c_j^{1-\kappa_A}/w+\varphi/v$ (the year part inversely proportional to the premium within a company, with a fitted exponent on the company's mean premium $c_j$ between companies). And the volume rule holds within a company but not between companies: the rescaled noise grows with the premium ($0.05$, $0.22$, $1.04$ in the
+Each of the five fitted models (Appendix~\ref{app:data}) adds to an ultimate's noise a variance for the company and accident year; the rows of
+a company are uncorrelated and nothing is shared between companies, so a market-wide calendar effect is not estimated. The volume rule holds
+within a company but not between companies: the rescaled noise grows with the premium ($0.05$, $0.22$, $1.04$ in the
 thirds of the cells by premium), so a large company's year is less noisy than a small one's, but by less than its premium says; the living paper (Andblom 2026c, Section~8)
 explains why this belongs in the credibility factor rather than in the year weights.
 (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.)
@@ -798,14 +806,56 @@ a maximum over contrasts $\alpha$ of the accident years, whatever the number of 
 with one number $\kappa_j$ per company and one tilt $\theta_t$ per accident year, \emph{the same for all companies}: the volume rule is tilted by year, not replaced.
 Both statements are proved in Lean (see the concordance).
 
-\emph{On the CAS paid triangle}, at the fitted moments above and with the first-order covariance $G$ of a pattern fitted on these same triangles, keeping $wp$ costs at most
+\emph{On the CAS paid triangle}, at the fitted moments above and with the first-order covariance $G$ of a pattern fitted on these same triangles
+(Appendix~\ref{app:data}), keeping $wp$ costs at most
 $0.22\%$ of the best rule's mean squared error if increments are independent (median $0.01\%$), and at most $3.4\%$ (median $0.15\%$) if the expected next claims are proportional to the claims so far, as chain ladder assumes.
 The largest companies pay most. On this triangle, then, pattern error is no reason to leave $wp$; the year effect above is a separate reason. These sizes are computed on one triangle, not proved, and higher-order terms of fitting and pricing on the same data are not covered.
-(Script \texttt{studies/runs/article3-pattern-price.js}.)
 
 Hesselager and Witting (1988) model random delay probabilities within one accident year: the fluctuations always lower the
 credibility of the claims reported so far, and large ones make it negative (Neuhaus 2026, Section~7). Remark~\ref{rem:pattern} is the same source of
 uncertainty seen across cohorts: an error in the pattern that all cohorts share is a common shock in their noise.
+
+\paragraph{Which volume, $w$ or $w\,p$, with one weight per year?}
+Proposition~\ref{prop:cl} says what to do when the covariance of the rows is used. A simpler practice gives each year one weight, $w$ or $wp$.
+Take one company with years $t$, premiums $w_t>0$ and developed shares $p_t>0$, whose ultimates $\hat U_t$ are uncorrelated and have variance
+$A+\varphi/(w_tp_t)$ about the company's level: $A\ge0$ is a year part, \emph{the same in every year}, and $\varphi>0$ the cell noise. The mean
+$\sum v_t\hat U_t/\sum v_t$ with weights $v$ then has error variance $A\,H(v)+\varphi\,J(v)$, where
+\[
+  H(v)=\frac{\sum_tv_t^2}{(\sum_tv_t)^2},\qquad J(v)=\frac{\sum_tv_t^2/(w_tp_t)}{(\sum_tv_t)^2}.
+\]
+
+\begin{proposition}[Volume $w$ against $w\,p$ for a company's mean]\label{prop:volume}
+  \begin{enumerate}
+    \item[(i)] Weights $w$ give the smaller error variance exactly when $\varphi\,\bigl(J(w)-J(wp)\bigr)<A\,\bigl(H(wp)-H(w)\bigr)$.
+      If $H(wp)\le H(w)$, then $wp$ is never worse, however large the year part.
+    \item[(ii)] For every $q$ with $0\le q\le A/\varphi$, the weights $1/\bigl(q+1/(w_tp_t)\bigr)$ are never worse than $wp$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (i) The first statement rearranges $AH(w)+\varphi J(w)<AH(wp)+\varphi J(wp)$. For the second, $wp$ are the inverse-variance weights for the
+  variances $1/(w_tp_t)$, so $J(wp)\le J(w)$ (Lemma~\ref{lem:invvar}); with $H(wp)\le H(w)$ both terms favour $wp$.
+  (ii) Let $a$ be the weights with $q>0$ ($q=0$ gives $wp$), and put
+  $f(r)=\bigl(rH(wp)+J(wp)\bigr)-\bigl(rH(a)+J(a)\bigr)$, so that $\varphi f(A/\varphi)$ is what $wp$ has more than $a$. The function $f$ is linear.
+  $f(0)\le0$, because $wp$ is best at $r=0$; $f(q)\ge0$, because $a$ are the inverse-variance weights for the variances $q+1/(w_tp_t)$. So
+  $f$ does not decrease, and $f(r)\ge f(q)\ge0$ for all $r\ge q$.
+\end{proof}
+
+With level premiums $H(w)$ is the smallest possible, so if the developed shares differ, a large enough year part favours $w$. A growing company
+can have no such border: with this triangle's development pattern over ten accident years, the youngest at lag~1, $H(wp)\le H(w)$ from
+about $7.6\%$ yearly premium growth. By (ii) a cautious guess of $A/\varphi$ does no harm against $wp$; how to choose the guess from data is not
+studied. The proposition needs $p$ known and the same $A$ in every year of the company. Of the five fitted models only the first has that
+whatever the premiums do; in those where the year part falls with the premium, it changes from year to year.
+
+\emph{For the whole credibility rate there is no such condition in $A$, $\varphi$, the premiums and the pattern alone.} Take two years with
+$p=(1,\tfrac14)$, each company with the same premium in both, a known portfolio mean, $\varphi=1$, and one noise level $\nu$ for all companies,
+the average over companies of the expected value of $\sum_tv_t(\hat U_t-\bar U)^2$ (two years, so no divisor; $v$ the rule's weights and $\bar U$
+the company's mean with them). The factor is $z=\tau^2/(\tau^2+\nu/\sum_tv_t)$ and the error $(1-z)^2\tau^2+z^2\bigl(AH(v)+\varphi J(v)\bigr)$.
+\begin{itemize}
+  \item \emph{$\tau^2$ matters.} One company with premium $1$ and $A=2$: its mean is better with $wp$. The whole rate is better with $w$ at
+    $\tau^2=1$ (error $0.692$ against $0.711$) and with $wp$ at $\tau^2=100$ ($2.119$ against $2.200$).
+  \item \emph{The mix of sizes matters.} A company with premium $1$, $A=3$, $\tau^2=4$: its mean is better with $w$. If the other company also
+    has premium $1$, the whole rate is better with $w$ ($1.630$ against $1.743$); if the other has premium $10$, with $wp$ ($1.902$ against $2.222$).
+\end{itemize}
 
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
@@ -814,7 +864,8 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}. For a 
 \begin{enumerate}
   \item \emph{Keep the young years.} Enter each as its chain-ladder ultimate with the noise of volume $wp$, and let the covariance of the rows
     set the weights. If the data show a year effect, fit it: it belongs in that covariance, and the volume rule with a single noise level can
-    then be well off the best. These statements assume a clean development (Section~\ref{sec:intro}) and known second moments.
+    then be well off the best. Switching to $w$ is not a general remedy: which of $w$ and $wp$ is better depends on the size of the year part,
+    the premium growth, the pattern, and, for the whole rate, on $\tau^2$ and the mix of company sizes (Proposition~\ref{prop:volume}). These statements assume a clean development (Section~\ref{sec:intro}) and known second moments.
   \item \emph{Look at the volumes and the noise model before collapsing to cohort means.} Constant volumes are safe in both noise models.
     Proportional volumes are safe under a fixed correlation and not under a common shock. Where volume shares cross or drift and cohorts are
     strongly correlated, the cost can be large; Theorem~\ref{thm:price}(iii) is the test for zero.
@@ -879,7 +930,8 @@ Issues of the repository named on the title page.
 
 Everything below can be recomputed from the public sources named. All fits are moment fits; none uses hand-set numbers.
 The scripts are in the repository named on the title page (\ld{studies/runs/article3-*.js}, \ld{article8-lag-year.js},
-\ld{ultimates-pricing.js}, \ld{article3-figure.py}); nothing below depends on reading them.
+\ld{ultimates-persist.js}, \ld{article3-figure.py}, and \ld{article3-outside.py}, which recomputes the triangle figures of Section~\ref{sec:immature}
+from the public file following this appendix); nothing below depends on reading them.
 
 \subsection{Hachemeister's states (Example~\ref{ex:hach})}
 Hachemeister (1975): average bodily-injury claim amounts $X_{jt}$ and claim counts $w_{jt}$, five US states, quarters 1970\,Q3 to 1973\,Q2.
@@ -929,7 +981,8 @@ $132$ companies, accident years 1988--1997, development lags 1--10. A company-ye
 claims are not negative. $X$ is paid claims over premium and $w$ is premium in \$~million.
 
 \emph{Cut at the end of 1997}: accident year $1988+s$ is seen at lag $10-s$. Link ratios are premium-weighted over all companies,
-$f_b=\sum wX_{b+1}/\sum wX_b$ over the company-years seen at lags $b$ and $b+1$; $F_a=\prod_{b\ge a}f_b$, $p_a=1/F_a$, and lag 10 is taken as developed.
+$f_b=\sum wX_{b+1}/\sum wX_b$ over the company-years seen at lags $b$ and $b+1$; $F_a=\prod_{b\ge a}f_b$, $p_a=1/F_a$, and lag 10 is taken as developed. The developed shares at lags 1 to 9 are
+$0.2435,\,0.5362,\,0.7051,\,0.8107,\,0.8766,\,0.9174,\,0.9469,\,0.9706,\,0.9899$.
 A company is kept if at least three of its accident years 1988--1992 are used ($83$ companies, $746$ company-years).
 
 \emph{The fit without a year effect.} For company $j$, with $U=X_aF_a$, $v=wp_a$, $v_j=\sum v$, $v_*=\sum_jv_j$ and $m_j=\sum vU/v_j$:
@@ -939,13 +992,15 @@ $\hat\tau^2=\bigl(\sum_jv_j(m_j-\bar m)^2-(J-1)\hat\nu\bigr)/(v_*-\sum_jv_j^2/v_
 \emph{Errors.} A rule weights company $i$'s ultimates by the precisions it believes, $\pi_{is}$, and believes that this mean $\bar U_i$ has noise
 $\lambda/\sum_s\pi_{is}$. With $K_{ii}=\hat\tau^2+\lambda/\sum_s\pi_{is}$, $b_i\propto1/K_{ii}$ (summing to one) and
 $z_j=(1-b_j)\hat\tau^2/(K_{jj}-1/\sum_iK_{ii}^{-1})$, it prices company $j$ at $z_j\bar U_j+(1-z_j)\sum_ib_i\bar U_i$. Its error is computed with
-the true variances of the means $\bar U_i$ under the model taken as true, then averaged over companies with weights $\sum w$.
+the true variances of the means $\bar U_i$ and the true $\hat\tau^2$ under the model taken as true, then averaged over companies with weights $\sum w$
+(the company's premium over all its used years). A price is the ratio of two such averages, minus one. \emph{Every} rule, also one with one noise
+level, is given the $\hat\tau^2$ of the model taken as true in $K_{ii}$ (with its own fitted $\hat\tau^2$ the figures differ, most for small companies).
 Figures recomputed from the rounded constants below can differ in the last digits. ``Best'' uses $\pi_{is}=1/s^2_{is}$ with the true variance $s^2$ of every ultimate and $\lambda=1$. ``Dropping the latest $m$ years'' keeps accident years up to $1997-m$.
 ``One noise level'' means $\pi=$ volume and $\lambda=\hat\nu$, fitted by the estimator above with that volume, $wp$ or $w$. The $14.8\%$
 (``as mature'' without a year effect) takes $\pi=w$ with the $\hat\nu$ fitted on $wp$. ``As mature'' in a year-effect model takes
 $\pi=1/s^2$ computed with $p=1$, and $\lambda=1$. ``Year weights with the best factor'' keeps the rule's $\pi$ and replaces
 $\lambda/\sum_s\pi_{is}$ by the true variance of $\bar U_i$.
-The thirds are by the company's mean premium (cuts \$2.04 and \$16.46~million).
+The thirds are by the company's mean premium: below \$2.04~million (27 companies), from there to below \$16.46~million (28), and the rest (28).
 
 \emph{Year-effect models.} With $s^2$ the variance of an ultimate about its company's level, $\bar w_j$ the company's mean premium:
 \begin{center}\small
@@ -963,25 +1018,39 @@ $1/w$ within a company & $a\,\bar w_j^{1-\kappa_A}/w+\varphi/(wp)$ & $\kappa_A=0
 \end{center}
 The fits use $y=v(U-m_j)^2/(1-\alpha)$, $\alpha=v/v_j$, on the rows with $\alpha<0.9$. Under $s^2$ and uncorrelated rows its expectation is exactly
 $v\bigl[s^2(1-2\alpha)+\sum_k\alpha_k^2s_k^2\bigr]/(1-\alpha)$, $k$ running over the company's rows. The constants are fitted by iteratively reweighted least
-squares with weights $1/(\mathrm E\,y)^2$, kept non-negative; exponents are found on a grid (steps of $0.02$; $[0,1.5]$) minimizing
+squares with weights $1/(\mathrm E\,y)^2$, kept non-negative (non-negative least squares, started unweighted, iterated to convergence; no row has $\alpha\ge0.9$); exponents are found on a grid (steps of $0.02$; $[0,1.5]$) minimizing
 $\sum2\bigl(y/\mathrm E\,y-\ln(y/\mathrm E\,y)-1\bigr)$. For each model, $\hat\tau^2$ is fitted by the estimator above with volume $1/s^2$.
 
 \emph{Intervals.} The lag-1 rescaled noise is the average of $y$ (with $s^2\equiv\nu/(wp)$) over the rows at lag~1; its interval, and the ratio to lags $7$--$10$ in a third,
-are 95\% percentile intervals over resampled companies with the link ratios fixed ($2000$ and $1000$ resamples).
+are 95\% percentile intervals over resampled companies with the link ratios fixed ($2000$ and $1000$ resamples; their last digit depends on the random
+draws). The thirds of the cells are the $746$ company-years sorted by premium and cut into three nearly equal groups. The latest year's weight relative
+to a mature year is $s^2(p=1)/s^2(p=p_1)$, with $w$ and $\bar w_j$ both equal to the median of the companies' mean premiums in the third.
 
 \emph{The completed triangle.} Each company-year is seen at lags 1 to 10. With the link ratios and $p_1=0.2435$ of the 1997 cut, let $m$ be the
 premium-weighted mean of the lag-10 ratios $R$ of the company's \emph{other} years (at least two), and $Y(a)$ the mean over company-years of
 $w\,p_a(U_a-m)^2$. The inverse-variance weight of a lag-1 year relative to a mature one is $p_1\,Y(10)/Y(1)$ (ten accident years pooled;
 95\% interval from $2000$ company resamples). ``Shows about $65\%$'' is the premium-weighted regression slope of $U_1-m$ on $R-m$. ``With the common
-part removed'' subtracts from $U-m$, for each accident year and lag, its premium-weighted mean over companies.
+part removed'' subtracts from $U-m$, for each accident year and lag, its premium-weighted mean over companies. ``About half'' is, in the largest third,
+one minus the ratio of the premium-weighted mean square of the lag-10 deviations after that subtraction to the one before ($0.53$; at lag~1 the share is $0.13$).
 
 \emph{Later accident years.} For $c=6,\dots,9$, accident years $1988$ to $1987+c$ as seen at the end of year $1987+c$. A company is kept if its premium is
-positive in all ten years and its paid claims are positive in all those cells and in the target ($57$ companies; no premium floor). The development pattern is chain ladder pooled over companies and anchored at lag~6 (taken as
+positive in all ten years and its paid claims are positive in all those cells and in the target ($57$ companies; no premium floor). Here $w$ is premium in
+\$~thousands, as in the file, and the development pattern is chain ladder on the summed paid claims of these companies, anchored at lag~6 (taken as
 developed). The variance of an ultimate about the company's level is $\nu_1+\nu_2/(wp)$, fitted from $(\nu_1,\nu_2)=(0,1)$ by five rounds of least squares of
-$(U-\bar U_j)^2+1/A_j$ on $1/(wp)$ with weights $1/s^4$, where $A_j=\sum 1/s^2$ and $\bar U_j$ is the precision-weighted mean, keeping both
-terms non-negative; $\tau^2$ is the DerSimonian--Laird estimator on the company means. The collective mean weights the $\bar U_j$ by $1/(\tau^2+1/A_j)$. The price of company $j$ is the collective mean $m$ plus
-$\tau^2\sum a(U-m)/(1+\tau^2\sum a)$, $a=1/s^2$. ``As mature'' replaces $wp$ by $w$ with the same $\nu_1,\nu_2$; ``mature years only'' keeps years with $p\ge0.99$.
-The target is next accident year's lag-6 paid loss ratio; errors are premium-weighted within a cut, the four cuts weighted equally.
+$(U-\bar U_j)^2+1/A_j$ on $1/(wp)$ with weights $1/s^4$, where $A_j=\sum 1/s^2$ and $\bar U_j$ is the precision-weighted mean; a negative term is set to $0$
+and the other refitted. $\tau^2$ is the DerSimonian--Laird estimator on the company means, and the collective mean $m$ weights the $\bar U_j$ by
+$1/(\tau^2+1/A_j)$. The price of company $j$ is $m+\tau^2\sum a(U-m)/(1+\tau^2\sum a)$, $a=1/s^2$. ``As mature'' replaces $wp$ by $w$ and ``mature years
+only'' keeps the years with $p\ge0.99$; \emph{both keep the $\nu_1,\nu_2$, $\tau^2$ and $m$ fitted for $wp$}. The target is the next accident year's lag-6
+paid loss ratio; errors are weighted by the target year's premium within a cut, the four cuts equally. The standard error of the difference is
+$2\sqrt{\sum(\omega\,(d-\bar d))^2}$ over the company--cut pairs, $d$ the difference of squared errors, $\omega$ its weight and $\bar d=\sum\omega d$; the
+factor $2=\sqrt4$ allows for the overlapping cuts (clustered by company it is $0.15$ in place of $0.18$). The five rounds have not converged: run to
+convergence the difference is $-0.41$ with standard error $0.17$. Fitting $\tau^2$ and $m$ separately for each rule makes it about $-0.6$, in the same direction.
+
+\emph{Pattern error (after Remark~\ref{rem:pattern}).} The data, $\hat\nu$ and $\hat\tau^2$ are those of the fit without a year effect, and the rule is the best
+linear unbiased predictor of a company's level with the common mean estimated. Let $W_k$ be the total premium of the company-years behind link ratio $f_k$,
+$a_t$ the lag at which accident year $t$ is seen, and $g_t=\sum_{k=a_t}^{9}(1/p_k-1/p_{k+1})/W_k$. The added covariance is $G_{ts}=\hat\nu\min(g_t,g_s)$
+when increments are independent and $G_{ts}=\hat\nu\max(g_t,g_s)$ when the expected next claims are proportional to the claims so far. The cost is the error,
+under $K_x+DGD^\top$, of the weights computed with $K_x$, over that of the weights computed with $K_x+DGD^\top$, minus one, for each company.
 
 % ===========================================================================
 \section*{References}
