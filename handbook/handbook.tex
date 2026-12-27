@@ -537,8 +537,45 @@ $\rho = \rho_{12}$.
 \use The fit lowers $\tau^2$ as well as dropping the correlation; for two cohorts the worst case is still that of Result~\ref{res:ignoreCorr}. In a given portfolio it can cost much more: Finding 16's example, volumes $\propto 1/v_j$, goes from $14.3$, $9.2$, $0.4\%$ to $24.4$, $16.9$, $2.0\%$ (computed).
 \begin{caveat}
   These bounds are for the constant $\tilde\tau^2$ (cut at zero for $A/a$), not for the fit with the random
-  $\hat\tau^2$, which can cost more or less; no bound for it is proved. $A/a$ can fail when $\bar c < 0$.
+  $\hat\tau^2$, which can cost more or less (bounds for that fit: Result~\ref{res:fittedRandom}). $A/a$ can fail when $\bar c < 0$.
   From three cohorts with unequal covariances it can cost more ($1.635$ against $1.5625$ at $r = 0.5$, numerical), and the best predictor may give a noisy cohort a negative own weight.
+\end{caveat}
+
+\begin{result}[Bühlmann--Straub with its own random $\widehat{\tau^2}$: bounds, and where there is none]\label{res:fittedRandom}
+  Levels uncorrelated with one mean and variance $\tau^2 > 0$; noise of the own means uncorrelated with the levels, with
+  variances $v_j = \sigma^2/w_j$; $\widehat{\tau^2}$ from the same claims, cut at zero, and a noise estimate with mean at
+  most $\sigma^2$. \emph{Best} is any fixed weights with sum one chosen with the true moments. Errors are averaged over the levels.
+  For any claims law with a variance:
+  \begin{itemize}
+    \item two cohorts, any volumes and noise covariance: at most $2(1 + r)v_1 < 4v_1$ for cohort 1, $r = w_2/(w_1 + w_2)$;
+    \item equal volumes, any $J$ and noise covariances: the total at most $2(2J-1)v < 4Jv$; with one correlation
+      $0 < \rho \le 1$ at most $4/\rho$ times the best.
+  \end{itemize}
+  If the own noise has mean zero given the levels, the other cohort's noise and the noise estimate (claims unbiased given
+  the risk, independent cohorts, $\sigma^2$ known or from other data), two cohorts give at most
+  $\min(1 + 3r,\ 2.2 + 0.3r)\,v_1 < \tfrac52 v_1$, whatever the skewness. With jointly normal levels and noise and $\sigma^2$
+  from independent data: two cohorts with noise covariance $0 \le c \le v_1$ give at most $\max(v_1, 2\cdot\mathrm{best})$;
+  equal volumes with $0 \le \rho \le 1$ give in total at most $\max(Jv, 2\cdot\mathrm{best})$, and with normal claims and
+  $\sigma^2$ known at most $3 + \rho$ times the best. For very unequal volumes there is \emph{no} constant against the best:
+  a small cohort beside a large one, levels close.
+  \lean{Credibility.FittedBest.two_fitted_le_anyLaw}
+  \lean{Credibility.FittedBest.equal_fitted_le_anyLaw}
+  \lean{Credibility.FittedBest.equal_fitted_le_anyLaw_inv}
+  \lean{Credibility.FittedBest.two_fitted_le_unbiased}
+  \lean{Credibility.FittedBest.two_fitted_lt_indep}
+  \lean{Credibility.FittedBest.two_fitted_le}
+  \lean{Credibility.FittedBest.equal_fitted_le}
+  \lean{Credibility.FittedBest.equal_normal_le}
+  \lean{Credibility.FittedBest.no_bound_unequal}
+  \lean{Credibility.FittedBest.uncut_not_integrable}
+  \lean{Credibility.FittedBest.HeavyTails.skewness_free_failure}
+\end{result}
+\use Cut $\widehat{\tau^2}$ at zero (uncut, the error can be infinite) and limit large claims first. The bounds are worst cases above own experience, not a reason to prefer the fit.
+\begin{caveat}
+  The $\tfrac52$ is for the whole own error of \emph{this} cohort, averaged over its level, and fails for a $\hat\sigma^2$
+  from the same claims or one too high for this cohort (only the bound $4v_1$ is left). The better bound
+  $\max(v_1, 2\cdot\mathrm{best})$ needs light tails, not symmetry: a symmetric heavy-tailed example exceeds it by $30\%$.
+  Three or more very unequal cohorts have no cap against own experience either (Finding~164).
 \end{caveat}
 
 % ===========================================================================
@@ -1252,6 +1289,11 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
 \end{result}
 \use Damp at least halfway, or choose $\theta$ by leaving out one period at a time (by hand, normal data; Finding~132).
 \begin{caveat}
+  These guarantees are for the fitted rate (BLUP), not for the blend around a GLS average: there a table halfway damped,
+  or right about every difference between cohorts, can lose (Finding~196; the losses found are small). The blend is
+  protected if its average is weighted by the credibility factors, but that average is often the dearer one.
+  \lean{Credibility.Core.weightedMse_blendAround_le}
+  \lean{Credibility.Core.exists_lt_weightedMse_blendAround}
   The best $\theta$ is not a function of $J/(T-1)$ and the size of the correlations, and with fewer than ten periods the variances need pooling too (Finding~132; by hand and numerical, not in Lean).
 \end{caveat}
 \begin{caveat}
@@ -4315,9 +4357,26 @@ which has the details. The paper explains each where it belongs.
   \item[{190. One guard for any volumes and three or more years.}] The guarantee is computed from the volumes alone and can be nil: a median of about $3\,\%$ at five years, $8\,\%$ at seven (computed, volumes varying by $30$ to $60\,\%$).
   \lean{Credibility.KPrice.cuts_price}
   \lean{Credibility.KPrice.fitted_tariff}
+  \item[{191. When pulling a noise variance towards the pool lowers the error of the rate.}] A pool within a factor $H$ of the true noise variance costs at most $(H-1)^2/(4H)$ over the best linear rule (4\,\% at $1.5$, $12.5$\,\% at 2, 56\,\% at 4), whatever $\tau^2$ and the volume. With heavy tails no condition in $\tau^2$, volumes and spread of the variances makes a pull safe. Limit large claims first.
+  \lean{Credibility.NoiseMisstated.price_le_of_within}
+  \lean{Credibility.NoiseMisstated.integral_rate_sq_pull_le}
+  \lean{Credibility.NoiseMisstated.exact_pool_unbounded}
+  \item[{192. Noise that grows with the level: which skewness wins.}] A local result: the sign of a small trust in the own noise variance is decided by the skewness of level and claims.
+  \lean{Credibility.NoiseMisstated.pull_near_pool}
+  \lean{Credibility.NoiseMisstated.skewBalance_neg_iff}
+  \item[{193. A larger pull: the moments do not decide.}] For half pooling or the own variance alone a condition exists only for extreme claims, and cohorts with equal moments can give opposite answers.
+  \lean{Credibility.NoiseMisstated.pull_beats_pool_of_large}
+  \lean{Credibility.NoiseMisstated.TwoWorlds.same_moments_opposite_sign}
   \item[{194. Bühlmann--Straub at the expected $\hat\tau^2$, any number of cohorts.}] With $\bar c \ge 0$: at most $A/a$ times the best (Result~\ref{res:pseudoTrue}). Not sharp, and not a bound for the fit with the random $\hat\tau^2$.
   \lean{Credibility.Core.predMse_expectedFit_le}
   \lean{Credibility.Model.expectedFit_le}
+  \item[{195. B\"uhlmann--Straub with its own random $\widehat{\tau^2}$.}] Under four times own experience for two cohorts or equal volumes, any claims law; no constant against the best rule for very unequal volumes (Result~\ref{res:fittedRandom}).
+  \lean{Credibility.FittedBest.no_bound_unequal}
+  \item[{196. The blend on a wrong table.}] The factor-two condition protects it only around an average weighted by credibility; losses found are small (Result~\ref{res:tableWorth}).
+  \lean{Credibility.Core.weightedMse_blendAround_sub}
+  \item[{197. Unbiased claims give $5/2$ instead of $4$.}] Two cohorts, $\sigma^2$ from other data, any skewness; the better bound $\max(v_1, 2\cdot\mathrm{best})$ needs light tails (Result~\ref{res:fittedRandom}).
+  \lean{Credibility.FittedBest.two_fitted_le_unbiased}
+  \lean{Credibility.FittedBest.HeavyTails.skewness_free_failure}
 \end{description}
 
 \end{document}
