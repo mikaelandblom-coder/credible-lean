@@ -56,24 +56,24 @@ covariance is a large literature, and its central lesson matches study findings 
 the loss you care about.**
 - Ledoit & Wolf (2017), *Nonlinear shrinkage of the covariance matrix for portfolio selection:
   Markowitz meets Goldilocks*, RFS 30(12). Shrinkage derived for the portfolio's out-of-sample
-  variance, not a generic matrix loss; formulas must be redone per loss function.
+  variance, not a generic matrix loss; formulas must be redone per loss function. Credits: none.
 - Bodnar, Parolya & Schmid (2018), *Estimation of the global minimum variance portfolio in high
   dimensions*, EJOR 266 (arXiv 1406.0437). Shrinks the *weights* `b` (towards a target such as
   equal weights) with an intensity optimal for out-of-sample variance; **distribution-free, only
-  fourth moments assumed**; asymptotic in J, T → ∞.
+  fourth moments assumed**; asymptotic in J, T → ∞. Credits: none.
 - Frahm & Memmel (2010), *Dominating estimators for minimum-variance portfolios*, J. Econometrics:
-  finite-sample shrinkage of GMV weights that dominates the plug-in (normal returns).
+  finite-sample shrinkage of GMV weights that dominates the plug-in (normal returns). Credits: none.
 - Schäfer & Strimmer (2005), *A shrinkage approach to large-scale covariance matrix estimation*,
   SAGMB 4(1): the zero-target ("target D") intensity `Σ Var(ŝᵢⱼ)/Σ ŝᵢⱼ²` form. Used 2026-11-22 for
   G2: `Damping.bestTheta = Σs²/(Σs² + ΣV)` is the exact finite-sample version with given moments.
   Target section checked in the authors' PDF (2026-12-22, strimmerlab.github.io): target D, "diagonal,
-  unequal variance", shrinks the off-diagonals to zero and leaves the variances.
+  unequal variance", shrinks the off-diagonals to zero and leaves the variances. Credits: other (finite-sample damping of the covariance table with given moments, Damping.bestTheta).
 - Ledoit & Wolf (2004), *Honey, I shrunk the sample covariance matrix*, JPM 30(4): the
   **constant-correlation target** (average sample correlation × sample variances), from Elton &
   Gruber's constant-correlation model. This is our H1 model; linear shrinkage intensity there is
   Frobenius-optimal (our stand-in loss, which finding S12 shows is the wrong one for rates).
   Target checked in the working-paper PDF (2026-12-22, econ-papers.upf.edu 691): constant correlation,
-  not zero.
+  not zero. Credits: other (constant-correlation target with a Frobenius-optimal intensity, our H1 model).
 
 Difference to note: their target is *out-of-sample* variance (new data); our error compares the
 rates with the levels of the *same* history, so the in-sample effect of finding S13 is ours.
@@ -148,28 +148,28 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
 - Kackar & Harville (1981, 1984): MSE(EBLUP) = MSE(BLUP) + E[(EBLUP − BLUP)²] for even,
   translation-invariant variance estimators, **under normality**. Without normality the cross term
   `2E[(BLUP − target)(EBLUP − BLUP)]` need not vanish; it can be negative, which explains why our
-  fit beats the fixed-weight floor under heavy tails (LOG.md, finding S9).
+  fit beats the fixed-weight floor under heavy tails (LOG.md, finding S9). Credits: other (MSE identity of the plug-in predictor and the sign of its cross term).
 - Kackar & Harville (1981), *Unbiasedness of two-stage estimation and prediction procedures for
   mixed linear models*, Comm. Stat. A 10: the plug-in predictor is unbiased when the variance
   estimator is even and translation invariant and the noise symmetric (from memory). Used
   (2026-11-21): `Core.Target.plugIn_unbiased_of_symmetric`, `blup_plugIn_unbiased_of_symmetric`
-  (distribution layer, `Credibility/Distribution/PlugInSymmetric.lean`).
+  (distribution layer, `Credibility/Distribution/PlugInSymmetric.lean`). Credits: other (the plug-in predictor is unbiased under symmetric noise).
 - Kackar & Harville (1984), JASA 79: the MSE identity MSE(EBLUP) = MSE(BLUP) + E(EBLUP − BLUP)²
   under normality for translation-invariant estimators (from memory). Used (2026-11-22): the
   distribution-free identity with the cross term (`Core.Target.integral_sq_plugIn`) and the normal
   case (`plugIn_mse_of_normal`, `plugIn_mse_ge_of_normal`, `Credibility/Distribution/PlugInNormal.lean`).
-  Evenness is not needed for the MSE identity, only for unbiasedness.
+  Evenness is not needed for the MSE identity, only for unbiasedness. Credits: other (MSE identity of the plug-in predictor under normality).
 - Prasad & Rao (1990), Das, Jiang & Rao (2004): MSEP ≈ g₁ + g₂ + g₃ with g₃ from the covariance of
   the variance-parameter estimates; second-order unbiased MSEP estimator g₁(θ̂) + g₂(θ̂) + 2g₃(θ̂).
   Used 2026-11-24 (`studies/runs/price-formula.js`, S53–S55): g₃ as the first-order price of a fitted
   model against its oracle; reliable from about T = 10, overshooting with short histories.
   Used 2026-11-27 (`Credibility/Price/BlupPrice.lean`, Finding 45): Das, Jiang & Rao's general form (their
   eq. (3.4), arXiv math/0406455) `g₃ = tr{(∂d)ᵀΣ(∂d)·Var θ̂}` for two families on the same `K̂`: the BLUP's
-  weight derivative `Q(Δℓ − ΔK d*)` and the blend's. No comparison of `g₃` across predictor families found.
+  weight derivative `Q(Δℓ − ΔK d*)` and the blend's. No comparison of `g₃` across predictor families found. Credits: Finding 45 (short step).
 - Butar & Lahiri (2003, *On measures of uncertainty of empirical Bayes small-area estimators*, JSPI) parametric bootstrap for `g₃` (no derivatives); Hall & Maiti (2006, *On parametric bootstrap methods for small area prediction*, JRSS-B)
   bias-corrected bootstrap MSE (from secondary sources: abstracts and citing papers). Used 2026-11-27
   (`studies/runs/blup-verdict.js`, S74): bootstrapped weight price of the BLUP over the blend on corrBS's `K̂`
-  as a choice rule; it adds nothing, because the cross term (not in `g₃`) is large under skewed noise.
+  as a choice rule; it adds nothing, because the cross term (not in `g₃`) is large under skewed noise. Credits: none.
 - Benchmarking costs efficiency (Wang, Fuller & Qu 2008; Pfeffermann & Barnard 1991, §2 above): used 2026-11-27
   (`Credibility/Core/BalanceCost.lean`, Finding 46) in the exact form for a common shift, any target and distribution:
   cost `E(T − μ̄)² − E(r̄ − μ̄)²`; for the BLUP of `μ̄` it is a Pythagoras term (the aggregate BLUP of a linear
@@ -197,19 +197,19 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   constraint `W exp(θ) = t`. Their fix is a prior on that constraint manifold, so the posterior
   balances exactly with no shift afterwards. **For us:** not moment-only and no correlation, so
   nothing for the core. Relevant only if balance is ever wanted for a multiplicative (log-scale)
-  tariff, where our additive common shift no longer applies. Not used.
+  tariff, where our additive common shift no longer applies. Not used. Credits: none.
 - Jiang, Lahiri & Wan (2002), *A unified jackknife theory for empirical best prediction with
   M-estimation*, Ann. Stat. 30: jackknife MSEP of an EBLUP, no normality needed, deletes
-  independent units (we delete years). Used in `studies/runs/msep.js`.
+  independent units (we delete years). Used in `studies/runs/msep.js`. Credits: none.
 
 ## 5. If a distribution is allowed (owner's question, 2026-11-15; not yet decided)
 - Stein (1981), *Estimation of the mean of a multivariate normal distribution*, Ann. Stat.: Stein's
   lemma gives SURE, an *exact* unbiased estimate of the MSE of any (weakly differentiable)
-  data-dependent shrinkage under normal noise.
+  data-dependent shrinkage under normal noise. Credits: other (unbiased estimate of a shrinkage rule's error, SURE).
 - Hudson (1978), *A natural identity for exponential families with applications in multiparameter
-  estimation*, Ann. Stat.: the same for exponential families (e.g. Poisson, gamma).
+  estimation*, Ann. Stat.: the same for exponential families (e.g. Poisson, gamma). Credits: none.
 - Xie, Kou & Brown (2012), *SURE estimates for a heteroscedastic hierarchical model*, JASA:
-  shrinkage chosen by SURE with unequal variances (our unequal volumes); robust to a wrong prior.
+  shrinkage chosen by SURE with unequal variances (our unequal volumes); robust to a wrong prior. Credits: Finding 167 (closest).
 - Jewell (1974): in exponential dispersion families with conjugate priors, linear credibility *is*
   the Bayes (best) predictor; then the plug-in MSEP behaves like Jiang–Lahiri–Wan's case.
 - Robust credibility for heavy tails: Künsch (1992), Gisler & Reinhard (1993); Bühlmann & Gisler
@@ -241,13 +241,13 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   to make it sparse; tapered matrix stays positive definite by the Schur product theorem.
   Kaufman, Schervish & Nychka (2008, *Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets*, JASA) extend it to likelihood estimation. Used: the idea
   that any correlation matrix is a valid taper; our damping `θ` is the taper
-  `θ11ᵀ + (1-θ)I`, and `ρ^|tᵢ-tⱼ|` the exponential taper on ordered cohorts.
+  `θ11ᵀ + (1-θ)I`, and `ρ^|tᵢ-tⱼ|` the exponential taper on ordered cohorts. Credits: other (damping of the covariance table as a covariance taper).
 - Schur (1911, *Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen*): the Hadamard product of PSD matrices is PSD (Mathlib
   `Matrix.PosSemidef.hadamard`). Oppenheim (1930, *Inequalities connected with definite Hermitian forms*): `A ≻ 0`, `B ⪰ 0` with positive diagonal
-  give `A ⊙ B ≻ 0` (proved here as `posDef_hadamard_of_diag_pos`, via `A - cI ⪰ 0`).
+  give `A ⊙ B ≻ 0` (proved here as `posDef_hadamard_of_diag_pos`, via `A - cI ⪰ 0`). Credits: Finding 1 (short step), Finding 8 (short step).
 - Kac, Murdock & Szegő (1953), *On the eigenvalues of certain Hermitian forms*, J. Rational
   Mech. Anal. 2: the matrix `ρ^|i-j|` (AR(1) correlation). Its positivity is not needed in KMS
-  form: a Hadamard product of two-block matrices, one per gap, gives it for any ℕ positions.
+  form: a Hadamard product of two-block matrices, one per gap, gives it for any ℕ positions. Credits: other (positive definiteness of the AR1 correlation matrix).
 - Choosing the taper width: Bickel & Levina (2008), *Regularized estimation of large covariance
   matrices*, Ann. Stat. 36(1), choose the band by random splits of the sample; Cai, Zhang & Zhou
   (2010), Ann. Stat. 38(4), give the optimal tapering rate (from memory, not checked here). Not
@@ -314,7 +314,7 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   `L` with non-trivial off-diagonal blocks is what data show; our `L` allows it.
   Credits: none.
 - Taylor (2007), *Credibility, hypothesis testing and regression software*, ASTIN Bull. 37(2),
-  517ff (abstract and intro read): matrix credibility via F-statistics; for the estimation step.
+  517ff (abstract and intro read): matrix credibility via F-statistics; for the estimation step. Credits: none.
 - Bühlmann & Gisler (2005), *A Course in Credibility Theory*, ch. 7 (§7.3 multidimensional
   Bühlmann–Straub, p. 177) and ch. 8 (§8.3.2 Hachemeister, p. 205): not read (book). Our
   `moments_bestZ_buhlmannGisler`/`weight_buhlmannGisler` reproduce the 1997 paper's
@@ -350,7 +350,7 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
 - De Vylder (1981), *Practical credibility theory with emphasis on optimal parameter estimation*, ASTIN Bull. 12(2), 115–131, and *Parameter estimation in credibility theory*
   (ASTIN Bull.): Hachemeister's estimate of the covariance matrix is unsymmetric (symmetrised in
   practice), and no unbiased estimator of it is PSD in every sample. Used: why S65 projects onto
-  the PSD cone (`ConeProjection.lean`).
+  the PSD cone (`ConeProjection.lean`). Credits: other (no unbiased estimator of the structure matrix is positive semidefinite in every sample).
 - Lo, Fung & Zhu, GEE estimators of the structural parameters for regression credibility (ASTIN
   Bull.): beat Hachemeister's in simulations. Fung & Xu (2009, *Variance*): ML/REML. Not used yet:
   candidates for a better `Λ̂` in S65's next step.
@@ -526,18 +526,18 @@ not re-checked online.
   for aggregation bias*, JASA 57, 348–368 (SUR): equations whose errors are correlated in the
   same period and independent across periods, `Cov(εᵢₜ, εⱼₛ) = σᵢⱼ δₜₛ`. That is exactly the
   thesis's `ρᵢⱼ δₜₛ`. Feasible SUR estimates `σᵢⱼ` from same-period cross products of
-  residuals, as §2.8 does for `K`.
+  residuals, as §2.8 does for `K`. Credits: Finding 32 (short step).
 - Parks (1967, *Efficient estimation of a system of regression equations when disturbances are both serially and contemporaneously correlated*), JASA 62, 500–509: FGLS with errors both contemporaneously and serially (AR(1))
-  correlated; the old roadmap's "serial correlation" step (done: `Factor`).
+  correlated; the old roadmap's "serial correlation" step (done: `Factor`). Credits: none.
 - Beck & Katz (1995), *What to do (and not to do) with time-series cross-section data*, APSR
   89, 634–647: Parks FGLS with the full `Σ̂` is badly overconfident unless T is much larger
   than the number of units; they recommend OLS with panel-corrected standard errors. Same
   lesson as the thesis's over-parametrization worry and our studies S6, S11–S13 (restrict or
-  damp `K̂`).
+  damp `K̂`). Credits: other (feasible GLS with the whole estimated noise covariance understates its standard errors).
 - Driscoll & Kraay (1998, *Consistent covariance matrix estimation with spatially dependent panel data*, Rev. Econ. Stat. 80, 549–560); Pesaran (2006), *common correlated
   effects*, Econometrica 74, 967–1012; Bai (2009, *Panel data models with interactive fixed effects*, Econometrica
   77, 1229–1279): cross-sectional dependence as common factors with unit-specific loadings, the
-  rank-one / low-rank `K` of Core (old roadmap "period shocks are already in"; now `notes/roadmap.md` §2b, `Shock`).
+  rank-one / low-rank `K` of Core (old roadmap "period shocks are already in"; now `notes/roadmap.md` §2b, `Shock`). Credits: none.
 - Separating a common component from sampling noise of known relative size `1/wⱼₜ` is the
   method-of-moments step of variance-component estimation (Henderson's method III; in small-area
   estimation the Fay–Herriot model takes the sampling variances as known). From memory.
@@ -567,10 +567,10 @@ same-period cross-product estimators is new here, as in §8.
   `Cov(x, Y) = ℓ`: `Ŷ = x₀ᵀβ̂ + ℓᵀK⁻¹(x − Xβ̂)`, `β̂` the GLS estimate. Expanded, its weights are
   Step 1's `d*`. Cressie (1990, *The origins of kriging*, Math. Geol. 22) credits Goldberger
   with this and notes he did not apply it spatially. Used: Step 1's main theorem is
-  Goldberger's predictor plus the MSE decomposition `MSE(d) = MSE(d*) + (d − d*)ᵀK(d − d*)`.
+  Goldberger's predictor plus the MSE decomposition `MSE(d) = MSE(d*) + (d − d*)ᵀK(d − d*)`. Credits: Finding 18 (closest), other (the BLUP with a fixed effect, Core.blup).
 - Harville (1976), Ann. Stat. 4(2), 384–395 (§8): target `λ₁ᵀα + λ₂ᵀb`, a fixed plus a random
   part, among linear predictors unbiased for every `α`. Exactly Step 1's general target with
-  `x₀ = λ₁` and `ℓ = Cov(x, λ₂ᵀb)`. Henderson's mixed-model equations compute the same.
+  `x₀ = λ₁` and `ℓ = Cov(x, λ₂ᵀb)`. Henderson's mixed-model equations compute the same. Credits: other (BLUP of a target with a fixed and a random part).
 - Universal kriging (Matheron 1969) and kriging with external drift: the same predictor,
   derived with Lagrange multipliers for `Xᵀd = x₀`. External drift = a known covariate column in
   `X` (Step 3b's `Dₜ`). Software notes warn that external drifts can make the system
@@ -579,7 +579,7 @@ same-period cross-product estimators is new here, as in §8.
   Credits: Finding 11 (short step), Finding 12 (short step).
 - Kruskal (1968), *When are Gauss–Markov and least squares estimators identical?*, Ann. Math.
   Stat. 39, 70–75 (from memory): OLS = GLS iff the column space of `X` is `K`-invariant. The
-  same kind of condition decides when a richer design leaves the BLUP unchanged (Step 2).
+  same kind of condition decides when a richer design leaves the BLUP unchanged (Step 2). Credits: other (when ordinary and generalized least squares coincide).
 
 ### 10b. Seasonality (Steps 1–2)
 - **Ledolter, Klugman & Lee (1991)**, *Credibility models with time-varying trend components*,
@@ -607,13 +607,13 @@ same-period cross-product estimators is new here, as in §8.
 - Gerber & Jones (1975), *Credibility formulas of the updating type*, TSA 27 (also in Kahn,
   ed., *Credibility*): recursive (exponential-smoothing) credibility holds iff the covariances
   have a specific form. Sundt (1981, *Recursive credibility estimation*, Scand. Act. J.; 1983) generalizes; Jewell (1975) names the
-  class "evolutionary"; Kremer (1982, *IBNR-claims and the two-way model of ANOVA*) links to exponential smoothing.
+  class "evolutionary"; Kremer (1982, *IBNR-claims and the two-way model of ANOVA*) links to exponential smoothing. Credits: Finding 103 (short step).
 - Zehnwirth (1985), *Linear filtering and recursive credibility estimation*, ASTIN Bull.
   15(1), 19–36 (**read**, intro): projection/innovation proof, Kalman-type filters valid
   without normality (linear least squares only). De Jong & Zehnwirth (1983, *Credibility theory and the Kalman filter*): credibility as a
   Kalman filter. Used: a common AR(1) factor has a state-space form, so the app can compute the
   Step 3 predictor by a Kalman filter instead of inverting `K` over all cells; the Lean
-  statement stays the closed form.
+  statement stays the closed form. Credits: other (linear Kalman filtering of credibility premiums without normality).
 - Bühlmann & Gisler (2005): evolutionary models are **chapter 9** ("Evolutionary credibility
   models and recursive calculation", §9.5 Kalman filter), not chapter 10 (table of contents).
   For us (2026-12-20, Finding 122, S190): compare. That an evolving level shrinks the best factor for a later
@@ -626,7 +626,7 @@ same-period cross-product estimators is new here, as in §8.
   AR(p) autocovariance can give *negative* weights per period unless constrained (nonnegative
   partial autocorrelations suffice; ARFIMA(0,d,0) is safe). Used: expect negative per-month
   weights with an AR(1) common factor too; a likely finding for Step 3, and a display issue for
-  the app.
+  the app. Credits: Finding 25 (closest).
 - Chen, Cheung, Choi & Yam (2020), *Evolutionary credibility risk premium*, IME 93, 216–229:
   Bühlmann's evolutionary model with general (e.g. ARMA) dependence, recursive computation.
   Evolutionary hierarchical credibility (ASTIN Bull., 2017). Not read.
@@ -639,7 +639,7 @@ same-period cross-product estimators is new here, as in §8.
   model `Xᵢₜ = λᵢ(L)fₜ + uᵢₜ`, factors by principal components, consistent for many series.
   Asymptotics need many series and periods; our card count is small, so PCA estimates of `λ`
   are noisy. Used: the model form of Step 3 (`λᵢλⱼΓₜₛ`); §9's Pesaran (2006) and Bai (2009)
-  are the panel-econometrics versions.
+  are the panel-econometrics versions. Credits: none.
 - Rao & Yu (1994), *Small area estimation by combining time series and cross-sectional data*,
   Can. J. Stat. 22, 511–528: area level `vᵢ` plus area-by-time AR(1) `uᵢₜ`, sampling errors with
   known covariance; EBLUP (R package `sae2`, also a "dynamic" variant without stationarity).
@@ -649,7 +649,7 @@ same-period cross-product estimators is new here, as in §8.
   working paper (2024, RRS2024-08) finds AR(1), random-walk and Rao–Yu models often beaten in
   short series. Used: Rao–Yu's per-unit AR(1) is the Pinquet-type alternative to a common
   factor (a `diag` block in time per card); worth a switch value "per-card AR(1)" if the
-  student finds the common factor too strong.
+  student finds the common factor too strong. Credits: none.
 
 ### 10e. Regression credibility and random coefficients (Step 3b)
 - Hachemeister (1975), Bühlmann & Gisler (1997): §7, §7a. In the repo,
@@ -663,7 +663,7 @@ same-period cross-product estimators is new here, as in §8.
 - Swamy (1970), *Efficient inference in a random coefficient regression model*,
   Econometrica 38(2), 311–323: the same model in econometrics, GLS for the mean coefficient,
   unbiased moment estimator of `Cov(βᵢ)` (may be non-PSD, as Ledolter et al. note for `B̂`).
-  Used: the estimation step of Step 5 for `cov(λᵢ, λⱼ)`.
+  Used: the estimation step of Step 5 for `cov(λᵢ, λⱼ)`. Credits: other (moment estimator of the covariance of random coefficients).
 - Public demand signal (Sweden): Trafikanalys, *Luftfart* (official, annual; monthly series
   on trafa.se/luftfart), Transportstyrelsen monthly flight statistics (not official
   statistics), Swedavia monthly passengers per airport, Eurostat `avia_pa` (monthly, about four
@@ -682,7 +682,7 @@ same-period cross-product estimators is new here, as in §8.
   card is withdrawn *because* it ran badly, its data are still used, but the exit time acts
   like an optional stopping time and the cell means can be biased; the guarantees are then
   approximate. State it as an assumption, not a theorem. Left to the student, with a test in
-  the app world (exit driven by results).
+  the app world (exit driven by results). Credits: none.
 
 ### 10g. Edits to `notes/card-data.md` (applied 2026-11-20)
 1. Step 0: Bühlmann & Gisler ch. 9 (not 10) for evolutionary credibility.
@@ -729,37 +729,37 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   cells an EM that alternates PCA and filling in. Consistency needs many series *and* many
   periods. Normalisation `ΛᵀΛ/N = I` (from memory). Used: only as a cross-check; with a
   handful of cards the factor path is not consistently estimable (fixed `J`), but its
-  *covariance parameters* are as `T` grows, and that is all the predictor needs.
+  *covariance parameters* are as `T` grows, and that is all the predictor needs. Credits: none.
 - Bai & Ng (2002), *Determining the number of factors in approximate factor models*,
   Econometrica 70(1), 191–221: information criteria for the number of factors, large `N` and
   `T`; reported to overestimate in small samples. Bai (2003, *Inferential theory for factor models of large dimensions*, Econometrica 71; from memory):
   inferential theory for PCA factors. Used: the student's "one factor or several" question;
-  with few cards prefer the lag-moment checks below.
+  with few cards prefer the lag-moment checks below. Credits: none.
 - Forni, Hallin, Lippi & Reichlin (2000, *The generalized dynamic-factor model: identification and estimation*, REStat) generalized dynamic factor model and Doz,
   Giannone & Reichlin (2011, *A two-step estimator for large approximate dynamic factor models based on Kalman filtering*, with Doz, J. Econometrics; 2012, REStat): PCA first, then a Kalman
   smoother; Gaussian quasi-ML is consistent under misspecification and non-normality for
   large `N` (from memory; not found in this search). Used: the two-step idea (moments, then
-  filter) for the app.
+  filter) for the app. Credits: none.
 - Bańbura & Modugno (2014), *Maximum likelihood estimation of factor models on datasets with
   arbitrary pattern of missing data*, J. Appl. Econometrics 29(1), 133–160 (ECB WP 1189,
   2010): the EM of Watson & Engle (1983, *Alternative algorithms for the estimation of dynamic factor, MIMIC and varying coefficient regression models*) with a Kalman smoother in the E-step and two regressions in
   the M-step, any missing pattern, serially correlated idiosyncratic parts (= our per-card
   `Gᵢ`). R package `dfms` ("BM" option). Used: the app's likelihood-based fit for an
-  unbalanced card panel (cards entering and leaving = missing cells).
+  unbalanced card panel (cards entering and leaving = missing cells). Credits: none.
 - Lam, Yao & Bathia (2011, *Estimation of latent factors for high-dimensional time series*, Biometrika per the arXiv listing, arXiv 1004.2138) and Lam & Yao
   (2012), Ann. Stat. 40(2): the loading space from the **lagged** autocovariance matrices
   `Σ_h, h ≥ 1` only, because idiosyncratic noise that is white in time does not enter them;
   the number of factors from ratios of their singular values. A 2026 preprint
   (arXiv 2610.00766) adds the lag-0 covariance back. Used: the same idea answers our lag-0
   confounding (below): lagged cross-moments contain no `C`, no `s²/w`, and for `i ≠ j` no
-  `τ²` and no `Gᵢ`.
+  `τ²` and no `Gᵢ`. Credits: other (lagged autocovariances are free of noise that is white in time).
 - Identification and normalisation. Bai & Wang (2015, *Identification and Bayesian estimation of dynamic factor models*, JBES; Columbia discussion paper):
   identification of dynamic factor models with lower-triangular loadings (positive diagonal)
   or unit factor-innovation variance; treating a dynamic model as static needs more
   restrictions than necessary. A scalar normalisation (arXiv 2412.01367) identifies loadings
   and factor up to one common constant. Classical factor analysis (Anderson & Rubin 1956,
   from memory): one factor is identified from the off-diagonal covariances when at least three
-  loadings are non-zero; fixes `Var f = 1`. Used: normalisation choice below.
+  loadings are non-zero; fixes `Var f = 1`. Used: normalisation choice below. Credits: none.
 - Short panels: Fortin, Gagliardini & Scaillet (arXiv 2306.14004), large `N`, fixed `T`,
   pseudo-ML without Gaussianity. Opposite of our case (few cards, many months).
 - Fasen-Hartmann & Mayer (arXiv 2002.09426): the Whittle estimator is consistent and
@@ -793,7 +793,7 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
     I-MINQE. Bognárová, Kubáček & Volaufová (1996, *Comparison of MINQUE and LMVQUIE by simulation*; abstract): LMVQUIE "requires the third and fourth
     moments", MINQUE does not. So the *use* of `κ₃`, `κ₄` in the variance of invariant quadratic
     estimators is classical (Rao & Kleffe's MIVQUE theory); whether they print the closed form
-    `H⁻¹ΓH⁻ᵀ` for a MINQUE-type `θ̂ = H⁻¹(yᵀQₖy)` with `κ₃` removed by `QₖX = 0` I could not verify.
+    `H⁻¹ΓH⁻ᵀ` for a MINQUE-type `θ̂ = H⁻¹(yᵀQₖy)` with `κ₃` removed by `QₖX = 0` I could not verify. Credits: Finding 108 (closest).
   - Kurtosis only, independent errors: Drygas (1972, *The estimation of residual variance in regression analysis*; abstract; residual variance in regression with
     kurtosis `β − 3 ≠ 0`); Anderson, Henderson & Pukelsheim (1984, *Statistics*; Searle co-author;
     BU-691-M, abstract): ANOVA estimators from balanced data remain uniformly minimum variance among
@@ -842,25 +842,25 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
   Used: the same fix-up for `γλλᵀ`, `C` (or damping, `OffDiagonal.lean`), which breaks
-  unbiasedness: report the raw estimate as the unbiased one, the truncated one as the fit.
+  unbiasedness: report the raw estimate as the unbiased one, the truncated one as the fit. Credits: other (truncating a non-positive moment estimate of a covariance matrix).
 - Rao & Yu (1994), Can. J. Stat. 22: area effect + AR(1) per area + known sampling variance;
   they give a method-of-moments estimator for the variances and `ρ` (Rao 2003, *Small Area
   Estimation*, §10.9, not read); `sae2` uses ML/REML with `ρ` estimated (default start
   `0.9`). Datta, Lahiri, Maiti & Lu (1999), JASA 94, 1074–1082: hierarchical Bayes (Gibbs) for
   state unemployment rates, random-walk version. Used: Rao–Yu's MoM is the per-card (`Gᵢ`)
   half of our problem; their experience (Census RRS2024-08) that `ρ` is poorly determined in
-  short series carries over.
+  short series carries over. Credits: none.
 - Pinquet, Guillén & Bolancé (2001), ASTIN Bull. 31(2): Poisson regression by ML, then the
   autocovariances of the stationary random effects **per lag** by second-order moments; the
   estimated autocorrelations decrease with the lag. Pinquet (2020): nonnegative credibilities
   need constraints on the autocovariance (§10c). Used: the two-stage recipe "unstructured lag
-  moments, then fit a decaying shape" is what we propose, and it is actuarial precedent.
+  moments, then fit a decaying shape" is what we propose, and it is actuarial precedent. Credits: other (two-stage fit of unstructured lag moments and then a decaying shape).
 
 **Credibility with common or evolving effects.**
 - Gerber & Jones (1975), Sundt (1981, 1983), Jewell (1975): recursive formulas with the
   structural parameters taken as known; no estimation found. Kremer (1983), *A remark on
   parameter-estimation of autoregressive credibility-models*, Blätter DGVFM: the only
-  estimation paper found in this line; not read.
+  estimation paper found in this line; not read. Credits: Finding 103 (short step).
 - Bühlmann & Gisler (2005): ch. 9 evolutionary models and the Kalman filter, ch. 10
   multidimensional evolutionary models (from memory); structural parameters treated as known
   there as far as recalled; not checked.
@@ -872,7 +872,7 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   EM algorithm*, J. Time Ser. Anal. 3(4), 253–264: EM with Kalman smoothing, missing
   observations. Used: with Gaussian working likelihood these give Gaussian quasi-ML: a
   consistent, hyperparameter-free fit (for the app), not a moment-unbiased one. MARSS (R)
-  documents the EM.
+  documents the EM. Credits: other (the Kalman filter is the best linear predictor without normality).
 
 **Identification (our model; worked out here from the table, no source has this exact model).**
 Write `Σ_h(i, j)` for the covariance of cards `i, j` at months `t, t + h`.
@@ -922,7 +922,7 @@ Write `Σ_h(i, j)` for the covariance of cards `i, j` at months `t, t + h`.
   Inference Stoch. Process.; arXiv 2010.05870): model-based bias correction for AR(1)/AR(2)
   with 10–50 points. Krone, Albers & Timmerman (2017, *A comparative simulation study of AR(1) estimators in short time series*, PMC5227053): short-series AR(1) estimators
   compared; exact ML usually best. Not used yet: both corrections need a distribution (optional
-  layer) and simulation in every fit.
+  layer) and simulation in every fit. Credits: none.
 - Used: Gaussian quasi-likelihood (Kalman filter) for an AR(1) observed with noise, as an
   estimating equation (consistent for second-moment parameters under any distribution): the
   app's φ̂ from an external index (`phiIndex`), better than lag-ratio moments when the index is
@@ -1004,7 +1004,7 @@ From memory, not re-checked online.
   Stat. 39: GLS = OLS iff the column space of the design is invariant under the covariance.
   Zellner (1962) (§9): SUR with identical regressors is equation-by-equation OLS whatever the
   cross-equation covariance. Used for Finding 32 (`CoreVector.blupW_kronecker`): the Kronecker
-  case is the credibility analogue.
+  case is the credibility analogue. Credits: Finding 32 (short step).
 - Common factors cancel from within-period contrasts: the interactive-effects literature
   (Pesaran 2006, Bai 2009, §9) removes them by cross-sectional averages only when loadings are
   homogeneous; the difference-in-differences logic. Used for Step 4: the exact remainder `gᵀΓg`
@@ -1014,7 +1014,7 @@ From memory, not re-checked online.
 Web search (abstracts and listings); nothing read in full.
 - Tashman (2000), *Out-of-sample tests of forecasting accuracy: an analysis and review*,
   IJF 16(4), 437–450: rolling-origin evaluation with recalibration at each origin and several
-  test periods is more reliable than one fixed origin. Used: the protocol of Step 7b.
+  test periods is more reliable than one fixed origin. Used: the protocol of Step 7b. Credits: none.
 - Diebold & Mariano (1995, *Comparing predictive accuracy*, JBES; from memory) and Harvey, Leybourne & Newbold (1997, *Testing the equality of prediction mean squared errors*, IJF):
   test equal accuracy from the loss differential; for `h`-step forecasts the differentials
   are serially correlated, so a HAC variance with lag `h − 1`, the HLN finite-sample factor
@@ -1026,14 +1026,14 @@ Web search (abstracts and listings); nothing read in full.
   origins, 17% at 49, 10% at 97; the weighted periodogram (`m = ⌊n^(1/3)⌋`, `t(2m)`) is no
   better at these sizes. With 12-month targets the effective sample is about `n/12` years, so
   both are shown with their false-alarm rate next to the power (Coroneo & Iacone 2020, JAE,
-  from memory: `√n·d̄/σ̂_WPE` against `t(2m)`).
+  from memory: `√n·d̄/σ̂_WPE` against `t(2m)`). Credits: none.
 - Bergmeir, Hyndman & Koo (2018), *A note on the validity of cross-validation for evaluating
   autoregressive time series prediction*, CSDA 120, 70–83: K-fold CV is valid for purely
   autoregressive models with uncorrelated errors, fails when errors are correlated
   (misspecification). Used: why not K-fold here (a common factor correlates held-out and
-  training months).
+  training months). Credits: none.
 - Gneiting (2011), *Making and evaluating point forecasts*, JASA 106 (from memory): squared
-  error is consistent for the mean. Used: the score.
+  error is consistent for the mean. Used: the score. Credits: none.
 - In this repo: leave-one-year-out CV for tuning (`studies/LOG.md` S14, too noisy);
   jackknife MSEP of one fit (Jiang, Lahiri & Wan 2002; S19–S23).
 
@@ -1082,7 +1082,7 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   (aggregated data, exact excess `Blup.predMse_aggregate_eq_blup_add`), and the best λ falls with
   `s²/wⱼ` against the AR(1) factor (`Factor.lean`), so a size-dependent λ comes out of the
   second-moment model; the BLUP beats EWMA by pooling the common factor across cohorts.
-  A likelihood fit belongs in the distribution layer.
+  A likelihood fit belongs in the distribution layer. Credits: none.
 - Wen & Liu (2026), *A new credibility estimation of process variance with applications*,
   ASTIN Bull. 56(3), 1036–1065, doi 10.1017/asb.2026.10094. Gives each risk a credibility
   estimate of its own process variance `σ²(θ)`, with and without a known hypothetical mean, by
@@ -1091,13 +1091,13 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   moments too, which S89 finds unstable from aggregate data.
   Our §2.8 `ŝ²` and the `Shock.lean` estimators estimate one variance for the whole portfolio;
   shrinking each region's `σ̂ⱼ²` (the Finding 35 remedy between own and pooled `σ̂²`) is their
-  setting. It needs fourth moments (see the variance-function item below).
+  setting. It needs fourth moments (see the variance-function item below). Credits: Finding 68 (closest).
 - Zhao & Poudyal (2026), *Robust quadratic credibility*, Ann. Actuar. Sci. 20(2), 302–332 (online
   2025-12-16, doi 10.1017/S1748499525100201, open access). Adds second-order polynomial terms of
   winsorized losses to the credibility premium, extending semi-linear credibility, for heavy
   tails. Not yet used. It needs moments up to order four of the transformed data, so it lies
   outside the second-moment core. Robustness background next to Künsch (1992) and Gisler &
-  Reinhard (1993) in §5.
+  Reinhard (1993) in §5. Credits: none.
 - Higher moments from two parameters (owner's question, 2026-11-22; from memory, standard).
   In a natural exponential family, or an exponential dispersion model with dispersion `φ` and
   weight `w`, the variance function `V(μ)` fixes every cumulant through the recursion
@@ -1299,7 +1299,7 @@ AI4SLT (arXiv 2602.02285), FormalSLT.
     when the levels are not exchangeable, e.g. a level trend with volume (Finding 14's k-means world).
     The owner can supply the PDF; check the BPE formula, the criterion (design-based MSPE,
     conditional on θ) and the OBP MSPE estimator. *Formula and criterion settled 2026-11-25 from Zhang &
-    Jiang (2025), §10p: weights `∝ (1 − zⱼ)²`, criterion = SURE of the conditional MSE.*
+    Jiang (2025), §10p: weights `∝ (1 − zⱼ)²`, criterion = SURE of the conditional MSE.* Credits: none.
 
 ### 10p. Three recent small-area papers, read (2026-11-25)
 Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was seen, it says so.
@@ -1330,7 +1330,7 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     as the reference, as they do. (d) A moment version would use our distribution-free `τ̂²` per group
     and no likelihood. The positivity problem is the same one our `τ̂²` truncation handles.
   - *Used:* the PLAN item "Grouping cohorts in two dimensions" is updated to say this. No Lean target
-    until (a) is settled numerically.
+    until (a) is settled numerically. Credits: Finding 41 (closest).
 - **Reluga, Salvati, Ranjbar, Tzavidis & van der Laan (2026)**, "Small area learning",
   arXiv:2610.15953 (v2, 2026-11-11).
   - *Estimator* (eq. 11): `μ̂_d(a) = P_{N_d} ĝ + a·r̄_d`. Here `ĝ` is any learner fit on the pooled sample,
@@ -1352,7 +1352,7 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     from fitting the learner on the same data (Finding 35's channel; their cross-fitting is the remedy). Their coverage
     failure is the conditional-versus-unconditional point. Our MSEs average over the collective's levels
     (`Core.Estimates`), so a per-region interval from them is not conditional on that region. *Paper:* one
-    sentence where the MSE is explained. *App:* none now.
+    sentence where the MSE is explained. *App:* none now. Credits: none.
 - **J.N.K. Rao & J. Sunil Rao (2026)**, "Inferential issues in model-based small area estimation: some
   history and selective recent advances", arXiv:2611.04281 (v1, 2026-11-03, 15 pp.).
   Read as PDF text; the formulas came out garbled, so only statements in words are used.
@@ -1379,7 +1379,7 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     differ from `b ∝ z`. Also noted: Stefan & Rao (2026, *Design mean square error estimation for small area means under unit-level models*, submitted; title from the survey's reference list) split each sample, fit on one half and predict
     from the other, which gives a design-unbiased EB and its MSE (the cross-fitting remedy again, cf. Finding 35).
     Lahiri & Salvati (2023, *A nested error regression model with high-dimensional parameter for small area estimation*, JRSS B) let model parameters vary by area, with pooled estimating equations,
-    next to our own-against-pooled variances (law (b)).
+    next to our own-against-pooled variances (law (b)). Credits: none.
 - *Settled 2026-11-25 without the 2011 PDF* (owner's upload, next item): the BPE criterion and weights.
 - **Zhang & Jiang (2025)**, "Modified observed best prediction strategies for small area estimation with
   unit-level data", *Survey Methodology* 51(2), 381–398 (Statistics Canada 12-001-X; owner's PDF, read
@@ -1411,7 +1411,7 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     components by moments or REML, and choose at most the location by risk. (d) A small Lean candidate,
     not started: conditional on the levels `θ`, the fixed collective mean that minimises the total squared bias
     `Σⱼ uⱼ(1 − zⱼ)²(m − θⱼ)²` is `m = Σuⱼ(1 − zⱼ)²θⱼ / Σuⱼ(1 − zⱼ)²`, and the BPE is its unbiased-risk plug-in.
-    Averaged over exchangeable levels, `b ∝ z` wins (proved). Together these say when each one is right.
+    Averaged over exchangeable levels, `b ∝ z` wins (proved). Together these say when each one is right. Credits: other (observed best prediction as unbiased-risk shrinkage, weights in one minus z squared).
 
 ### 10q. Novelty check of the paper's "New here" (2026-11-25; Poon 2013, YV06, EIJK12, WASJ 2013 read in full)
 Goal: check paper §1 "What this paper contributes" and §9 against Yeo & Valdez (2006), Wen, Wu &
@@ -1715,7 +1715,7 @@ credibility, Künsch, Zhao & Poudyal §10l).
   Provinces are **independent** (A2), although §1 says losses are "geographically correlated across
   regions"; no estimators beyond ML under a normal prior; `Z_i ≈ 0.95–0.98` with 36 years. **Nothing
   used; not prior art** for correlated noise or crossed levels. Use only as a motivating example in
-  the paper: ten Canadian provinces, correlation acknowledged and then assumed away.
+  the paper: ten Canadian provinces, correlation acknowledged and then assumed away. Credits: none.
 
 ### 10t. Weights for pooling pair estimators (2026-11-26)
 - Used for `CrossedPoolWeights.lean` / `CrossedPoolNormal.lean`: the best linear combination of
@@ -2011,7 +2011,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   conclusion read). Primary/excess split as in the NCCI experience-rating plan, collective risk model. Asks why
   a split should beat unsplit credibility; finds that with optimal split credibilities it may or may not do
   appreciably better, and that optimal split values can be negative, above 1, or inverted (excess above primary);
-  calls for a stronger justification. His split is one weight per layer, each layer's own data only.
+  calls for a stronger justification. His split is one weight per layer, each layer's own data only. Credits: Finding 52 (closest).
 - **For us.** Layers make the level a vector (`CoreVector`, P = layers): `μ̂ + Z(μ̂ⱼ − μ̂)`. Unsplit = Z = z·11ᵀ-type
   use of the total only; Robbin's split = diagonal Z; the full matrix Z (B&G ch. 7; Clark's vertical borrowing,
   but distribution-free and across cohorts) is optimal for every premium `aᵀμⱼ` in the Loewner order
@@ -2089,10 +2089,10 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
 - Copas (1983), *Regression, prediction and shrinkage*, JRSS B 45(3), 311–354: a least-squares predictor
   over-fits new data; shrink it toward the mean by `K ≈ 1 − (p − 2)/(p F)`, F the regression F statistic (a
   James–Stein factor for prediction). Copas (1986, JRSS B 48, "On the robustness of shrinkage predictors ... to
-  differences between past and future data", OpenAlex metadata only): the factor when the future differs.
+  differences between past and future data", OpenAlex metadata only): the factor when the future differs. Credits: Finding 55 (closest).
 - van Houwelingen & le Cessie (1990), *Predictive value of statistical models*, Stat. Med. 9, 1303–1325: the same for
   GLMs, heuristic `γ = (χ²_model − df)/χ²_model`; in clinical prediction the "calibration slope", also by cross-
-  validation (Steyerberg, *Clinical Prediction Models*).
+  validation (Steyerberg, *Clinical Prediction Models*). Credits: none.
 - Ridge / lasso GLMs in ratemaking (e.g. Semenovich 2010, CAS, convex optimization in premium rating, metadata only)
   need a penalty chosen by cross-validation; GLMMs (Ohlsson 2008) treat a rating factor's levels as random, with
   the variance component estimated.
@@ -2150,7 +2150,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   before measuring it, none notes that removing it forces the mean residual correlation to `−1/(J − 1)` (S106).
 - **Gneiting (2013)**, *Strictly and non-strictly positive definite functions on spheres*, Bernoulli 19(4)
   (not fetched; known result): the exponential `exp(−d/R)` of great-circle distance is a valid correlation on the
-  sphere for every `R`. **Used** in S107 so that the fitted distance correlation needs no PSD projection.
+  sphere for every `R`. **Used** in S107 so that the fitted distance correlation needs no PSD projection. Credits: other (the exponential of great-circle distance is a correlation on the sphere).
 - **For us.** What is used: RMA's practice as the benchmark (BS per county, complement = neighbours) and Schnapp's
   binned distance functions. What is not seen: a credibility treatment where the complement's error is
   correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the
@@ -2231,7 +2231,7 @@ Lead 3 of the external review (PLAN "Parked"): with `Kᵢᵢ = τ² + σᵢ²`, 
 - **Elton & Gruber (1973)**, constant-correlation model; **Ledoit & Wolf (2004)**, *Honey, I shrunk the sample
   covariance matrix* (J. Portfolio Mgmt), use it as a shrinkage target: sample variances, one average
   correlation. Same `diag + rank one` as our noise table without `τ²`. **Ledoit & Wolf (2003)**, *Improved estimation of the covariance matrix of stock returns with an application to portfolio selection*, J. Empirical
-  Finance: Sharpe's single-index target `σ²_m ββᵀ + Δ`, the general `diag(d) + c·uuᵀ`.
+  Finance: Sharpe's single-index target `σ²_m ββᵀ + Δ`, the general `diag(d) + c·uuᵀ`. Credits: other (constant-correlation and single-index covariance targets).
 - Minimum-variance portfolios under a single-index covariance have closed forms by Sherman–Morrison (standard;
   e.g. the long-only treatment of Kercheval et al., arXiv 2604.09986). Our GLS weights are the minimum-variance
   portfolio of `K`; the BLUP adds the target term.
@@ -2275,7 +2275,7 @@ volumes `w̃`, and the Lean proof of the moments under any conditional law.
   area-yield reinsurance as the fix. The variance identity `Var(Σ) = Σ Var·(1 + r(n_eff − 1))` is textbook (the
   design effect of cluster sampling, `1 + (m − 1)ρ`, Kish 1965; equicorrelated portfolio variance). **Used:** the
   framing (risk of totals, not rates). **New here:** the contrast with Finding 65 on the same data (the correlation
-  cannot pay on rates but triples a six-county total's variance, S113) and its held-out measurement.
+  cannot pay on rates but triples a six-county total's variance, S113) and its held-out measurement. Credits: Finding 67 (closest).
 
 ### 10an. Credibility for variances (2026-12-03, for `notes/variance-blend.md`, Finding 68)
 Read in full: Künsch (1992) and Gisler & Reinhard (1993) (open copies on casact.org). The rest is from
@@ -2302,7 +2302,7 @@ abstracts and search listings only.
   only; probably uses the sample mean and sample variance jointly. **Closest prior art** for the joint blend;
   check before calling it new. Our additions, if theirs lacks them: volumes and the compound-Poisson cumulant
   profile (`C ≥ 1/W`, `Cov = κ₃/W`), the ordering `ζ < Z`, the large-volume limit (the share `ρ²`).
-  Wen & Liu (2026, §10l): the process variance alone.
+  Wen & Liu (2026, §10l): the process variance alone. Credits: Finding 68 (closest).
 - **Small-area estimation shrinking means and variances**: Dass, Maiti, Ren & Sinha (2012, *Confidence interval estimation of small area parameters shrinking both means and variances*, Survey Methodology
   38); Maiti, Ren & Sinha (2014, *Prediction Error of Small Area Predictors Shrinking Both Means and Variances*, Scand. J. Stat. 41, 775–790); Sugasawa, Tamae & Kubokawa (2017, *Bayesian Estimators for Small Area Models Shrinking Both Means and Variances*, arXiv
   1507.05179); You & Chapman (2006, Survey Methodology 32; abstract only, §10by), sampling variances with `n − 1` degrees of freedom.
