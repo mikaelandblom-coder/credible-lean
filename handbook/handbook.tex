@@ -1976,7 +1976,17 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
   Normal data, noise covariance $\Sigma$ known or known up to scale, $h = \tau^2/\mathrm{sd}(\hat\tau^2)$. In the
   limit of many cohorts with no dominating direction, the truncated fit beats the average iff $h > 0.84$
   (untruncated: $h > 1$), for every cohort, volume and correlation. Switching to the average when an
-  estimated $h$ is small never dominates always fitting. By hand and numerical, not in Lean (Finding~129).
+  estimated $h$ is small never dominates always fitting (the limits: by hand and numerical; Finding~129).
+
+  In the limit problem of one number, $\hat h \sim N(h, 1)$, with $\rho(h) = E(\max(\hat h, 0) - h)^2$ the price of always
+  fitting and $h^2$ that of the average: $\rho(h) \le 1$ and $\rho(h) \le h^2 + \tfrac12$; $\rho(h) < h^2$ iff $h > h^\ast$,
+  $0.8399 < h^\ast < 0.84$; and for every cut-off $c > 0$ there is one $h_c \in (0, c/2)$ such that switching at $c$ is
+  better than always fitting below $h_c$ and worse above (proved; that the portfolio's prices tend to these is by hand).
+  \lean{Credibility.SwitchNormal.rho_le_one}
+  \lean{Credibility.SwitchNormal.rho_le_sq_add_half}
+  \lean{Credibility.SwitchNormal.rho_lt_sq_iff}
+  \lean{Credibility.SwitchNormal.hStar_mem}
+  \lean{Credibility.SwitchNormal.existsUnique_switch}
 \end{result}
 \use Truncate the fit. A test of $\tau^2 = 0$ first can cost: in balanced normal portfolios with $T = 5$ (computed exactly, S206) a 20\% test was nearly a tie, and a 5\% test won only for $z$ below $0.22$, $0.19$, $0.12$ (6, 10, 30 cohorts) and was up to 27\%, 22\%, 14\% worse above.
 \begin{caveat}
@@ -4184,7 +4194,7 @@ which has the details. The paper explains each where it belongs.
   \item[{127. The exact balanced price on normal data is $(J-1)/(J-3)$ times the first order.}] Truncating makes it smaller, so the first order can over- or understate the price of the fit in use (Result~\ref{res:fitWorth}; prior art Peixoto and Harville 1986). By hand, not in Lean.
   \item[{128. When the fitted rate beats the portfolio average.}] Iff its squared distance to the best predictor is below the average's; balanced and untruncated, iff $\tau^2/v > \sqrt{2c/(J-3)}$ (Result~\ref{res:fitWorth}). The second part is by hand.
   \lean{Credibility.Core.Target.plugIn_mse_of_normal}
-  \item[{129. One threshold for any noise covariance, and why not to test for it.}] The truncated fit beats the average iff $\tau^2 > 0.84\,\mathrm{sd}(\hat\tau^2)$ in the limit (Result~\ref{res:alwaysFit}); it need not hold for every cohort under skewed, correlated claims. By hand, not in Lean.
+  \item[{129. One threshold for any noise covariance, and why not to test for it.}] The truncated fit beats the average iff $\tau^2 > 0.84\,\mathrm{sd}(\hat\tau^2)$ in the limit (Result~\ref{res:alwaysFit}); it need not hold for every cohort under skewed, correlated claims. The limits are by hand; the threshold and ``no cut-off dominates'' are in Lean for the limit problem. The number $0.84$ in the one-number problem is Hjort's (1994).
   \item[{130. The own-data weight leaves $[0,1]$ by shared noise against own noise.}] Any number of cohorts and any weights with $b_j \ne 1$ (Result~\ref{res:ownWeight}); contains Finding~3 and the two-cohort case of Finding~114, and in Finding~118 the bound $Z < 1$ and the sign condition.
   \lean{Credibility.Core.one_lt_ownWeight_iff}
   \lean{Credibility.Core.ownWeight_neg_iff}

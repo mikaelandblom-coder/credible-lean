@@ -27,7 +27,6 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- [ ] (2026-12-27) Finding 129: `res:alwaysFit` and the appendix line say "not in Lean": now the threshold (`SwitchNormal.hStar_mem`, `SwitchNormal.rho_lt_sq_iff`) and "no cut-off dominates" (`SwitchNormal.existsUnique_switch`, `SwitchNormal.rho_le_sq_add_half`) are, for the limit problem only; the limits are still by hand. Add the links.
 - [ ] (2026-12-26) Finding 200: appendix line, and one sentence wherever the projection on valid tables is recommended: nearer to the truth, but the rates are guaranteed only for a known tariff with equal noise, or if the contrasts are projected in units of the noise. Finding 65: cite `CrossFit.heldOut_blup_bs`.
 - [ ] (2026-12-26) Finding 201: beside `w·p` for young years: weights `1/(q + 1/(wp))` with a cautious guess `q ≤ A/φ` are never worse for the company's mean (Lean `VolumeRule.meanVar_lowGuess_le`); the border `w` against `w·p` (`VolumeRule.meanVar_volume_lt_iff`); watch out: one noise level gives large companies too much credibility under both. Appendix "Findings": one line.
 - [ ] (2026-12-26) Finding 199: appendix "Findings", one line (Lean `KPrice.exists_log_price`): with four moments only, 167's price cannot fall to a constant with the best rule's own error; a term of order `log J` must stay. Small in size, no advice changes.
