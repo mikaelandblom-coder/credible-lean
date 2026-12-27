@@ -32,8 +32,9 @@ true, but it needs rule 3 below to be readable.
 3. **Name the conditions once, then use the name.** Define the setting early, in one place, and give it a name that says something
    ("known noise pattern", "no dominant cohort"). Summaries then carry the name instead of the list. A summary may use a name only if
    its meaning is given there in a few plain words, or before it. No qualifier is dropped this way. (Tsitsiklis §5, items 5 and 7; Halmos §11)
-4. **Abstract: at most 250 words.** The question, the setting in one sentence, the two or three results, what is known already, one
-   sentence on Lean and AI. No lists of side results, no advice with exceptions to exceptions. The main result against us stays in. (Tsitsiklis §3.3; the number is ours)
+4. **Abstract: 200 to 250 words, no references cited.** The question, the setting in one sentence, the two or three results, what is known already, one
+   sentence on Lean and AI. No lists of side results, no advice with exceptions to exceptions. The main result against us stays in. It ends in what a
+   practitioner can do with it. (Tsitsiklis §3.3; NAAJ asks for 200–400 words, the lower cap is ours)
 5. **Introduction: the problem and an example first.** Then the main result, or a simpler special case of it. An informal version is
    called informal and points to the theorem. Then the closest work, *compared* with ours and not listed. What we have not read is said at the claim that depends on it. The conclusion does not repeat
    the introduction. (Tao, "sell the key points", "motivate"; Tsitsiklis §§3.4–3.5; Knuth 24)
@@ -69,7 +70,7 @@ true, but it needs rule 3 below to be readable.
 
 ## Example: article 2's abstract
 
-An illustration of rules 3 and 4, 245 words instead of 452. **Not applied, and not yet checked against the theorems.**
+An illustration of rules 3 and 4, 247 words instead of 452. **Not applied, and not yet checked against the theorems.**
 
 > A credibility factor is estimated from the same few years of data that are being priced. When is the fitted rate still better than the
 > portfolio average, and should one test for differences between the cohorts first? We study normal data with a *known noise pattern*:
@@ -82,7 +83,7 @@ An illustration of rules 3 and 4, 245 words instead of 452. **Not applied, and n
 > always fitting, and helps only when the true credibility factor is below 0.22. If the cohorts do not differ at all, always fitting has an error
 > about 69% larger than the average.
 >
-> The number 0.84 is known from model choice (Hjort 1994), and the advice to always fit from simulations in small-area estimation. We have
+> The number 0.84 is known from the choice between two nested models, and the advice to always fit from simulations in small-area estimation. We have
 > not found in print that one threshold serves every cohort, volume and correlation. Proofs are by hand, some also in Lean 4; written with an AI assistant.
 
 What it leaves to the introduction: the bound on what always fitting can cost, the 20% test,
@@ -90,7 +91,19 @@ and the cross term without normality.
 
 ## If we aim at the North American Actuarial Journal
 
-**The journal's own page is not read** (it blocks automated reading, 2026-12-27). From a search summary of the Society of Actuaries' 2023
-instructions, to be checked against the page before use: double-blind review; about 25 to 40 double-spaced pages, technical material in
-appendices; data and methods available unless confidential; up to five keywords and a JEL code. No abstract limit was found.
-Double-blind review would mean a version without the repository link, the author's name and the "article 1" self-references.
+Read: the Society of Actuaries' *NAAJ Instructions for Authors*, revision 2023-12-20 (soa.org, eight pages, whole). The publisher's own page blocks
+automated reading and may be newer: check it before submitting.
+
+| They ask for | Us now |
+|---|---|
+| Abstract 200–400 words: problem, methods, findings, practical use; broadly accessible; no references cited | Articles 2 and 3 are too long; article 2 cites Hjort (1994) in it |
+| 25–40 double-spaced pages, 12-point Times, one-inch margins; if longer, consider dividing. Long technical parts in an appendix after the references, or as supplement | Not measured in that format |
+| Double-blind: a second copy without name, funding, acknowledgments or other clues | Needs a version without the repository link, and with article 1 cited so that it does not reveal the author |
+| Data and computational methods available, unless confidential; enough detail to judge computed results | Close to our own rule of reproducibility without the repository |
+| At least one JEL code, up to five keywords, declaration of interest | Missing |
+| American spelling, Chicago style (17th ed.), author-year citations, few footnotes | Author-year already; the rest not checked |
+| Figures readable in black and white; tables numbered 1, 2, 3; no "above" or "below" when pointing to them | Not checked |
+| AI cannot be an author (Taylor & Francis policy; the policy itself is not read) | AI is not an author; whether our AI statement meets the policy is open |
+| The work "has not been previously published in either a printed or electronic format" | **Ask the journal first** whether a posted SSRN or alphaXiv version counts. The instructions do not say |
+
+They welcome new applications of existing research and insights useful to practicing actuaries, not only new theory. Questions: NAAJ@soa.org.
