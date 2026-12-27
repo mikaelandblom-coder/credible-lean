@@ -13,6 +13,8 @@ Two rules (owner, 2026-12-27; notes/decisions.md has the measure they are judged
        Credits: Finding 133 (short step), Finding 141 (closest).
        Credits: none.
    The kinds are known, short step, closest. "other (words)" is for a result that is not a Finding.
+   A paper bullet nested inside another paper's bullet may not carry its own Credits: the outer paper would
+   take them as its own. Move it out to a top-level bullet.
 
 What was there before the rules is in studies/credit-backlog.json, which may only shrink: an item leaves it
 when its line is written (`--prune` takes it out). An old Finding leaves only with a real assessment, not
@@ -63,6 +65,32 @@ def papers():
                 break
             j += 1
         out.append((f"{sec} | {m[2]}", i + 1, " ".join(" ".join(lines[i:j]).split())))
+    return out
+
+
+def nested(lines):
+    """[(line number, inner paper, outer paper)]: a paper bullet with Credits inside another paper's bullet."""
+    out, stack = [], []  # stack: (indent, paper or None) of the bullets we are inside
+    for i, line in enumerate(lines):
+        if not (b := re.match(r"(\s*)[-*] ", line)):
+            if line.startswith("#") or (line.strip() and not line.startswith(" ")):
+                stack = []
+            continue
+        while stack and stack[-1][0] >= len(b[1]):
+            stack.pop()
+        m = PAPER.match(line)
+        outer = next((p for _, p in reversed(stack) if p), None)
+        stack.append((len(b[1]), m and m[2]))
+        if not (m and outer):
+            continue
+        j = i + 1
+        while j < len(lines) and not lines[j].startswith("#"):
+            c = re.match(r"(\s*)[-*] ", lines[j])
+            if (c and len(c[1]) <= len(b[1])) or (lines[j].strip() and not lines[j].startswith(" ")):
+                break
+            j += 1
+        if CREDITS.search(" ".join(lines[i:j])):
+            out.append((i + 1, m[2], outer))
     return out
 
 
@@ -133,6 +161,9 @@ def main():
             if not re.search(re.escape(name) + r"\b[^;]{0,80}?" + year, text_n):
                 queue.append(f"Finding {n}: its credit does not name {name} ({year}); {i[2]} according to {where}")
     gone = known - seen
+    for at, inner, outer in nested((ROOT / "studies" / "literature.md").read_text().splitlines()):
+        errors.append(f"studies/literature.md:{at}: {inner} has Credits inside the bullet of {outer}, which takes "
+                      "them as its own; move it out to a top-level bullet")
 
     if "--prune" in sys.argv:
         old["findings"] = sorted(todo - set(done))
