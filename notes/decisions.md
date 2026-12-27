@@ -10,8 +10,14 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
 ## To do, no decision needed
+- Credit backlog (2026-12-27), in Sonnet chats, a batch at a time: first match the papers read in full to our Findings (no new searching), then search for the most important Findings
+  still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-27: **Who deserves the credit is recorded by result.** Every new Finding has a credit line, every new paper entry says which Findings it bears on, and
+  `scripts/credit_check.py` (CI) enforces both; the backlog may only shrink. Agreed with Claude's reason: we logged by paper, but a reader asks by result.
+  **Bar, set before use:** by 2027-01-27 no new Finding lacks the line, and the Findings with no assessment, 87 on 2026-12-27 (69 with nothing, 18 that only name a work;
+  `scripts/prior_work.py --check`), are at most 43. If missed, the rule is dropped or changed. The script's own count starts at 107: it also has the 20 whose entry discusses prior work without a status.
 - 2026-12-27: **Everything in an article must be reproducible by an outside reader without the repo.** The rule is in the `documents` skill, with a line in `CLAUDE.md`. Articles 2 and 3 do not meet it yet.
 - 2026-12-26: **New order in `notes/roadmap.md` §5** agreed: article 3, article 1 version 2, our code library, article 2, catch-ups; the rest later. The ultimates thread (2a) is no longer called the active one.
 - 2026-12-26: **No R version:** the owner would rather work on our own code library than also build something in R, unless Claude thought everything should move to R. Claude did not: the fits,

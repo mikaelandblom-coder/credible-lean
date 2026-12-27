@@ -127,6 +127,7 @@ jobs:
           python3 scripts/paper_studies.py --check
           python3 scripts/lit_refs.py --check
           python3 scripts/novelty_check.py
+          python3 scripts/credit_check.py
 
   docs:
     runs-on: ubuntu-latest

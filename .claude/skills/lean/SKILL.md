@@ -72,6 +72,10 @@ Commit each closed `sorry` separately, with a short message, after:
    the result it concerns, in the same commit; its line in the handbook's
    appendix "Findings" (statement or counterexample, Lean links) goes under
    "Pending" in `handbook/outline.md`.
+   Its **credit line** (owner, 2026-12-27), on its own line in the entry before "Lean:", says who was first:
+   `*Credit:* known (Author 1984).`, `short step (Author 1984).`, `not found; closest Author (2013).` (needs its row in
+   `studies/novelty.md`) or `not assessed.` Look first with `scripts/lit_refs.py --find <words>`. "Not assessed" is an honest
+   answer: never guess, and never name a source from memory as if it had been read. `scripts/credit_check.py` (CI) fails without the line.
 4. Ask for each of the simulation package (with `studies/ENGINE.md`), handbook, paper, thesis proposal and, last, the app: does it need
    this? In a Lean chat, add a line under "Pending" in `studies/PLAN.md`,
    `handbook/outline.md`, `paper/outline.md` or

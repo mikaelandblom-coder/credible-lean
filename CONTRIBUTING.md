@@ -31,7 +31,8 @@ working rules, which also bind any AI assistant you use) and `notes/layout.md`
   does not settle.
 - **Cite what you use.** Literature goes in `studies/literature.md` as
   references (any paper, open access or not). **Never add other people's papers,
-  PDFs or full-text extracts to the repo**, only references and your own notes. No Mathlib pull requests or Zulip posts on the project's behalf.
+  PDFs or full-text extracts to the repo**, only references and your own notes. A new finding needs a
+  `*Credit:*` line and a new literature entry a `Credits:` line (formats: `scripts/credit_check.py`, run by CI). No Mathlib pull requests or Zulip posts on the project's behalf.
 
 ## Welcome contributions
 

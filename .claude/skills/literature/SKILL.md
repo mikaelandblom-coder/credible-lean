@@ -19,6 +19,14 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.
+- Credits (owner, 2026-12-27): every paper entry, a bullet that starts `**Authors (year)**`, ends with which of our results it bears
+  on: `Credits: Finding 133 (short step), Finding 141 (closest).` or `Credits: none.` Kinds: `known` (the result is in the paper),
+  `short step` (a few lines from it), `closest` (nearest work, not the result); `other (words)` for a result that is not a Finding.
+  Look through **all** Findings, not only the one the paper was read for: `lit_refs.py --find <topic>`, the index of `FINDINGS.md`,
+  the page `/prior-work/`. Judge only from what was read. In the same commit, put the paper in that Finding's credit line or its
+  row in `studies/novelty.md`; `scripts/credit_check.py` lists the ones still to carry over (a queue) and fails (CI) when a new
+  entry has no Credits. Older entries and Findings without one are in `studies/credit-backlog.json`, which may only shrink:
+  add the line, then `credit_check.py --prune`. Rereading an old paper is the moment to add its Credits.
 - Stale novelty (owner, 2026-12-23): every claim that something is new, or was not found in print, has a row in
   `studies/novelty.md` and a dated tag beside each place that makes it (paper, handbook, blueprint, `FINDINGS.md`, notes,
   articles). When prior art turns up, change the row in the same commit as the `literature.md` entry;

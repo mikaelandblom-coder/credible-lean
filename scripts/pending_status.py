@@ -84,6 +84,7 @@ def main():
               + " (propose a catch-up chat in the next-chat prompt; CLAUDE.md).")
     # Claims of novelty that prior art has overtaken (studies/novelty.md).
     subprocess.run(["python3", str(ROOT / "scripts/novelty_check.py"), "--brief"])
+    subprocess.run(["python3", str(ROOT / "scripts/credit_check.py"), "--brief"])
 
 
 if __name__ == "__main__":

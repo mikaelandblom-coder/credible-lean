@@ -12,6 +12,8 @@ checks that it is proved, with no `sorry` and no extra axioms); `Sn` links the s
 command and output in the index of `studies/LOG.md`); a note or app test is linked as a file.
 Each row cites the main result; the entry lists the rest. `scripts/findings_check.py` (CI) checks
 that every Finding has a row and its links resolve.
+**Credit** (a line in the entry, from Finding 202 on; older ones are being filled in): who was first, as far as we know. All of
+it by result: [prior work](https://mikaelandblom-coder.github.io/credible-lean/prior-work/). Rules: `scripts/credit_check.py`.
 **~~Struck~~ ⊂ n**: still true, but a special case of Finding n, whose Lean statement is linked: cite
 that one. Only the struck part is contained. (Not a retraction: a wrong claim is corrected in words.)
 "General form" links a Lean statement more general than the claim that has no Finding of its own.

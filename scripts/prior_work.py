@@ -3,7 +3,8 @@
 
 One row per Finding: the claim, its Lean theorems, and what the repo records about credit.
 Nothing is judged here; the page collects, in this order,
-1. the rows of studies/novelty.md that name the Finding (searched, with a status);
+1. the rows of studies/novelty.md that name the Finding (searched, with a status), and the
+   entry's own credit line (rules: scripts/credit_check.py);
 2. the entry's own "Prior art" or "Literature" passage in FINDINGS.md, or, if it has none,
    its sentences that name a work with a year (a mention, not a checked attribution);
 3. otherwise "Not assessed", which says nothing about whether the result is new.
@@ -26,11 +27,12 @@ STATUS = {"not found": "Searched, no earlier source found", "short step": "Short
           "known": "Known, in print"}
 READ = {"full": "closest work read in full", "part": "closest work read in part",
         "abstracts": "closest work read only as abstracts"}
-GROUPS = [("claim", "In the novelty register"), ("source", "Prior work discussed in the entry"),
+GROUPS = [("claim", "Credit assessed"), ("source", "Prior work discussed in the entry"),
           ("mention", "A work is named, credit not assessed"), ("none", "Not assessed")]
 CITED = re.compile(r"[A-ZÄÖÜÅÉ][\w'’äöüåéèø–-]+(?: et al\.?)?,? \(?(?:1[6-9]|20)\d\d(?!-)\b")
 LABEL = (r"(?:\*{1,2}(?:Prior art|Literature|Against the literature|Known vs new|Not new|What is new against the literature)\b"
          r"[^*]*\*{1,2}|Prior art:|Literature(?: \([^)]*\))?:)(?:\s*\((?:[^)]*literature\.md|§)[^)]*\))?:?")
+CREDIT = re.compile(r"^\s*\*Credit:\*\s*(.*?)(?=\n\s*(?:\*|<!--)|\n\s*\n|\Z)", re.M | re.S)
 MONTH = re.compile(r"(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}")
 
 
@@ -42,6 +44,11 @@ def numbers(claim):
         for a, b in re.findall(r"(\d+)(?:[–-](\d+))?", s):
             out += range(int(a), int(b or a) + 1)
     return out
+
+
+def statuses(line):
+    """The statuses a credit line gives."""
+    return set(re.findall(r"(?:^|;\s*)(known|short step|not found|not assessed)\b", line))
 
 
 def register():
@@ -100,25 +107,27 @@ def rows():
     for m in sorted(ROW.finditer(text), key=lambda m: int(m[1])):
         n = int(m[1])
         entry, line = entries[n]
+        entry, own = CREDIT.sub("", entry), CREDIT.search(entry)
+        own = " ".join(own[1].split()) if own else ""
         kind, said = credit(entry)
-        if n in claims:
+        if n in claims or statuses(own) - {"not assessed"}:
             kind = "claim"
         lean = re.findall(re.escape(FIND) + r"([^)]+)\)", m[4])
         lean += [short[x] for x in re.findall(r"`([\w.'₀-₉]+)`", entry) if x in short]
-        out.append({"n": n, "claim": m[2], "proved": m[3], "line": line, "kind": kind, "said": said,
+        out.append({"n": n, "claim": m[2], "proved": m[3], "line": line, "kind": kind, "said": said, "own": own,
                     "register": claims.get(n, []), "lean": list(dict.fromkeys(lean))})
     return out
 
 
 def cell(r):
-    h = ""
+    h = f"<p><b>Credit:</b> {md(r['own'])}</p>" if r["own"] else ""
     for i, claim, status, read, note in r["register"]:
         h += (f"<p><b>{STATUS[status]}</b> ({READ[read]}; {i}). <i>Claim:</i> {md(claim)}."
               + (f" <i>Closest work:</i> {md(note)}" if note else "") + "</p>")
     if r["said"]:
         head = "Named in the entry, credit not assessed" if r["kind"] == "mention" else "From the entry"
         body = "".join(f"<p>{md(s)}</p>" for s in r["said"])
-        h += f"<details><summary>{head}</summary>{body}</details>" if r["register"] else f"<p><b>{head}:</b></p>{body}"
+        h += f"<details><summary>{head}</summary>{body}</details>" if r["kind"] == "claim" else f"<p><b>{head}:</b></p>{body}"
     return h or "<p>Not assessed. This does not mean that it is new.</p>"
 
 
