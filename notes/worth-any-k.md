@@ -1,6 +1,6 @@
 # When is the fitted factor worth it, for any noise covariance (Finding 129)
 
-2026-12-22, steps 1–3 of `paper/journal/SERIES.md`, "Article 2: a more ambitious lead". Proved by hand, not in Lean.
+2026-12-22, steps 1–3 of `paper/journal/SERIES.md`, "Article 2: a more ambitious lead". Proved by hand; in Lean only Theorem C and the number 0.8399 (`Credibility/Distribution/SwitchNormal.lean`, 2026-12-27), not the limits.
 Numbers: S203 (`studies/runs/worth-limit.py`); first evidence S202. Literature: `studies/literature.md` §10co.
 
 **In words.** When the variance between cohorts is small, the correction the fitted rate makes to the portfolio average is
@@ -81,6 +81,7 @@ switch at `c`: `a = T·1{T > c}`, a pre-test (hard threshold) estimator. For nor
 
 *Proof.* (i) is the monotonicity of `ρ` and `ρ − h²`. (ii) They differ when `0 < T < c`: switch minus fit is `E[T(2h − T)1{0<T<c}]`, with the sign of `2h − m(h)`, `m(h)` the mean of the density `∝ tφ(t)e^{ht}` on `(0, c)`.
 `m'` is its variance, at most 1 since the log-density has second derivative `≤ −1` (Brascamp–Lieb); so `2h − m(h)` increases strictly, is negative at 0 and positive at `c/2`. ∎
+*Shorter (the Lean proof):* the difference is `φ(h)F(h)`, `F(h) = ∫₀ᶜ x(2h − x)e^{hx − x²/2}dx`, and `F′(h) = c²e^{hc − c²/2} + h∫₀ᶜ x²e^{hx − x²/2}dx > 0` for `h ≥ 0`, since `d/dx(x²e^{hx − x²/2}) = (2x + hx² − x³)e^{hx − x²/2}`. No variance bound needed.
 
 | switch at `c` | better than always fitting only for `h <` | largest price (always fit: 1.00) | largest loss against the better of fit and average (always fit: 0.50) |
 |---|---|---|---|

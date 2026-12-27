@@ -1,6 +1,7 @@
 \chapter{Extension: choosing cohorts from the data}\label{ch:selection}
 % Not in the thesis: paper, Open directions, first item (the winner's curse).
-% Lean: Credibility/Selection/CrossFit.lean, Credibility/Selection/ModelChoice.lean, Credibility/Distribution/PreTestNormal.lean
+% Lean: Credibility/Selection/CrossFit.lean, Credibility/Selection/ModelChoice.lean, Credibility/Distribution/PreTestNormal.lean,
+% Credibility/Distribution/SwitchNormal.lean
 
 Not in the thesis. A tariff groups its cohorts, or merges a pair, from the
 same estimates it then blends. A risk estimate for fixed groups does not see
@@ -936,6 +937,109 @@ expectation, a floor that grows with the number of cohorts.
   5--14\% of the gaps. Choose by a held-out score (Theorem~\ref{thm:heldOutScore})
   instead.
 \end{remark}
+
+\section{Always fit, or test first: one normal number}
+
+In the limit of many cohorts with normal data (Finding 129, by hand) the choice between the fitted rate and the portfolio average is about one number
+$\hat h \sim N(h, 1)$, $h = \tau^2/\mathrm{sd}(\hat\tau^2) \ge 0$: a rule that puts $a(\hat h)$ in place of $h$ has the price $\mathbb E(a(\hat h) - h)^2$.
+The theorems here are about these prices only; that they are the limits is not in Lean.
+
+\begin{definition}[Prices of always fitting and of switching]\label{def:switch}
+  \lean{Credibility.SwitchNormal.rho, Credibility.SwitchNormal.risk}
+  \leanok
+  $\rho(h) = \mathbb E(\max(h + Z, 0) - h)^2$, $Z \sim N(0, 1)$, and $\rho_c(h) = \mathbb E(\hat h\,1\{\hat h > c\} - h)^2$, $\hat h \sim N(h, 1)$. The average has the price $h^2$.
+\end{definition}
+
+\begin{lemma}[The standard normal]\label{lem:switch_normal}
+  \lean{Credibility.SwitchNormal.phi_eq, Credibility.SwitchNormal.phi_pos, Credibility.SwitchNormal.continuous_phi, Credibility.SwitchNormal.hasDerivAt_phi,
+        Credibility.SwitchNormal.cdf_zero, Credibility.SwitchNormal.cdf_pos, Credibility.SwitchNormal.cdf_sub_cdf, Credibility.SwitchNormal.hasDerivAt_cdf,
+        Credibility.SwitchNormal.integrable_sq_mul_phi, Credibility.SwitchNormal.integral_sq_mul_phi, Credibility.SwitchNormal.tendsto_mul_phi,
+        Credibility.SwitchNormal.integral_Iic_sq_mul_phi}
+  \leanok
+  $\varphi'(x) = -x\varphi(x)$, $\Phi' = \varphi$, $\Phi(0) = \frac12$ and $\int_{-\infty}^a x^2\varphi(x)\,dx = \Phi(a) - a\varphi(a)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:ObservedBestNormal_coverage}
+  Symmetry of $\Phi$; $\Phi - x\varphi$ is an antiderivative of $x^2\varphi$ and vanishes at $-\infty$.
+\end{proof}
+
+\begin{theorem}[Always fitting in closed form]\label{thm:switch_rho}
+  \lean{Credibility.SwitchNormal.risk_zero, Credibility.SwitchNormal.rho_eq, Credibility.SwitchNormal.rho_zero, Credibility.SwitchNormal.rho_sub_sq,
+        Credibility.SwitchNormal.hasDerivAt_rho_sub_sq, Credibility.SwitchNormal.strictAntiOn_rho_sub_sq}
+  \leanok
+  \uses{def:switch}
+  $\rho_0 = \rho$ and $\rho(h) = h^2\Phi(-h) + \Phi(h) - h\varphi(h)$. So $\rho(h) - h^2$ has the derivative $-2h\Phi(h)$ and decreases strictly from $\frac12$ on $h \ge 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:switch_normal}
+  Split at $Z = -h$.
+\end{proof}
+
+\begin{theorem}[What always fitting can cost]\label{thm:switch_bounds}
+  \lean{Credibility.SwitchNormal.rho_le_one, Credibility.SwitchNormal.rho_le_sq_add_half}
+  \leanok
+  \uses{def:switch}
+  For $h \ge 0$: $\rho(h) \le 1$ and $\rho(h) \le h^2 + \frac12$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:switch_normal, thm:switch_rho}
+  $|\max(x, 0) - h| \le |x - h|$ for $h \ge 0$; the second by Theorem~\ref{thm:switch_rho}.
+\end{proof}
+
+\begin{lemma}[Numerical bounds]\label{lem:switch_numeric}
+  \lean{Credibility.SwitchNormal.abs_exp_sub_le, Credibility.SwitchNormal.abs_integral_exp_sub_le, Credibility.SwitchNormal.sqrt_mul_rho_sub_sq,
+        Credibility.SwitchNormal.sqrt_two_pi_bounds, Credibility.SwitchNormal.sq_lt_rho, Credibility.SwitchNormal.rho_lt_sq}
+  \leanok
+  \uses{def:switch}
+  $0.8399^2 < \rho(0.8399)$ and $\rho(0.84) < 0.84^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:switch_normal, thm:switch_rho}
+  $\sqrt{2\pi}(\rho(h) - h^2) = (1 - h^2)(\frac12\sqrt{2\pi} + \int_0^he^{-x^2/2}dx) - he^{-h^2/2}$. Six Taylor terms of $e^{-x^2/2}$ (error at most $4 \cdot 10^{-6}$ up to $0.84$) and six decimals of $\pi$.
+\end{proof}
+
+\begin{theorem}[The threshold]\label{thm:switch_threshold}
+  \lean{Credibility.SwitchNormal.existsUnique_rho_eq_sq, Credibility.SwitchNormal.hStar, Credibility.SwitchNormal.hStar_pos, Credibility.SwitchNormal.rho_hStar,
+        Credibility.SwitchNormal.rho_lt_sq_iff, Credibility.SwitchNormal.hStar_mem}
+  \leanok
+  \uses{def:switch}
+  $\rho(h) = h^2$ has exactly one positive solution $h^*$, $0.8399 < h^* < 0.84$, and for $h \ge 0$: $\rho(h) < h^2$ if and only if $h > h^*$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:switch_rho, lem:switch_numeric}
+  Intermediate values and strict monotonicity.
+\end{proof}
+
+\begin{lemma}[Where the rules differ]\label{lem:switch_crossing}
+  \lean{Credibility.SwitchNormal.crossing, Credibility.SwitchNormal.measurable_rule, Credibility.SwitchNormal.integrable_rule_sq, Credibility.SwitchNormal.risk_sub_risk_zero,
+        Credibility.SwitchNormal.hasDerivAt_crossing, Credibility.SwitchNormal.strictMonoOn_crossing, Credibility.SwitchNormal.crossing_zero_neg,
+        Credibility.SwitchNormal.crossing_half_pos}
+  \leanok
+  \uses{def:switch}
+  For $c \ge 0$, $\rho_c(h) - \rho_0(h) = \varphi(h)F(h)$ with $F(h) = \int_0^cx(2h - x)e^{hx - x^2/2}dx$. For $c > 0$, $F$ increases strictly on $h \ge 0$ and $F(0) < 0 < F(c/2)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:switch_normal}
+  The rules differ only when $0 < \hat h \le c$. As $\frac{d}{dx}(x^2e^{hx - x^2/2}) = (2x + hx^2 - x^3)e^{hx - x^2/2}$, $F'(h) = c^2e^{hc - c^2/2} + h\int_0^cx^2e^{hx - x^2/2}dx > 0$.
+\end{proof}
+
+\begin{theorem}[Finding 129 (d): no cut-off dominates always fitting]\label{thm:switch_cutoff}
+  \lean{Credibility.SwitchNormal.existsUnique_switch}
+  \leanok
+  \uses{def:switch}
+  For every $c > 0$ there is exactly one $h_c$, and $0 < h_c < c/2$, such that $\rho_c(h) < \rho(h)$ for $0 \le h < h_c$ and $\rho_c(h) > \rho(h)$ for $h > h_c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:switch_rho, lem:switch_normal, lem:switch_crossing}
+  $h_c$ is the zero of $F$.
+\end{proof}
 
 \section{A guarantee for the portfolio}
 

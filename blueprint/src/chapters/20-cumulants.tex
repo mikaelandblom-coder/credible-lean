@@ -589,7 +589,7 @@ price needs their covariances.
   For normal data, known noise covariance $\Sigma$ and $\tau^2$ of the order of $s = \mathrm{sd}(\hat\tau^2)$, the price of the truncated fit divided by the gain of
   the best rule over the portfolio average tends to $\mathrm E(\max(h + Z, 0) - h)^2/h^2$, $h = \tau^2/s$, $Z$ standard normal, for every cohort, when
   $\|P\|^2/\operatorname{tr}P^2 \to 0$ ($P$ the contrast matrix of generalized least squares). It equals one at $h = 0.84$. With skewed claims this can fail for a single cohort. Switching
-  to the average when an estimated $h$ is small never dominates always fitting. By hand, not in Lean. See \texttt{notes/worth-any-k.md}.
+  to the average when an estimated $h$ is small never dominates always fitting. The limits are by hand, not in Lean; what follows from them about one normal number, with the threshold, is Theorems~\ref{thm:switch_threshold} and~\ref{thm:switch_cutoff}. See \texttt{notes/worth-any-k.md}.
 \end{remark}
 
 \begin{remark}[Finding 131: a whole estimated covariance table]\label{rem:bsPrice_worthTable}

@@ -172,7 +172,7 @@ Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term f
 \end{enumerate}
 
 \paragraph{Formalization.}
-The numbered results of Sections~\ref{sec:many} to~\ref{sec:few} are proved by hand only. Some of the others are also proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib
+The numbered results of Sections~\ref{sec:many} to~\ref{sec:few} are proved by hand. Of these, only statements about the limit functions $\rho$ and $\rho_c$ are also proved in Lean~4: the threshold $h^*$ in Theorem~\ref{thm:limit}, and Theorem~\ref{thm:switch}(b) and (c). That the prices tend to these functions is not. Some of the others are also proved in Lean (de Moura and Ullrich 2021) with Mathlib (The mathlib
 Community 2020). The concordance lists each result with its declaration, or says that it has none:
 \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a2/concordance.md}.
 The companion paper (Andblom 2026b) treats the wider family of models, and the estimators for unequal histories under both noise models used here.
@@ -803,8 +803,8 @@ Four kinds of check stand behind the article, and each covers something
 different.
 \begin{itemize}
   \item \emph{Lean} checks that a proof is correct for its formal statement.
-    It does not check that a definition models what the words say. The main results of this article are \emph{not} in Lean: Theorems~\ref{thm:limit}
-    and~\ref{thm:switch}, all of Section~\ref{sec:few} and Theorem~\ref{thm:normal}(c) are proved by hand. The concordance lists each result.
+    It does not check that a definition models what the words say. The main results of this article are \emph{not} in Lean: the limits in Theorems~\ref{thm:limit}
+    and~\ref{thm:switch}(a), all of Section~\ref{sec:few} and Theorem~\ref{thm:normal}(c) are proved by hand only. In Lean are what follows from the limits for one normal variable: the number $h^* = 0.8399\ldots$ as the only positive solution of $\rho(h) = h^2$, and Theorem~\ref{thm:switch}(b) and (c). The concordance lists each result.
   \item \emph{Simulation}, in code written separately from the Lean proofs: it checks that the split of the error adds up, the closed forms of the price against the general formula, the exact price, the comparison with the average and Theorem~\ref{thm:unequal} against simulated data, and the
     limit of Theorem~\ref{thm:limit} for up to $1600$ cohorts.
   \item \emph{A check by the same AI.} The assistant that helped write the article (the same family of models, in a separate session)

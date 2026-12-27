@@ -63,7 +63,7 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
 ## 4. Not settled, and why
 *Worth another try* (statement clear, assumption common):
 - **The refitted tariff loop** (S214): settled at fixed `κ` (Finding 160); open is `κ` or a level re-estimated in each round.
-- **Many-cohort limits** (S202, S203, S206; Finding 129) and **the same-data `k`** (S222; Finding 142): proofs by hand exist; in Lean they need limit theorems and the distribution of quadratic forms in
+- **Many-cohort limits** (S202, S203, S206; Finding 129) and **the same-data `k`** (S222; Finding 142): proofs by hand exist (the limit problem of one normal number, with 0.8399 and `h_c < c/2`, is in Lean: `SwitchNormal`); in Lean the rest needs limit theorems and the distribution of quadratic forms in
   normal data. Large.
 - **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
   a usable estimate of that mean, not the identity.

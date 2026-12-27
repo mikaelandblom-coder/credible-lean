@@ -73,7 +73,7 @@ or two are listed at the end.
 - Reserving: `Benktander` [B] (BF, chain ladder and Benktander as one blend; best CL weight, Finding 76), `BenktanderMoments` [C] (its moment layer: true MSE), `BenktanderCells` [A] (seen/unseen as sums of cells of `Factor`'s `KL`), `BenktanderEstimation` [D] (plug-in `Z*` from a triangle: Henderson III on `sᵀKs`, `sᵀℓ`), `BenktanderPooled` [D] (pooled parameters: nonsingular on a paid triangle, Finding 78), `BenktanderPooledMoments` [C] (Finding 80, T2), `BenktanderMinque` [D] (pooled MINQUE on the triangle's cells, Finding 79), `UltimateSE` [C] (delta-method covariance of ultimates' errors, exact for affine estimators; needs uncorrelated targets, Finding 97), `UltimatesPricing` [B] (CL loss ratios with volume `w·p` lose nothing against all cells, any level covariance, past and current years; Finding 89, T8), `UltimateBF` [B] (a year's true loss ratio: BF with the credibility prior, Mack's credible reserve exactly, the price of plain BF; Finding 113), `VolumeRule` [B, with E] (years weighted by `w` or `w·p` when a year has its own noise part: border, credibility factor with one noise level, unknown ratio; Finding 201).
 - Totals: `TotalRisk` [A] (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging` [B], `KMeans` [B], `KMeansBridge` [B], `HeldOutBest` [F] (the best rule against Bühlmann–Straub on a held-out year), `CrossFit` [F] (held-out score of a
-  chosen rule), `PreTestNormal` [G] (merge iff the gap looks small, under normal noise), `CutCurse` [F]
+  chosen rule), `PreTestNormal` [G] (merge iff the gap looks small, under normal noise), `SwitchNormal` [G] (always fit or test first: the limit problem of one normal number, threshold `0.8399…`; Finding 129 (d)), `CutCurse` [F]
   (the floor of a data-chosen cut, Finding 99; mean gain and adjusted group credibility, Finding 101),
   `ModelChoice` [F] (what choosing between any set of rules can cost; balanced rules, Finding 125),
   `CutCurseNormal` [G] (under normal noise: a fixed cut's `Ẑ_G` has no mean, Finding 101).
@@ -92,7 +92,7 @@ Tag shown above is the one the file is filed under; the other reading is given h
 - `CrossedSmall`, `CrossedPoolWeights` [D]: named as moment layers, but their question is fitting (identifiability, best pool).
 - `LineResidualsMoments` [C]: also D (composes the corrected `Λ̂`).
 - `Cumulants` [G, `HigherMoments/`]: also C (moment tables of order three and four); filed under G as it goes beyond second moments. `VcKappa`, `VarianceBlend` likewise.
-- `PlugInSymmetric`, `PlugInNormal`, `PreTestNormal`, `CutCurseNormal`, `BlupNormal`, `ObservedBestNormal` [G]: distribution layer; their question is E, E, F, F, B, B (which of them need the full law: Finding 115).
+- `PlugInSymmetric`, `PlugInNormal`, `PreTestNormal`, `SwitchNormal`, `CutCurseNormal`, `BlupNormal`, `ObservedBestNormal` [G]: distribution layer; their question is E, E, F, F, F, B, B (which of them need the full law: Finding 115).
 - `RatioUnits` [G, `Distribution/`]: also A (a multiplicative tariff as a change of units; its cells need a power variance function, so it sits in the distribution layer).
 
 ## The app (`app/`, not Lean)

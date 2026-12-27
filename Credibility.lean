@@ -73,6 +73,7 @@ import Credibility.Core.TwoCohorts
 import Credibility.Core.ExpectedFit
 import Credibility.Core.Merging
 import Credibility.Distribution.PreTestNormal
+import Credibility.Distribution.SwitchNormal
 import Credibility.Core.CoreHenderson
 import Credibility.Fitting.Expectation
 import Credibility.Fitting.Estimation
