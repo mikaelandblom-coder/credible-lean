@@ -6,7 +6,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-27, at commit ad198da.
 
 ## Open: waiting for the owner
-- 2026-12-27: **After Finding 202 (noise variances in the whole fit):** run a study, protocol first, of the default's `τ̂²` step (`studies/PLAN.md`, Pending)? And park the theory of roadmap 2q? (asked in the chat "Next work priorities")
+- 2026-12-27: **The theory of roadmap 2q after Finding 202:** park it? (asked in the chat "Next work priorities"; the study asked about at the same time is decided, below)
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
@@ -15,6 +15,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-27: **The study of the default's `τ̂²` step is done** (S254, `studies/runs/tau-step.js`): protocol in the chat "Next work priorities", run in a Sonnet chat, results worked on in the first chat. No default changes without the owner's decision.
 - 2026-12-27: **Article 3 gets the border for volume `w` against `w·p`** (Finding 201, `notes/roadmap.md` 2r), with a short printed proof; done in a new Default chat.
 - 2026-12-27: **Article 3 goes to SSRN, if SSRN approves article 1** and the owner has read article 3 ("I'll try to read article 3 and post it on SSRN as well"). This replaces alphaXiv as the plan for article 3
   (`paper/journal/ALPHAXIV.md`). So its date depends on SSRN's answer. Whether a journal comes later was not answered.
