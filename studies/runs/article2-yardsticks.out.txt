@@ -1,0 +1,7 @@
+J | rule | largest loss in units of v', at z | largest relative loss, at z
+ 6 | always fit | 0.1147 at 0.0001 | 68.80 % at 0.0001
+ 6 | 5 % test   | 0.2240 at 0.6900 | 29.54 % at 0.0001
+10 | always fit | 0.0793 at 0.0001 | 79.20 % at 0.0001
+10 | 5 % test   | 0.1568 at 0.5950 | 33.86 % at 0.0001
+30 | always fit | 0.0320 at 0.0001 | 95.77 % at 0.0001
+30 | 5 % test   | 0.0637 at 0.4100 | 41.15 % at 0.0001

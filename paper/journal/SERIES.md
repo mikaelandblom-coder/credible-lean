@@ -183,6 +183,13 @@ Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### ChatGPT's comparison of two versions of article 2 (2026-12-27)
+
+- **Say what is correlated.** "Correlated cohorts" is the noise; the true levels are uncorrelated. The abstract and introduction of every article in the series say so (the title does not).
+- **A condition that holds everywhere in the article is the easiest to leave out of the summary.** The sentence check looked at each theorem's own conditions and missed one from the model section. Check summaries against the model section too.
+- **A threshold for a true parameter is not a rule for its estimate.** Say so where the number first appears.
+- **Prose for the reader, a short list for the referee.** The contribution list came back, three items at the end of the closest work, and replaced the novelty sentences there.
+
 ### The audit of articles 2 and 3 (2026-12-26, `notes/audit-articles-2-3.md`)
 
 The theorems held; what was wrong stood in the text around them.

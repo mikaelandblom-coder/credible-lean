@@ -27,6 +27,17 @@ The proofs were not redone. What the cited papers say was compared with the earl
 | Cross term to first order, depends on the estimators | Thm 7.1, Cor 7.2 | four moments; one common mean (said under "The closest work"); first order only |
 | Hand proofs in §§4–6 | `concordance.md` | |
 
+**Added after ChatGPT's review, same day (again a self-check):**
+
+| Claim | Source | Conditions, and where the text carries them |
+|---|---|---|
+| True levels uncorrelated | §2; used in every theorem of §§4–6 (`K = Σ + τ²I`) | **was missing in the first version of this table and in the summaries**; now in the abstract, §1 (Words) and §8 |
+| Fitting can pay for the portfolio but not for its smallest cohorts | Thm 6.3; example of §6 (2.3, 0.34, 0.88), S246 D: five of ten cohorts lose, `t > 3` | the example is simulated and shows only that it can happen; §1 says simulated |
+| 0.84 is not a recipe; estimated ratio has a standard error of about one | §5, Thm 5.1: `ĥ` is normal with variance one in the limit | "with many cohorts" |
+| Largest loss 0.11 against 0.22; 69, 79, 96 % against 30, 34, 41 % | `article2-yardsticks.py`: 0.115, 0.224; 68.8, 79.2, 95.8 % and 29.5, 33.9, 41.2 % | balanced, independent, `T = 5` |
+| Fails to reject in 48 % | Table 2, row `τ² = 0.0177` | simulated, one design; the text names it |
+| Own noise variance falls as one over volume | §2, (M2) and (S) | for a period cell |
+
 **Corrected while checking:** the guide's example abstract said "for every cohort"; a cohort the fit does not move ties. It also left out that the 5 % test does
 better than always fitting when the cohorts do not differ (30 % against 69 %), and the other yardstick was missing from the introduction.
 
