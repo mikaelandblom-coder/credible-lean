@@ -279,7 +279,7 @@ formalization, counterexamples included, with its Lean proof.
 \end{result}
 \use An identity: it holds for any data, whether or not the model is right, and with unequal lengths (Section~\ref{sec:unequal}).
 \begin{caveat}
-  A fit plugs an estimate $s$ of $\sigma^2$ into $z = \tau^2/(\tau^2 + s)$; the rate's excess error is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$, asymmetric in $s$ (Finding 95). Additive error $\delta$: understating costs more. Multiplicative error $c > 1$: understating costs more iff $z < 1/2$, overstating iff $z > 1/2$, equal at $z = 1/2$. So a noise variance biased low pays for small, noisy cohorts and costs for large ones; the best $\tilde\sigma_j^2$ is not the one minimising $\mathbb E(\tilde\sigma_j^2 - \sigma_j^2)^2$.
+  A fit plugs an estimate $s$ of $\sigma^2$ into $z = \tau^2/(\tau^2 + s)$; the rate's excess error is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$, asymmetric in $s$ (Finding 95). Additive error $\delta$: understating costs more. Multiplicative error $c > 1$: understating costs more iff $z < 1/2$, overstating iff $z > 1/2$, equal at $z = 1/2$ (the multiplicative case is a short step from Mahler 1986). So a noise variance biased low pays for small, noisy cohorts and costs for large ones; the best $\tilde\sigma_j^2$ is not the one minimising $\mathbb E(\tilde\sigma_j^2 - \sigma_j^2)^2$.
   \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add}
   \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff}
   \lean{Credibility.NoiseMisstated.sq_zOf_div_eq_iff}
@@ -599,6 +599,7 @@ and mean squared errors, for any random variables with those moments.
   \lean{Credibility.Model.exists_noise_iff}
 \end{result}
 \use So $\rho \succeq 0$ costs nothing; an estimated $\hat\rho$ that fails it is a sample artefact.
+\noindent\textit{Credit:} the weights without a law are in Wen and Wu (2011), Lemma~2.1, after Goldberger; the existence condition is textbook.
 
 \subsection*{Given the level}
 
@@ -1781,6 +1782,7 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
 \begin{caveat}
   Neither price is always lower, and this is the weight part only: under skewed noise the cross term $2E[AB]$ can offset it (seen in simulation, S74).
 \end{caveat}
+\noindent\textit{Credit:} a short step from Das, Jiang and Rao (2004), eq.~(3.4), for the price of each family, after Prasad and Rao (1990).
 
 \begin{result}[A total's plug-in price: the gate on the fitted weights]\label{res:totalGate}
   For the total $t = \sum_j v_j\mu_j$ ($\sum v = 1$) the best weights are $\ell^*_v = \sum_j v_j\ell^*_j$.
@@ -2225,6 +2227,7 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
   Weights built on the class's own $\sigma_j^2$ (estimated, even true) are not linear in the data and are not covered: where
   $\sigma_j^2 = f(\mu_j)$ they can lose to Bühlmann--Straub (by $7$--$48$ points in simulated claim worlds, S115; Finding 69).
 \end{caveat}
+\noindent\textit{Credit:} known. B\"uhlmann and Straub (1970): the variance depends on the unobserved level and only its mean enters; Mack (2000), Theorem~5, states it in that form.
 
 % ===========================================================================
 \section{Cohorts observed over different periods}\label{sec:unequal}
@@ -2520,7 +2523,7 @@ centred, of unit variance. So $\cov(\mu_i, \mu_j) = \alpha^2[\text{same row}] +
 \end{result}
 \use The package's default is REML on the cell means, started from these pools with inverse-variance pair weights from a first equal-weight pass, clipped at 0; which of REML and the pools does better is not proved. Weights $\propto w_kw_l$ give the ANOVA estimators of crossed-classification credibility.
 \begin{caveat}
-  Dannenburg's ANOVA estimators miss the noise cross term (Finding 42). In a $2\times 2$ table the standard deviation is at least $\sqrt 2$ times the value at any volume (Finding 44); with weak effects the thesis fit can do better, and data-driven pair weights are only nearly unbiased.
+  Dannenburg's ANOVA estimators miss the noise cross term (Finding 42). In a $2\times 2$ table the standard deviation is at least $\sqrt 2$ times the value at any volume (Finding 44); with weak effects the thesis fit can do better, and data-driven pair weights are only nearly unbiased. The estimators are Goulet (1998), eqs.~(67)--(69), after Dannenburg (1995), derived for uncorrelated noise; the cross term is a short step from there.
 \end{caveat}
 
 \begin{result}[The best pool within a class]\label{res:crossed_pool}
@@ -3163,7 +3166,7 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \end{result}
 \use Fit separately when the components don't covary; otherwise measure the joint gain.
 \begin{caveat}
-  Correlated residuals are necessary for a gain, not sufficient (Finding 32).
+  Correlated residuals are necessary for a gain, not sufficient (Finding 32). Identical regressors: Zellner (1962), Kruskal (1968).
 \end{caveat}
 
 \begin{result}[Claim-size layers: split, unsplit, matrix]\label{res:layers}
@@ -3294,6 +3297,7 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \begin{caveat}
   Overdispersed counts correlate the bands by $(\operatorname{Var}N - E N)E g E h$ (Finding 53).
 \end{caveat}
+\noindent\textit{Credit:} classical compound-sum algebra; for common Poisson shocks the band covariance is Lindskog and McNeil (2003), Prop.~7.
 
 \begin{result}[Where to put a large-loss cap]\label{res:capCut}
   Cap at $c$: experience on $\bar X_L = \frac1W\sum_i\min(Y_i, c)$, whose slope in $c$ is $\bar N_c = \frac1W\#\{Y_i > c\}$.
@@ -3557,6 +3561,7 @@ estimate, BF the portfolio's, $U$ the target). Benktander's method is the blend 
   A wrong prior $\hat\mu = \mu + \delta$ adds $((1-Z)(1-p)\delta)^2$ to the error, and the best weight becomes $(rZ^\ast + p^2\delta^2)/(r + p^2\delta^2)$: a doubtful prior moves the weight towards CL.
 \end{caveat}
 \lean{Credibility.Benktander.bestZ_biased}
+\noindent\textit{Credit:} the weight, and BF, CL and Benktander as cases of one blend, are Mack (2000), Theorem~2 with a fixed prior (with a random prior of variance $\delta^2$ it gives the caveat's form); Neuhaus (2026), eq.~(8), gives the B\"uhlmann--Straub case. Not ours.
 
 \begin{result}[The weight read off the cell model]\label{res:bfclCells}
   With $R$ the sum of a row's observed cells (indicator $s$) and $V$ its future cells, in the factor
@@ -3781,7 +3786,7 @@ pull its variance towards the pooled one.
 
 \section{Findings}\label{sec:findings}
 
-Gaps in the thesis, counterexamples to natural claims, and new results, numbered as in the dated
+Gaps in the thesis, counterexamples to natural claims, and results of our own (some since found to be in print or a short step from it; credited where so), numbered as in the dated
 log \href{https://github.com/mikaelandblom-coder/credible-lean/blob/main/FINDINGS.md}{\texttt{FINDINGS.md}},
 which has the details. The paper explains each where it belongs.
 
@@ -3811,10 +3816,10 @@ which has the details. The paper explains each where it belongs.
   \item[{10. Balance survives unequal lengths.}] Bühlmann--Straub stays exposure-balanced; equal covariances with one disjoint pair force $c = 0$.
   \lean{Credibility.Unequal.balance}
   \lean{Credibility.Unequal.equalCov_eq_zero}
-  \item[{11. Distribution-free, and $\rho \succeq 0$ is free.}] The moments are the actual covariances for any random variables; such variables exist iff $\rho \succeq 0$.
+  \item[{11. Distribution-free, and $\rho \succeq 0$ is free.}] The moments are the actual covariances for any random variables; such variables exist iff $\rho \succeq 0$. The weights without a law are in Wen and Wu (2011, Lemma 2.1, after Goldberger); the existence condition is textbook.
   \lean{Credibility.Model.Noise.mse_blend}
   \lean{Credibility.Model.exists_noise_iff}
-  \item[{12. Unequal lengths: the block condition is free.}] Random variables exist iff the per-period condition of Finding 8 holds.
+  \item[{12. Unequal lengths: the block condition is free.}] Random variables exist iff the per-period condition of Finding 8 holds. A short step from Wen and Wu (2011, Lemma 2.1) on the observed cells.
   \lean{Credibility.Unequal.exists_noise_iff}
   \item[{13. With group levels, $\widehat{\tau^2}$ is biased.}] $E\widehat{\tau^2} = \tau^2 - \phi\tau^2\pi$; pairs within and across groups give $\phi\tau^2$ unbiased.
   \lean{Credibility.Model.tauHat_unbiasedG}
@@ -3872,7 +3877,7 @@ which has the details. The paper explains each where it belongs.
   \item[{31. Same months do not cancel the factor from relativities.}] Weights $(\tfrac34, \tfrac14)$ against $(\tfrac14, \tfrac34)$ leave $\gamma(1-\phi)/2$; the month weights must match.
   \lean{Credibility.Factor.relCoef_factor_free}
   \lean{Credibility.Factor.extra_profile}
-  \item[{32. Separate equals joint without block diagonality.}] With $K = K_c \otimes S$, joint is separate whatever $S$: correlated residuals are not sufficient for a gain.
+  \item[{32. Separate equals joint without block diagonality.}] With $K = K_c \otimes S$, joint is separate whatever $S$: correlated residuals are not sufficient for a gain. A short step from Zellner (1962) and Kruskal (1968): identical regressors.
   \lean{Credibility.CoreVector.blupW_kronecker}
   \item[{33. The pure-premium bias is exact.}] $\cov(\hat\varphi, \hat\psi) - \cov(\mu_F, \mu_Y)$, no delta method; zero for separate fits of uncorrelated components.
   \lean{Credibility.CoreVector.VecEstimates.integral_mul_pred_sub}
@@ -3897,7 +3902,7 @@ which has the details. The paper explains each where it belongs.
   \item[{40. For the BLUP the level part has no sign (numerical).}] Slightly positive in some correlated worlds, below 0.4\% of the error per unit $\gamma_L$.
   \item[{41. A $\tau^2$ per group breaks intervals (numerical).}] Equal volumes, $D = 1$, $\theta = (-5, -0.2, -0.1, 0, 0.1, 0.2, 5)$: best groups $\{-5, 5\}$ and the middle five. With one common $\tau^2$ they are intervals.
   \lean{Credibility.group_optimal_contiguous}
-  \item[{42. Crossed ANOVA estimators miss the noise cross term.}] Goulet's (Dannenburg's) statistic is a pool of pair differences whose noise correction lacks $+2\sigma^2_{kl}\rho_{kl}$: within a row, $E = (\beta^2 + \gamma^2)(1 - \sum (u_k/U)^2) - \sum_{k \ne l}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$, and the grand-mean equation loses the same cross term; exact (eqs.~(67)--(69), two-way) when the noise is uncorrelated.
+  \item[{42. Crossed ANOVA estimators miss the noise cross term.}] Goulet's (Dannenburg's) statistic is a pool of pair differences whose noise correction lacks $+2\sigma^2_{kl}\rho_{kl}$: within a row, $E = (\beta^2 + \gamma^2)(1 - \sum (u_k/U)^2) - \sum_{k \ne l}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$, and the grand-mean equation loses the same cross term; exact (eqs.~(67)--(69), two-way) when the noise is uncorrelated. A short step from Goulet (1998), who derives the estimators for uncorrelated noise.
   \lean{Credibility.Model.anovaStat_row_unbiasedMean}
   \item[{43. Merging when the gap looks small loses to both rules (normal noise).}] Under normal noise the rule's MSE is $E u^2 + a^2R$, $R$ the risk of hard thresholding the observed gap; where always and never merging tie ($\delta^2(2 - m) = mV$), the pre-test rule is worse than both for every threshold $c > 0$.
   \lean{Credibility.PreTest.integral_sq_pretest}
@@ -3905,7 +3910,7 @@ which has the details. The paper explains each where it belongs.
   \item[{44. A $2\times 2$ crossed table cannot estimate its variances.}] Each of $\alpha^2, \beta^2, \gamma^2$ has one degree of freedom: every mean-free quadratic estimate unbiased for one of them has Gaussian variance at least $2\theta^2$, at any volume and noise covariance; the best multiple is below $1/3$.
   \lean{Credibility.CrossedSmall.sq_le_trace_cell}
   \lean{Credibility.CrossedSmall.two_mul_sq_le_variance_cell}
-  \item[{45. The BLUP's price over the blend on the same $\hat K$ has no sign.}] First order, direction $(\Delta K, \Delta L)$: the BLUP pays $r^\top Qr$, $r = \Delta L_j - \Delta K d^*$, $Qr = K^{-1}r - (1^\top K^{-1}r)b$; the blend $\Delta z^2\,\mathrm{gap} - 2\Delta z(1 - z)(e_j - b)^\top\Delta K b + (1 - z)^2(\Delta K b)^\top Q(\Delta K b)$. Either can be larger. This is the weight part only: under skewed noise the cross term can offset it (study S74).
+  \item[{45. The BLUP's price over the blend on the same $\hat K$ has no sign.}] First order, direction $(\Delta K, \Delta L)$: the BLUP pays $r^\top Qr$, $r = \Delta L_j - \Delta K d^*$, $Qr = K^{-1}r - (1^\top K^{-1}r)b$; the blend $\Delta z^2\,\mathrm{gap} - 2\Delta z(1 - z)(e_j - b)^\top\Delta K b + (1 - z)^2(\Delta K b)^\top Q(\Delta K b)$. Either can be larger. This is the weight part only: under skewed noise the cross term can offset it (study S74). The price of each family is Das, Jiang and Rao (2004, eq.~(3.4)), after Prasad and Rao (1990).
   \lean{Credibility.Core.tendsto_blupPrice}
   \lean{Credibility.Core.tendsto_blendPrice}
   \item[{46. Balancing trades the fit's portfolio level for the target's.}] The cost of a common shift is $\mathbb E(T - \bar\mu)^2 - \mathbb E(\bar r - \bar\mu)^2$ exactly; in simulated worlds with unequal $\sigma_j$ the cross-fitted level's error was 1.2--2.2 times corrBS's own (S75), and balancing with it cost up to $+206$ points of the floor.
@@ -3932,7 +3937,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Layers.unsplit_lt_split_example}
   \item[{53. Size bands of a cell are uncorrelated iff the count is equidispersed; layer slices never are.}] $\operatorname{cov} = E N\,E[gh] + (\operatorname{Var}N - E N)E g\,E h$ (Result~\ref{res:bandCov}), so separate blending fits size bands, not layers.
   \lean{Credibility.LayerMoments.covariance_csum_disjoint}
-  \item[{54. Only shocks shared by the bands correlate them.}] With a claim stream per band, $\operatorname{cov} = \operatorname{cov}(N_a, N_b)E g_aE g_b$; overdispersion within a band does not matter (Wisconsin: counts 2--3$\times$ Poisson, band correlation $0.02$).
+  \item[{54. Only shocks shared by the bands correlate them.}] With a claim stream per band, $\operatorname{cov} = \operatorname{cov}(N_a, N_b)E g_aE g_b$; overdispersion within a band does not matter (Wisconsin: counts 2--3$\times$ Poisson, band correlation $0.02$). For common Poisson shocks this is Lindskog and McNeil (2003, Prop.~7).
   \lean{Credibility.LayerMoments.covariance_csum_streams}
   \item[{55. Tariff first, then experience, is the joint BLUP.}] Fit the tariff in credibility weights $1/(\tau^2 + \sigma^2/w_j)$, shrink its covariate part by $\gamma = 1 - k/\chi^2$ (Copas; exact moment estimator under Zellner's prior), then blend each entity toward its tariff with $z_j$ (Result~\ref{res:tariffThenExperience}); if a tariff cell shares year shocks use $\gamma_Q = 1 - Q/((T-1)\chi^2)$ from per-year fits (Wisconsin: $Q = 137$ on 44 df).
   \lean{Credibility.Core.blup_eq_tariff_add_z}
@@ -3981,7 +3986,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.VarianceBlend.zeta_lt_bestZ_of_severity}
   \lean{Credibility.VarianceBlend.bestZ_mulVec_rankOne}
   \lean{Credibility.VarianceBlend.tendsto_mse_var}
-  \item[{69. A variance that depends on the level does not change the best linear weights.}] With $\sigma_j^2$ any random variable and conditionally centred noise, Bühlmann--Straub with $\bar\sigma^2 = E\sigma_j^2$ is the best linear predictor, across classes and from all cells (Result~\ref{res:levelNoise}); weights on the class's own $\sigma_j^2$ are not covered and lost in simulated worlds (S115).
+  \item[{69. A variance that depends on the level does not change the best linear weights.}] With $\sigma_j^2$ any random variable and conditionally centred noise, Bühlmann--Straub with $\bar\sigma^2 = E\sigma_j^2$ is the best linear predictor, across classes and from all cells (Result~\ref{res:levelNoise}); weights on the class's own $\sigma_j^2$ are not covered and lost in simulated worlds (S115). Known: B\"uhlmann and Straub (1970); Mack (2000, Theorem~5) states it in this form.
   \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise}
   \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_cells_of_levelNoise}
@@ -4008,7 +4013,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.predMse_sub_blup_le_of_misspec}
   \lean{Credibility.Factor.predMseL_naive_sub_le}
   \lean{Credibility.Factor.predMseL_naive_sub_le_of_past_one}
-  \item[{76. Bornhuetter--Ferguson, chain ladder and Benktander are one blend.}] The best chain-ladder weight is $Z^\ast = p\cov(V,R)/((1-p)\Var R)$ (Result~\ref{res:bfcl}): BF iff $\cov(V,R) = 0$, CL iff $R = pU$, Mack's $p(\tau^2 - s^2)/(p\tau^2 + (1-p)s^2)$ under his scaling, Benktander's $Z = p$ on one curve only; a prior bias $\delta$ pulls the weight towards CL. A paid triangle (S131) shows $Z^\ast$ rising with the lag, in line with this.
+  \item[{76. Bornhuetter--Ferguson, chain ladder and Benktander are one blend.}] The best chain-ladder weight is $Z^\ast = p\cov(V,R)/((1-p)\Var R)$ (Result~\ref{res:bfcl}): BF iff $\cov(V,R) = 0$, CL iff $R = pU$, Mack's $p(\tau^2 - s^2)/(p\tau^2 + (1-p)s^2)$ under his scaling, Benktander's $Z = p$ on one curve only; a prior bias $\delta$ pulls the weight towards CL. A paid triangle (S131) shows $Z^\ast$ rising with the lag, in line with this. The weight and the one-blend reading are Mack (2000, Theorem~2 with a fixed prior); Neuhaus (2026, eq.~(8)) for B"uhlmann--Straub.
   \lean{Credibility.Benktander.bestZ_eq}
   \lean{Credibility.Benktander.bestZ_mack}
   \lean{Credibility.Benktander.bestZ_biased}
@@ -4058,7 +4063,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.bestZ_nonneg_of_nnGLS}
   \lean{Credibility.Core.bestZ_neg_iff_of_nnGLS}
   \item[{94. In-sample shock cancellation fails for equal volumes.}] With equal volumes and a common shock, the shock never enters the plug-in cross term $E[AB]$ of Result~\ref{res:plugIn}: $J\,E[AB] = E[(\hat z - z)Q]$ with $Q$ free of the shock, so normal noise and levels give $0$ for any shock law. To first order $E[AB] \approx -(J-1)\tau^4v'[\kappa_e v' + \kappa_u(v'+h)]/(J^2(\tau^2+v')(\tau^2+v'+h)^2)$, $h = (1-\theta)\rho v$, which is $\le 0$ for every damping $\theta$ when the kurtoses are $\ge 0$. With unequal volumes a non-normal shock enters through its sample variance in $\hat\Sigma$: a negative term growing with $\theta$, a few percent of the floor, small next to the bias damping puts into $E B^2$; normal laws still give $0$ (simulation and first-order algebra, S146, S147; not in Lean).
-  \item[{95. Misstating the noise variance costs asymmetrically; which side is worse depends on $z$.}] With $z = \tau^2/(\tau^2 + s)$ and $s$ the fitted noise variance, the excess is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$ (diagonal $K$, any distribution). Additive error $\delta$: understating is worse by the factor $((\tau^2+\sigma^2+\delta)/(\tau^2+\sigma^2-\delta))^2$. Multiplicative $c > 1$: understating is worse iff $\tau^2 < \sigma^2$ ($z < 1/2$). Example $\tau^2 = 1$, $\sigma^2 = 4$, $c = 2$: $z$ moves $0.133$ down, $0.089$ up (Result~\ref{res:bs}).
+  \item[{95. Misstating the noise variance costs asymmetrically; which side is worse depends on $z$.}] With $z = \tau^2/(\tau^2 + s)$ and $s$ the fitted noise variance, the excess is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$ (diagonal $K$, any distribution). Additive error $\delta$: understating is worse by the factor $((\tau^2+\sigma^2+\delta)/(\tau^2+\sigma^2-\delta))^2$. Multiplicative $c > 1$: understating is worse iff $\tau^2 < \sigma^2$ ($z < 1/2$). Example $\tau^2 = 1$, $\sigma^2 = 4$, $c = 2$: $z$ moves $0.133$ down, $0.089$ up (Result~\ref{res:bs}). The multiplicative case is a short step from Mahler (1986).
   \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add}
   \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff}
   \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff}
