@@ -6,6 +6,9 @@ version 1. Line numbers are those of version 1 (commit ff0f100). Proposed texts 
 
 No theorem, proposition, lemma or corollary is affected; every point is in the prose around them.
 
+**Reader pass** (owner, 2026-12-27: another look at articles 1 and 3, now that `WRITING.md` exists; later). When the new version is made, rewrite abstract and introduction after `WRITING.md`, as was done for article 2:
+from the list of claims, every sentence checked against its theorem *and* the model section (say that only the noise is correlated, not the true levels), and a figure for the main result. Until then nothing changes in `article.tex`.
+
 ## A. Wrong as written (the reason for a version)
 
 - [ ] **l. 764–765, Remark 4.10.** "For two cohorts the fitted rule still costs at most 1/(1 − ρ²) times the best." The bound holds with `τ²` at the *expected value* of its estimate; the Lean theorem says that.

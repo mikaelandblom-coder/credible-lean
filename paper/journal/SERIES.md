@@ -163,6 +163,7 @@ gets feedback that bears on it. No new results. The editing pass (text after Rem
 (`a3/CHANGELOG.md`). Left for posting (on alphaXiv, owner, 2026-12-23; full list of changes: `ALPHAXIV.md` §3):
 
 - [ ] Posting details: article 1's SSRN DOI (also in `a8/article.tex`), the version line, the AI statement (owner's decision on its wording).
+- **Reader pass wanted** (owner, 2026-12-27; later): abstract (586 words) and introduction rewritten after `WRITING.md`, as for article 2, with the sentence check and a figure; content stays closed.
 
 ### Prompt for external reviewers
 
