@@ -1,0 +1,33 @@
+S253 seed 252; error in % of Bühlmann–Straub's, ±1 SE
+heavy T=3 claims=2  J=10  n=1453 (left out 47)  pooled 106±1.1 t1.79 low0.002 | default 72±6.2 t0.50 low-0.169 | eq39 73±3.9 t1.51 low-0.147 | own39 94±2.7 t4.81 low-0.221 | poolw 69±4.4 t1.51 low-0.141
+heavy T=3 claims=2  J=30  n=500  pooled 109±1.1 t1.41 low0.013 | default 102±4.1 t0.20 low-0.189 | eq39 83±3.8 t1.19 low-0.161 | own39 98±2.3 t4.77 low-0.187 | poolw 80±3.9 t1.20 low-0.156
+heavy T=3 claims=2  J=100 n=120  pooled 108±1.6 t1.26 low0.010 | default 141±4.3 t0.03 low-0.193 | eq39 95±3.1 t0.99 low-0.160 | own39 98±2.2 t4.58 low-0.191 | poolw 93±3.1 t1.07 low-0.156
+heavy T=3 claims=2  J=200 n=40  pooled 111±2.2 t1.50 low0.003 | default 156±5.3 t0.10 low-0.209 | eq39 101±4.5 t1.20 low-0.174 | own39 108±2.3 t4.57 low-0.200 | poolw 101±4.5 t1.32 low-0.168
+heavy T=3 claims=20 J=10  n=1498 (left out 2)  pooled 101±0.4 t1.00 low0.002 | default 101±1.0 t0.89 low-0.027 | eq39 96±0.5 t1.04 low-0.023 | own39 92±1.0 t1.29 low-0.076 | poolw 98±0.7 t0.99 low-0.023
+heavy T=3 claims=20 J=30  n=500  pooled 101±0.3 t1.01 low0.001 | default 101±1.0 t0.87 low-0.028 | eq39 97±0.6 t1.04 low-0.024 | own39 95±0.9 t1.28 low-0.072 | poolw 97±0.6 t1.01 low-0.024
+heavy T=3 claims=20 J=100 n=120  pooled 100±0.2 t0.97 low-0.000 | default 100±0.8 t0.84 low-0.023 | eq39 98±0.5 t0.97 low-0.020 | own39 97±1.0 t1.18 low-0.072 | poolw 97±0.6 t0.97 low-0.020
+heavy T=3 claims=20 J=200 n=40  pooled 100±0.3 t0.99 low0.003 | default 103±2.0 t0.85 low-0.015 | eq39 99±0.8 t0.99 low-0.012 | own39 96±1.3 t1.22 low-0.073 | poolw 99±0.9 t0.99 low-0.012
+heavy T=8 claims=2  J=10  n=1494 (left out 6)  pooled 102±0.6 t1.10 low-0.004 | default 103±2.8 t0.46 low-0.172 | eq39 87±2.3 t1.13 low-0.145 | own39 95±1.8 t2.61 low-0.123 | poolw 87±2.4 t1.02 low-0.145
+heavy T=8 claims=2  J=30  n=500  pooled 102±0.8 t1.06 low-0.004 | default 132±2.6 t0.42 low-0.183 | eq39 98±1.8 t1.06 low-0.147 | own39 94±1.4 t2.56 low-0.121 | poolw 99±2.1 t0.98 low-0.146
+heavy T=8 claims=2  J=100 n=120  pooled 105±1.5 t1.00 low-0.002 | default 141±4.0 t0.43 low-0.139 | eq39 101±1.7 t1.00 low-0.107 | own39 97±1.4 t2.45 low-0.126 | poolw 104±2.2 t0.93 low-0.106
+heavy T=8 claims=2  J=200 n=40  pooled 101±0.6 t1.02 low0.007 | default 144±9.0 t0.54 low-0.100 | eq39 102±1.6 t1.02 low-0.070 | own39 98±1.9 t2.43 low-0.123 | poolw 101±1.6 t0.98 low-0.069
+heavy T=8 claims=20 J=10  n=1500  pooled 100±0.2 t0.98 low0.001 | default 98±0.7 t0.93 low-0.017 | eq39 97±0.5 t1.01 low-0.015 | own39 95±0.5 t1.08 low-0.026 | poolw 97±0.5 t0.98 low-0.015
+heavy T=8 claims=20 J=30  n=500  pooled 99±0.2 t0.97 low-0.003 | default 99±0.8 t0.90 low-0.019 | eq39 98±0.6 t0.99 low-0.017 | own39 98±0.5 t1.06 low-0.031 | poolw 97±0.6 t0.97 low-0.017
+heavy T=8 claims=20 J=100 n=120  pooled 100±0.2 t0.97 low0.000 | default 100±0.7 t0.90 low-0.013 | eq39 99±0.5 t0.96 low-0.012 | own39 99±0.5 t1.03 low-0.029 | poolw 98±0.5 t0.97 low-0.012
+heavy T=8 claims=20 J=200 n=40  pooled 100±0.1 t0.96 low0.001 | default 99±0.6 t0.91 low-0.008 | eq39 98±0.5 t0.95 low-0.007 | own39 100±0.6 t1.02 low-0.028 | poolw 98±0.4 t0.96 low-0.007
+mild  T=3 claims=2  J=10  n=1434 (left out 66)  pooled 100±0.5 t1.28 low-0.002 | default 101±0.9 t1.09 low-0.045 | eq39 100±0.6 t1.23 low-0.041 | own39 133±1.9 t1.82 low-0.190 | poolw 100±0.7 t1.23 low-0.040
+mild  T=3 claims=2  J=30  n=499 (left out 1)  pooled 100±0.5 t1.07 low0.003 | default 106±1.4 t0.85 low-0.048 | eq39 102±0.8 t1.04 low-0.043 | own39 140±1.6 t1.65 low-0.173 | poolw 102±0.9 t1.04 low-0.042
+mild  T=3 claims=2  J=100 n=120  pooled 99±0.4 t1.05 low-0.000 | default 107±1.5 t0.83 low-0.049 | eq39 104±1.0 t1.05 low-0.044 | own39 150±2.4 t1.60 low-0.175 | poolw 103±0.9 t1.04 low-0.043
+mild  T=3 claims=2  J=200 n=40  pooled 100±0.5 t0.92 low0.002 | default 109±2.2 t0.71 low-0.050 | eq39 104±1.4 t0.95 low-0.045 | own39 154±3.5 t1.50 low-0.178 | poolw 104±1.4 t0.91 low-0.045
+mild  T=3 claims=20 J=10  n=1499 (left out 1)  pooled 100±0.2 t1.00 low-0.002 | default 100±0.3 t1.00 low-0.004 | eq39 100±0.2 t1.02 low-0.004 | own39 104±0.6 t1.07 low-0.019 | poolw 100±0.3 t0.99 low-0.004
+mild  T=3 claims=20 J=30  n=500  pooled 100±0.2 t0.99 low0.000 | default 101±0.6 t0.98 low-0.003 | eq39 101±0.3 t1.02 low-0.003 | own39 107±0.5 t1.07 low-0.015 | poolw 100±0.5 t0.99 low-0.003
+mild  T=3 claims=20 J=100 n=120  pooled 100±0.1 t1.03 low0.003 | default 100±0.3 t1.01 low-0.000 | eq39 100±0.2 t1.04 low0.000 | own39 108±0.6 t1.08 low-0.012 | poolw 100±0.3 t1.03 low0.000
+mild  T=3 claims=20 J=200 n=40  pooled 100±0.1 t0.99 low-0.001 | default 100±0.3 t0.97 low-0.003 | eq39 100±0.3 t1.02 low-0.003 | own39 107±0.7 t1.06 low-0.014 | poolw 100±0.3 t0.99 low-0.003
+mild  T=8 claims=2  J=10  n=1496 (left out 4)  pooled 99±0.3 t1.04 low-0.004 | default 103±0.9 t0.95 low-0.041 | eq39 102±0.6 t1.07 low-0.037 | own39 111±0.8 t1.24 low-0.077 | poolw 102±0.6 t1.03 low-0.038
+mild  T=8 claims=2  J=30  n=500  pooled 100±0.3 t0.99 low0.004 | default 107±1.2 t0.86 low-0.033 | eq39 104±0.7 t0.99 low-0.029 | own39 114±0.8 t1.16 low-0.070 | poolw 103±0.8 t0.98 low-0.029
+mild  T=8 claims=2  J=100 n=120  pooled 100±0.2 t1.02 low0.001 | default 103±0.9 t0.90 low-0.030 | eq39 101±0.7 t1.02 low-0.027 | own39 117±1.1 t1.19 low-0.074 | poolw 101±0.7 t1.02 low-0.027
+mild  T=8 claims=2  J=200 n=40  pooled 100±0.2 t0.97 low-0.004 | default 104±1.2 t0.84 low-0.031 | eq39 102±0.8 t0.98 low-0.028 | own39 120±0.9 t1.14 low-0.076 | poolw 102±0.9 t0.96 low-0.029
+mild  T=8 claims=20 J=10  n=1500  pooled 99±0.2 t0.99 low-0.000 | default 100±0.3 t0.98 low-0.002 | eq39 100±0.2 t1.01 low-0.002 | own39 101±0.3 t1.02 low-0.006 | poolw 100±0.2 t0.98 low-0.002
+mild  T=8 claims=20 J=30  n=500  pooled 100±0.1 t1.05 low0.001 | default 100±0.3 t1.03 low-0.002 | eq39 100±0.2 t1.08 low-0.002 | own39 102±0.2 t1.09 low-0.005 | poolw 100±0.3 t1.05 low-0.002
+mild  T=8 claims=20 J=100 n=120  pooled 100±0.1 t0.99 low-0.000 | default 100±0.3 t0.97 low-0.003 | eq39 101±0.3 t0.97 low-0.003 | own39 102±0.3 t0.98 low-0.006 | poolw 100±0.3 t0.99 low-0.003
+mild  T=8 claims=20 J=200 n=40  pooled 100±0.1 t1.01 low0.001 | default 101±0.4 t0.99 low-0.003 | eq39 101±0.4 t1.02 low-0.002 | own39 102±0.3 t1.03 low-0.005 | poolw 101±0.4 t1.02 low-0.002

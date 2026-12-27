@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-717 papers: 158 full text, 412 abstract only, 111 not read, 36 not stated; 152 in references.tex.
+719 papers: 158 full text, 414 abstract only, 111 not read, 36 not stated; 152 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -65,6 +65,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bernegger | 1997 | The Swiss Re exposure curves and the MBBEFD distribution class | §10bo | abstract only | no |
 | Bhattacharya | 1980 | Estimation of a common mean and recovery of interblock information | §10cv | full text | no |
 | Bhattacharyya & Barber | 2024 | Group-weighted conformal prediction | §10cc | abstract only | no |
+| Bhaumik, Amatya & Normand | 2012 | Meta-analysis of rare binary adverse event data | §10ec | abstract only | no |
 | Bhowmick, Roy, Datta, Irimata & Maples | 2026 | Fully Bayesian benchmarking for small area models with count data | §4 | abstract only | no |
 | Bickel & Levina | 2008 | Regularized estimation of large covariance matrices | §6 | not read | no |
 | Bloomfield & Watson | 1975 | The inefficiency of least squares | §3 | abstract only | yes |
@@ -94,6 +95,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | The mean square error of prediction in the chain ladder reserving method (Mack and Murphy revisited) | §10bk | full text | yes |
 | Burson and Kessler | 2026 | Robust estimation of prior parameters in normal-normal empirical Bayes | §10cz | full text | no |
 | Butar & Lahiri | 2003 | On measures of uncertainty of empirical Bayes small-area estimators | §4 | abstract only | no |
+| Böhning, Malzahn & Dietz | 2002 | Some general points in estimating heterogeneity variance with the DerSimonian–Laird estimator | §10ec | abstract only | no |
 | Böhnstedt, Putter, Ouellette, Claeskens & Gampe | 2019 | Shifting attention to old age: Detecting mortality deceleration using focused model selection | §10dw | not read | no |
 | Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
@@ -343,7 +345,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
 | Jones & Copas | 1987 | Empirical assessment of the applicability of shrinkage predictors in regression when past and future data differ | §10dk, §10dm | abstract only | no |
-| Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct | abstract only | no |
+| Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct, §10ec | abstract only | no |
 | Ju, Wahlberg & Hjalmarsson | 2025 | Excess mean squared error of empirical Bayes estimators | §10co | abstract only | no |
 | Ju, Wang, He, Wahlberg & Hjalmarsson | 2026 | Improved local performance robustness of the XMSE-matching Bayes estimator over the empirical Bayes estimator | §10cd | full text | no |
 | Judge & Bock | 1978 | The Statistical Implications of Pre-Test and Stein-Rule Estimators in Econometrics | §10x | not read | no |
@@ -390,7 +392,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kubokawa | 1987 | Estimation of a common mean of two normal distributions | §10cv | full text | no |
 | Kubokawa & Srivastava | 2003 | Improved Empirical Bayes Ridge Regression Estimators under Multicollinearity | §10dx | not stated | no |
 | Kudryavtsev | 2010 | Credibility and other shrinkage estimators | §10ao | abstract only | no |
-| Kulinskaya & Dollinger | 2018 | Contribution to the discussion of "When should meta-analysis avoid making hidden normality assumptions?" | §10dv | abstract only | no |
+| Kulinskaya & Dollinger | 2018 | Contribution to the discussion of "When should meta-analysis avoid making hidden normality assumptions?" | §10dv, §10ec | abstract only | no |
 | Kézdi | 2004 | Robust standard error estimation in fixed-effects panel models | §9 | full text | no |
 | Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an | full text | yes |
 | Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di, §10dj | abstract only | no |
@@ -503,7 +505,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nilforooshan | 2020 | mbend: an R package for bending non-positive-definite symmetric matrices to positive-definite | §10dy | abstract only | no |
 | NIPS, and Giraud | 2008 | Mixing Least-Squares Estimators when the Variance is Unknown | §10dg | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
-| Norberg | 1980 | Empirical Bayes credibility | §10ct | abstract only | no |
+| Norberg | 1980 | Empirical Bayes credibility | §10ct, §10ec | abstract only | no |
 | Ohlsson & Johansson | 2003 | Credibility theory and GLM revisited | §10cu, §10dd | full text | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | yes |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10cu, §10dc, §10bf | abstract only | yes |

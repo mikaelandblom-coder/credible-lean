@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-27) Finding 202: open and self-contained: the same with claim counts instead of a constructed noise law; how many cohorts the limit needs; weights in the `τ̂²` step that do not move with the means.
 - [ ] (2026-12-26) Finding 200: open and self-contained: repaired tables fitted from the same unbalanced data; which of the two projections predicts better, and when; damping after projecting.
 - [ ] (2026-12-26) Finding 201: open and self-contained: `w` against `w·p` for the whole rate when companies have different years or growing premiums; when a year part can be estimated well enough to use.
 - [ ] (2026-12-26) Finding 198: open and self-contained: the sign with `τ̂²` from the same claims; how uneven yearly volumes may be before it turns (Poisson counts: not up to 3 to 1 in the cases computed).

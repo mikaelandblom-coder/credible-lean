@@ -1109,6 +1109,60 @@ the chapters on moments and cumulants.
 % novelty: N65 2026-12-25
 \end{remark}
 
+\begin{definition}[The whole fit, uncorrelated cohorts]\label{def:WholeFit}
+  \lean{Credibility.WholeFit.pull, Credibility.WholeFit.pHat, Credibility.WholeFit.tRaw, Credibility.WholeFit.mHat, Credibility.WholeFit.mqRaw, Credibility.WholeFit.lossBS, Credibility.WholeFit.lossMQ}
+  \leanok
+  Cohorts drawn independently from one law, equal numbers of years. A cohort's noise variance per unit of volume is taken as $W\hat\sigma_j^2 + (1-W)\hat\sigma^2$, $\hat\sigma^2$ the average of the own ones. $\hat\tau^2$ is eq.~(39), cut at zero, or one MINQUE step from it;
+  the average is weighted with the fitted weights. The error is the volume-weighted squared error of the rates, per cohort.
+\end{definition}
+
+\begin{theorem}[Many cohorts]\label{thm:WholeFit_limit}
+  \lean{Credibility.WholeFit.ae_typical, Credibility.WholeFit.Typical.tendsto_mHat, Credibility.WholeFit.Typical.tendsto_tRaw, Credibility.WholeFit.Typical.tendsto_mqRaw, Credibility.WholeFit.Typical.tendsto_sqErr, Credibility.WholeFit.Typical.tendsto_lossBS, Credibility.WholeFit.Typical.tendsto_lossMQ, Credibility.WholeFit.Typical.tendsto_lossMQ_zero,
+        Credibility.WholeFit.avg_add, Credibility.WholeFit.avg_sub, Credibility.WholeFit.avg_const_mul, Credibility.WholeFit.avg_mono, Credibility.WholeFit.tendsto_avg_of_close, Credibility.WholeFit.om_mem, Credibility.WholeFit.pull_ge, Credibility.WholeFit.abs_om_sub_le, Credibility.WholeFit.abs_pow_sub_le, Credibility.WholeFit.tendsto_avg_om, Credibility.WholeFit.tendsto_avg_om_zero, Credibility.WholeFit.ae_settles, Credibility.WholeFit.Mean.add, Credibility.WholeFit.Mean.mul, Credibility.WholeFit.Mean.of, Credibility.WholeFit.Cohort.meas_om, Credibility.WholeFit.Cohort.integrable_mul, Credibility.WholeFit.Cohort.parts, Credibility.WholeFit.Cohort.om_bdd, Credibility.WholeFit.Typical.weighted, Credibility.WholeFit.Cohort.om_pos, Credibility.WholeFit.Cohort.integral_om_pow_pos, Credibility.WholeFit.avg_sqErr, Credibility.WholeFit.tendsto_cut, Credibility.WholeFit.Cohort.pHat_nonneg, Credibility.WholeFit.Typical.tendsto_mq}
+  \leanok
+  \uses{def:WholeFit}
+  $0 \le W < 1$, volumes bounded, two moments. In almost every portfolio the fitted $\hat\tau^2$, average and pool settle as cohorts become many, and the error settles at that of the rule with their limits put in. The limit of eq.~(39) does not depend on $W$; that of the MINQUE step does.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The strong law for each average; the weights are Lipschitz in $\hat\tau^2$ and the pool.
+\end{proof}
+
+\begin{theorem}[Full pooling in the whole fit]\label{thm:WholeFit_ceiling}
+  \lean{Credibility.WholeFit.tLim_eq, Credibility.WholeFit.mLim_eq, Credibility.WholeFit.integral_sqErr_pooled, Credibility.WholeFit.pooled_fit_best, Credibility.WholeFit.pooled_fit_ceiling,
+        Credibility.WholeFit.w_pos, Credibility.WholeFit.integrable_fw}
+  \leanok
+  \uses{def:WholeFit, thm:WholeFit_limit}
+  $W = 0$, $\hat\tau^2$ from eq.~(39), $\tau^2 > 0$, bounded volumes, two moments; given the volume, level and noise are uncorrelated, and the level's mean and variance are the same.
+  If the noise per unit of volume is the same on average at every volume, the error settles at that of the best linear rule on the own mean, though the noise may differ between cohorts and rise with the level.
+  In general, if each cohort's true noise per unit of volume is within a factor $H$ of the average, it settles at no more than $1 + (H-1)^2/(4H)$ times the average of $w_j\tau^2v_j/(\tau^2 + v_j)$, $v_j$ the cohort's own noise variance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:WholeFit_limit, thm:ShrinkRates_ceiling}
+  $\hat\tau^2$, the average and the pool have the right limits; the ceiling for known values then holds cohort by cohort.
+\end{proof}
+
+\begin{theorem}[A pull that wins with known $\tau^2$ and loses with a fitted one]\label{thm:WholeFit_reverses}
+  \lean{Credibility.WholeFit.pull_reverses,
+        Credibility.WholeFit.yearMean_neg, Credibility.WholeFit.yearVar_neg, Credibility.WholeFit.cnt_nonneg, Credibility.WholeFit.cnt2_nonneg, Credibility.WholeFit.abs_yearMean_le, Credibility.WholeFit.rare_cases, Credibility.WholeFit.prob_years, Credibility.WholeFit.map_eval, Credibility.WholeFit.ae_years, Credibility.WholeFit.indep_years, Credibility.WholeFit.integral_even, Credibility.WholeFit.years_moments, Credibility.WholeFit.integral_le_of_rare, Credibility.WholeFit.mean_prod, Credibility.WholeFit.World.int_s, Credibility.WholeFit.World.memLp_e, Credibility.WholeFit.World.es', Credibility.WholeFit.World.cohort, Credibility.WholeFit.World.parts, Credibility.WholeFit.World.tLim, Credibility.WholeFit.World.om_even, Credibility.WholeFit.World.mLim, Credibility.WholeFit.World.err, Credibility.WholeFit.World.mqLim, Credibility.WholeFit.World.int_fw, Credibility.WholeFit.World.pooled, Credibility.WholeFit.sq_mul_le, Credibility.WholeFit.condErr_pull_le, Credibility.WholeFit.mq_pull_le}
+  \leanok
+  \uses{def:WholeFit}
+  Two or more years, $0 < W < 1$ and $(1-W)v > \tau^2$. There is a bounded symmetric law for a year's noise, the same for every cohort, giving the own mean noise variance $v$, such that for every law of the levels with variance $\tau^2$: the pull has a smaller error than full pooling when the average and $\tau^2$ are known,
+  and in the limit of the whole fit with eq.~(39); with one MINQUE step its error settles at $\tau^2$, that of charging everyone the average, and full pooling's below that.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:WholeFit_limit}
+  Rare large years: a cohort that had one gets almost no weight, and the others vary by $\tau^2$ only but are corrected for noise $(1-W)v$. So the limit of the MINQUE step before the cut is negative.
+\end{proof}
+
+\begin{remark}[Finding 202]\label{rem:WholeFit}
+  \uses{thm:WholeFit_ceiling, thm:WholeFit_reverses}
+  With many cohorts full pooling keeps its guarantee when everything is fitted. For a pull, the answer with known $\tau^2$ need not be the answer in the whole fit; which way $\hat\tau^2$ is fitted decides. That weights from estimated variances bias $\hat\tau^2$ is known in meta-analysis. The package's default uses a weight that differs between cohorts, which these statements do not cover.
+% novelty: N77 2026-12-27
+\end{remark}
+
 \subsection*{Any number of crossed factors}
 
 \begin{definition}[Cells that share factors]\label{def:SharedVar}

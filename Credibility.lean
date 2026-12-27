@@ -157,6 +157,8 @@ import Credibility.Price.ShrinkHeavyTails
 import Credibility.Price.ShrinkProportional
 import Credibility.Price.ShrinkLarge
 import Credibility.Price.ShrinkUndecided
+import Credibility.Price.ShrinkWholeFit
+import Credibility.Price.ShrinkWholeFitTails
 import Credibility.Price.DampedBlend
 import Credibility.Price.DampedTable
 import Credibility.Price.ProjectedTable
