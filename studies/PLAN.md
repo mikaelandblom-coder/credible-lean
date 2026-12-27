@@ -396,7 +396,7 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
-- *Parked (2026-12-25, app catch-up; Finding 146).* Trend or another column: report `γ̂² − 2 Var γ̂`, not a test at two standard errors. The rule is written in `ENGINE.md`; no fit in the package tests a column, so there is nothing to report it from. Return when one does. Sonnet, *Default*.
+- *Parked (2026-12-25, app catch-up; Finding 146).* Trend or another column: report `γ̂² − 2 Var γ̂`, not a test at two standard errors. The rule is written in `ENGINE.md`; no fit in the package tests a column, so there is nothing to report it from. Return when one does; then not with the plug-in `Var γ̂`, which is too small on average (Finding 146, *On fitted moments*). Sonnet, *Default*.
 - *Parked (2026-12-23, Lean work, not app work; S214; H1 and H2 proved 2026-12-23).* **Tariff and credibility fitted on the same data.** *Proved:* H1 (Finding 138, `Fitting/TariffTau2.lean`): exact bias of Bühlmann–Straub's `τ̂²` on the residuals for any design and volumes, sign (needs a base level in the tariff; counterexample without), leverage correction unbiased. H2 (Finding 139, `Core/TariffLoop.lean`): at fixed `κ` the fixed points are the GLM in the weights `w(1 − z)`, and exactly the maximizers of a negative binomial likelihood with shape `κ`; at most one; existence iff-condition.
   *Left, in this order:*
   - **Convergence at fixed `κ`: done** (Finding 160, `Core/TariffLoopConverges.lean`): any tariff, `1 ≤ p < 2`, whenever a fixed point exists; uniqueness for crossed tariffs too.

@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-715 papers: 158 full text, 412 abstract only, 111 not read, 34 not stated; 152 in references.tex.
+717 papers: 158 full text, 412 abstract only, 111 not read, 36 not stated; 152 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -216,6 +216,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
+| Foulley | 2015 | Mixed Model Methodology, Part I: Linear Mixed Models | §10eb | not stated | no |
 | Fourdrinier & Wells | 2012 | On improved loss estimation for shrinkage estimators | §10dj | abstract only | no |
 | Frahm & Memmel | 2008 | Dominating estimators for the global minimum variance portfolio | §10ea | not read | yes |
 | Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1, §10ea | abstract only | yes |
@@ -359,6 +360,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
 | Kempf & Memmel | 2006 |  | §10ea | not read | yes |
+| Kenward & Roger | 1997 | Small sample inference for fixed effects from restricted maximum likelihood | §10eb | not stated | no |
 | Ker & Goodwin | 2000 | Nonparametric Estimation of Crop Insurance Rates Revisited | §10ai | not read | no |
 | Ker, Tolhurst & Liu | 2016 | Bayesian Estimation of Possibly Similar Yield Densities: Implications for Rating Crop Insurance Contracts | §10by | abstract only | no |
 | Khaitan et al. | 2026 | Improving semantic equivalence in research-level math formalization | §10bx | full text | no |
@@ -425,7 +427,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Liski | 1982 | A test of the mean square error criterion for shrinkage estimators | §10dj, §10dk | abstract only | no |
 | Liu | 2014 | Portfolio selection via shrinkage by cross validation | §10br | abstract only | no |
 | Liu & Ker | 2020 | Rating Crop Insurance Contracts with Nonparametric Bayesian Model Averaging | §10by | abstract only | no |
-| Liu, Ma & Jiang | 2022 | That Prasad–Rao is robust: estimation of mean squared prediction error of observed best predictor under potential model misspecification | §10p | not stated | no |
+| Liu, Ma & Jiang | 2022 | That Prasad–Rao is robust: estimation of mean squared prediction error of observed best predictor under potential model misspecification | §10p, §10eb | not stated | no |
 | Liu & Ramsey | 2023 | Incorporating historical weather information in crop insurance rating | §10ai | not read | no |
 | Lo, Fung & Zhu | 2006 | Generalized estimating equations for variance and covariance parameters in regression credibility models | §8, §10ac | full text | yes |
 | Longford | 2013 | Assessment of precision with aversity to overstatement | §10bg | abstract only | no |
