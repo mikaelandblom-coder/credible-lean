@@ -157,8 +157,9 @@
    * (Higham 1988). The Frobenius norm is the H-norm of ConeProjection on the table's distinct
    * entries (weight 1 on the diagonal, 2 off it), and the PSD tables are a closed convex set that
    * contains the true covariance table, so the projection is never further from it, for every draw
-   * (ConeProjection.existsUnique_proj_posSemidef). Returns the table, the number of eigenvalues
-   * clipped and the Frobenius distance moved.
+   * (ConeProjection.existsUnique_proj_posSemidef). Nearer to the true table does NOT by itself mean better
+   * rates (Finding 200): that depends on which table is projected and in which metric (see projectPSDNoise).
+   * Returns the table, the number of eigenvalues clipped and the Frobenius distance moved.
    */
   function projectPSD(A) {
     const { values, vectors } = eigenSym(A), n = A.length;
@@ -175,6 +176,26 @@
     let d = 0;
     for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d += (P[i][j] - A[i][j]) ** 2;
     return { P, clipped, moved: Math.sqrt(d) };
+  }
+
+  /**
+   * The projection in units of the noise table S (Finding 200; Amemiya 1985): R·(R⁻¹AR⁻¹)₊·R with R the symmetric
+   * square root of S. For BLUPs with known means and noise S/w it never does worse, summed in noise units, than the
+   * raw table where the raw table's rates are defined (by hand; estimated means are not covered). If A is already PSD
+   * it is returned unchanged; if S is not clearly positive definite, the Frobenius projection (projectPSD). Opt-in.
+   */
+  function projectPSDNoise(A, S) {
+    const e = eigenSym(S), n = A.length, top = Math.max(...e.values.map(Math.abs));
+    if (!(e.values[0] > 1e-10 * top)) return projectPSD(A);
+    const power = (s) => A.map((_, i) => A.map((__, j) => e.values.reduce((t, lam, k) => t + Math.pow(lam, s) * e.vectors[k][i] * e.vectors[k][j], 0)));
+    const R = power(0.5), Ri = power(-0.5), mul = (X, Y) => X.map((r) => Y[0].map((_, k) => r.reduce((t, x, i) => t + x * Y[i][k], 0)));
+    const sym = (X) => X.map((r, i) => r.map((x, j) => (x + X[j][i]) / 2));
+    const pr = projectPSD(sym(mul(mul(Ri, A), Ri)));
+    if (!pr.clipped) return { P: A.map((row) => row.slice()), clipped: 0, moved: 0 };
+    const P = sym(mul(mul(R, pr.P), R));
+    let d = 0;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) d += (P[i][j] - A[i][j]) ** 2;
+    return { P, clipped: pr.clipped, moved: Math.sqrt(d) };
   }
 
   // ---------------------------------------------------------------- the world
@@ -3424,7 +3445,7 @@
     rng, solve, solveMany, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
-    projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
+    projectPSD, projectPSDNoise, eigenSym, bsTauBias, fhTau, minqueTau,
     maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,

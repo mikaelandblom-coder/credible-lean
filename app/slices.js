@@ -154,11 +154,11 @@
   }
 
   /** Z for one cohort under a block structure: blockdiag(Λ_b(Λ_b + S̄_b)⁻¹); with `project`, each Λ_b projected to PSD first. */
-  function blockZ(Lam, Sb, blocks, project) {
+  function blockZ(Lam, Sb, blocks, project, metric) {
     const Z = zeros(P);
     for (const ix of blocks) {
       let L = sub(Lam, ix);
-      if (project) L = ix.length === 1 ? [[Math.max(0, L[0][0])]] : E.projectPSD(L).P;
+      if (project) L = ix.length === 1 ? [[Math.max(0, L[0][0])]] : metric === 'noise' ? E.projectPSDNoise(L, sub(Sb, ix)).P : E.projectPSD(L).P;
       const G = L.map((r, a) => r.map((x, b) => x + Sb[ix[a]][ix[b]])), big = Math.max(...G.map((r, a) => r[a]));
       if (!(big > 0)) continue;  // nothing to blend on (a slice without data or noise): Z = 0
       G.forEach((r, a) => { r[a] += 1e-12 * big; });  // a ridge for a block that is only positive semidefinite
@@ -384,6 +384,7 @@
    * which also sees noise that persists across a month's development months (the coupled draw); 'auto', 'across' when the pooled
    * lag-one persistence of the within-month residuals (`persistence`) has z > 2, else 'within' (Finding 85).
    * opts.shape = 'power': the across noise with a fitted shape over maturity (`acrossNoise`; Finding 87); sfac is then the fitted one.
+   * opts.project = 'noise' (opt-in): each block of Λ̂ is projected in units of that cohort's noise (Finding 200).
    * Then S̄ⱼ = σ̂ ∘ sfacⱼ, π, Λ̂ (raw), and each fit's blended ultimates per volume `est[id][j]`.
    */
   function fit(data, opts) {
@@ -445,7 +446,7 @@
     const sigma2 = Sig.map((r, k) => r[k]);
     const Sbar = sfac.map((F) => F.map((r, i) => r.map((f, k) => f * Sig[i][k])));
     const LamRaw = lamHat(y, Sbar, pi), est = {};
-    for (const f of FITS) est[f.id] = y.map((yj, j) => { const Z = blockZ(LamRaw, Sbar[j], BLOCKS[f.id], true); return m.map((x, k) => x + dot(Z[k], yj.map((v, i) => v - m[i]))); });
+    for (const f of FITS) est[f.id] = y.map((yj, j) => { const Z = blockZ(LamRaw, Sbar[j], BLOCKS[f.id], true, o.project); return m.map((x, k) => x + dot(Z[k], yj.map((v, i) => v - m[i]))); });
     est.own = y.map((r) => r.slice()); est.pool = y.map(() => m.slice());
     return { y, p, dp, m, sigma2, Sig, sigWithin, noise, across, persist, persistZ, useAcross, sfac, Sbar, pi, LamRaw, est, cross, nS: S * (S - 1) / 2, clipped: E.projectPSD(LamRaw).clipped, sigClipped };
   }

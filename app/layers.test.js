@@ -251,3 +251,15 @@ test('Span pricer (S120, Finding 72): in the zero-inflated world its fitted coef
   const s = spanVsProduct(L.ZI_WORLD, 100, 101);
   assert.ok(s.m > 2 * s.se, `span − product ${s.m} ± ${s.se}`);
 });
+
+test('projectPSDNoise (opt-in, Finding 200): PSD result, unchanged when already PSD, the Frobenius one in unit noise', () => {
+  const E = require('./engine.js');
+  const A = [[1, 2], [2, 1]], S = [[4, 1], [1, 2]], I = [[1, 0], [0, 1]];
+  const P = E.projectPSDNoise(A, S);
+  assert.equal(P.clipped, 1);
+  assert.ok(E.eigenSym(P.P).values[0] > -1e-12);
+  E.projectPSDNoise(A, I).P.forEach((r, i) => r.forEach((x, j) => assert.ok(Math.abs(x - E.projectPSD(A).P[i][j]) < 1e-12)));
+  const B = [[2, 1], [1, 2]];
+  assert.deepEqual(E.projectPSDNoise(B, S).P, B);
+  assert.deepEqual(E.projectPSDNoise(A, [[1, 1], [1, 1]]).P, E.projectPSD(A).P, 'singular noise: Frobenius');
+});

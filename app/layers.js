@@ -252,7 +252,7 @@
    * covariance pooled by degrees of freedom, Λ̂ the between-cohort moment estimator (raw, and projected to PSD),
    * collective = the volume-weighted mean. X[j][t] are vectors per unit of volume, v[j][t] the volumes.
    */
-  function mbs(X, v) {
+  function mbs(X, v, o) {
     const P = X[0][0].length, Jn = X.length, wt = v.map(sum), W = sum(wt);
     const mean = X.map((r, j) => r[0].map((_, k) => sum(r.map((x, t) => v[j][t] * x[k])) / wt[j]));
     let S = zeros(P), df = 0;
@@ -266,7 +266,8 @@
       for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) Bm[a][b] += wt[j] / W * d[a] * d[b]; });
     const c = (Jn - 1) / Jn / sum(wt.map((x) => x / W * (1 - x / W)));
     const LamRaw = scale(add(scale(Bm, Jn / (Jn - 1)), scale(S, Jn / W), -1), c);
-    const pr = E.projectPSD(LamRaw);
+    // opts.project 'noise' (opt-in): in units of the noise S instead of the Frobenius norm (Finding 200)
+    const pr = o && o.project === 'noise' ? E.projectPSDNoise(LamRaw, S) : E.projectPSD(LamRaw);
     return { mean, mu, wt, S, LamRaw, Lam: pr.P, clipped: pr.clipped, dfT: df / Jn + 1 };
   }
 
@@ -365,13 +366,13 @@
    * Also the band-count check: within-cohort covariance of the band claim counts per unit of volume,
    * dispersion Ŝ_bb/f̂_b and correlations (Finding 54: band noise is uncorrelated iff the band counts are).
    */
-  function fit(data) {
+  function fit(data, opts) {
     const J = data.w.length, T = data.w[0].length;
     const v = data.w;
     const XL = data.N.map((r, j) => r.map((N, t) => layerLosses(data.cuts, N, data.L[j][t]).map((x) => x / v[j][t])));
     const XB = data.L.map((r, j) => r.map((L, t) => L.map((x) => x / v[j][t])));
     const XC = data.N.map((r, j) => r.map((N, t) => N.map((x) => x / v[j][t])));
-    const ML = mbs(XL, v), MB = mbs(XB, v), MC = mbs(XC, v);
+    const ML = mbs(XL, v, opts), MB = mbs(XB, v), MC = mbs(XC, v);
     const P = ML.mu.length, tot = (m) => sum(m), wt = ML.wt;
     const own = ML.mean.map(tot), pool = tot(ML.mu);
     const lamT = q1(ML.LamRaw), sT = q1(ML.S);
