@@ -56,20 +56,20 @@
 
 \begin{abstract}
 B\"uhlmann--Straub credibility blends a cohort's own experience with the portfolio's, and takes the cohorts as independent.
-But a storm or a burst of claims inflation hits many cohorts at once: the noise in their estimates is then
-correlated, even when their true risk levels are not. What is then the best blend? We use first and second moments only, with known
-covariances.
+But a storm or claims inflation hits many cohorts at once, and correlates the noise in their estimates, not their
+true risk levels. What is then the best blend? We use only first and second moments, with known covariances.
 
-The best credibility factor has a closed form. It can exceed one or be negative and still be right. With
+The best factor has a closed form, and can rightly exceed one or be negative. With
 two cohorts it exceeds one when their noise covariance is larger than the first cohort's own noise variance, up to a
-singularity past which it is negative. We propose to report also the total weight of the cohort's own estimate, which stays bounded.
+singularity past which it is negative. We propose to report also the total weight of the cohort's own estimate: at least the
+portfolio estimate's weight on that cohort, at most one more.
 
 We give the exact price of the blend against the best linear unbiased predictor.
-Away from the singularity it is zero if and only if the cohort has the same covariance with every other cohort. In a
-three-cohort example the blend's mean squared error is a third larger.
+Away from the singularity it is zero if and only if the cohort has the same covariance with every other cohort. In an example the most precise of three
+cohorts gets a third more mean squared error.
 
 Under correlation, the best blends may reproduce the portfolio's total claims for no measure of exposure.
-Adding one amount to every rate restores the total; we bound its loss against the best correction.
+Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 The model and the predictor are known.
 % novelty: N1 2026-12-23, N3 2026-12-23, N5 2026-12-23
@@ -102,8 +102,7 @@ gap of $0.8$ should the rate believe?
 With independent cards the B\"uhlmann--Straub factor answers. But a year with heavy travel raises the claims on every card.
 The gap is then partly a real difference and partly the card's own noise, while noise that the card and the portfolio
 share cancels in it. The cancellation can make the best factor larger than one, and that is the right answer, not
-an estimation error. It takes a card whose own noise is smaller than the noise it shares with the cards it is compared
-with: for instance a large card that heavy-travel years hit less than the others. Size alone is not enough when a year hits
+an estimation error. It happens, for instance, for a large card with little noise of its own that heavy-travel years hit less than the others. Size alone is not enough when a year hits
 every card alike (Remark~\ref{rem:shock}).
 
 This raises four questions. What is the best factor, and what does a factor outside $[0, 1]$ mean? What does the blend form
@@ -132,7 +131,7 @@ All are exact for a known $K$ and need no distribution.
     variance, below a singularity whose location we give. Past the singularity it is negative
     (Theorem~\ref{thm:two}). Figure~\ref{fig:main}(a) shows an example. The factor behaves badly because the portfolio
     figure contains the cohort itself. The \emph{own-data weight} $c_j = b_j + z_j(1 - b_j)$, the total weight of $\hmu_j$ in
-    the rate, does not: $b_j \le c_j \le b_j + 1$ for any number of cohorts (Theorem~\ref{thm:c}). We propose to report it next to the
+    the rate, stays near the weight $b_j$ that the portfolio estimate gives the cohort: $b_j \le c_j \le b_j + 1$ for any number of cohorts (Theorem~\ref{thm:c}). We propose to report it next to the
     factor. Clipping a factor to $[0, 1]$ cannot raise the error if the best factor lies there; otherwise it can
     (Proposition~\ref{prop:clip}).
   \item \emph{The price of the blend form.} The best linear unbiased predictor (BLUP; Goldberger 1962) gives every cohort a
@@ -142,16 +141,17 @@ All are exact for a known $K$ and need no distribution.
     Section~\ref{sec:example}, and close to nothing for the least precise. Figure~\ref{fig:main}(b) shows how it grows with
     the correlation.
   \item \emph{Balance.} We find the volumes for which a blend reproduces the portfolio's total claims
-    (Theorem~\ref{thm:balance}). For independent cohorts they are the exposures. Under correlation there can be
+    (Theorem~\ref{thm:balance}). In the model of B\"uhlmann and Straub they are the exposures. Under correlation there can be
     no positive volumes that do (when some $b_j < 0$ and all $z_j < 1$). If balance is demanded, we give the best correction
-    (Theorem~\ref{thm:correction}). The simplest one adds the same amount to every rate. Its extra error over the best
-    correction is at most the volume-weighted price of the blend form (Theorem~\ref{thm:shift}).
-  \item \emph{Ignoring the correlation.} B\"uhlmann--Straub with its true parameters costs, for two cohorts, at most
-    $1/(1 - \rho^2)$ times the best error, where $\rho$ is the noise correlation of the two estimates. For more cohorts a
+    (Theorem~\ref{thm:correction}). The simplest one adds the same amount to every rate. For positive volumes, and errors
+    weighted by them, its extra error over the best correction is at most the volume-weighted price of the blend form (Theorem~\ref{thm:shift}).
+  \item \emph{Ignoring the correlation.} B\"uhlmann--Straub with its true parameters has, for two cohorts, at most
+    $1/(1 - \rho^2)$ times the error of the best rate, where $\rho$ is the noise correlation of the two estimates. For more cohorts a
     bound follows from the eigenvalues of the noise correlation matrix (Proposition~\ref{prop:ignore}).
 \end{enumerate}
 In practice $K$ is estimated. Section~\ref{sec:estimation} gives unbiased estimators, also for cohorts observed over
-different periods, and a repair that makes the estimated matrix invertible. What estimation adds to the errors above is
+different periods, and a repair that makes the estimated matrix invertible once
+the estimated noise covariances form a positive semidefinite matrix. What estimation adds to the errors above is
 not treated here.
 
 % Coordinates: studies/runs/article1-v2.out.txt (exact calculation). Dashes only, so that it reads in black and white.
@@ -182,10 +182,11 @@ not treated here.
   \caption{What correlation does to a credibility blend; exact values for known parameters, with $\tau^2 = 1$.
     (a)~Cohort~1 of two, noise variances $1$ and $16$ (Theorem~\ref{thm:two}, Proposition~\ref{prop:smooth}). The factor
     passes one at $\rho = 0.25$, has a singularity at $\rho = 0.5$ and is negative after it. The own-data weight of the same
-    rate moves smoothly from $0.95$ to $1.27$.
+    rate moves smoothly from $0.95$ to $1.27$ (at the singularity itself the curve shows its limit).
     (b)~Cohort~1, the most precise of three with noise variances $0.25$, $1$ and $4$ and one common noise correlation: mean squared
     error above that of the best linear unbiased predictor, in per cent of the latter. At $\rho = 0.8$, the example of
-    Section~\ref{sec:example}, it is $34\%$ for the best blend and $74\%$ for B\"uhlmann--Straub, which ignores the correlation.}
+    Section~\ref{sec:example}, it is $34\%$ for the best blend and $74\%$ for B\"uhlmann--Straub, which ignores the correlation
+    and leaves the frame near $\rho = 0.9$.}
   \label{fig:main}
 \end{figure}
 
@@ -194,9 +195,8 @@ Poon and Lu (2015), building on Poon (2013), have our model: noise that is corre
 uncorrelated across periods. They derive the best linear predictor of a cohort's level, which mixes all cohorts' estimates,
 and unbiased estimators of the noise covariances, and they remark that the best premium need not have the blend form. We ask instead what happens
 when the rate keeps that form: its factor, its price and its balance. The excess error of any unbiased rule as a quadratic form in $K$ is
-in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, and what we add is when it is zero and how large it can be.
-Adding one amount to all rates is called benchmarking in small-area estimation (Wang, Fuller and Qu 2008), where the base is
-the BLUP. Ours is the blend, which under correlation is in general not the BLUP. Table~\ref{tab:novelty} sums this up.
+in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, and what we add is when it is zero, and its size in examples.
+Matching rates to a total is called benchmarking in small-area estimation (Wang, Fuller and Qu 2008); adding one amount to all of them is one way to do it, and the base there is the BLUP. Ours is the blend, which under correlation is in general not the BLUP. Table~\ref{tab:novelty} sums this up.
 
 Dependence in credibility has mostly been modelled through effects shared by all risks in every period, or through
 correlation of one risk's claims over time (Huang and Wu 2015 survey both strands). Outside credibility the same noise
@@ -361,8 +361,8 @@ cohort estimates,
   alike ($C_{ij} = c$) and each cohort's volume is constant over time, the cohort estimates have equal
   covariances: the case of Corollary~\ref{cor:special}, where every factor lies in $(0, 1)$ and the
   blend loses nothing against the BLUP. A factor above one, or a positive price of the blend form,
-  then needs cohorts that the shock hits unequally, or volume profiles that differ over time. Under
-  (M2) unequal volumes are enough. Conversely, one common covariance $\gamma$ is a poor description of (M2) when
+  then needs cohorts that the shock hits unequally, or volumes that change over time. Under
+  (M2) unequal volumes can be enough: with two cohorts of constant volume the factor of the larger one exceeds one when the volume ratio is above $1/\rho^2$, $\rho > 0$, below the singularity (Theorem~\ref{thm:two}). Conversely, one common covariance $\gamma$ is a poor description of (M2) when
   volumes are spread: if $\gamma$ comes close to $\tau^2 + v_j$ for the largest cohort, its factor
   $\tau^2/(\tau^2 + v_j - \gamma)$ (Corollary~\ref{cor:special}) grows without bound. Which of the two models holds is a question about the
   portfolio, not about the method. The estimators of Section~\ref{sec:estimation} assume (M2) with
@@ -757,13 +757,13 @@ unbiased for $\tau^2 - \bar c$, where $\bar c = \sum_{i \ne k}w_{i*}w_{k*}N_{ik}
 volume-weighted average noise covariance: shared noise makes the cohorts look more alike than their levels are (take the
 expectations in the proof of Theorem~\ref{thm:est}, and subtract only the noise variances).
 
-What does this second mistake cost? Put $\tau^2 - \bar c$, the \emph{expected value} of the estimate, in place of $\tau^2$, and let it be positive. For two cohorts
-$\bar c = N_{12}$, and the rule still costs at most $1/(1 - r^2)$ times the best. Indeed, for weights $(1 - y, y)$ the true error of cohort~1 is
+What does this second mistake cost? Put $\tau^2 - \bar c$, the \emph{expected value} of the estimate, in place of $\tau^2$, keep the noise variances at their true values, and let $\tau^2 > \bar c$. For two cohorts
+$\bar c = N_{12}$, and the rule still has at most $1/(1 - r^2)$ times the best error. Indeed, for weights $(1 - y, y)$ the true error of cohort~1 is
 $y^2(2\tau^2 + v_2) + (1 - y)^2v_1 + 2y(1 - y)\bar c$, a parabola in $y$ with leading coefficient $G = 2\tau^2 + v_1 + v_2 - 2\bar c$. The working error differs from
 it by $-2\bar c\,y$ and a constant, so its minimum lies $\bar c/G$ away and costs $\bar c^2/G$. The least true error is
 $\bigl(v_1(2\tau^2 + v_2) - \bar c^2\bigr)/G$, and the ratio is $1 + r^2v_2/\bigl(2\tau^2 + (1 - r^2)v_2\bigr) \le 1/(1 - r^2)$. With three
 or more cohorts the rule can exceed the bound of part (a): for noise variances $(1, 5, 100)$, volumes in inverse proportion to them, all correlations $0.5$ and
-$\tau^2 = 1.4$, it costs cohort~1 $1.59$ times the best, against a bound of $1.56$.
+$\tau^2 = 1.4$, cohort~1 has $1.59$ times the best error, against a bound of $1.56$. There $\bar c = 1.396$, so the expected estimate is almost zero; at $\tau^2 = 2$ the ratio is $1.53$, within the bound.
 
 These statements put a constant in place of a random estimate, and do not bound the fitted rule. Already without correlation, where the bound is $1$, estimating
 $\tau^2$ from normal data makes the error larger than the best (Section~\ref{sec:conclusion}).
@@ -984,7 +984,7 @@ nonnegative for every cohort that keeps a positive weight, and negative exactly 
 with $\lambda_j > \tau^2$. For example, $\tau^2 = 1$ and
 $K = \bigl(\begin{smallmatrix} 2 & 0 & 5\\ 0 & 2 & 5\\ 5 & 5 & 30\end{smallmatrix}\bigr)$ give $b = (\frac12, \frac12, 0)$,
 $Kb = (1, 1, 5)$, $\lambda_3 = 4$ and $z_3 = (1 - 4)/21 = -\frac17$. If a nearly
-singular estimated $K$ is the problem, damping (Section~\ref{sec:estimation}) makes it invertible, and clipping puts the factor in $[0, 1]$; the
+singular estimated $K$ is the problem, damping (Section~\ref{sec:estimation}) makes it invertible if the noise table is positive semidefinite, and clipping puts the factor in $[0, 1]$; the
 constraint $b \ge 0$ guarantees neither. Which of them gives the smaller error we do not know in general.
 
 \section{The price of the blend form}\label{sec:blup}
@@ -1068,7 +1068,7 @@ so its error is $E_j(z) = \mse_j(\omega(z))$. The BLUP is characterized by a fir
 \end{proof}
 
 All of this is for known $K$. With an estimated $K$ the BLUP reads every estimated covariance, the blend only $\hat b$ and $\hat z_j$.
-Both then carry estimation error, and the BLUP's advantage need not survive it. The price of the blend form is a gain on offer,
+Both then carry estimation error, and the BLUP's advantage may not survive it. The price of the blend form is a gain on offer,
 not a gain guaranteed by fitting the BLUP; we do not compare fitted rules here.
 
 \paragraph{One common correlation.}
@@ -1469,28 +1469,34 @@ completely described, with no distributional assumption and for any number of co
     other (away from the singularity $b = e_j$), and it can be large for strongly correlated cohorts with unequal covariances. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
   \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
-    exposures for independent cohorts; if balance is demanded, the best correction gives each rate its own multiple of the imbalance, computed from $K$.
-    The common shift is the simple alternative that needs nothing beyond the imbalance: its excess loss over the best
+    exposures in B\"uhlmann--Straub; if balance is demanded, the best correction gives each rate its own multiple of the imbalance, computed from $K$.
+    The common shift is the simple alternative that needs nothing beyond the imbalance: its excess volume-weighted loss over the best
     correction is at most the volume-weighted price of the blend form (the loss of balancing itself can be larger).
   \item \emph{Estimate with the unbiased estimators, and repair.} Under (M2) the estimators of $\tau^2$ and the noise
     covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; before inverting, repair an indefinite noise table (clip negative eigenvalues), truncate $\hat\tau^2$ at zero and damp.
 \end{enumerate}
-The results are exact for known $K$. With estimated parameters the weights are random. For normal data one thing can be said in general: a fit that reads only
-differences between observations has a larger error than the best linear unbiased predictor from the same data, by the mean square of the difference between the two rates. The
-reason is that the error of that predictor is uncorrelated with every such difference, hence independent of them all. For other data, and against other rules than the best one, we claim no order.
+The results are exact for known $K$. With estimated parameters the weights are random. One thing can be said in general when levels and noise are jointly normal.
+Take a fitted rate whose weights sum to one and depend on the data only through differences between observations, and compare it with the best linear unbiased predictor from the same observations: the period data, if the fit
+reads them. The fitted rate has the larger error, by the mean square of the difference between the two rates. The reason is that the error of the predictor is uncorrelated with every difference between observations, hence
+independent of them all. For other data, and against other rules than the best one, we claim no order.
 What fitting costs is the subject of the companion paper (Andblom 2026) and of a second article in this series, in preparation: \emph{what fitting costs, and why not to test first}. A third, also in
 preparation, treats the step from period data to cohort means: \emph{what the cohort mean costs, and immature years as pricing data}. Whether modelling the correlation improves the rates of a real portfolio
 is open; the four public data sets of the companion paper do not show that it does.
 
 % ===========================================================================
 \section*{Changes from version 1}
-No theorem, proposition, lemma or corollary has changed. Three statements in the text of version 1 (19 December 2026) were wrong or too strong:
+No theorem, proposition, lemma or corollary has changed. These statements in the text of version 1 (19 December 2026) were wrong or too strong:
 \begin{itemize}
   \item Remark~\ref{rem:ignore} said that for two cohorts ``the fitted rule'' costs at most $1/(1 - \rho^2)$ times the best. That holds with the estimate of $\tau^2$ replaced by its
     expected value, not for the random estimate.
   \item Section~\ref{sec:weights} said that cohort means lose nothing against period data when volume shares are constant or the cohorts uncorrelated. That is true under (M2). Under a common shock constant volumes are enough,
     constant shares are not.
   \item The same section called the loss small for moderate drift in the shares. It is not small at strong correlation; the numbers are now given.
+  \item The abstract gave two results for every positive definite $K$. That the own-data weight exceeds $b_j$ by at most one needs $K \succeq \tau^2I$, which holds in the model; that the price is zero if and only if the cohort's covariances
+    are equal needs $b \ne e_j$. The theorems said so.
+  \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
+  \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
+  \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
 \end{itemize}
 Version 1 also advised damping over nonnegative weights with only simulations behind the comparison (Section~\ref{sec:range}); that is now stated as open. It said of four data sets that correlation matters more for a total than for each rate, which had been
 measured on one of them; the sentence is removed. The abstract and the introduction are rewritten, and Figure~\ref{fig:main} is new.
@@ -1513,7 +1519,7 @@ different.
   \item \emph{Simulation}: simulation studies, in code written separately
     from the Lean proofs, reproduce values the theorems predict within Monte
     Carlo error (for instance the bias of the classical between-cohort
-    variance estimator when noise is shared), and the numbers of the examples were recomputed independently.
+    variance estimator when noise is shared), and the numbers of the examples were recomputed independently, those new in version~2 by a second AI agent (of Figure~\ref{fig:main}, at selected points).
   \item \emph{AI review} by systems from other vendors (ChatGPT from OpenAI;
     Gemini and Deep Review from Google) read version~1 of this article and the companion
     paper and found real errors. They have not read version~2. They read the prose, not the Lean, share

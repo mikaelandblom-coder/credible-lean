@@ -53,7 +53,8 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [ ] Feedback from readers of version 1: none logged yet.
 
 ## F. Found after 2026-12-27
-(none yet)
+- [x] The `sceptic` agent's 14 points on the draft (2026-12-27), all applied; its counterexamples 1 and 3 recomputed.
+- [ ] Section 10, normal data: read Kackar and Harville (1984) and cite it if it has the statement (`studies/literature.md` has it from memory only).
 
 ## How (when SSRN has approved version 1)
 

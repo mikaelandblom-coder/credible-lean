@@ -18,6 +18,7 @@ No theorem, proposition, lemma or corollary changed; the numbering is the same.
 - Section 5: the advice "damping is the better tool" than `b ≥ 0` rested on simulation; now stated as open. Section 6: the same for the fitted BLUP against the fitted blend.
 - "On four public data sets the correlation matters more for a total" removed (measured on one). That the data show no gain for the rates stays.
 - The conclusion says when estimation is sure to add error (normal data, against the best rule on the same data) and claims no more. Section 8 gives the probability of a negative `τ̂²` as a formula.
+- **Corrected** after the sceptic's check of the draft (2026-12-27, 14 points, all applied): a factor above one does not need less own noise than shared noise with three or more cohorts; the exposures balance a blend in Bühlmann–Straub, not for all independent cohorts; the abstract of version 1 left out the conditions `K ⪰ τ²I` and `b ≠ eⱼ`.
 - Abstract and introduction rewritten (`WRITING.md`), Figure 1 new, practice claims without a source removed, and a section "Changes from version 1".
 
 ## Version 1, 19 December 2026 (source commit ff0f100, release v4.0.0; first posted on SSRN)
