@@ -1,10 +1,11 @@
-// S252 (Finding 202). EXPLORATION, no protocol: what the default's pull of the noise variances does to the rates in the whole fit as cohorts become many.
+// S253 (Finding 202). EXPLORATION, no protocol: what the default's pull of the noise variances does to the rates in the whole fit as cohorts become many.
 //
 // Seen before this script was committed: one run of the same worlds (seed 77; J = 10, 30, 100, 300; also claims of one size) and the many-cohort limit of a simplified
 // copy of the fits (400 000 cohorts, two seeds). The worlds were not chosen after a result; the comparisons are the ones that run showed. This run has fresh draws.
 // `poolw` was thought of after the first run (post hoc): a hypothesis, not a proposal.
 //
 // Worlds: J cohorts, T years of equal volume, expected claims a year lam * lognormal (sd 1, median exp(-1/2)); level gamma, mean 1, variance 0.2; Poisson claims;
+//   (lam is the mean over cohorts, the median is 0.61 lam)
 //   mild: one claim in ten is 5 times the usual size; heavy: one in a hundred is 30 times. No correlation.
 // Score: volume-weighted squared error of the rates against the true levels, in % of Bühlmann–Straub's (fitBS), paired, +- 1 standard error.
 // Fits: pooled = one noise variance, MINQUE; default = corrBS/3; eq39 = corrBS/3 with eq. (39)'s tau2; own39 = own variances mostly (corrBS/1's weights), eq. (39);
@@ -47,7 +48,7 @@ function cell({ J, T, lam, law, reps }) {
       X.push(Array.from({ length: T }, () => sum(size.map((x, k) => x * R.pois(v * q * prob[k]))) / (v * EX)));
     }
     const d = { X, w }, W = sum(w.map((a) => a[0])), got = {};
-    try {   // a portfolio without claims variation has no fit with several variances: left out for all, counted
+    try {   // some fits fail (mostly own39, when a cohort without claims gets noise variance 0): the portfolio is left out for all fits, counted
       got.bs = E.fitBS(d);
       for (const n in FITS) got[n] = E.fitVC(d, FITS[n]);
       got.poolw = E.fitVC(d, { tau: poolwTau(d) });
@@ -72,7 +73,7 @@ else {
   const out = [], n = Math.min(+process.env.WORKERS || 4, cells.length);
   const order = cells.map((_, i) => i).sort((a, b) => cells[b].J - cells[a].J);
   let done = 0;
-  const finish = () => { console.log(`S252 seed ${SEED}; error in % of Bühlmann–Straub's, ±1 SE\n` + out.join('\n')); };
+  const finish = () => { console.log(`S253 seed ${SEED}; error in % of Bühlmann–Straub's, ±1 SE\n` + out.join('\n')); };
   for (let k = 0; k < n; k++) {
     const c = fork(__filename), next = () => c.send(order.length ? order.shift() : null);
     c.on('message', ([i, s]) => { out[i] = s; if (++done === cells.length) finish(); next(); });
