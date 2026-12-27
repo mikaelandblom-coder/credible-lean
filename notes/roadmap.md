@@ -99,8 +99,8 @@ its part's folder and a blueprint chapter.
 ### 2f. Publication
 - **Release v4.0.0** (2026-12-19, [`release-v4.md`](release-v4.md)): done; article 1 cites it.
 - **Article 1** (*factor, efficiency and balance*): posted on SSRN 2026-12-19, frozen. SSRN's review was not finished on 2026-12-23
-  and no SSRN link is in `series.json`. Changes for version 2 are queued, all at once, after approval
-  (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
+  and no SSRN link is in `series.json`. Version 2 is drafted (2026-12-27, `paper/journal/v2/`) and
+  goes up after approval (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
 - **Article 3** (*the cohort mean, immature years*): draft, next to post, around 2027-01-19 (about one a month), on alphaXiv's AI Track
   unless the owner reads it properly (`paper/journal/ALPHAXIV.md`, checklist in §3). Audited and corrected 2026-12-26
   (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. Open for the owner: a study of
@@ -397,7 +397,7 @@ Agreed with the owner 2026-12-26.
 
 1. **Article 3 ready to post** (around 2027-01-19): the study of volume `w` against `w·p` if the owner wants it (`decisions.md`), a second read of the
    sentences changed on 2026-12-26, the checklist in `paper/journal/ALPHAXIV.md` §3, the owner's own read.
-2. **Article 1, version 2:** when SSRN has approved version 1; everything in `paper/journal/article1-next-version.md` at once.
+2. **Article 1, version 2:** drafted 2026-12-27 (`paper/journal/v2/`). Left: the owner's read, then upload when SSRN has approved version 1 (`paper/journal/article1-next-version.md`, "How").
 3. **Our own code library** (before the app page, and in place of an R version, 2d): the open package items in `studies/PLAN.md`. First the stated errors that leave
    out the price of fitting (Finding 165; the jackknife extension of Finding 144 was tried 2026-12-26 and not adopted, S248), then a range beside the fitted `k` and what its ends would cost (Finding 141).
 4. **Article 2:** post about a month after article 3.

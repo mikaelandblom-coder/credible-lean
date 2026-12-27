@@ -44,7 +44,7 @@ browser or viewer can show an old copy.</p>
   function target(name) {
     if (name === 'article') return 'article-1';
     if (docs.indexOf(name) >= 0) return name;
-    for (var i = 0; i < series.length; i++) if (name === 'article-' + series[i].n) return name;
+    for (var i = 0; i < series.length; i++) if (name === 'article-' + series[i].n || (series[i].next && name === 'article-' + series[i].n + '-next')) return name;
     return null;
   }
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
@@ -59,7 +59,8 @@ browser or viewer can show an old copy.</p>
         ? 'posted' + (last ? ', version ' + last.v : '') + (a.ssrn ? ' · <a href="' + esc(a.ssrn) + '">SSRN</a>' : '')
         : a.status === 'retired' ? 'retired, will not be posted' : 'draft, not posted';
       return '<li><a href="' + pdf('article-' + a.n, q) + '">Article ' + a.n + ': ' + esc(a.title) + '</a>' +
-             '<br><span class="muted">' + state + '</span></li>';
+             '<br><span class="muted">' + state + '</span>' +
+             (a.next ? '<br><a href="' + pdf('article-' + a.n + '-next', q) + '">Next version, draft</a>' : '') + '</li>';
     }).join('');
   }
   function go(v) {

@@ -6,6 +6,7 @@ Plan and titles: `SERIES.md`. This file is how the folder works.
 |------|-------|
 | Registry (number, title, status, posted versions with hash) | `series.json` |
 | Article 1 (posted on SSRN, **frozen**) | `article.tex`, `concordance.md`, `CHANGELOG.md` (kept in place: the posted PDF links to `concordance.md` on `main`) |
+| Article 1, version 2 (**working copy**, not posted; `"next"` in the registry, PDF `/latest/?article-1-next`) | `v2/article.tex`; what changed and how to post it: `article1-next-version.md` |
 | Article *n* ≥ 2 | `a<n>/article.tex`, `a<n>/CHANGELOG.md`, `a<n>/concordance.md` |
 | How we write for the reader (draft, owner to decide) | `WRITING.md` |
 | Template for a new one | `TEMPLATE.tex` (same preamble and macros, AI statement, reference style) |
@@ -20,7 +21,7 @@ PDF links to on `main` (e.g. `concordance.md`) disappears. Do not move or rename
   line in the `.tex`, then `python3 scripts/journal_check.py --refreeze <n>` and fix the commit in
   the version line. The old version stays on SSRN under its own number.
 - **Everything else** (typos, wording): wait until there is a reason for a version.
-- Changes waiting for article 1's next version are collected in `article1-next-version.md` (one update, all at once); lessons go to `SERIES.md`. Nothing goes into `article.tex` before then.
+- Changes for article 1's next version go into its working copy `v2/article.tex` and are listed in `article1-next-version.md`; lessons go to `SERIES.md`. Nothing goes into `article.tex` before version 2 is posted.
 
 ## Starting an episode
 1. `python3 scripts/journal_new.py <n> <slug> "<title after the colon>"` (title prefix is fixed:

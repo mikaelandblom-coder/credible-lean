@@ -6,6 +6,7 @@
       "slug": "factor-efficiency-balance",
       "title": "Factor, efficiency and balance",
       "tex": "paper/journal/article.tex",
+      "next": "paper/journal/v2/article.tex",
       "status": "posted",
       "ssrn": null,
       "versions": [

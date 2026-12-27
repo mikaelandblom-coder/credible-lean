@@ -2,7 +2,8 @@
 """Checks for the article series (paper/journal/series.json). CI runs it without options.
 
   (no option)      freeze guard + registry sanity + links the posted PDFs contain
-  --list           print "n<TAB>tex path" for every article (the CI build step reads it)
+  --list           print "n<TAB>tex path" for every article (the CI build step reads it); a working copy
+                   of the next version ("next" in the registry) is listed as "n-next"
   --refreeze N     record the current file of article N as its next version (a deliberate act,
                    after the CHANGELOG entry and the new version line are written)
 
@@ -39,6 +40,8 @@ def check():
         if not tex.exists():
             errs.append(f"article {n}: {a['tex']} missing")
             continue
+        if a.get("next") and not (ROOT / a["next"]).exists():
+            errs.append(f"article {n}: {a['next']} (next version) missing")
         if a["status"] == "posted":
             if not a.get("versions"):
                 errs.append(f"article {n}: posted but no version recorded")
@@ -59,6 +62,8 @@ def main(argv):
     if "--list" in argv:
         for a in load()["articles"]:
             print(f"{a['n']}\t{a['tex']}")
+            if a.get("next"):
+                print(f"{a['n']}-next\t{a['next']}")
         return 0
     if "--refreeze" in argv:
         n = int(argv[argv.index("--refreeze") + 1])

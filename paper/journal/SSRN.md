@@ -134,6 +134,12 @@ review email. Form answers, to reuse for later articles and arXiv:
 
 ## 4. Revisions
 
+**SSRN's rules**, read 2026-12-27 ("How do I revise a submission?", SSRN Support Center, page dated 6 Nov 2026; two related help pages were gone, 404):
+- A submission with status "Preliminary Upload" is under review and "not eligible for a revision during the review process". So version 2 waits for approval.
+- The PDF is replaced from *My Papers*, "Revise": remove the old file, upload the new one. Title and abstract can be edited too (from a search summary of SSRN's help pages, not from the page itself).
+- Not possible: changing the author list or the classifications; a licence can only become less restrictive. "Previous versions will not be saved": keep our own copy.
+- **Not stated:** any limit on how much the content may change, whether a revision is reviewed again, and whether the abstract ID, DOI and posting date are kept.
+
 SSRN replaces the PDF on the same abstract page and keeps the first posting date (stated in
 `paper/ARXIV.md` §4; *to check*). For each revision: bump the version line in `article.tex`,
 add an entry to `paper/journal/CHANGELOG.md`, rebuild, upload the new PDF. A summary of changes

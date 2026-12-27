@@ -90,7 +90,7 @@ def main():
                     errors.append(f"{f}:{n}: {i} dated {date}, after the register ({rows[i][2]})")
                 elif date < rows[i][2]:
                     stale.append((f, f"{f}:{n}: {i} ({rows[i][1]} since {rows[i][2]}): {rows[i][0]}"))
-        if f in LIVE or re.fullmatch(r"paper/journal/a\d+/article\.tex", f):
+        if f in LIVE or re.fullmatch(r"paper/journal/(?:a\d+|v\d+)/article\.tex", f):
             loose += [f"{f}:{n}" for n, line in enumerate(lines, 1)
                       if CLAIM.search(line) and not any(abs(n - t) <= NEAR for t in tagged)]
     for i, (claim, status, changed, _, frozen) in rows.items():

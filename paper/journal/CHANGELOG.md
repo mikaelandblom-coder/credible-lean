@@ -10,6 +10,16 @@ without a new version (`paper/journal/README.md`). Exact differences:
 One line per change a reader would notice (a corrected claim, a new result, a changed
 statement on checks); typo fixes are not listed.
 
+## Version 2 (draft in `v2/article.tex`, not posted)
+No theorem, proposition, lemma or corollary changed; the numbering is the same.
+- **Corrected:** Remark 4.10, the two-cohort bound `1/(1 − ρ²)` is for the estimate of `τ²` at its expected value, not for "the fitted rule" (short proof added; a three-cohort example above the bound of part (a)).
+- **Corrected:** Section 3, cohort means lose nothing for constant volume shares or uncorrelated cohorts under (M2); under a common shock the volumes must be constant. Reason added.
+- **Corrected:** Section 3, the loss is not "small for moderate drift" at strong correlation: 0.2, 0.9 and 6.9 % at correlation 0.3, 0.6, 0.9 in the example given.
+- Section 5: the advice "damping is the better tool" than `b ≥ 0` rested on simulation; now stated as open. Section 6: the same for the fitted BLUP against the fitted blend.
+- "On four public data sets the correlation matters more for a total" removed (measured on one). That the data show no gain for the rates stays.
+- The conclusion says when estimation is sure to add error (normal data, against the best rule on the same data) and claims no more. Section 8 gives the probability of a negative `τ̂²` as a formula.
+- Abstract and introduction rewritten (`WRITING.md`), Figure 1 new, practice claims without a source removed, and a section "Changes from version 1".
+
 ## Version 1, 19 December 2026 (source commit ff0f100, release v4.0.0; first posted on SSRN)
 Changes since the draft of 14 December, which was not posted:
 - AI statement (owner, 2026-12-19): the "Computation" check is now "Simulation" (simulation studies reproduce predicted values within Monte Carlo error; example numbers recomputed); the AI reviewers are named as three tools, ChatGPT (OpenAI), Gemini and Deep Review (Google), and they read the article as well as the paper.

@@ -14,6 +14,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-27: **Article 1, version 2 is prepared now**, as a separate file, and uploaded after SSRN has approved version 1. The submitted version is kept as it is.
 - 2026-12-27: **Who deserves the credit is recorded by result.** Every new Finding has a credit line, every new paper entry says which Findings it bears on, and
   `scripts/credit_check.py` (CI) enforces both; the backlog may only shrink. Agreed with Claude's reason: we logged by paper, but a reader asks by result.
   **Bar, set before use:** by 2027-01-27 no new Finding lacks the line, and the Findings with no assessment, 87 on 2026-12-27 (69 with nothing, 18 that only name a work;
