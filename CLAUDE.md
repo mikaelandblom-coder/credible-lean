@@ -141,8 +141,8 @@ ready and before logging a surprisingly good result. Give it the claim and where
   shrinkage) and note what is used in `studies/literature.md`: combine the best
   existing pieces in this framework rather than reinvent them.
 - Fitted models never need hand-set hyperparameters (`studies/PLAN.md` §1).
-- Never missed, whatever the task (details in the skills): no claim in the paper or an article on simulation alone; a posted
-  article is frozen; never commit other people's papers; no upstream contributions or posts (Zulip, Mathlib, GitHub);
+- Never missed, whatever the task (details in the skills): no claim in the paper or an article on simulation alone; everything in
+  an article is reproducible by an outside reader without this repo (owner, 2026-12-27); a posted article is frozen; never commit other people's papers; no upstream contributions or posts (Zulip, Mathlib, GitHub);
   every claim of novelty has a row in `studies/novelty.md`; search the repo (`scripts/lit_refs.py --find`) before asking the
   owner for a reference; saved study outputs are never edited.
 - Words: **thesis** is only the original 2023 thesis, **thesis proposal** the draft for new thesis work, **paper** the main

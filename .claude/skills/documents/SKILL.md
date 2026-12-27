@@ -22,6 +22,12 @@ and the blueprint; the others point to it. Don't restate across them.
   counterexample to "always", claiming no more than that it can happen; and a hypothesis for future work, worded as an
   open question, with the worlds it was seen in and what would settle it, and never used as advice or as a step in an
   argument. Other rankings and sizes seen only in simulated worlds stay in `studies/LOG.md` and `studies/ENGINE.md`.
+- **An article is reproducible without the repo** (owner, 2026-12-27): an outside reader must be able to check or recompute everything an
+  article says from the article itself, the public sources it cites (with where to get the data) and general knowledge. So the text or an
+  appendix gives: every proof that a claim rests on; for each number from data, the source file, filter, estimators, model, fitted values and scoring;
+  for each simulation, the full design. A script, note, study number or Lean file in the repo may be named as an extra, never as the only place where
+  something needed stands. What takes too much room to specify is shortened or left out. Check it before an article is called ready:
+  for each number and each "proved", ask what a reader without the repo would need.
 - **Simulation package before app** (owner, 2026-12-23; for the time being): theory is implemented first in the
   simulation package (the fits in `app/engine.js`, the study library `studies/runs/lib.js`) and documented in its guide
   `studies/ENGINE.md`. The app page matters less for now: keep it working and correct, but don't propose
