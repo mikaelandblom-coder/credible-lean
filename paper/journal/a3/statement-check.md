@@ -40,3 +40,14 @@ without it no gap over the developed share is established: §5 and "not settled"
 ## Earlier passes
 
 The wording of each numbered result against Lean: `concordance.md` (2026-12-20, two AI passes). The audit of 2026-12-26: `notes/audit-articles-2-3.md`.
+
+## Added and checked later on 2026-12-27
+
+**Who:** the assistant that wrote the additions (self-check), then the `sceptic` agent with the claims and the evidence only (AI; it had read the
+reproduction script before recomputing, so its recomputation was not blind). **No human check. Lean not built; CI builds it.**
+
+- Proposition 5.5 read beside `VolumeRule.meanVar_volume_lt_iff`, `meanVar_volume_mul_le_of_le`, `meanVar_lowGuess_le`: hypotheses agree.
+- CAS figures recomputed from the article's text and the public file (`studies/LOG.md`, S251): four gaps in the text, filled; one rounding error.
+- `sceptic`: no false theorem, no wrong headline number; "not yet" for posting on wording (abstract, "over all companies", the later-years result only in
+  Section 5, no concordance row, no note on prior work for 5.5). All applied. Not applied: nothing; its remark that no fresh reader has tested the
+  final appendix text stands.

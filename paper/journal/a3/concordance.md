@@ -73,6 +73,8 @@ statements of the article are its instances after the recode by the volumes `w_u
 | Text after Remark 5.4, price of keeping the volume rule under a shared pattern term | `Core.isGreatest_predMse_sub_blup_add_sandwich` (`Core/Blup.lean`): any `K ≻ 0` and `K + AGAᵀ ≻ 0`, no sign condition on `G`, `A` and the design `X = AB` of full column rank; the article is `K = K_x`, `A = D`, `X = 1`, and `g = 0` (the target does not load the pattern term) |
 | Text after Remark 5.4, the common tilt | `PooledPattern.blup_pooledPattern` (`Reserving/PooledPattern.lean`): Bühlmann–Straub blocks with one `τ²` and one `ν`, one common mean, a target constant on each company's cells; `θ = G Dᵀa'` |
 | Text after Remark 5.4, sizes on the CAS paid triangle | not in Lean: script `studies/runs/article3-pattern-price.js`, log entry S194; `G` is first order (Finding 91 (i), (v)) |
+| Proposition 5.5 (volume `w` against `w·p`, added 2026-12-27) | (i) `VolumeRule.meanVar_volume_lt_iff` (any `A`, `φ`), `VolumeRule.meanVar_volume_mul_le_of_le` (`A, φ ≥ 0`); (ii) `VolumeRule.meanVar_lowGuess_le` (`φ > 0`, `0 ≤ q ≤ A/φ`); `Reserving/VolumeRule.lean`. The error variance is `VolumeRule.variance_weightedMean` |
+| Text after Proposition 5.5 | the two comparisons at premiums (1, 10) and at one company with `τ² = 1`: `VolumeRule.small_company`, `VolumeRule.below_border`; `τ² = 100`, two companies of premium 1, and the 7.6 % growth threshold: arithmetic, `studies/runs/article3-outside.py` |
 | the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |
 
 ## Findings in scope (SERIES.md lesson: account for every Finding before drafting)
@@ -106,4 +108,8 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
 Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20; the shock-model condition is Finding 119, the converse of Corollary 3.2 is Finding 120.
+**2026-12-27:** Proposition 5.5 added at the end of Section 5 (Finding 201); no other number moved, so Section 5 now ends with it, not with Remark 5.4.
+The wording was compared with the Lean statements by the assistant that wrote it and, separately, by the `sceptic` agent (both AI).
+The condition "the same `A` in every year" is in the article's text before the proposition.
+
 Open follow-up: the corrected summary of Finding 92 (`paper/outline.md` Pending).

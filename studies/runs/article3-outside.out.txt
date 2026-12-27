@@ -1,0 +1,111 @@
+companies 132/83, company-years 746, with accident year 1997: 69
+developed shares 0.2435 0.5362 0.7051 0.8107 0.8766 0.9174 0.9469 0.9706 0.9899 1.0000
+nu=0.4375 tau2=0.0057 thirds [27 28 28] cuts 2.0445 16.4562
+year-effect model 1 [0.0233, 0.0409]
+year-effect model 2 [0.0133, 0.0526, 0.58]
+year-effect model 3 [0.3984, 0.1181]
+year-effect model 4 [0.24, 0.0523, 0.0203]
+year-effect model 5 [0.22, 0.0484, 0.0116]
+--- prices in % of the best error: no year effect (tau2=0.005671)
+  drop1            all 2.27  small 0.41  mid 1.44  large 2.82
+  drop2            all 8.15  small 1.36  mid 5.20  large 10.08
+  drop3            all 17.92  small 2.59  mid 10.32  large 22.70
+  drop5            all 51.22  small 6.18  mid 24.42  large 67.26
+  mature           all 14.85  small 4.14  mid 11.71  large 17.24
+  w, one level     all 12.16  small 2.34  mid 7.85  large 14.98
+  wp, one level    all 0.00  small 0.00  mid 0.00  large 0.00
+  wp, best factor  all 0.00  small 0.00  mid 0.00  large 0.00
+  wp: drop latest  all 2.27  small 0.41  mid 1.44  large 2.82
+--- prices in % of the best error: year-effect model 1 (tau2=0.010036)
+  drop1            all 7.40  small 2.38  mid 5.39  large 7.76
+  drop2            all 17.33  small 7.22  mid 13.92  large 17.99
+  drop3            all 29.56  small 13.64  mid 24.22  large 30.60
+  drop5            all 64.60  small 33.27  mid 53.84  large 66.66
+  mature           all 0.55  small 5.68  mid 2.13  large 0.23
+  w, one level     all 23.97  small 59.72  mid 26.90  large 22.69
+  wp, one level    all 27.53  small 58.45  mid 27.12  large 26.76
+  wp, best factor  all 10.10  small 1.26  mid 9.01  large 10.46
+  wp: drop latest  all 4.30  small 1.11  mid 3.34  large 4.51
+--- prices in % of the best error: year-effect model 2 (tau2=0.009474)
+  drop1            all 4.96  small 1.83  mid 3.30  large 5.31
+  drop2            all 13.77  small 5.93  mid 10.13  large 14.57
+  drop3            all 25.63  small 11.64  mid 19.14  large 27.05
+  drop5            all 61.55  small 29.36  mid 45.96  large 64.93
+  mature           all 3.49  small 8.45  mid 7.47  large 2.73
+  w, one level     all 20.08  small 54.62  mid 24.35  large 18.31
+  wp, one level    all 17.69  small 52.86  mid 20.14  large 16.17
+  wp, best factor  all 6.52  small 2.39  mid 6.24  large 6.70
+  wp: drop latest  all 3.81  small 1.02  mid 2.87  large 4.08
+--- prices in % of the best error: year-effect model 3 (tau2=0.005985)
+  drop1            all 4.68  small 0.86  mid 3.00  large 5.81
+  drop2            all 13.03  small 2.19  mid 8.26  large 16.23
+  drop3            all 25.17  small 3.64  mid 14.42  large 32.11
+  drop5            all 63.14  small 7.40  mid 29.61  large 83.64
+  mature           all 1.80  small 0.45  mid 1.33  large 2.14
+  w, one level     all 1.59  small 0.32  mid 1.04  large 1.96
+  wp, one level    all 2.18  small 0.43  mid 1.45  large 2.68
+  wp, best factor  all 2.11  small 0.38  mid 1.30  large 2.65
+  wp: drop latest  all 3.48  small 0.64  mid 2.24  large 4.31
+--- prices in % of the best error: year-effect model 4 (tau2=0.009816)
+  drop1            all 7.86  small 3.22  mid 6.32  large 8.28
+  drop2            all 18.39  small 8.49  mid 15.13  large 19.27
+  drop3            all 31.82  small 15.03  mid 25.52  large 33.43
+  drop5            all 71.48  small 33.82  mid 54.06  large 75.65
+  mature           all 0.15  small 1.74  mid 0.46  large 0.04
+  w, one level     all 14.30  small 53.92  mid 19.66  large 12.03
+  wp, one level    all 18.27  small 53.16  mid 21.29  large 16.55
+  wp, best factor  all 8.47  small 2.99  mid 8.82  large 8.61
+  wp: drop latest  all 4.36  small 1.11  mid 3.34  large 4.68
+--- prices in % of the best error: year-effect model 5 (tau2=0.010363)
+  drop1            all 8.60  small 4.51  mid 8.13  large 8.81
+  drop2            all 20.70  small 11.74  mid 20.19  large 21.06
+  drop3            all 37.61  small 20.50  mid 33.79  large 38.73
+  drop5            all 91.32  small 46.40  mid 74.58  large 95.27
+  mature           all 0.06  small 1.24  mid 0.15  large 0.01
+  w, one level     all 9.71  small 75.36  mid 21.28  large 5.88
+  wp, one level    all 16.54  small 74.74  mid 24.27  large 13.52
+  wp, best factor  all 6.08  small 2.25  mid 4.64  large 6.42
+  wp: drop latest  all 4.69  small 1.18  mid 3.71  large 5.03
+nu all 0.4375404214352286 mean y all 0.43696608522231917 lag1 mean 0.1852638927178835 69 [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10)]
+lag1 CI [0.09414683 0.29384184]
+third 0 ratio 0.721962108764969 [0.28469227 1.51937462]
+   median premium 0.8967 latest-year relative weight [0.327 0.285 0.585 0.52  0.609]
+third 1 ratio 0.9529810091771924 [0.23717668 2.16305995]
+   median premium 5.4979499999999994 latest-year relative weight [0.57  0.351 0.585 0.77  0.844]
+third 2 ratio 0.2506332429666269 [0.11034975 0.45020873]
+   median premium 34.439949999999996 latest-year relative weight [0.869 0.489 0.585 0.926 0.956]
+cell third 0 0.05191361361372568
+cell third 1 0.22237535861439164
+cell third 2 1.0350628879705326
+all ten years as is third 0 weight 0.113 [0.056 0.307]
+all ten years as is third 1 weight 0.435 [0.226 0.768]
+all ten years as is third 2 weight 0.664 [0.479 0.978]
+all ten years common removed third 0 weight 0.099 [0.048 0.267]
+all ten years common removed third 1 weight 0.407 [0.212 0.735]
+all ten years common removed third 2 weight 0.363 [0.209 0.638]
+all ten years third 0 slope with intercept 0.716 through origin 0.719 n 224
+all ten years third 1 slope with intercept 0.793 through origin 0.783 n 244
+all ten years third 2 slope with intercept 0.655 through origin 0.655 n 277
+third 0 share of lag-10 mean square common to all companies 0.15
+third 1 share of lag-10 mean square common to all companies 0.11
+third 2 share of lag-10 mean square common to all companies 0.53
+later years: companies 57
+unit 1 rounds 5 own False wp 32.335 mat 31.902 matonly 47.643 diff -0.433 se 0.178 clustered 0.148 mature 1.34% matonly 47.3%
+unit 1 rounds 200 own False wp 32.344 mat 31.937 matonly 47.699 diff -0.407 se 0.169 clustered 0.140 mature 1.26% matonly 47.5%
+unit 1 rounds 5 own True wp 32.335 mat 31.726 matonly 55.884 diff -0.608 se 0.218 clustered 0.177 mature 1.88% matonly 72.8%
+unit 1000 rounds 5 own False wp 32.330 mat 31.883 matonly 47.603 diff -0.447 se 0.183 clustered 0.153 mature 1.38% matonly 47.2%
+independent max 0.221 median 0.010 largest three [0.18 0.21 0.22] rank of max 0
+chain ladder max 3.360 median 0.154 largest three [2.28 2.77 3.05] rank of max 3
+H(wp)<=H(w) from premium growth 0.0757; still negative at True
+small company A=3 tau2=4 premiums 1,10
+   w nu 19 E 11/4 z 8/27 err 20/9 2.2222222222222223
+   wp nu 38/5 E 71/25 z 25/63 err 839/441 1.9024943310657596
+same, both premium 1
+   w nu 11/2 E 11/4 z 16/27 err 44/27 1.6296296296296295
+   wp nu 11/5 E 71/25 z 25/36 err 251/144 1.7430555555555556
+one company A=2 tau2=1
+   w nu 9/2 E 9/4 z 4/13 err 9/13 0.6923076923076923
+   wp nu 9/5 E 54/25 z 25/61 err 2646/3721 0.7110991668906208
+one company A=2 tau2=100
+   w nu 9/2 E 9/4 z 400/409 err 900/409 2.2004889975550124
+   wp nu 9/5 E 54/25 z 625/634 err 425925/200978 2.119261809750321

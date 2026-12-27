@@ -11,7 +11,7 @@
 % invented examples), article3-realdata.js and article3-heldout.js (Hachemeister, CAS triangle),
 % article3-bootstrap.js (the lag-1 noise in Section 5), article3-pattern-price.js (the fitted pattern, after Remark 5.4),
 % article3-figure.py (Figure 1 and the example of Remark 3.3); article3-outside.py recomputes Section 5 and Proposition on
-% volume w against wp from the public CAS file. The company-size material is article 8 (a8/article.tex).
+% volume w against wp from the public CAS file; article3-outside-post.py the intervals and one-noise-level rules on later years. The company-size material is article 8 (a8/article.tex).
 \documentclass[11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -58,22 +58,23 @@
 \maketitle
 
 \begin{abstract}
-Actuaries pricing with B\"uhlmann--Straub credibility often reduce the data first: young accident years are dropped or
-entered as if mature, and each cohort's history becomes one mean. We ask what these steps cost, using only means and
-covariances. Cohorts share one overall level, their true levels are uncorrelated, their noise may be correlated, and the second
-moments are taken as known. A rule's cost is its extra mean squared error over the best unbiased linear rule on all the data.
-Every linear rule on averaged or selected data has an exact cost.
+Pricing with B\"uhlmann--Straub credibility often drops young accident years or enters them as mature, and reduces each
+cohort's history to one mean. What do these steps cost? Cohorts share one overall level,
+their true levels are uncorrelated, their noise may be correlated, and the second moments are taken as known. Every unbiased linear rule on averaged or
+selected data has an exact cost, its extra mean squared error over the best such rule on all the data.
 
-For young years, assume a known development pattern with positive increments, uncorrelated cell noise with variance
-proportional to the expected claims, and no calendar-year effect. Entering each accident year as its chain-ladder ultimate, with the noise of
-its exposure times its developed share, loses nothing. On the CAS workers' compensation data, fitted without a year effect and taken as true, dropping the latest year costs $2.3\%$ and entering young years as mature $14.8\%$. Fitting a year effect for each company
-makes dropping cost more, but that simple weighting with one noise level then costs $3$--$27\%$ among the largest companies. Neither
-$wp$ nor the exposure $w$ is then the better year weight in general.
+For young years, assume a known development pattern with positive increments, cell noise uncorrelated with other noise and with
+the levels, with variance proportional to the expected claims, and no calendar-year effect. Entering each accident year as its
+chain-ladder ultimate, with the noise of its exposure $w$ times its developed share $p$, loses nothing. On CAS workers'
+compensation data, fitted without a year effect, dropping the latest year costs $2.3\%$ and entering young years as mature
+$14.8\%$. With a year effect fitted for each company, dropping costs more, entering as mature only $0.1$--$3.5\%$, and one noise
+level $3$--$27\%$ among the largest companies; neither $wp$ nor $w$ is then better in general. A small test on later
+years did not favour $wp$.
 
-Volume-weighted cohort means cost nothing when each cohort's volume is constant over time. With a fixed noise correlation, uncorrelated cohorts or proportional
-volumes are also enough; under a common shock that is not enough.
+The best rule on volume-weighted cohort means costs nothing when volumes are constant over time. With a fixed noise
+correlation, uncorrelated cohorts or proportional volumes also suffice; under a common shock they do not.
 
-So keep the young years, and check the volumes before collapsing. Lean~4 checks the results, with listed exceptions.
+So keep the young years and check the volumes before collapsing. Lean~4 checks the results, with listed exceptions.
 Written with an AI assistant.
 \end{abstract}
 
@@ -625,17 +626,22 @@ with at least three usable accident years among $1988$--$1992$ (premium at least
 $a=1,\dots,5$. Fit Bühlmann--Straub to the chain-ladder ultimates with volume $w\,p$ (Proposition~\ref{prop:cl}), take it as true, and estimate each company's level
 with the credibility blend. Against entering all available years as ultimates with volume $w\,p$ (the best rule), dropping the latest $1$, $2$, $3$, $5$ years
 costs $2.3,\ 8.1,\ 17.9,\ 51\%$ of the level error (premium-weighted over the $83$ companies) ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$ and the same $\hat\nu$,
-costs $14.8\%$ ($7.2\%$ more typical error). These prices assume no year effect, so a year seen at $p=0.24$ carries a quarter of a mature year's weight. With a year effect in the true model (below) the price of dropping the latest year for the largest third rises from $2.8\%$ to $5$--$9\%$ (the latest two years: $10\%$ to $15$--$21\%$), and entering the young years as mature costs $0$--$3\%$ instead of $17\%$. For the smallest third the latest year costs $0.9$--$4.5\%$ instead of $0.4\%$ to drop, and entering the young years as mature $0.4$--$8.5\%$ instead of $4.1\%$.
+costs $14.8\%$ ($7.2\%$ more typical error). Resampling the companies, with the link ratios fixed, gives $95\%$ intervals of
+$1.5$--$2.9\%$ for dropping the latest year and $11.7$--$16.7\%$ for entering as mature; the five largest companies carry $54\%$ of the weights. These prices assume no year effect, so a year seen at $p=0.24$ carries a quarter of a mature year's weight. With a year effect in the true model (below) the price of dropping the latest year for the largest third rises from $2.8\%$ to $5$--$9\%$ (the latest two years: $10\%$ to $15$--$21\%$), and entering the young years as mature costs $0$--$3\%$ instead of $17\%$. For the smallest third the latest year costs $0.9$--$4.5\%$ instead of $0.4\%$ to drop, and entering the young years as mature $0.4$--$8.5\%$ instead of $4.1\%$.
 
-These prices are against the best rule of each year-effect model, and ``as mature'' there means that model's own variances with $p=1$; with volume $w$ and one noise level the largest third pays $2$--$23\%$ (without a year effect $15\%$, and $12\%$ over all companies). The rule $w\,p$ with one noise level costs $2$--$28\%$ over all companies ($3$--$27\%$ in the largest third, $1$--$27\%$ in the middle and $0.4$--$75\%$ in the smallest), more than entering the years as mature in the first sense in all five models, and $2$--$10\%$ when its year weights are combined with the best credibility factor.
-Volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models; this is not a general ranking
-(Proposition~\ref{prop:volume}).
+These prices are against the best rule of each year-effect model, each rule is given that model's $\hat\tau^2$, and ``as mature'' there means that model's own variances with $p=1$; with volume $w$ and one noise level the largest third pays $2$--$23\%$ (without a year effect $15\%$, and $12\%$ over all companies). The rule $w\,p$ with one noise level costs $2$--$28\%$ over all companies ($3$--$27\%$ in the largest third, $1$--$27\%$ in the middle and $0.4$--$75\%$ in the smallest), more than entering the years as mature in the first sense in all five models, and $2$--$10\%$ when its year weights are combined with the best credibility factor.
+Over all companies, volume $w$ with one noise level is better than $w\,p$ with one noise level in four of the five models; in the
+smallest third it is worse in four of the five. This is not a general ranking (Proposition~\ref{prop:volume}).
 Dropping the latest year from the $w\,p$ rule makes it worse in all five models, by $3$--$5\%$ over all companies ($4$--$5\%$ in the largest third, about $1\%$ in the smallest).
 
 \paragraph{On later accident years.}
 A related comparison on later accident years of the same data ($57$ companies, four overlapping cutoffs, one falling market) fitted a year part of the noise in both rules and scored the next accident year's loss ratio at lag~6.
 Entering the young years as mature then had $1.3\%$ less squared error than the cell noise at volume $w\,p$ (difference $-0.43$, paired standard error $0.18$, against $32.4$, times $10^{-3}$), and using mature years only had $47\%$ more.
-The rule $w\,p$ with one noise level was not in that comparison, and the outcome's own noise is in these errors, so they are not on the scale of the prices above. The $14.8\%$ is a price inside the model without a year effect, not a tested one.
+Looked at afterwards, in the same test: volume $w$ with one noise level had $14\%$ less squared error than the fitted $w\,p$ rule (difference
+$-4.45$, standard error $1.38$), and $w\,p$ with one noise level showed no difference ($+1.18$, $1.34$). This goes against using $wp$, but it is a
+weak test of weights: the market fell, and up to $89\%$ of the fitted rule's squared error in a cutoff is one miss shared by all companies.
+The outcome's own noise is in these errors, so they are not on the scale of the prices above. The $14.8\%$ is a price inside the model without a
+year effect, not a tested one.
 
 \paragraph{The young years suggest a year effect.}
 The points below are at fitted moments and are not tests. The model has no year effect, and the young years show it: rescaled by $w\,p$, the noise of the
@@ -842,9 +848,11 @@ $\sum v_t\hat U_t/\sum v_t$ with weights $v$ then has error variance $A\,H(v)+\v
 
 With level premiums $H(w)$ is the smallest possible, so if the developed shares differ, a large enough year part favours $w$. A growing company
 can have no such border: with this triangle's development pattern over ten accident years, the youngest at lag~1, $H(wp)\le H(w)$ from
-about $7.6\%$ yearly premium growth. By (ii) a cautious guess of $A/\varphi$ does no harm against $wp$; how to choose the guess from data is not
-studied. The proposition needs $p$ known and the same $A$ in every year of the company. Of the five fitted models only the first has that
-whatever the premiums do; in those where the year part falls with the premium, it changes from year to year.
+about $7.6\%$ yearly premium growth. By (ii) a cautious guess of $A/\varphi$ does no harm against $wp$ for the company's mean; how to choose the guess from data
+is not studied, and nothing is claimed for the whole credibility rate. The proposition needs $p$ known and the same $A$ in every year of the company. Of the five fitted models only the first has this
+form whatever the premiums do: the second has a constant year part but another cell noise, and in the other three the year part changes with
+the premium. We do not claim that the condition is new: the two ways of weighting are used outside actuarial work, and we have searched that
+literature only in abstracts.
 
 \emph{For the whole credibility rate there is no such condition in $A$, $\varphi$, the premiums and the pattern alone.} Take two years with
 $p=(1,\tfrac14)$, each company with the same premium in both, a known portfolio mean, $\varphi=1$, and one noise level $\nu$ for all companies,
@@ -865,7 +873,9 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}. For a 
   \item \emph{Keep the young years.} Enter each as its chain-ladder ultimate with the noise of volume $wp$, and let the covariance of the rows
     set the weights. If the data show a year effect, fit it: it belongs in that covariance, and the volume rule with a single noise level can
     then be well off the best. Switching to $w$ is not a general remedy: which of $w$ and $wp$ is better depends on the size of the year part,
-    the premium growth, the pattern, and, for the whole rate, on $\tau^2$ and the mix of company sizes (Proposition~\ref{prop:volume}). These statements assume a clean development (Section~\ref{sec:intro}) and known second moments.
+    the premium growth, the pattern, and, for the whole rate, on $\tau^2$ and the mix of company sizes (Proposition~\ref{prop:volume}). The one
+    test on later accident years that we have, four overlapping cutoffs in one falling market, did not favour $wp$: entering young years as
+    mature, and exposure weights with one noise level, both did better there (Section~\ref{sec:immature}). These statements assume a clean development (Section~\ref{sec:intro}) and known second moments.
   \item \emph{Look at the volumes and the noise model before collapsing to cohort means.} Constant volumes are safe in both noise models.
     Proportional volumes are safe under a fixed correlation and not under a common shock. Where volume shares cross or drift and cohorts are
     strongly correlated, the cost can be large; Theorem~\ref{thm:price}(iii) is the test for zero.
@@ -913,8 +923,8 @@ different.
   \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number in the examples from the
     model or the data, check the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
     and Corollary~\ref{cor:bfult} on random instances.
-  \item \emph{AI review} by systems from other vendors (Gemini and Deep Review from Google; ChatGPT from OpenAI) read this
-    article and found real errors: a garbled step in a proof, summary sentences stronger than their theorems, and missing links
+  \item \emph{AI review} by systems from other vendors (Gemini and Deep Review from Google; ChatGPT from OpenAI) read earlier drafts
+    of this article (Proposition~\ref{prop:volume} and Appendix~\ref{app:data} are later) and found real errors: a garbled step in a proof, summary sentences stronger than their theorems, and missing links
     to the literature, all now corrected. They read the prose, not the Lean, share blind spots, and are not peer review.
 \end{itemize}
 An AI pass also compared the wording of each numbered result with its Lean statement; the differences it found are resolved
@@ -930,7 +940,7 @@ Issues of the repository named on the title page.
 
 Everything below can be recomputed from the public sources named. All fits are moment fits; none uses hand-set numbers.
 The scripts are in the repository named on the title page (\ld{studies/runs/article3-*.js}, \ld{article8-lag-year.js},
-\ld{ultimates-persist.js}, \ld{article3-figure.py}, and \ld{article3-outside.py}, which recomputes the triangle figures of Section~\ref{sec:immature}
+\ld{ultimates-persist.js}, \ld{article3-figure.py}, and \ld{article3-outside.py} and \ld{article3-outside-post.py}, which recompute the triangle figures of Section~\ref{sec:immature}
 from the public file following this appendix); nothing below depends on reading them.
 
 \subsection{Hachemeister's states (Example~\ref{ex:hach})}
@@ -1026,6 +1036,9 @@ are 95\% percentile intervals over resampled companies with the link ratios fixe
 draws). The thirds of the cells are the $746$ company-years sorted by premium and cut into three nearly equal groups. The latest year's weight relative
 to a mature year is $s^2(p=1)/s^2(p=p_1)$, with $w$ and $\bar w_j$ both equal to the median of the companies' mean premiums in the third.
 
+\emph{Intervals of the two prices.} $2000$ resamples of the $83$ companies, link ratios fixed, $\hat\nu$ and $\hat\tau^2$ refitted on each;
+$95\%$ percentile intervals. The last digit depends on the random draws.
+
 \emph{The completed triangle.} Each company-year is seen at lags 1 to 10. With the link ratios and $p_1=0.2435$ of the 1997 cut, let $m$ be the
 premium-weighted mean of the lag-10 ratios $R$ of the company's \emph{other} years (at least two), and $Y(a)$ the mean over company-years of
 $w\,p_a(U_a-m)^2$. The inverse-variance weight of a lag-1 year relative to a mature one is $p_1\,Y(10)/Y(1)$ (ten accident years pooled;
@@ -1045,6 +1058,10 @@ paid loss ratio; errors are weighted by the target year's premium within a cut, 
 $2\sqrt{\sum(\omega\,(d-\bar d))^2}$ over the company--cut pairs, $d$ the difference of squared errors, $\omega$ its weight and $\bar d=\sum\omega d$; the
 factor $2=\sqrt4$ allows for the overlapping cuts (clustered by company it is $0.15$ in place of $0.18$). The five rounds have not converged: run to
 convergence the difference is $-0.41$ with standard error $0.17$. Fitting $\tau^2$ and $m$ separately for each rule makes it about $-0.6$, in the same direction.
+\emph{One noise level on the later years} (looked at afterwards): for each cutoff, with $v=w$ or $wp$, $v_j=\sum v$ and $m_j=\sum vU/v_j$,
+$\nu$ and $\tau^2$ are fitted by the estimators of ``the fit without a year effect'' above, and the price is $zm_j+(1-z)m$ with
+$z=\tau^2/(\tau^2+\nu/v_j)$, $m$ the mean of the $m_j$ with weights $1/(\tau^2+\nu/v_j)$. The $89\%$ is, at cutoff $6$, the square of the
+weighted mean error of the fitted rule's prices over its mean squared error.
 
 \emph{Pattern error (after Remark~\ref{rem:pattern}).} The data, $\hat\nu$ and $\hat\tau^2$ are those of the fit without a year effect, and the rule is the best
 linear unbiased predictor of a company's level with the common mean estimated. Let $W_k$ be the total premium of the company-years behind link ratio $f_k$,
