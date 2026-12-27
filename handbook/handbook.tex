@@ -1714,9 +1714,23 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
   \lean{Credibility.Core.Estimates.integral_crossFit_sub_eq_zero}
   \lean{Credibility.Core.Estimates.residual_eq_noise}
 \end{result}
-\use Fixed weights never bias. To protect the total, shift all rates to the cross-fitted level or to exposure balance (Result~\ref{res:commonShift}); which costs less is not proved (Result~\ref{res:balanceCost} prices a given shift). The cross-fitted formula needs year weights common to all regions.
+With independent cohorts, no fitted correlation, the same expected claims per unit of volume before the level is
+  known and factors $z_j = \tau^2w_j/(\tau^2w_j + s_j)$ with own noise estimates $s_j = w_j\sigma_j^2$, in every draw the
+  total of the rates minus own experience's is $-\tau^{-2}\sum_j z_j(\sigma_j^2 - \bar\sigma^2)(m_j - \bar m)$
+  ($\bar\sigma^2$ the $z$-weighted mean, $m_j$ the cohort means, $\bar m$ the fitted level). If noisy records run high,
+  $E[m\,e^{-us}] \le E[m]\,E[e^{-us}]$ for $u \ge 0$, then with $\tau^2$ known every rate is at or below the portfolio
+  mean on average, and so is every weighted total. A Poisson number of claims with any claim-size law, the same
+  whatever the level, and the same volume every year meets this.
+  \lean{Credibility.WeightSign.total_sub_own}
+  \lean{Credibility.WeightSign.integral_rate_le}
+  \lean{Credibility.WeightSign.integral_avg_rate_shrunk_le}
+  \lean{Credibility.FreqSev.noisyRunsHigh}
+  \lean{Credibility.FreqSev.integral_rate_own_le}
+  \lean{Credibility.WeightSign.RightSkewed.overprices}
+  \lean{Credibility.WeightSign.UnevenYears.exists_quiet_runs_high}
+\use Fixed weights never bias. Read a fit's shortfall off your own portfolio (rates' total against own experience's); without a fitted correlation the balance step gives back exactly that amount. To protect the total, shift all rates to the cross-fitted level or to exposure balance (Result~\ref{res:commonShift}); which costs less is not proved (Result~\ref{res:balanceCost} prices a given shift). The cross-fitted formula needs year weights common to all regions.
 \begin{caveat}
-  Skewed claims with region-specific variances can price the portfolio too low (by 0.4--2.4\% in simulated worlds); the shift removes that from the total. With $\sigma_j^2 \propto \mu_j^p$ in the weights the portfolio level sits below $E\mu$ by $\sum_j\cov(b_j, \mu_j)$ (8--18\% at $p \ge 1$ in simulated worlds, S175). The gap is zero when the tilt against the pooled weights is flat: use one pooled variance (plus a prior level $m_j$) when claim size tracks the level (Finding~117). In zero-heavy loss costs per-cohort variances read the level as noise: a nonnegative series with $k$ nonzero values of $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, so $\hat\tau^2 \to 0$; pool the variance (Finding 69). A level index is a further idea, explored on one data set only (S174).
+  Skewed claims with region-specific variances can price the portfolio too low (by 0.4--2.4\% in simulated worlds); the shift removes that from the total. Right skew alone is not the cause: a three-point yearly cost with skewness 80 gives rates $8.7$\,\% too \emph{high}, and claim sizes that move with the level can turn the sign (computed). With $\widehat{\tau^2}$ fitted, only the identity above is proved. With $\sigma_j^2 \propto \mu_j^p$ in the weights the portfolio level sits below $E\mu$ by $\sum_j\cov(b_j, \mu_j)$ (8--18\% at $p \ge 1$ in simulated worlds, S175). The gap is zero when the tilt against the pooled weights is flat: use one pooled variance (plus a prior level $m_j$) when claim size tracks the level (Finding~117). In zero-heavy loss costs per-cohort variances read the level as noise: a nonnegative series with $k$ nonzero values of $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, so $\hat\tau^2 \to 0$; pool the variance (Finding 69). A level index is a further idea, explored on one data set only (S174).
   \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_nonpos}
   \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_eq_zero_iff}
   \lean{Fin.sq_mean_div_sampleVar_le}
@@ -3014,7 +3028,7 @@ unbiased fit (MINQUE) of $A$, $C$, $s^2$ is least squares with Hessian $H$.
   \lean{Credibility.Factor.tableK_posDef}
   \lean{Credibility.Factor.tableK_posDef_iff}
 \end{result}
-\use Constrain an unbiased table to a valid one; that brings it closer to the truth in the metric above. In the package's simulated worlds unbiased tables were almost never valid, and most of the price came from $\phi$ (about 20\% estimated from the data, 2\% from a ten-year index; examples).
+\use Constrain an unbiased table to a valid one; that brings it closer to the truth in the metric above, which by itself does not make the rates better (for a table of levels the rates are guaranteed only for a known tariff with equal noise, or if the contrasts are projected in units of the noise, Finding~200; for this factor table no rate guarantee is proved). In the package's simulated worlds unbiased tables were almost never valid, and most of the price came from $\phi$ (about 20\% estimated from the data, 2\% from a ten-year index; examples).
 \begin{caveat}
   $\hat s^2 \ge 0$ is not enough: a cohort with all three zero makes $\hat K$ singular.
 \end{caveat}
@@ -3281,7 +3295,7 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \end{result}
 \use The moments of the blend over a triangle's slices, from the triangle alone: development months are the ``years'' and the noise per month is $\sigma_k^2/(w_jp_{jk})$ (younger months noisier). With $\pi \propto v$ and one slice this is B\&G's (4.26) (Result~\ref{res:layerEstimation}).
 \begin{caveat}
-  Given the pattern: its estimation error is not covered (Finding 91). $\hat\Lambda$ is unbiased, not positive semidefinite in every sample (project the blocks); the plug-in's price and the split / per cover / joint break-even are numerical (Finding 83).
+  Given the pattern: its estimation error is not covered (Finding 91). $\hat\Lambda$ is unbiased, not positive semidefinite in every sample (project the blocks: a nearer table, not by itself better rates, Finding~200); the plug-in's price and the split / per cover / joint break-even are numerical (Finding 83).
 \end{caveat}
 
 \begin{result}[Noise of a triangle's slices: shared layers and persistent claims (numerical)]\label{res:sliceNoise}
@@ -3758,6 +3772,14 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
 \begin{caveat}
   Needs variance proportional to the pattern and no calendar effect. The volume is exact for the noise only; the year-effect covariance still needs its own fit. In simulation a fitted $\hat\kappa$ cost 1.03--1.30 of the oracle MSE at ten years, 1.4--2.1 at three, and with persistent year effects treating ultimates as exact could even win (Findings 89, S137--S138).
   The $p$ discount assumes no year effect: with one that the projection carries whole, a young year weighs between $p$ and $1$ of a mature year; on CAS paid the largest companies' lag-1 projection carries about two thirds of it (Finding 123, S217).
+  With a year's own part of variance $A$ beside cell noise $\varphi/(wp)$: weights $1/(q + 1/(wp))$ with a cautious guess
+  $0 \le q \le A/\varphi$ are never worse than $w\cdot p$ for the company's mean, and $w$ beats $w\cdot p$ iff
+  $\varphi(J(w) - J(wp)) < A(H(wp) - H(w))$, where $H(v) = \sum v^2/(\sum v)^2$ and $J(v) = \bigl(\sum v^2/(wp)\bigr)/(\sum v)^2$.
+  When larger premiums are the less developed years (growth) there may be no such border. One noise level for companies
+  of very different size gives large companies too much credibility under both weights (by hand and computed; Finding~201).
+  \lean{Credibility.VolumeRule.meanVar_lowGuess_le}
+  \lean{Credibility.VolumeRule.meanVar_volume_lt_iff}
+  \lean{Credibility.VolumeRule.meanVar_volume_mul_le_of_le}
 \end{caveat}
 
 \begin{result}[Bornhuetter--Ferguson as pricing data]\label{res:ultBF}
@@ -4026,6 +4048,7 @@ which has the details. The paper explains each where it belongs.
   \item[{65. A held-out gain is capped by the level share.}] If $M_B \le \kappa M_A$, rule $A$ beats $B$ held out by at most $(1 - 1/\kappa)\,M_B/(M_B + \sum_j w_j\Var\varepsilon_j)$ of $B$'s score; modelling correlation (Finding 19): $1 - 1/\kappa = ((\delta_- + \delta_+)/(2 + \delta_+ - \delta_-))^2$. S107: level share $\approx 3\%$, gain $\le 0.5\%$.
   \lean{Credibility.CrossFit.heldOut_gain_div_le}
   \lean{Credibility.CrossFit.one_sub_inv_kantorovich}
+  \lean{Credibility.CrossFit.heldOut_blup_bs}
   \item[{66. Where to put a large-loss cap.}] The capped loss $\sum_i\min(Y_i, c)$ has slope $N(c) = \#\{Y_i > c\}$ in $c$, so Gisler's capped premium ($z_G = C/V$, $C = \cov(\mu_j, \bar X_L)$, $V = \Var\bar X_L$) has $\frac{d}{dc}\mathrm{MSE} = -2z_G(\cov(\mu_j, \bar N_c) - z_G\cov(\bar X_L, \bar N_c))$: raise the cut while the count above it predicts the level better than $z_G$. Between two cuts, raise iff $(C + \cov(\mu_j, \bar\Delta))^2/(V + 2\cov(\bar X_L, \bar\Delta) + \Var\bar\Delta) > C^2/V$. S112: exact on the Wisconsin claims, but the moments it needs are not identified in five years.
   \lean{Credibility.LayerCut.hasDerivWithinAt_cappedSum}
   \lean{Credibility.LayerCut.hasDerivWithinAt_gislerMse}
@@ -4377,6 +4400,19 @@ which has the details. The paper explains each where it belongs.
   \item[{197. Unbiased claims give $5/2$ instead of $4$.}] Two cohorts, $\sigma^2$ from other data, any skewness; the better bound $\max(v_1, 2\cdot\mathrm{best})$ needs light tails (Result~\ref{res:fittedRandom}).
   \lean{Credibility.FittedBest.two_fitted_le_unbiased}
   \lean{Credibility.FittedBest.HeavyTails.skewness_free_failure}
+  \item[{198. Own noise variances and under-pricing: the sign comes from claims arriving one by one, not from skewness.}] The shortfall of the total is the covariance of noise variance and mean, readable from the portfolio, and balance returns it (Result~\ref{res:randomWeights}).
+  \lean{Credibility.WeightSign.total_sub_own}
+  \lean{Credibility.FreqSev.integral_avg_rate_shrunk_le}
+  \item[{199. A score-chosen $k$ with four moments only.}] Its price cannot fall to a constant with the best rule's own error; a term of order $\log J$ must stay. Small in size; no advice changes.
+  \lean{Credibility.KPrice.exists_log_price}
+  \item[{200. Projecting an invalid table of the levels.}] Nearer to the truth, but the rates are guaranteed no worse only for a known tariff with equal noise, or if the contrasts are projected in units of the noise.
+  \lean{Credibility.Core.volLoss_le_of_isPosPart}
+  \lean{Credibility.Core.volLoss_le_of_equal}
+  \lean{Credibility.Core.lt_volLoss_unequal}
+  \item[{201. Young accident years: $w$ or $w\cdot p$?}] An exact border for the company's mean, none for the whole rate, and a safe middle way (Result~\ref{res:ultCL}).
+  \lean{Credibility.VolumeRule.meanVar_volume_lt_iff}
+  \lean{Credibility.VolumeRule.meanVar_lowGuess_le}
+  \lean{Credibility.VolumeRule.below_border}
 \end{description}
 
 \end{document}
