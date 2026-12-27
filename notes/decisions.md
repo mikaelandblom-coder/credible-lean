@@ -3,9 +3,13 @@
 What the owner decided, why, and what is waiting for an answer. Kept by the `catch-up` skill (`.claude/skills/catch-up/SKILL.md`), newest
 first. Only the owner's own answers count as decided. Standing rules go to `CLAUDE.md` or a skill, not here.
 
-**Last catch-up:** 2026-12-25, at commit c173429.
+**Last catch-up:** 2026-12-27, at commit ad198da.
 
 ## Open: waiting for the owner
+- 2026-12-27: **Article 3, the border for volume `w` against `w·p`** (Finding 201): add the wording of `notes/roadmap.md` 2r with a short printed proof? Asked before in the chat "Articles 2 and 3: check the
+  corrected text"; the reproducibility appendix from the same question is done, this part is not. Bears on the study asked about below: the border is now proved.
+- 2026-12-27: **Journal or not, before article 3 is posted:** a public posting may count as prior publication (`paper/journal/WRITING.md`, NAAJ; the journal has not been asked).
+- 2026-12-27: **Range for `k`:** show it on the app page, or keep it in the package only (`E.kRange`)? (asked in the chat "App catch-up")
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
