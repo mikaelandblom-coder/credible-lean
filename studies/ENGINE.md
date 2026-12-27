@@ -180,6 +180,7 @@ How far this goes:
   `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on
   its rounded columns; the fits of that time). Both are estimates, so this does not measure the true second term. The jackknife was right within about ±15 % (S19), its `g₃` up to
   2.7 times too large at `T = 5` (S22), and it has no cross term for a blend (S23).
+- **Young years in the ultimates steps** (Finding 201; checked 2026-12-27, code read): `ultimates.js` and `monthly-ultimates.js` use volume `w·p̂` with one noise level and fit no part belonging to the accident year or month. `BSy/1` does not either: it takes out an effect shared by all cohorts in a year. With such a part the volume `w·p̂` gives large, mature years too much weight and can be worse than `w` (Findings 123, 201); no fit for it is in the package.
 - Only `engine.js` was checked. The errors of `ultimates.js`, `lines.js`, `monthly*.js` and the other modules
   were not.
 
