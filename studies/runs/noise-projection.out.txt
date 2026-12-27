@@ -1,0 +1,93 @@
+1000 draws per layers world, 500 per slices world. noise − frob in % of frob's error, ± 2 SE.
+layers J=10 T=3 shock=none spread=0 cv=0.15 | differ 79 % | matrix NaN ± 12.79
+layers J=10 T=3 shock=none spread=0 cv=0.5 | differ 78 % | matrix NaN ± 2.47
+layers J=10 T=3 shock=none spread=1.5 cv=0.15 | differ 95 % | matrix NaN ± 1.02
+layers J=10 T=3 shock=none spread=1.5 cv=0.5 | differ 91 % | matrix NaN ± 2.15
+layers J=10 T=3 shock=band spread=0 cv=0.15 | differ 59 % | matrix NaN ± 2.80
+layers J=10 T=3 shock=band spread=0 cv=0.5 | differ 67 % | matrix NaN ± 1.71
+layers J=10 T=3 shock=band spread=1.5 cv=0.15 | differ 87 % | matrix NaN ± 1.70
+layers J=10 T=3 shock=band spread=1.5 cv=0.5 | differ 84 % | matrix NaN ± 1.59
+layers J=10 T=5 shock=none spread=0 cv=0.15 | differ 91 % | matrix NaN ± 3.09
+layers J=10 T=5 shock=none spread=0 cv=0.5 | differ 90 % | matrix NaN ± 1.70
+layers J=10 T=5 shock=none spread=1.5 cv=0.15 | differ 97 % | matrix NaN ± 0.71
+layers J=10 T=5 shock=none spread=1.5 cv=0.5 | differ 93 % | matrix NaN ± 0.90
+layers J=10 T=5 shock=band spread=0 cv=0.15 | differ 79 % | matrix NaN ± 1.51
+layers J=10 T=5 shock=band spread=0 cv=0.5 | differ 83 % | matrix NaN ± 5.59
+layers J=10 T=5 shock=band spread=1.5 cv=0.15 | differ 95 % | matrix NaN ± 1.69
+layers J=10 T=5 shock=band spread=1.5 cv=0.5 | differ 91 % | matrix NaN ± 1.57
+layers J=30 T=3 shock=none spread=0 cv=0.15 | differ 97 % | matrix NaN ± 3.18
+layers J=30 T=3 shock=none spread=0 cv=0.5 | differ 93 % | matrix NaN ± 1.35
+layers J=30 T=3 shock=none spread=1.5 cv=0.15 | differ 94 % | matrix NaN ± 0.92
+layers J=30 T=3 shock=none spread=1.5 cv=0.5 | differ 87 % | matrix NaN ± 3.19
+layers J=30 T=3 shock=band spread=0 cv=0.15 | differ 92 % | matrix NaN ± 1.16
+layers J=30 T=3 shock=band spread=0 cv=0.5 | differ 94 % | matrix NaN ± 1.19
+layers J=30 T=3 shock=band spread=1.5 cv=0.15 | differ 97 % | matrix NaN ± 1.96
+layers J=30 T=3 shock=band spread=1.5 cv=0.5 | differ 90 % | matrix NaN ± 0.52
+layers J=30 T=5 shock=none spread=0 cv=0.15 | differ 96 % | matrix NaN ± 1.34
+layers J=30 T=5 shock=none spread=0 cv=0.5 | differ 91 % | matrix NaN ± 2.74
+layers J=30 T=5 shock=none spread=1.5 cv=0.15 | differ 93 % | matrix NaN ± 0.93
+layers J=30 T=5 shock=none spread=1.5 cv=0.5 | differ 85 % | matrix NaN ± 0.35
+layers J=30 T=5 shock=band spread=0 cv=0.15 | differ 97 % | matrix NaN ± 0.80
+layers J=30 T=5 shock=band spread=0 cv=0.5 | differ 92 % | matrix NaN ± 1.66
+layers J=30 T=5 shock=band spread=1.5 cv=0.15 | differ 96 % | matrix NaN ± 0.39
+layers J=30 T=5 shock=band spread=1.5 cv=0.5 | differ 87 % | matrix NaN ± 0.51
+layers J=100 T=3 shock=none spread=0 cv=0.15 | differ 96 % | matrix NaN ± 0.37
+layers J=100 T=3 shock=none spread=0 cv=0.5 | differ 82 % | matrix NaN ± 0.34
+layers J=100 T=3 shock=none spread=1.5 cv=0.15 | differ 89 % | matrix NaN ± 0.32
+layers J=100 T=3 shock=none spread=1.5 cv=0.5 | differ 75 % | matrix NaN ± 1.08
+layers J=100 T=3 shock=band spread=0 cv=0.15 | differ 98 % | matrix NaN ± 0.28
+layers J=100 T=3 shock=band spread=0 cv=0.5 | differ 91 % | matrix NaN ± 0.37
+layers J=100 T=3 shock=band spread=1.5 cv=0.15 | differ 91 % | matrix NaN ± 0.60
+layers J=100 T=3 shock=band spread=1.5 cv=0.5 | differ 78 % | matrix NaN ± 0.25
+layers J=100 T=5 shock=none spread=0 cv=0.15 | differ 91 % | matrix NaN ± 0.47
+layers J=100 T=5 shock=none spread=0 cv=0.5 | differ 79 % | matrix NaN ± 0.28
+layers J=100 T=5 shock=none spread=1.5 cv=0.15 | differ 86 % | matrix NaN ± 0.25
+layers J=100 T=5 shock=none spread=1.5 cv=0.5 | differ 72 % | matrix NaN ± 0.36
+layers J=100 T=5 shock=band spread=0 cv=0.15 | differ 94 % | matrix NaN ± 0.21
+layers J=100 T=5 shock=band spread=0 cv=0.5 | differ 82 % | matrix NaN ± 0.20
+layers J=100 T=5 shock=band spread=1.5 cv=0.15 | differ 91 % | matrix NaN ± 0.14
+layers J=100 T=5 shock=band spread=1.5 cv=0.5 | differ 75 % | matrix NaN ± 0.88
+slices S=12 volume=30 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.38 | cover NaN ± 0.30 | per slice joint NaN ± 0.20 | per slice cover NaN ± 0.21
+slices S=12 volume=30 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.74 | cover NaN ± 0.54 | per slice joint NaN ± 0.31 | per slice cover NaN ± 0.32
+slices S=12 volume=30 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 1.21 | cover NaN ± 1.09 | per slice joint NaN ± 1.07 | per slice cover NaN ± 0.77
+slices S=12 volume=30 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.44 | cover NaN ± 0.30 | per slice joint NaN ± 0.30 | per slice cover NaN ± 0.29
+slices S=12 volume=100 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.29 | cover NaN ± 0.24 | per slice joint NaN ± 0.20 | per slice cover NaN ± 0.21
+slices S=12 volume=100 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.59 | cover NaN ± 0.38 | per slice joint NaN ± 0.29 | per slice cover NaN ± 0.26
+slices S=12 volume=100 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 0.42 | cover NaN ± 0.37 | per slice joint NaN ± 0.31 | per slice cover NaN ± 0.29
+slices S=12 volume=100 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.26 | cover NaN ± 0.15 | per slice joint NaN ± 0.23 | per slice cover NaN ± 0.14
+slices S=12 volume=300 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.29 | cover NaN ± 0.25 | per slice joint NaN ± 0.35 | per slice cover NaN ± 0.46
+slices S=12 volume=300 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.43 | cover NaN ± 0.17 | per slice joint NaN ± 0.23 | per slice cover NaN ± 0.12
+slices S=12 volume=300 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 0.07 | cover NaN ± 0.03 | per slice joint NaN ± 0.05 | per slice cover NaN ± 0.03
+slices S=12 volume=300 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.65 | cover NaN ± 0.28 | per slice joint NaN ± 0.28 | per slice cover NaN ± 0.19
+slices S=18 volume=30 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.34 | cover NaN ± 0.25 | per slice joint NaN ± 0.19 | per slice cover NaN ± 0.24
+slices S=18 volume=30 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.53 | cover NaN ± 0.36 | per slice joint NaN ± 0.28 | per slice cover NaN ± 0.29
+slices S=18 volume=30 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 1.44 | cover NaN ± 1.60 | per slice joint NaN ± 1.17 | per slice cover NaN ± 1.50
+slices S=18 volume=30 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.79 | cover NaN ± 0.91 | per slice joint NaN ± 0.85 | per slice cover NaN ± 1.05
+slices S=18 volume=100 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.37 | cover NaN ± 0.44 | per slice joint NaN ± 0.33 | per slice cover NaN ± 0.43
+slices S=18 volume=100 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.35 | cover NaN ± 0.23 | per slice joint NaN ± 0.27 | per slice cover NaN ± 0.27
+slices S=18 volume=100 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 0.31 | cover NaN ± 0.26 | per slice joint NaN ± 0.28 | per slice cover NaN ± 0.31
+slices S=18 volume=100 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.49 | cover NaN ± 0.51 | per slice joint NaN ± 0.47 | per slice cover NaN ± 0.54
+slices S=18 volume=300 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.67 | cover NaN ± 0.68 | per slice joint NaN ± 0.66 | per slice cover NaN ± 0.81
+slices S=18 volume=300 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.25 | cover NaN ± 0.19 | per slice joint NaN ± 0.20 | per slice cover NaN ± 0.16
+slices S=18 volume=300 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 3.19 | cover NaN ± 3.10 | per slice joint NaN ± 2.46 | per slice cover NaN ± 3.03
+slices S=18 volume=300 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 0.11 | cover NaN ± 0.08 | per slice joint NaN ± 0.12 | per slice cover NaN ± 0.12
+slices S=30 volume=30 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.27 | cover NaN ± 0.24 | per slice joint NaN ± 0.41 | per slice cover NaN ± 0.30
+slices S=30 volume=30 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.42 | cover NaN ± 0.30 | per slice joint NaN ± 0.29 | per slice cover NaN ± 0.33
+slices S=30 volume=30 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 1.08 | cover NaN ± 0.93 | per slice joint NaN ± 1.00 | per slice cover NaN ± 1.10
+slices S=30 volume=30 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 1.31 | cover NaN ± 1.47 | per slice joint NaN ± 1.39 | per slice cover NaN ± 1.61
+slices S=30 volume=100 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 0.55 | cover NaN ± 0.58 | per slice joint NaN ± 0.49 | per slice cover NaN ± 0.59
+slices S=30 volume=100 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 0.44 | cover NaN ± 0.45 | per slice joint NaN ± 0.43 | per slice cover NaN ± 0.49
+slices S=30 volume=100 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 1.97 | cover NaN ± 2.02 | per slice joint NaN ± 2.24 | per slice cover NaN ± 2.59
+slices S=30 volume=100 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 2.68 | cover NaN ± 2.76 | per slice joint NaN ± 2.60 | per slice cover NaN ± 2.89
+slices S=30 volume=300 levelSd=0.08 noiseRho=0 | differ 100 % | joint NaN ± 1.53 | cover NaN ± 1.57 | per slice joint NaN ± 1.44 | per slice cover NaN ± 1.69
+slices S=30 volume=300 levelSd=0.08 noiseRho=0.5 | differ 100 % | joint NaN ± 1.16 | cover NaN ± 1.29 | per slice joint NaN ± 1.24 | per slice cover NaN ± 1.36
+slices S=30 volume=300 levelSd=0.25 noiseRho=0 | differ 100 % | joint NaN ± 5.14 | cover NaN ± 5.00 | per slice joint NaN ± 4.35 | per slice cover NaN ± 4.78
+slices S=30 volume=300 levelSd=0.25 noiseRho=0.5 | differ 100 % | joint NaN ± 2.84 | cover NaN ± 3.00 | per slice joint NaN ± 4.48 | per slice cover NaN ± 4.81
+layers matrix: better in 0, worse in 0 (by more than 2 %: 0) of 48; mean NaN %, range NaN to NaN %
+layers: the rule says KEEP frob
+slices joint: better in 0, worse in 0 (by more than 2 %: 0) of 36; mean NaN %, range NaN to NaN %
+slices cover: better in 0, worse in 0 (by more than 2 %: 0) of 36; mean NaN %, range NaN to NaN %
+slices: the rule says KEEP frob
+secondary, per slice joint: better in 0, worse in 0 (by more than 2 %: 0) of 36; mean NaN %, range NaN to NaN %
+secondary, per slice cover: better in 0, worse in 0 (by more than 2 %: 0) of 36; mean NaN %, range NaN to NaN %
+Reference: S250, seed 250, engine a9b145d
