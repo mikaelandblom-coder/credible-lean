@@ -158,7 +158,15 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   under normality for translation-invariant estimators (from memory). Used (2026-11-22): the
   distribution-free identity with the cross term (`Core.Target.integral_sq_plugIn`) and the normal
   case (`plugIn_mse_of_normal`, `plugIn_mse_ge_of_normal`, `Credibility/Distribution/PlugInNormal.lean`).
-  Evenness is not needed for the MSE identity, only for unbiasedness. Credits: other (MSE identity of the plug-in predictor under normality).
+  Evenness is not needed for the MSE identity, only for unbiasedness.
+  **Looked for and not read (2026-12-27):** no open copy (OpenAlex, Semantic Scholar and SciSpace list it as
+  closed; web search found none), so the sentence above stays from memory and the paper is not cited in article 1.
+  **Das, Jiang & Rao (2004)** (arXiv math/0406455, introduction read around the citations, not the whole paper),
+  eq. (1.5), give the identity to Kackar & Harville **1981**: under normality of the random effects and errors,
+  `MSE[t(σ̂)] = MSE[t(σ)] + E[t(σ̂) − t(σ)]²` for any even, translation-invariant `σ̂` with finite MSE. Of the
+  1984 paper they say only that it gives a somewhat heuristic approximation to the MSE and an estimator of it.
+  That does not show the identity is absent from the 1984 paper. Where this repo credits it to 1984 (Lean
+  docstrings, blueprint, paper, article 2, article 10) the attribution is unconfirmed. Credits: other (MSE identity of the plug-in predictor under normality).
 - Prasad & Rao (1990), Das, Jiang & Rao (2004): MSEP ≈ g₁ + g₂ + g₃ with g₃ from the covariance of
   the variance-parameter estimates; second-order unbiased MSEP estimator g₁(θ̂) + g₂(θ̂) + 2g₃(θ̂).
   Used 2026-11-24 (`studies/runs/price-formula.js`, S53–S55): g₃ as the first-order price of a fitted

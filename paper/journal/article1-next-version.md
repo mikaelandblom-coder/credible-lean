@@ -55,6 +55,7 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 ## F. Found after 2026-12-27
 - [x] The `sceptic` agent's 14 points on the draft (2026-12-27), all applied; its counterexamples 1 and 3 recomputed.
 - [ ] Section 10, normal data: read Kackar and Harville (1984) and cite it if it has the statement (`studies/literature.md` has it from memory only).
+  Tried 2026-12-27: no open copy, so not cited. Das, Jiang and Rao (2004, eq. (1.5), arXiv) credit the identity to Kackar and Harville (1981). Open for the owner: the 1984 PDF, or cite that account.
 
 ## How (when SSRN has approved version 1)
 
