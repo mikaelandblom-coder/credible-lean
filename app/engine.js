@@ -792,7 +792,7 @@
     const step = {
       name: 'premium', formula: F.premium, values: mse.map(Math.sqrt),
       badge: 'proved', lean: 'Credibility.Core.Estimates.mse_forecast',
-      note: `values: forecast error (root) for next year; the same z is optimal for next year (bestZ_forecast_optimal); MSEⱼ ${levelMSE ? 'by the jackknife' : 'plug-in, on K̂ and τ̂²'}`,
+      note: `values: forecast error (root) for next year; the same z is optimal for next year (bestZ_forecast_optimal); MSEⱼ ${levelMSE ? 'by the jackknife' : 'plug-in, on K̂ and τ̂² (usually too low)'}`,
     };
     return { premium: fit.rates.slice(), level, noise, mse, typical: mse.map(Math.sqrt), step };
   }
