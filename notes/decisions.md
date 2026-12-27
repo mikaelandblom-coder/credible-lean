@@ -6,6 +6,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-27, at commit ad198da.
 
 ## Open: waiting for the owner
+- 2026-12-27: **After Finding 202 (noise variances in the whole fit):** run a study, protocol first, of the default's `τ̂²` step (`studies/PLAN.md`, Pending)? And park the theory of roadmap 2q? (asked in the chat "Next work priorities")
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
