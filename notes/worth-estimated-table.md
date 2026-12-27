@@ -15,7 +15,7 @@ periods with proportional volumes, `n = T − 1`. `P̂` is the contrast matrix `
 
 ## Theorem 1 (exact, every `Σ ≻ 0`, every cohort)
 
-(a) *The average with estimated weights.* For `n > J`: `Var(μ̂_Σ̂) = v₀(1 + (J − 1)/(n − J))`. (Classical for minimum-variance weights.)
+(a) *The average with estimated weights.* For `n > J`: `Var(μ̂_Σ̂) = v₀(1 + (J − 1)/(n − J))`. (Known: Kempf & Memmel 2006, as quoted by Frahm & Memmel 2008; `literature.md` §10ea.)
 (b) *The slope is too steep.* For `n > J`: `E[X̂ⱼXⱼ] = α·E[Xⱼ²]`, `α = n/(n − J)`, for any `Cov y`.
 (c) *The square is worse.* For `n > J + 2`, `Cov y = Σ`: `E[X̂ⱼ²] = βvⱼ² + r`, `β = n²(n − 1)/((n − J + 1)(n − J)(n − J − 2))`, `r ≥ 0` the same number for all cohorts.
 (d) *Never weight the spread by the inverse of the estimated table.* At `τ² = 0`, `E[yᵀP̂²y]/E[tr P̂] = β/α > 1`, although `yᵀP²y` and `tr P` have equal means for the true table.
@@ -26,6 +26,8 @@ So REML-type and locally best estimates of `τ²` that take `Σ̂` for the truth
 `Σ̂P̂² = Σ^{1/2}(U + âξᵀ)MV⁻¹UᵀΣ^{−1/2}`, `ξ = V⁻¹UᵀWâ`, where `ξ | V ~ N(0, V⁻¹/n)` (regression of one Wishart block on the other). Terms linear in `ξ` have mean zero.
 With `p = J − 1`: `E V⁻¹ = n/(n − p − 1) I`, `E V⁻² = n²(n − 1)/((n − p)(n − p − 1)(n − p − 3)) I`. This gives (b), (c) with `r = v₀E tr(V⁻¹MV⁻²M)/n` (the `j`-th entry of `Σ^{1/2}â` is `√v₀` for every `j`), and
 (d) from `tr(ΣP̂²) = tr(V⁻¹MV⁻¹)`, `tr P̂ = tr(MV⁻¹)`. (a): `μ̂_Σ̂ − μ̂_Σ = −√v₀ ξᵀUᵀΣ^{−1/2}y`, variance `v₀E|ξ|² = v₀E tr V⁻¹/n`. ∎
+
+*Prior art for the number* `1 − 1/√2` (2026-12-27, `literature.md` §10ea): a short step from classical inverse-Wishart moments; in finance words, plug-in weights with a known mean against no position.
 
 ## Claim 2 (many cohorts, differences of the order of the standard error)
 

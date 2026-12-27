@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-709 papers: 158 full text, 408 abstract only, 109 not read, 34 not stated; 147 in references.tex.
+713 papers: 158 full text, 410 abstract only, 111 not read, 34 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bloomfield & Watson | 1975 | The inefficiency of least squares | §3 | abstract only | yes |
 | Bock | 1985 | On some significance tests in cluster analysis | §10bp | abstract only | no |
 | Bodnar, Gupta & Parolya | 2016 | Direct shrinkage estimation of large dimensional precision matrix | §10cq | abstract only | no |
-| Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1, §10cp | abstract only | yes |
+| Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1, §10cp, §10ea | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | Comparison of MINQUE and LMVQUIE by simulation | §10h | abstract only | no |
 | Bolancé, Guillén & Pinquet | 2008 |  | §10ci | abstract only | no |
 | Boor | 1992 | Credibility based on accuracy | §10ca | full text | no |
@@ -164,6 +164,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | De Vylder | 1982 | Estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
 | Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn, §10dl | abstract only | no |
+| DeMiguel, Garlappi & Uppal | 2009 | Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy? | §10ea | abstract only | no |
 | Denuit, Guillén & Purcaru | 2004 | Linear credibility models based on time series for claim counts | §10ao | abstract only | no |
 | Denuit, Hainaut & Trufin | 2019 |  | §10cf | abstract only | no |
 | Denuit, Trufin & Verdebout | 2021 | Testing for more positive expectation dependence with application to model comparison | §10dl | abstract only | no |
@@ -216,7 +217,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
 | Fourdrinier & Wells | 2012 | On improved loss estimation for shrinkage estimators | §10dj | abstract only | no |
-| Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1 | abstract only | yes |
+| Frahm & Memmel | 2008 | Dominating estimators for the global minimum variance portfolio | §10ea | not read | no |
+| Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1, §10ea | abstract only | yes |
 | Frees, Young and Luo | 1999 | A longitudinal data analysis interpretation of credibility models | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
 | Frees | 2004 | Longitudinal and Panel Data | §10f | not stated | no |
@@ -323,7 +325,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Isotalo & Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg | abstract only | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
-| Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy | abstract only | no |
+| Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy, §10ea | abstract only | no |
 | Jana, Polyanskiy & Wu | 2022 | Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods | §10ar | abstract only | no |
 | Jang | 2026 | Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift | §10cw | abstract only | no |
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
@@ -351,10 +353,12 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4 | abstract only | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
+| Kan & Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea | abstract only | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
 | Katz | 1961 | Admissible and minimax estimates of parameters in truncated spaces | §10co | full text | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
+| Kempf & Memmel | 2006 |  | §10ea | not read | no |
 | Ker & Goodwin | 2000 | Nonparametric Estimation of Crop Insurance Rates Revisited | §10ai | not read | no |
 | Ker, Tolhurst & Liu | 2016 | Bayesian Estimation of Possibly Similar Yield Densities: Implications for Rating Crop Insurance Contracts | §10by | abstract only | no |
 | Khaitan et al. | 2026 | Improving semantic equivalence in research-level math formalization | §10bx | full text | no |

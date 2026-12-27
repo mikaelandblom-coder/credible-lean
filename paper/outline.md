@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- Finding 131 prior art (2026-12-27, `literature.md` §10ea): in the minimum-variance paragraph and at `\finding{131}`, say the price `(J-1)/(n-J)` is known (Kempf–Memmel 2006 via Frahm–Memmel 2008) and that finance has benchmark borders for estimated weights; do not present them as ours. Kan–Zhou 2007 and DeMiguel et al. 2009 unread.
 - [ ] (2026-12-26) Finding 200: where the projection on valid tables is mentioned, one sentence on the rates (guaranteed for the contrast table in units of the noise; the plain projection can hurt). Finding 65 is now one theorem (`CrossFit.heldOut_blup_bs`).
 - [ ] (2026-12-26) Finding 201: §8, reserving: beside volume `w·p`: with a year part in the noise neither `w` nor `w·p` is better in general; the border for the mean, that growth can remove it, and the cautious guess. Wording in `notes/roadmap.md` 2r.
 - [ ] (2026-12-26) §5, "You do not know z …" (Finding 129): credit Hjort (1994) for the number 0.84 and the one-dimensional comparison (`studies/literature.md` §10dw); say that always fitting has the larger *relative* loss when the cohorts hardly differ. Also check how the damping guarantee (Finding 132) is worded here and in the handbook: it is against the fit's own average (audit, `notes/audit-articles-2-3.md`, P3).
