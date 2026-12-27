@@ -9,6 +9,7 @@
 {"out": "article10-same-data", "script": "article10-same-data.py", "runs": [[]], "S": ["S222"], "seed": "222", "commit": "700583e", "basis": "inferred", "sha": "8731f97be0f3", "today": {"commit": "fd43e48", "result": "identical", "secs": 55}},
 {"out": "article2-audit-numbers", "script": "article2-audit-numbers.py", "runs": [[]], "S": ["S246"], "seed": "246", "commit": "4fe74ed", "basis": "saved", "sha": "5288ec06e4e0"},
 {"out": "article2-check", "script": "article2-check.py", "runs": [[]], "S": [], "seed": "1", "commit": "029d36b", "basis": "inferred", "sha": "e32d5359d120", "today": {"commit": "fd43e48", "result": "identical", "secs": 1}},
+{"out": "article2-figure", "script": "article2-figure.py", "runs": [[]], "S": [], "seed": "", "commit": "e49d190", "basis": "verified", "sha": "763e0e1cafca"},
 {"out": "article2-blocks", "script": "article2-numbers.js", "runs": [["100000", "--blocks=10"]], "S": ["S180"], "seed": "", "commit": "1522513", "basis": "inferred", "sha": "133695ff9c75", "today": {"commit": "c752318", "result": "identical", "secs": 210}},
 {"out": "article2-numbers", "script": "article2-numbers.js", "runs": [[]], "S": ["S180"], "seed": "", "commit": "5eb4773", "basis": "inferred", "sha": "fb8b19fd8f4c", "today": {"commit": "c752318", "result": "identical", "secs": 151}},
 {"out": "article2-price", "script": "article2-price.py", "runs": [[]], "S": ["S200"], "seed": "20261222", "commit": "9d0890e", "basis": "inferred", "sha": "30a1fbfa1667", "today": {"commit": "fd43e48", "result": "identical", "secs": 36}},
