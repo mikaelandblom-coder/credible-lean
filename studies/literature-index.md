@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-713 papers: 158 full text, 410 abstract only, 111 not read, 34 not stated; 151 in references.tex.
+713 papers: 156 full text, 412 abstract only, 111 not read, 34 not stated; 151 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -444,7 +444,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
 | Magnus | 1999 | The traditional pretest estimator | §10dd | not stated | no |
 | Magnus | 2002 |  | §10dn | abstract only | no |
-| Mahler | 1986 | An actuarial note on credibility parameters | §10cs, §10cy, §10cz | full text | yes |
+| Mahler | 1986 | An actuarial note on credibility parameters | §10bg, §10cs, §10cy, §10cz | full text | yes |
 | Mahler | 1990 | An example of credibility and shifting risk parameters | §10cz | full text | no |
 | Mahler | 1993 | Discussion of Gillam's paper | §10cy | not stated | no |
 | Mahler | 1998 | Credibility with shifting risk parameters, risk heterogeneity, and parameter uncertainty | §10cy, §10cz | full text | no |
@@ -587,7 +587,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Schäfer & Strimmer | 2005 | A shrinkage approach to large-scale covariance matrix estimation | §1 | abstract only | no |
 | Searle | 1971 | Linear Models | §10l | not read | no |
 | Searle, Casella & McCulloch | 1992 | Variance components | §10l | not read | no |
-| Searle | 1995 | An overview of variance component estimation | §10h | full text | no |
+| Searle | 1995 | An overview of variance component estimation | §10h | abstract only | no |
 | Seber & Lee | 2003 | Linear regression analysis | §10l | not read | no |
 | Sen | 2012 | On the Interrelation Between the Sample Mean and the Sample Variance | §10dv | not read | no |
 | Senneret, Malevergne & Abry | 2016 | Covariance versus precision matrix estimation for efficient asset allocation | §10br | abstract only | no |
@@ -647,7 +647,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Taylor | 2007 | Credibility, hypothesis testing and regression software | §7a, §10ao | full text | no |
 | Taylor | 2015 | Existence and Uniqueness of Chain Ladder Solutions | §10df | abstract only | no |
 | Taylor & Vu | 2021 | Auto-balanced common shock claim models | §10bn, §10dk | full text | no |
-| Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | full text | yes |
+| Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | abstract only | yes |
 | Theobald | 1974 | Generalizations of mean square error applied to ridge regression | §10cs, §10cv, §10cz, §10da | full text | yes |
 | Tibshirani & Tibshirani | 2009 | A bias correction for the minimum error rate in cross-validation | §10x | not read | no |
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |

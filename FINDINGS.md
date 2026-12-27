@@ -387,7 +387,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `c = 0` (`Unequal.balance`, `balance_total`, `equalCov_eq_zero`,
    `bestZ_of_equalCov`, *proved*).
 
-11. **The results are distribution-free, and `ρ ⪰ 0` is free too (new).**
+11. **The results are distribution-free, and `ρ ⪰ 0` is free too.**
    For any probability space and any square-integrable `ηⱼ`, `εⱼₜ` with
    the moments of eq. (15), eqs. (16) and (21) are the actual covariances,
    the weights (23)–(24) are optimal in actual variance, and `zⱼ` of eq.
@@ -397,8 +397,10 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    holds whenever the model is consistent at all (`Model.Noise.mse_blend`,
    `bestZ_mse_optimal`, `exists_noise_iff`, *proved*).
    *Contained in Finding 12* (2026-12-22): `Model.Noise` results are proved from `Unequal.Noise`.
+   *Correction 2026-12-27:* this entry said "new"; it is a short step from Wen and Wu 2011.
+   *Credit:* short step (Wen and Wu 2011, Lemma 2.1, after Goldberger: the homogeneous projection for any covariance matrix, which gives the weights without a law). That such variables exist iff `ρ ⪰ 0` is textbook.
 
-12. **Unequal lengths: distribution-free, and the block condition is free (new).**
+12. **Unequal lengths: distribution-free, and the block condition is free.**
    With cohort `j` observed in `Tⱼ` and moments assumed only on observed
    cells, `K` (on `Tⱼ`) is the actual covariance of the `μ̂ⱼ`, the weights
    are optimal in actual variance, and `zⱼ` minimises the actual mean
@@ -409,6 +411,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    never share a period are unconstrained (Finding 8's example with
    `ρ₁₃ = −0.9` is realisable) (`Unequal.Noise.mse_blend`,
    `bestZ_mse_optimal`, `Unequal.exists_noise_iff`, *proved*).
+   *Correction 2026-12-27:* this entry said "new"; it is a short step from Wen and Wu 2011.
+   *Credit:* short step (Wen and Wu 2011, Lemma 2.1, on the observed cells). The block condition for existence is elementary.
 
 13. **With group levels, `τ̂²` is biased by the within-group pairs (new).**
    Let the cohort levels share `φτ²` within groups and nothing across them
@@ -1070,7 +1074,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the fit needs a selection-aware criterion first. Details: `notes/group-variances.md`.
 
 42. **The analysis-of-variance estimators of crossed-classification credibility are biased when the
-   noise is correlated across cells (new; proved: `Model.anovaStat_row_unbiasedMean`).** Goulet (1998,
+   noise is correlated across cells (proved: `Model.anovaStat_row_unbiasedMean`).** Goulet (1998,
    eqs. (67)–(69), from Dannenburg 1995) estimates the crossed variances from volume-weighted sums of
    squares of the cell means minus `(n − 1)ŝ²/U`. Exactly (`sum_mul_sq_sub_noise_eq_pairs`): such a
    statistic is the pool of the pairs `(μ̂ₖ − μ̂ₗ)² − v̂ₖ − v̂ₗ` with weights `uₖuₗ/(2U²)`. Its noise
@@ -1087,6 +1091,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the same cross term, Goulet's (69) exactly when the noise is uncorrelated. So the whole two-way
    system (67)–(69) is reproduced, and each equation loses the same cross term. Use the pair estimators with the
    cross-covariance estimate (`crossed_unbiasedMean`) instead; they are unbiased for any correlations.
+   *Correction 2026-12-27:* this entry said "new"; it is a short step from Goulet 1998.
+   *Credit:* short step (Goulet 1998, eqs. (67)–(69), from Dannenburg 1995: the estimators, derived for uncorrelated noise; the bias is the expectation of the same statistic with the cross term kept).
 
 43. **Merging when the gap looks small loses to both fixed rules, for every threshold (new; under
    normal noise; proved: `PreTest.integral_sq_pretest`, `PreTest.lt_gapRisk_of_tie`,
@@ -1589,6 +1595,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    for the rates; independence understates a 6-county total's variance about threefold. Literature: Miranda &
    Glauber (1997) on crop insurers' systemic risk. Not covered: the variance of a fitted correlation and the
    predictive distribution (quantiles) of a total.
+   *Credit:* short step (Kish 1965, the design effect `1 + (m − 1)ρ`; textbook, cited from memory and search abstracts, not read, `studies/literature.md` §10am). The measurement on the crop data is ours. Closest on real data: Frees and Shi (2026), working paper, flood tracts.
 
 68. **A cohort's variance gains precision from volume only through its mean (proved; Lean
    `Credibility/HigherMoments/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
@@ -2035,6 +2042,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (claim-count) draw: both in Finding 84. **For
    practice:** on a triangle by cover × layer, blend each cover's layers jointly (3 × 3) unless the fitted level spread is
    tiny next to the noise; the panel's `J*` says how many accident months the joint fit needs.
+   *Credit:* not assessed. Closest read: Schmidt and Schnaus (1996), where the chain-ladder factor with weights inversely proportional to variance is the optimal predictor.
 
 84. **Slices of a triangle with noise shared by a cover's layers, and with incurred built from claim counts
    (numerical: `app/slices.js`, `app/slices.test.js`; no Lean).** 2026-12-06, follow-up of Finding 83's "not covered".
@@ -2183,6 +2191,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    that no model here has. **For practice:** compute the SE per homogeneous segment and add; on real data report it with its backtest
    coverage, not as a calibrated interval. **Not covered:** correlated parts (Braun 2004's cross terms); a data-driven inflation
    from the company's own past diagonals (U7); the unexpired part of the current year (U2) has no SE yet.
+   *Credit:* not assessed. Closest read for the formulas: Buchwalder et al. (2006); Mack, Quarg and Braun (2006); Merz, Wüthrich and Hashorva (2013), Gaussian and Bayesian.
 89. **Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it
    (derivation `notes/ultimates-pricing.md`; exact under the additive model with a known pattern, first order with an
    estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; T5
@@ -2491,7 +2500,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Candidate Lean target (not proved):** `Core.Target.plugIn_cross_zero_of_condNormal`: if, given a σ-algebra `G` (the shock), the data are jointly normal with a `G`-free conditional BLUP `d*`, then `E[AB] = 0` for every data-measurable `d̂` (the conditional form of `plugIn_mse_of_normal`); with the exchangeable decomposition `Σⱼ AⱼBⱼ = (ẑ − z)Q` as the model-level corollary. Low priority: S147 shows H4 matters only through a non-normal shock with unequal volumes, and little.
 
 95. **Misstating the noise variance costs the rates asymmetrically, and which side is worse depends on `z`
-   (new; proved: `NoiseMisstated.sq_zOf_sub_lt_add`, `sq_zOf_div_lt_iff`, `sq_zOf_div_eq_iff`,
+   (proved: `NoiseMisstated.sq_zOf_sub_lt_add`, `sq_zOf_div_lt_iff`, `sq_zOf_div_eq_iff`,
    `errVar_zOf_sub_gt_add`, `errVar_zOf_div_lt_iff`)** (2026-12-08, Finding 47's open hypothesis).
    A fit plugs an estimate `s` of the noise variance `σ²` into `z = τ²/(τ² + s)`. The rate's error variance is
    `errVar(z*) + gap·(z(s) − z*)²` (`errVar_eq`): symmetric in `z`, not in `s`. For every world (numbers only,
@@ -2507,6 +2516,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    claimed: a closed-form best `ζⱼ` (it needs the distribution of `σ̂ⱼ²`, beyond second moments). Literature:
    Hirose–Lahiri (2018) on the over-shrinkage of EBLUP from low `τ̂²`; Longford (2013) on asymmetric loss for
    variance estimates (`studies/literature.md` §10bg).
+   *Correction 2026-12-27:* this entry said "new". Part (b) is a short step from Mahler (1986).
+   *Credit:* short step (Mahler 1986: relative increase `ρ(T − 1)²/(T + ρ)²` for `k` misstated by the factor `T`, `ρ` exposure over `k`; comparing `T` with `1/T` gives (b)). (a), the additive case, was not seen there; it is two lines of the same parabola.
 
 96. **Pooling cards whose sums insured differ: the layer estimators read the spread of the cards' means
    as level variance; the matrix blend itself is unit-free (amounts or shares)** (2026-12-08,
@@ -2544,6 +2555,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    model's). The "first order" (how close the linearized errors are to those of the nonlinear CL/BF estimators)
    is not proved. *For practice:* add `cov(T_s, T_t)` when the targets share a factor; a total's SE over years
    otherwise comes out too small.
+   *Credit:* not assessed. Closest read: Merz, Wüthrich and Hashorva (2013), where a shared parameter adds the same covariance block between every two accident years.
 
 98. **A severity law of exponential-family type makes layers redundant for the mean; they pay only for uncertain or
    heavy tails, and a scale family could cut the fitting price of `Λ` (remark, argued from the literature, not proved
@@ -3330,6 +3342,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    shrinks but cannot remove it. A proof of the first-order term with a remainder bound is parked (`studies/PLAN.md`).
    **Not claimed:** the sizes outside this family of worlds (`ρ = 0`, volumes independent of the level, `T ∈ {6, 12}`); that the app's default is wrong for data
    with no variance–level link (p = 0: −1.4 to −2.6 %).
+   *Credit:* not assessed. Closest read: Hamman et al. (2018), inverse-variance weights are biased when the estimated effect and its weight are correlated (normal data, meta-analysis).
 
 118. **A client blended with a market that contains it can get negative credibility with true moments; the
    leave-one-out market gives the same premium with a factor in `[0, 1)` (short step, see *Credit*; Lean `Core/ClientMarket.lean`:
@@ -3430,6 +3443,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** the level drift that over-credits large companies (`notes/size-exponent.md` §4, item 2; its exact form is Finding 122); an estimated collective mean adds `O(1/J)` cross terms, not written out.
    **Practice:** keep the year weights `w p` inside each company; let the noise level depend on company size only through `z`.
    *The error formula is contained in Finding 122* (2026-12-22): `Y = μⱼ`, `ρ = 1`.
+   *Credit:* not assessed. Closest read: Meyers (1985), where the variance of experience falls slower than one over size and the factor is `E/(EJ + K)`.
 
 122. **A drifting level moves the best factor to `ρz*`: the right size factor can lose held-out where the volume rule's factor is already close** (2026-12-20; evidence S190; note `notes/size-exponent.md` §4; → 121).
    *Question:* Proposition 5.5 of article 3 (Finding 121) says the rule with year weights `w p` and the right factor `z*` beats every other rule at known moments. On the CAS triangle it loses +10 % in one size tercile of one split (S188). Can a rule that puts the right size dependence only in the factor lose against the volume rule, and when?

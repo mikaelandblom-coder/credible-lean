@@ -312,6 +312,7 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   Estimator `E θ + Cov(θ, Ȳ)Var(Ȳ)⁻¹(Ȳ - EȲ)` (eq. 2), customers independent. Danish data:
   correlation 0.62 between water and theft; with time dependence also cross-lagged. Used:
   `L` with non-trivial off-diagonal blocks is what data show; our `L` allows it.
+  Credits: none.
 - Taylor (2007), *Credibility, hypothesis testing and regression software*, ASTIN Bull. 37(2),
   517ff (abstract and intro read): matrix credibility via F-statistics; for the estimation step.
 - Bühlmann & Gisler (2005), *A Course in Credibility Theory*, ch. 7 (§7.3 multidimensional
@@ -402,6 +403,7 @@ credibility texts assume independence across risks. "No references" is too stron
   noise too, so it is the same foundation as `Core.blupWeight_optimal`, in projection form.
   With equal `τᵢⱼ` off the diagonal (a permanent common effect) the homogeneous estimator is
   unchanged, consistent with `wen2`.
+  Credits: Finding 11 (short step), Finding 12 (short step).
 - Wen & Deng (2011), J. Syst. Sci. Complex. 24(3), 532–539 (thesis ref `wen`, in the
   bibliography but not cited in the text): equal correlation between risks, homogeneous and
   inhomogeneous estimators by projection. The common-effect paper the thesis discusses is
@@ -465,6 +467,7 @@ credibility texts assume independence across risks. "No references" is too stron
   The grand-mean equation (69) too (`anovaStat_grand_unbiasedMean`), so the two-way system is
   complete. Not formalized: the three-way version (same device, more indicator terms) and Goulet's
   pooled `ŝ²` (any unbiased noise estimate plugs in; the per-cell `σ²ᵢᵢρᵢᵢ^` is used).
+  Credits: Finding 42 (short step).
 - Dutang, Goulet, Milhaud & Pigeon, *Credibility theory features of actuar* (R vignette, owner's
   PDF, 2026-11-26): `cm` fits hierarchical (incl. Bühlmann–Straub), regression (Hachemeister) and
   linear Bayes models; no crossed classification and no correlated noise. Useful only as a
@@ -573,6 +576,7 @@ same-period cross-product estimators is new here, as in §8.
   `X` (Step 3b's `Dₜ`). Software notes warn that external drifts can make the system
   ill-conditioned; relevant when `Dₜ` is nearly collinear with the season columns.
 - Wen & Wu (2011), Lemma 2.1 (§8): the one-column case `X = μ_X`.
+  Credits: Finding 11 (short step), Finding 12 (short step).
 - Kruskal (1968), *When are Gauss–Markov and least squares estimators identical?*, Ann. Math.
   Stat. 39, 70–75 (from memory): OLS = GLS iff the column space of `X` is `K`-invariant. The
   same kind of condition decides when a richer design leaves the BLUP unchanged (Step 2).
@@ -592,6 +596,7 @@ same-period cross-product estimators is new here, as in §8.
   mean", i.e. a common year effect. Used: precedent for estimated seasons in credibility; their
   log/multiplicative choice is the alternative Step 2 must settle; the missing cross-sectional
   correlation is what Step 3 adds.
+  Credits: other (precedent for seasons estimated inside a credibility model).
 - *Notiz zu einem saisonalen Kredibilitätsmodell*, Blätter DGVFM (Springer, doi
   10.1007/BF02809439; author and year not shown in the listing): a credibility model with
   seasonal effects in the net premium. Not read; owner could check the DGVFM archive.
@@ -798,26 +803,6 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
     I-MINQUE for iid replications with "modest assumptions on the sampled distribution".
   - Textbook form of the fourth-moment variance of one or two quadratic forms: see the entry
     "Variance of a quadratic form beyond normality" (§ below; Atiqullah 1962, Searle 1971).
-  - **Teunissen & Amiri-Simkooei (2008)**, "Least-squares variance component estimation", *J. Geodesy*
-    82, 65–82 (open copy supplied by the owner, read 2026-12-13). Model `E y = Ax`, `D y = Q₀ + Σₖ σₖQₖ`;
-    work with the misclosures `t = Bᵀy` (`BᵀA = 0`: invariance) and `y_vh = vh(ttᵀ)`; LS-VCE
-    `σ̂ = N⁻¹r`, `nₖₗ = vec(BᵀQₖB)ᵀ[D⁺ᵀW D⁺]vec(BᵀQₗB)`. **Corollary 2:** `E σ̂ = σ` and
-    `Q_σ̂σ̂ = N⁻¹MN⁻¹`, `M = A_vhᵀ W Q_vh W A_vh`, `Q_vh = D{vh(ttᵀ)}`, stated "for any probability
-    distribution". Corollary 3: `W = Q_vh⁻¹` gives the minimum-variance quadratic unbiased estimator,
-    needing the 2nd and 4th moments of `t` (Ex. 3: iid, `Var = (μ₄ − μ₂²)/m`). §5: elliptical `t`
-    (one kurtosis `κ`, Lemma 1 / eq. 47): `Cov(tᵢtⱼ, tₖtₗ) = (κ+1)(qᵢₖqⱼₗ + qⱼₖqᵢₗ) + κ qᵢⱼqₖₗ`, i.e. our
-    `κ₄ᵢⱼₖₗ = κ(qᵢⱼqₖₗ + qᵢₖqⱼₗ + qᵢₗqⱼₖ)` (checked: consistent with Finding 108's `Γ`). §7:
-    MINQUE, BIQUE and REML are LS-VCE with particular `W`.
-    **Relation to Finding 108:** their Corollary 2 is our sandwich `H⁻¹ΓH⁻ᵀ` (`N ↔ H`, `M ↔ Γ`) for
-    every invariant quadratic unbiased estimator, any distribution; `Γ` is left as the covariance
-    matrix of `vh(ttᵀ)`. Because `t = Bᵀy` has mean 0, `β` and odd moments never appear in it; they
-    do not expand `Q_vh` into `2 tr(…) + κ₄` beyond the elliptical case. **Used:** cite as the source
-    of the distribution-free sandwich; ours adds the explicit cumulant form for arbitrary `κ₄`
-    (not elliptical), the per-source `c₄ₛ` form, and the Lean proof.
-  - Searle (1995, *An overview of variance component estimation*, Metrika 42, 215–230 (Cornell
-    report BU-1231-M, 1994, owner-supplied, read): ANOVA sampling variances are "very complicated"
-    even under normality; MINQUE "does not require normality"; MINQUE = first REML iterate. No variance
-    formula under non-normality. Context only.
   - Rao (1971) page check: Teunissen & Amiri-Simkooei cite "Estimation of variance and covariance
     components—MINQUE theory", *J. Multivar. Anal.* 1, 257–275, matching our citation above;
     the MIVQUE paper is the other 1971 *J. Multivar. Anal.* 1 article (445–456, from memory).
@@ -830,6 +815,29 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   not read). **New here:** `Γ` written out as `2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄` with `κ₃` shown to vanish for
   general (non-elliptical) fourth cumulants, the per-source form `Σₛ c₄ₛ(BᵀQₖB)ₛₛ(BᵀQₖ'B)ₛₛ`, and the
   Lean proof. Rao & Kleffe (1988), ch. 11, still unread (would only move the date of "known").
+  Credits: other (the moment method behind the unbiased estimators of the repo).
+- **Teunissen & Amiri-Simkooei (2008)**, "Least-squares variance component estimation", *J. Geodesy*
+  82, 65–82 (open copy supplied by the owner, read 2026-12-13). Model `E y = Ax`, `D y = Q₀ + Σₖ σₖQₖ`;
+  work with the misclosures `t = Bᵀy` (`BᵀA = 0`: invariance) and `y_vh = vh(ttᵀ)`; LS-VCE
+  `σ̂ = N⁻¹r`, `nₖₗ = vec(BᵀQₖB)ᵀ[D⁺ᵀW D⁺]vec(BᵀQₗB)`. **Corollary 2:** `E σ̂ = σ` and
+  `Q_σ̂σ̂ = N⁻¹MN⁻¹`, `M = A_vhᵀ W Q_vh W A_vh`, `Q_vh = D{vh(ttᵀ)}`, stated "for any probability
+  distribution". Corollary 3: `W = Q_vh⁻¹` gives the minimum-variance quadratic unbiased estimator,
+  needing the 2nd and 4th moments of `t` (Ex. 3: iid, `Var = (μ₄ − μ₂²)/m`). §5: elliptical `t`
+  (one kurtosis `κ`, Lemma 1 / eq. 47): `Cov(tᵢtⱼ, tₖtₗ) = (κ+1)(qᵢₖqⱼₗ + qⱼₖqᵢₗ) + κ qᵢⱼqₖₗ`, i.e. our
+  `κ₄ᵢⱼₖₗ = κ(qᵢⱼqₖₗ + qᵢₖqⱼₗ + qᵢₗqⱼₖ)` (checked: consistent with Finding 108's `Γ`). §7:
+  MINQUE, BIQUE and REML are LS-VCE with particular `W`.
+  **Relation to Finding 108:** their Corollary 2 is our sandwich `H⁻¹ΓH⁻ᵀ` (`N ↔ H`, `M ↔ Γ`) for
+  every invariant quadratic unbiased estimator, any distribution; `Γ` is left as the covariance
+  matrix of `vh(ttᵀ)`. Because `t = Bᵀy` has mean 0, `β` and odd moments never appear in it; they
+  do not expand `Q_vh` into `2 tr(…) + κ₄` beyond the elliptical case. **Used:** cite as the source
+  of the distribution-free sandwich; ours adds the explicit cumulant form for arbitrary `κ₄`
+  (not elliptical), the per-source `c₄ₛ` form, and the Lean proof.
+  Credits: Finding 108 (short step).
+- Searle (1995, *An overview of variance component estimation*, Metrika 42, 215–230 (Cornell
+  report BU-1231-M, 1994, owner-supplied, read): ANOVA sampling variances are "very complicated"
+  even under normality; MINQUE "does not require normality"; MINQUE = first REML iterate. No variance
+  formula under non-normality. Context only.
+  Credits: none.
 
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
@@ -1035,13 +1043,16 @@ Web search (abstracts and listings); nothing read in full.
   correlated; sample-size weights are nearly unbiased. **Under normal data**, and with no skew: the correlation
   comes from Hedges' `v̂ᵢ`, which contains `dᵢ²`, not from a third moment. Used: the weight-correlated-with-estimate
   idea of Finding 35, and exposure weights (BS) as the sample-size weights; the skew channel itself is not theirs.
+  Credits: Finding 35 (closest), Finding 117 (closest).
 - Doncaster & Spake (2018), *Correction for bias in meta-analysis of little-replicated studies*, Methods
   Ecol. Evol. 9, 634–644 (read in full, §10bz): weight by an adjusted (pooled)
   variance. Used: the pooled-`σ̂²` remedy, which removes the bias in the app (Finding 35).
+  Credits: Finding 35 (closest).
 - Wang & Fuller (2003), *The MSE of small area predictors constructed with estimated area
   variances*, JASA 98, 716–723 (abstract): EBLUP with each area's own direct variance; MSE term
   for the variance error. Not yet used: their setting has a bias channel only under skew; check
   whether they treat it. *Checked 2026-12-25:* Wang's thesis does (§10do); the skew channel is prior art.
+  Credits: Finding 35 (closest).
 - Benchmarking (§ above: Pfeffermann & Barnard 1991; Wang, Fuller & Qu 2008): balance fixes the
   portfolio level exactly (Finding 35 (b)), not region-level bias.
 
@@ -1273,6 +1284,7 @@ AI4SLT (arXiv 2602.02285), FormalSLT.
     *Tested 2026-11-30 (S100, `runs/fh-tau.js`):* better with few large cohorts (z ≥ 0.6), worse with many small
     ones and spread volumes (estimated vⱼ inside 1/(τ² + v̂ⱼ) push τ̂² up); eq. (39) stays the default, FH is
     `fitVC(data, { tau: 'fh' })`. (Corrected 2026-12-23: against today's MINQUE default FH is worse in 33 of 48 worlds, better in 5 for corrBS; 32 and 10 for the BLUP.)
+  Credits: other (the known price of estimating the level variance, under normal noise).
 - Jiang, Nguyen & Rao (2011, *Best predictive small area estimation*), *JASA* 106(494), 732–745,
   doi 10.1198/jasa.2011.tm10221. *Not read*: paywalled. The NSF PAR copy found
   (par.nsf.gov/servlets/purl/10095079) is a different paper (Sun, Jiang, Nguyen & Luan 2018, BLAP).
@@ -2593,6 +2605,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   probably this one or Gisler & Wüthrich (2008), *Credibility for the chain ladder reserving method* (§ above:
   credibility for the factors across triangles, exact Bayes in the EDF). Wüthrich (2007, Bayesian EDF reserving):
   credibility-weighted CL and BF reserves under conjugate priors (distribution layer).
+  Credits: none.
 - Nothing found on the prior-bias pull `(rZ* + p²δ²)/(r + p²δ²)` stated as such; it is the usual bias-variance
   argument (a biased collective is a noisier portfolio estimate). Open access not checked; nothing fetched.
 - *Estimation of the weight* (2026-12-06, for `BenktanderEstimation.lean`; SciSpace, abstracts only): Saluz,
@@ -2742,6 +2755,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   in §8.4 next to Bühlmann & Moriconi (2015) (read in full 2026-12-09 from an author copy the owner supplied, §10bi). Related, not used: Wüthrich
   (2010, NAAJ), Salzmann & Wüthrich (2012, *Modeling accounting year dependence in runoff triangles*, EAJ), Brydon & Verrall (2009), Kuang, Nielsen & Nielsen (2011, *Forecasting in an Extended Chain-Ladder-Type Model*): calendar-year effects
   in chain ladder.
+  Credits: none.
 
 ### 10bf. Poisson–gamma conjugacy formalized (2026-12-08, for Finding 72's `hpost`; SciSpace and alphaXiv, abstracts only)
 - Searched: exact credibility for Poisson–gamma; formalizations of conjugate posteriors / conditional expectation in Lean.
@@ -2773,6 +2787,9 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   - Not found: the exact two-sided statement for `z = τ²/(τ² + s)` on additive and multiplicative scales, with the
     `z = 1/2` switch. Proved here (`Credibility/Price/NoiseMisstated.lean`, Finding 95); it is elementary, the literature
     works at second order in the estimator's distribution.
+    **Corrected 2026-12-27:** for the multiplicative case this is wrong. Mahler (1986) (§10cs, §10cz, read later) has the
+    relative increase `ρ(T − 1)²/(T + ρ)²` for a `k` misstated by the factor `T`, `ρ` exposure over `k`; comparing `T` with
+    `1/T` gives the `z = 1/2` switch in one line. The additive case was not seen there; it is as elementary.
   - Shift vs best balanced correction: Wang, Fuller & Qu (2008) (already §G7b); no world-free relative bound in the
     literature either; the counterexample of Finding 16's 2026-12-08 note is new.
 
@@ -2842,6 +2859,7 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
   prior on the shock size `C` (shrinking it towards an external value) inside the repo's `K`
   framework; his low-volatility-only finding is consistent with, but does not prove, our limit that a squared residual
   mixes shock and process noise. The paper keeps a one-sentence mention (now "full text").
+  Credits: none.
 - **Merz & Wüthrich (2007) full text:** an open repository copy exists (ETH Research Collection, reroDoc) but the ETH host is
   not on the allowlist and `doc.rero.ch` answered 503 twice, so only the abstract was read. Not a "new here" input.
   Credits: none.
@@ -2938,6 +2956,7 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     (diagonal) forms for cumulative and incremental payments (Results 4.3, 4.4). Their §3.2: `2J − 2` parameters for `J(J+1)/2` cells,
     "overparameterised", suggests `σ² = const` or a smooth curve for `f_j`; no remedy given.
   - Not used: frequentist MSEP of the CL point estimate; no credibility.
+  Credits: Finding 88 (closest), Finding 91 (closest).
 - **Gisler & Wüthrich, *Credibility for the chain ladder reserving method*** (the Orlando 2007 preprint of ASTIN Bull. 38(2), 2008; §10ax, §1
   cited the journal title). Bayesian chain ladder: `F_j` independent random factors; given `F`, Mack's M1–M2 with `Var(Y_{ij} | F, B_j) = σ_j²(F_j)/C_{ij}`.
   - **Thm 3.2:** the `F_j` are *posteriorly independent* given the triangle (likelihood factorises). **Thm 3.6:** Bayes ultimate
@@ -2961,6 +2980,7 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     independence of Thm 3.2; the products `Π F_j` are why the ultimate is not a linear predictor, which is why the BLUP framework of
     Finding 76 works on one ratio or one cell at a time. (iii) `τ̂² < 0` truncation: compare our truncation findings (`FINDINGS.md` around lines 1059–1064 and 1093), not re-derived here.
   - Gisler (2006), Mack–Quarg–Braun (2006) and Venter (2006), the comments in the same issue, are read in §10bl.
+    Credits: none.
 - Fetch: none; these came from the owner's uploads, so no allowlist change is needed.
 
 ### 10bl. Four open copies read: the Mack-vs-BBMW debate and Merz–Wüthrich (2008) (2026-12-09, owner uploaded the PDFs; read in full except data tables)
@@ -2982,6 +3002,7 @@ fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with 
   - **For us:** a clean, checkable instance of "shrinking a product of estimated ratios": the first-order (linear) error is the honest one, the
     exact product form needs a joint law the moments do not give. Compare (not checked line by line) Finding 76, which works with one linear predictor at a time
     and not with `Π F_j`.
+  Credits: Finding 88 (closest), Finding 91 (closest).
 - **Gisler (2006), *The estimation error in the chain-ladder reserving method: a Bayesian approach*, 554–565.** Same non-informative-prior limit as
   Gisler–Wüthrich (§10bk), for one triangle. `F` random, given `F` Mack/BBMW structure, `a → ∞` prior.
   - **Model I (normal `Y_{kj}|F` with `Var = σ_j²/X_{kj}`, flat prior):** posterior `F_j ~ N(f̂_j, σ_j²/S_j)`, independent across `j`; Bayes MSE
@@ -2995,6 +3016,7 @@ fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with 
   - **For us:** it settles *where* the BBMW/Mack disagreement lives: the reference class of the average, not a mistake in algebra. Our Core is the
     second reading (given data, random parameters); the moment layer is the first (average over data given the parameters). A statement of both in
     Lean-style generality would be a one-page remark; not planned.
+  Credits: none.
 - **Venter (2006), *Discussion of The mean square error of prediction in the chain ladder reserving method*, 566–571.** Practitioner's reading.
   - Murphy and Mack differ only in independent vs uncorrelated `f̂`: testable by correlating *squared deviations of the factors* from column
     means; he finds them significantly positive for the 3rd–4th with the 2nd–3rd and 4th–5th factors in BBMW's triangle, which rules out independence
@@ -3008,6 +3030,7 @@ fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with 
   - **For us:** the cheap diagnostics (correlation of consecutive factors, residual by diagonal) are the data checks for the independence of accident
     years and the absence of a calendar effect, the two assumptions Findings 91 and 76 lean on; candidates for the app's "check your data" panel
     (Pending line in `studies/PLAN.md`).
+  Credits: other (data checks for independent accident years and calendar effects).
 - **Merz & Wüthrich (2008), *Modelling the claims development result for solvency purposes*, CAS E-Forum Fall, 542–568.** One-year view of the CL
   model (Mack's M1–M2, Markov). Claims development result `CDR_i(I+1) = E[C_{iJ}|D_I] − E[C_{iJ}|D_{I+1}]` (true), observable `Ĉ^I − Ĉ^{I+1}`.
   - `E[CDR|D_I] = 0` (martingale), so the budget prediction is 0; `Var(CDR_i|D_I) = E[C_{iJ}|D_I]² (σ²_{I−i}/f²_{I−i})/C_{i,I−i}` (2.18).
@@ -3021,6 +3044,7 @@ fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with 
   - **For us:** extends the "which error do you quote" question to a horizon: a pricing actuary asking next-year reserve risk wants Result 3.1, not
     Mack. Not used in Lean (frequentist MSEP of CL, no credibility); the closest piece is the decoupling (3.11), a Pythagoras identity like our
     `BalanceCost`.
+  Credits: none.
 - Fetch notes: `fetch_paper.sh` on `casact.org` worked; on `cambridge.org` use the article page's `citation_pdf_url`; `doi.org` stays blocked (403).
 
 
@@ -3049,6 +3073,7 @@ CAS monographs on casact.org). Cambridge search results mark paywalled items "Ge
 - **Mack (1999), *The standard error of chain ladder reserve estimates: recursive calculation and inclusion of a tail factor*, ASTIN 29(2), 361–366.**
   Recursive s.e. form; weights `w_ik` with α ∈ {0,1,2}; tail factor with its own estimation and random error (tail 1.05 ± 0.02/0.03 raises the s.e.).
   Total s.e. 4054 on 48 906. **For us:** the tail factor is the one place a prior enters Mack's frame; no credibility.
+  Credits: none.
 - **Ajne (1994), *Additivity of chain-ladder projections*, ASTIN 24(2), 311–318.** Thm 1: pooled CL equals the sum of the parts iff, for each accident
   year, (a) equal cumulative-pattern lag or (b) equal rate of volume increase. Thm 2: if one part is at least as long-tailed and at least as fast
   growing, pooled ≤ sum. Lesson: segment when parts differ in both. **For us:** the exact conditions behind the §10bk fact that pooled CL is not the sum.
@@ -3057,6 +3082,7 @@ CAS monographs on casact.org). Cambridge search results mark paywalled items "Ge
   Decision-theoretic model with random `F_k`, `E(F_ik|G_k)=F_k`, `Var=V_k/S`. The CL factor is the optimal conditional-MSE predictor of unobserved
   development factors iff weights ∝ 1/var; Mack is a special case. Optimality is for the first unobserved calendar year only; for the ultimate (a product
   of factors) it is left open. **For us:** same logic as Finding 76's single-cell BLP, and the open problem is ours too: products of factors are not linear.
+  Credits: Finding 76 (closest), Finding 83 (closest).
 - **Taylor (2003), *Chain ladder bias*, ASTIN 33(2), 313–330.** Under independent increments (`E X(i,j) = α_i β_j`) the CL forecast is biased upward
   (Jensen, convex `Π n̂(k)`; Thm 3); under Mack's dependent model it is unbiased (Thm 1). Consistent with Stanard (1985, *A simulation test of prediction errors of loss reserve estimation techniques*). **For us:** the two model
   worlds give different CL behaviour; one-line caution for any study that simulates cross-classified data and fits CL.
@@ -3072,6 +3098,7 @@ CAS monographs on casact.org). Cambridge search results mark paywalled items "Ge
   with E=1; static, lognormal, AR(1), exchangeable and copula effects. Latent MPLRD or association passes to the counts; the posterior is stochastically
   increasing in the whole history, not only the total (static model: total only). Distributional. **For us:** observed dependence is inherited from
   the latent effects; background for Finding 88/91.
+  Credits: none.
 - **Hardy & Panjer (1998), *A credibility approach to mortality risk*, ASTIN 28(2), 269–283.** Bühlmann–Straub on mortality ratios (19 Canadian
   companies); assumption A4 rules out a common year effect, so they remove the industry trend each year first. **For us:** a published instance of "no
   common calendar effect" in a BS model, the opposite of our common-shock extension; also how to detrend.
@@ -3144,6 +3171,7 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
     of the Core results (not checked in Lean here); the explicit cross-line weight that the paper lacks is what our Core formulas supply for the 2-line, equal-exposure case.
     Relation to Finding 76: same projection `Cov(target, data)·Var(data)⁻¹`, there with `Cov(V,R)/Var R` for a single row and known `p`; here with a vector of lines.
     Not related to F88/F91 (no parameter error, no shared estimates).
+  Credits: none.
 - **Three more, read after the first pass (2026-12-09).** The paywalled Cambridge pages were replaced by: the arXiv preprint Taylor & Vu (a follow-up on common shocks, **not** the
   Avanzi–Taylor–Wong 2018 paper itself, which stays unread), and two PDFs supplied by the owner (Merz et al.; Brydon & Verrall; both Cambridge copies, not fetched by
   `fetch_paper.sh`, not stored in the repo). All three read in full except Taylor–Vu §6 numerics and appendices (skimmed).
@@ -3159,6 +3187,7 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
       across arrays* is the cross-cohort part F91 needs, but its shock is a *given random variable*, not the estimation error of a fitted pattern, so it does not say
       what a fit reads. (b) *F88*: the diagonal partition (Ex. 5.11) is a calendar-year shock. (c) Cross-cell covariance is not stated in the text read (only marginals);
       it follows as `αα' Var W` within a shared subset. (d) Distributional (Tweedie), balance is a modelling convenience, not a statistical property. Background only.
+    Credits: other (common-shock background for Findings 88 and 91).
   - **Merz, Wüthrich & Hashorva (2013), *Dependence modelling in multivariate claims run-off triangles*, Annals of Actuarial Science 7(1), 3–25** (owner's PDF; read in
     full, appendix proofs skimmed). The source of the Hertig-type model used by Delong–Szatkowski: `ξ_{i,j,n} = log(C_{ijn}/C_{i,j−1,n})`, `ξ | Θ ~ N(AΘ, Σ)`,
     `Θ ~ N(μ, T)`. Unconditional law `N(Aμ, Σ + A T A')` (Thm 3.1): **the parameter prior adds `A T A'`, i.e. the same covariance block `T_{(j,n),(z,m)}` between *every* two
@@ -3172,6 +3201,7 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
       the study; **taking them non-zero is the pooled-pattern shock of Finding 91** (a pattern shared by lines/cohorts), so the framework contains F91 as a case nobody ran.
       (c) *F76*: Thm 3.4 is the same conditional-mean-given-data projection as the BLP of Finding 76, in logs and with Gaussian `T`. (d) Conclusion 2 is a caution for any
       "implied correlation" read-off from reserves: Braun's bound result (§10bm) says the same.
+    Credits: Finding 88 (closest), Finding 91 (closest), Finding 97 (closest).
   - **Brydon & Verrall (2009), *Calendar year effects, claims inflation and the chain-ladder technique*, Annals of Actuarial Science 4(2), 287–301** (owner's PDF; read in full).
     Fits an over-dispersed Poisson age-period-cohort model `E C_{ij} = exp(μ + α_i + β_j + γ_{i+j−1})` (identified by Kuang–Nielsen–Nielsen 2008) to the *completed square* from
     the chain ladder, to read off the calendar-year effects the chain ladder implicitly projects, in 10×10 synthetic experiments. Findings: with a constant past calendar trend the
@@ -3183,6 +3213,7 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
       "most weight on the latest diagonal" is the same structure as a fitted `p̂` weighted to recent years. (b) *F91*: the CL's implicit calendar projection is a
       second route by which a fitted pattern carries common (diagonal) information; not the pooled-over-cohorts route. (c) *F76*: none directly. For the app's "check your data"
       panel (§10bm Taylor–McGuire): add a latest-diagonal shock test.
+    Credits: other (calendar-year effects in the chain ladder, background for Finding 88).
 - **Conclusions.** None of the five has a closed-form cross-risk credibility weight with parameter error (Englund et al.: matrix BLP only), and none runs the pooled-pattern shock of
   Finding 91 or a fitted-parameter delta covariance (Finding 88). The nearest structure is Merz–Wüthrich–Hashorva's `Σ + A T A'`: the `A T A'` term is the Gaussian counterpart of Finding 88's
   cross-year covariance, and **its cross-line blocks of `T` are the Finding 91 case**, free in the theory and set to zero in every study read (MWH, Delong–Szatkowski). Taylor–Vu's
@@ -3353,6 +3384,7 @@ which returns 500/502 intermittently, retry). Note: the journal issue is 2018 (v
   v̂_i prone to sampling error by its cross-study mean, ṽ_i = (Σ_j s_j²/k)/n_i; removes (i) and (ii); n-weighting gives the
   same accuracy of the effect but no meta-variance; (iv) for random effects, estimate τ² with conventional weights, then use
   adjusted weights for the effect (SMD with little replication). Simulations only; no theorem; normal data throughout.
+  Credits: Finding 35 (closest).
 - **What it means for Finding 35.** Their (ii) is our symmetric case: under normal noise, Ȳ_i and s_i² are independent, so
   own-variance weights leave the level unbiased (`Core.Target.blup_plugIn_unbiased_of_symmetric` proves this distribution-free
   under symmetry). The **skew channel** (Cov(Ȳ_i, s_i²) = κ₃/n_i ≠ 0 makes own-variance weights under-price) is **not** in
@@ -3375,6 +3407,7 @@ which returns 500/502 intermittently, retry). Note: the journal issue is 2018 (v
   symmetric and cancel. Remedies: Hedges' sample-size weights, unweighted, or (named, not tested) a first-pass pooled `d` (sample-size or unweighted) plugged into `v̂ᵢ` in place of `dᵢ`, which cuts bias but loses efficiency; empirical-Bayes `v̂` (Böhning et al. 2002) is cited as reducing, not removing, it.
   Simulation only; no theorem; they flag that the same happens for the correlation `r`, and for weighted regression (Fletcher
   & Dixon 2011).
+  Credits: Finding 35 (closest), Finding 117 (closest).
 - **Does their bias need skew? No.** It arises under normal data, where the sample mean and variance are independent. The
   weight is correlated with the estimate only because the effect measure's own variance formula contains the estimate
   (`d²`), which is Doncaster & Spake's (ii) again. The two papers agree: for a plain mean or lnR, normal data give no
@@ -3561,6 +3594,7 @@ The review itself is not in the repo. Verdict per claim: does it exist (authors,
   noted under "(a, b, 1) analogue: nothing found" (§10aq area): it estimates a zero-modified multivariate law, but
   gives no credibility formula, so the gap stays open. (c) Zero-heavy multivariate claims are typical portfolio data
   (§10by, Finding 116).
+  Credits: none.
 
 ### 10ce. KAPPA and MetricsLib, read in full (2026-12-20; alphaXiv full text, both OA; environment *Default*)
 Follow-up to §10cc, which had only the abstracts.
@@ -3668,6 +3702,7 @@ Question: is the exact price of fitting on balanced normal data in print, and th
   - *Tariffs (article 4):* fixed rating factors next to random cohorts, if the frequencies are proportional.
   Credits: Finding 127 (known).
 - **Klugman (1987)**, *Credibility for classification ratemaking via the hierarchical normal linear model*, PCAS 74, 272–321 (casact.org, fetched; searched, not read in full). Bayesian estimates and approximate prediction variances, compared on held-out data (squared error: NCCI 298 063, empirical Bayes 289 651, HNLM 287 416). No exact error of a fitted factor found. **For us: not used.**
+  Credits: none.
 - **Klugman (1985)**, *Distributional aspects and evaluation of some variance estimators in credibility models*, ARCH 1985.1, 73–97. Not read: no open copy found on soa.org. **For us: open.**
 - *Verdict (2026-12-22, full texts; formulas checked against ours by `studies/runs/peixoto-harville-check.py`).* The exact price is in print for independent cohorts, truncated or not, and for a common shock removed by period effects. Not in these papers: the condition against the overall mean (one subtraction away), equal correlation with `ρ < 0`, any unequal volumes, any non-normal law.
 
@@ -3680,12 +3715,14 @@ Question: is the limit `R(h)` or the constant 0.84 (`τ²` in standard errors of
   - *Paper, handbook:* never compare a stated error under "no differences" with one under "differences"; the same trap as comparing model-based errors of two models.
   - *App:* one odd cohort can make the test reject (their §3.3: moving one residual to 2 standard errors did so in 22 of 23 cases); the same holds for `τ̂²`, a check worth showing.
   - *Data:* 23 units with known noise variances and a covariate; a small public example outside insurance.
+  Credits: Finding 129 (closest).
 - **Datta & Mandal (2015)**, *Small area estimation with uncertain random effects*, JASA 110(512), 1735–1744, doi 10.1080/01621459.2015.1016526. Abstract and extracts only. Each area has its effect with some probability (a mixture) in place of one test for all; no threshold in the extracts. **For us: not used**; an idea for portfolios where only some cohorts differ (a cousin of the group variances in `notes/group-variances.md`).
 - **Molina, Rao & Datta (2015)**, *Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects*, Survey Methodology 41(1), 1–19. Read in full (PDF from the owner, 2026-12-22, not in the repo; free at Statistics Canada). Simulation, normal data, 15 areas with equal known noise variance 1 (uneven ones: "very similar", not shown). Test first, then regression or EBLUP: practically the EBLUP from a 20 % test up, "and therefore one might choose to always use the EBLUP" (§7); a stricter test is better only when `A < 0.1`. No theorem on the error of either rule, no threshold, no correlation. **For us: used**, beyond article 2 too:
   - *Article 2:* **prior art for the advice "always fit"**; our Theorems A and C explain it and extend it to any noise covariance. Their `A < 0.1` is `h < 0.24` in our units, below our limits 0.28 (20 % test) to 0.51 (5 %).
   - *Stated errors (app, handbook):* when `τ̂² = 0`, or a 20 % test does not reject, the usual error formula of Prasad–Rao type is far too high (three times at `τ² = 0`, balanced); stating the error of the plain average then has much less bias. But intervals built on it cover too little: do not use it for intervals.
   - *Fits (app):* an adjusted likelihood that keeps `τ̂² > 0` (Li and Lahiri 2010) costs accuracy at small `τ²`; use it, if a positive factor is wanted, only when `τ̂² = 0`.
   - *Open lead:* smooth mixtures of the two rules (Saleh 2006), as Finding 129 also suggests.
+  Credits: Finding 129 (closest).
 - **Marhuenda, Morales & Pardo (2016)**, *Tests for the variance parameter in the Fay–Herriot model*, Statistics 50(1), 27–42, doi 10.1080/02331888.2015.1016026. Abstract and extracts only. Simulates pre-test predictors: they lose efficiency against always using the EBLUP when the random-effects model is true, less for liberal tests; suggests test sizes 0.1–0.2. **For us: used** as the nearest precedent of Theorem C: same direction, by simulation; we have the limit for any noise covariance and the proof that no cut-off dominates.
 - **Stern & Welsh (2000)**, *Likelihood inference for small variance components*, Canad. J. Statist. 28(3), 517–532, doi 10.2307/3315962. Read in full (author version, PDF from the owner, 2026-12-22, not in the repo; ANU repository). Normal mixed model, one variance `a·n^{−1/2}` near 0. Theorem 1: the (RE)ML estimate tends to a normal law with its negative part moved to 0, mass `Φ(−h)` at 0 in our units; they call it essentially Moran's Theorem IV. Theorem 2: law of the likelihood ratio, for intervals and tests. **No predictor, no mean squared error of one, no comparison with leaving the effect out, no 0.84.** **For us: used**, beyond article 2 too:
   - *Article 2:* the regime is Moran's and theirs, not ours to claim; the limit law of `max(τ̂², 0)` is theirs for likelihood estimates. Theorems 4.1 and 5.1 are not there.
@@ -3737,6 +3774,7 @@ Sent along with Stern & Welsh (§10co) for article 2. None of them compares the 
 Eleven searches; abstracts only unless said.
 - **Mahler (1986)**, *An actuarial note on credibility parameters*, PCAS LXXIII (casact.org). Main text read in full, and Appendix I. One risk, known overall mean. With `k̂ = Tk` the variance rises by at most `(T − 1)²/(4T)`: for `T = 2` or `1/2` by 1/8, the credibility is off by at most 17 points. "The estimate of `k` can be wrong by as much as a factor of two in either direction and still produce a fairly good estimate"; other credibilities "usually" still beat using none. **For us: used**: the actuary's version of our question. He compares with the *best* rule; he does not say when the rule stops beating no credibility or full credibility. His bound is Stein's `(a + b)²/(4ab)` below with `b/a = T`.
   *Elsewhere:* handbook and paper where they discuss errors in `k`; article 2's introduction (he is the natural reference for "`k` need not be exact").
+  Credits: Finding 95 (short step), Finding 133 (closest), Finding 134 (closest), Finding 141 (closest).
 - **Theobald (1974)**, *Generalizations of mean square error applied to ridge regression*, JRSS B 36, 103–106. Not read; Theorem 2 and its proof as given in **van Wieringen (2015)**, *Lecture notes on ridge regression*, arXiv 1509.09169 (section 1.4.3 read). Ridge beats least squares in matrix order when the penalty is below `2σ²/β'β`; and matrix order is the same as every quadratic loss. **For us: used**: this is the factor two against the *own estimate*, the special case `L = ββ'`, `L̂ = (σ²/λ)I`, right noise (checked numerically, S210). So the factor two is not new in kind; Farebrother (1976) extended it.
   Credits: Finding 133 (closest).
 - **Stein (1999)**, §3.2 (read, §10ae above): the presumed against the true MSE is bounded by the extreme ratios of the two covariances, `a ≤ E₁e₁²/E₀e₁² ≤ b`, known means. **For us: used**: point 2 of the goal note is his (4); only the version with an estimated regression part is ours to state.
@@ -3791,6 +3829,7 @@ Abstracts only unless said. Read in full on 2026-12-23 (owner's copies, not kept
   - *Against our correlated cohorts.* Their tracts are our cohorts, but their dependence is what we call correlated noise (`Σ`, `C + S` in §10br): a statewide common shock plus a distance kernel, on the copula scale, from the joint law of one year's losses, with fixed means. We have random cohort levels (`τ²`) plus noise, second moments only, and ask what the next rate of each cohort is. They ask what the total costs in capital and what to cede. Their `αᵢ` is one latent term per tract: a persistent tract level that the covariates miss is not separated from a yearly shock (our reading; the paper does not discuss it).
   - *Caveats before quoting.* Table 4 (excess-of-loss limits) is not monotone in the budget (`θ₁`: 0.074, 0.382, 0.000, 0.001 at 0.5–0.8) and the text's "essentially infinity" for `θ₁` at 0.5 and below does not match it (0.601 to 0.074).
   - *Findings:* **none pre-empted** (135–139 are about fitted credibility and tariffs, which the paper does not treat). Closest: Finding 67 (a weak common correlation adds up in totals). Their Table 8 shows it on flood data: setting `λ = 0` cuts the standard deviation from 77 010 to 23 389, while setting `τ₂ = 0` leaves 76 152. No bound or identity is stated there; the identity was already logged as textbook (§10am). Finding 65: no held-out score of rates.
+  Credits: Finding 67 (closest).
 - **For us: compare.** *Article, paper:* a recent example that dependence changes price through capital and reinsurance while the expected loss stays put; do not write that pricing under dependent cohorts lacks recent work. It does not touch a claim about credibility with correlated cohorts. *Handbook, app:* not used; de Finetti retention is the same quadratic form `θᵀΣθ` as our GMV weights with another constraint, outside our scope. *Data (checked in §10cx):* OpenFEMA's NFIP files are public and the authors post their code (`users.ssc.wisc.edu/~ewfrees/SpatialData/FloodCode2026.html`); tracts over several years would be many small unequal correlated cohorts. *Open question:* whether a distance-kernel noise correlation fitted this way pays on tract rates held out (S107 found not on crop counties).
 - **Jang (2026)**, *Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift*, arXiv 2606.17451 (also SSRN 6893758). Abstract only. Hierarchical Bayesian credibility across cities, software versions and territories, with a learned similarity kernel; Bühlmann–Straub is a limiting case. Four US metros, city weights 0.12–0.46; its power analysis says the kernel's gain is detectable only from about twelve cities. **For us: compare**: correlation between cohorts by similarity, on sparse data; Bayesian, so not distribution-free.
   - *Paper:* a possible example that a correlation structure needs many cohorts before it pays.
@@ -3818,6 +3857,7 @@ Open copies from casact.org; the parts named were read, not the whole papers unl
   - *Findings 133, 134, `notes/goal-safety.md`, article 10:* the border against the tariff is in print for one insured with a known mean. §10cs and §10cv said "not found"; that was wrong. Still not found: any cohort, total and correlation at once, an average estimated with the noise weights, and the form `k̂ ≥ k/2` with its exactness over portfolios.
   - *Article 8:* its message about small and large companies, and the factor price for one company, are his.
   - *Handbook, paper:* cite beside Mahler (1986) for a wrong `k`.
+  Credits: Finding 121 (closest), Finding 133 (short step), Finding 134 (closest), Finding 141 (closest).
 - **Gillam (1992)**, *Parametrizing the Workers' Compensation Experience Rating Plan*, PCAS 79, 21–56. Sections on the formulas and the summary read. Within variance `c + d/E`, between variance `e + f/E`; "The data show that K should not be constant, nor even a linear function of E", but a curve in size, fitted by testing on held-out policies; smaller risks deserved more credibility and larger ones much less than under the plan then in force. **For us: used**: size in the factor is practice since 1992. His `f/E` is a level variance that falls with size: S184's exponent cannot tell that from noise that falls slower than `1/w`; only `k_j` matters for the rule.
 - **Mahler (1993)**, *Discussion of Gillam's paper*, PCAS 80, 148–183. Opening pages only. The same plan as an example of parameter uncertainty and risk heterogeneity. **For us: compare.**
 - **Mahler (1998)**, *Credibility with shifting risk parameters, risk heterogeneity, and parameter uncertainty*, PCAS 85, 455–653. Sections on covariances, years of different volume and maturity read. Covariances with all three effects and the credibilities by linear equations. **For us: compare**: covers drift, size and unequal years in one covariance, numerically; no split of the error. *Article 4, handbook:* one more covariance `K` from practice.
@@ -3829,11 +3869,14 @@ Searched: CAS proceedings, credibility journals, small-area estimation and mixed
 "Our algebra" marks a step not printed in the source.
 **Read (the parts named)**
 - **Mahler (1986)**, *An actuarial note on credibility parameters*, PCAS LXXIII. Exhibits and Appendix I read this time. The relative increase of the error is `ρ(T − 1)²/(T + ρ)²`, `T = r`, `ρ` exposure over `k`; at most `(T − 1)²/(4T)`. Dividing by the gain over a simple rate (our algebra, two lines) gives the share lost for one risk: at most `(1 − 1/T)²` against the mean, `(T − 1)²` against own experience. **For us: used**: the one-risk case of article 10's bound is a corollary of his table, not new mathematics. He finds no better direction to err: the error against the best is the same for `T` and `1/T`.
+  Credits: Finding 95 (short step), Finding 133 (closest), Finding 134 (closest), Finding 141 (closest).
 - **Meyers (1985)**, *An analysis of experience rating*, PCAS 72. §4 and Appendix B: efficiency `2Z − Z²/Z_m`, so the share lost against the prior mean is `(1 − Z/Z_m)²` (our algebra). §7: a 95 % interval for `K` on ISO data with 1980 insureds, about 18,000 to 32,000, by inverting a test. **For us: used**: the only interval for a credibility constant on real insurance data that we found.
+  Credits: Finding 133 (short step), Finding 141 (closest).
 - **Mahler and Dean (2001)**, *Credibility*, chapter 8 of Foundations of Casualty Actuarial Science (SOA study note C-21-01), p. 8-113, footnote 59: "Estimating K within a factor of two is usually sufficient", citing Mahler (1986). **For us: used**: the textbook answer to article 10's question; it says nothing of how often a fitted `K` is that good.
 - **Mahler (1998b)**, *A graphical illustration of experience rating credibilities*, PCAS 85; **Mahler (1999)**, *Workers' compensation classification credibilities*, CAS Forum; **Mahler (1990)**, *An example of credibility and shifting risk parameters*, PCAS 77. Passages. Ten simulations with 200 insureds give a credibility of 63 to 78 % where 71 % is right; "considerable random fluctuation in the estimates of K" (Massachusetts, no size given); baseball: best credibility 63 % ± 13 %. **For us: compare.**
 - **Meyers (1984)**, *Empirical Bayesian credibility for workers' compensation classification ratemaking*, PCAS 71, pp. 103–104. A plug-in credibility is biased; a small-sample correction with `(N − 3)/N` credited to Morris and Van Slyke (1978, not obtained). **For us: compare.**
 - **Klugman (1987)**, *Credibility for classification ratemaking via the hierarchical normal linear model*, PCAS 74. Passages. The moment estimate of the level variance is negative on 133 occupation groups; empirical Bayes "gives no insight into the sampling error". **For us: compare.**
+  Credits: none.
 - **Morris (2026)**, *Logistic credibility with temporal decay*, arXiv 2606.08692 (working paper). Passages. Schedule P commercial auto: `K` 577, 9,163 and 51,360 for small, middle and large companies against 17,547 pooled; no standard error for `K`. **For us: used** (company size); overlaps article 8.
 - **Morris and Lysy (2012)**, *Shrinkage estimation in multilevel Normal models*, Statist. Sci. 27, arXiv 1203.5610, §3.3.1. One unit, known mean, unequal variances: shrinking beats the unit's own value whenever `B̂ < 2B`, `B = 1 − z`. **For us: used**: the own-experience half of the factor two for one unit in a modern source; also 135 (a)'s second half once `B̂` is independent.
 - **Morris and Tang (2011)**, *Estimating random effects via adjustment for density maximization*, Statist. Sci. 26, arXiv 1108.3234. Balanced case: variance of the shrinkage about `2B²/(J − 3)`; maximum likelihood shrinks too much. **For us: compare** (which way a fit errs).
@@ -4020,6 +4063,7 @@ How read: alphaXiv's PDF reader on the URL named, which returns the pages it jud
 
 ### 10do. Prior art for Finding 191: when pooling a noise variance helps the rate (2026-12-25; first pass SciSpace two searches, alphaXiv one, abstracts only; second pass the same day: Chen, Deb & Ignatiadis in part, Wang & Fuller's journal version not obtained, Wang's thesis read in part; environment *lean* for the first pass, Default for the second)
 - **Wang & Fuller (2003)**, *The Mean Squared Error of Small Area Predictors Constructed With Estimated Area Variances*, JASA 98, 716–723, doi 10.1198/016214503000000620. **Journal version not read** (closed; no open copy found). Read instead: the thesis below, which by its chapters and summary covers what the paper's abstract describes (an inference; check the paper before a document relies on a specific formula).
+  Credits: Finding 35 (closest).
 - **Wang (2000)**, *Topics in small area estimation with applications to the National Resources Inventory*, PhD thesis, Iowa State (advisors Fuller and Breidt), open at `dr.lib.iastate.edu`. **Read in part** (introduction, ch. 3 in places, ch. 5, ch. 6; scanned text, formulas garbled in places). *When a pooled variance beats the own one:* **not treated** (no comparison of the two predictors' errors seen). The sampling-variance model is used in the application and rejected for one state (Colorado), which motivates each area's own variance; ch. 3 gives the error of that predictor under normal noise. *Dependence:* **skew yes, kurtosis no.** Ch. 5: with non-symmetric sampling errors the predictor with own variances is biased, because the estimated weight correlates with the estimate; a first-order formula in the third moment (order `1/d`, `d` the degrees of freedom); simulated with centred χ²₃ errors, the bias does not shrink with more areas, and forcing the predictors to add up to the direct total removes most of it. Kurtosis enters only as a change of `Var(σ̂²)`; the normal-theory error formula was simulated as fairly robust (underestimates by up to about 15 %). For us: **prior art for Finding 35** (N8, now "known"); for 191 nothing on the covariance of the squared error with the own variance.
 - **Maiti, Ren & Sinha (2014)**, *Prediction Error of Small Area Predictors Shrinking Both Means and Variances*, Scand. J. Statist.; **Dass, Maiti & Ren (2012)**, *Confidence interval estimation of small area parameters shrinking both means and variances*, Survey Methodology; **Sugasawa, Tamae & Kubokawa (2017)**, *Bayesian Estimators for Small Area Models Shrinking Both Means and Variances*, Scand. J. Statist. Joint models for means and variances. For us: compare (191): a model for both, no condition for when shrinking the variance pays.
 - **You & Hidiroglou (2023)**, *Application of Sampling Variance Smoothing Methods for Small Area Proportion Estimation*, J. Official Statist. Smoothed variances judged on data and by simulation. For us: background (191).
