@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-713 papers: 156 full text, 412 abstract only, 111 not read, 34 not stated; 151 in references.tex.
+713 papers: 156 full text, 412 abstract only, 111 not read, 34 not stated; 152 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -495,7 +495,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Neuhaus | 1996 | Balanced credibility estimation | §10dk | not read | no |
 | Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch | abstract only | no |
 | Neuhaus | 2023 | Consistent development patterns | §10ch | full text | no |
-| Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | no |
+| Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | yes |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
 | Nilforooshan | 2020 | mbend: an R package for bending non-positive-definite symmetric matrices to positive-definite | §10dy | abstract only | no |
 | NIPS, and Giraud | 2008 | Mixing Least-Squares Estimators when the Variance is Unknown | §10dg | abstract only | no |
