@@ -384,7 +384,8 @@
    * which also sees noise that persists across a month's development months (the coupled draw); 'auto', 'across' when the pooled
    * lag-one persistence of the within-month residuals (`persistence`) has z > 2, else 'within' (Finding 85).
    * opts.shape = 'power': the across noise with a fitted shape over maturity (`acrossNoise`; Finding 87); sfac is then the fitted one.
-   * opts.project = 'noise' (opt-in): each block of Λ̂ is projected in units of that cohort's noise (Finding 200).
+   * opts.project = 'noise' (opt-in, Finding 200, S250): each block of Λ̂ is projected in units of that cohort's noise. Not the
+   * default: better on independent increments, much worse on coupled draws with a fitted noise shape.
    * Then S̄ⱼ = σ̂ ∘ sfacⱼ, π, Λ̂ (raw), and each fit's blended ultimates per volume `est[id][j]`.
    */
   function fit(data, opts) {

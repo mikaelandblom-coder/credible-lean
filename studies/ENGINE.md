@@ -185,6 +185,8 @@ How far this goes:
 
 ## Cautions when fitting
 
+- **An invalid table of the levels: which projection** (Finding 200, S250, protocol first; simulated worlds only). `E.projectPSD` (Frobenius) and `E.projectPSDNoise(A, S)` (in units of the noise). Both fits (`slices.js`, `layers.js`) keep Frobenius; `{ project: 'noise' }` tries the other. Layers: the noise version was worse for the total premium, mostly at 10 and 30 cohorts. Slices: about 1 % better on independent increments, but on coupled draws with a fitted noise shape the error was three times as large (the noise blocks are then presumably close to singular; not checked). Being nearer to the true table does not decide this.
+
 - **No guarantee for the default's `τ̂²`** (Findings 164, 186; proved for the full `corrBS/3`, with its correlations and own variances). With one small cohort far out among large ones, Bühlmann–Straub's `τ̂²` and one step of MINQUE (the default's) fall
   towards zero as the other volumes grow, and that cohort is pulled in: the total error has no ceiling beyond the levels' own weighted square `Σwⱼ(μⱼ − μ̄)²`, which holds for every `τ̂²`. The Fay–Herriot `τ̂²` has one, less than four times own
   experience's, for any volumes, levels and noise law if the noise is not overestimated on average. Proved for rates with one common `σ̂²` and no correlations; for `fitVC(d, { tau: 'fh' })` with its fitted table only the adjustments are bounded,
