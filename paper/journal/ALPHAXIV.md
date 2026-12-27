@@ -34,7 +34,7 @@ Written 2026-12-23. First candidate: article 3, around 2027-01-19. SSRN's checkl
 ## 3. Article 3: what to change before the upload
 
 State 2026-12-23: 19 pages, about 12,100 words in the PDF, abstract about 480 words of source. Nothing below is applied yet
-(content closed until the pre-posting pass, `SERIES.md`).
+(not frozen: improved when we find something, owner 2026-12-27, `SERIES.md`).
 
 **Must (correctness and honesty)**
 - [x] (applied 2026-12-25) Finding 123's correction: "carried whole by the projection" and "nearly a mature year's weight" are too strong. They stand in the
