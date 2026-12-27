@@ -364,6 +364,10 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
 - *Real data* (Default, protocol first): predict from early years which companies are above **their own** border (premiums included), score on later years; companies above it that do no better with `w` count against it. Workers' compensation has been used to find the pattern and cannot confirm it.
   `studies/data/cas-comauto.csv` and `cas-othliab.csv` hold lag 10 only, and S126 and S127 used them; the earlier lags are not in the repo and would have to be built from the CAS files. The lines share calendar years, so they are not independent tests.
 
+### 2s. Main goal: when is an estimated correlation worth modelling? (owner, 2026-12-27)
+For the rates, a border against Bühlmann–Straub; for the total, an honest stated error; and what no method can know from `T` years. Plan, bars and what would count against it:
+[`estimated-correlation.md`](estimated-correlation.md). Next: stages 0 to 3 (Default), then Lean.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total

@@ -15,6 +15,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-27: **New main goal: when is an *estimated* correlation worth modelling, for the rates and for the total?** Plan: `notes/estimated-correlation.md`. The owner chose it from three proposals ("I like the first suggestion"),
+  does not mind the usage and does not expect it to work at the first try. The first round (literature and derivations) runs unattended with ultracode, started by the owner: an exception to "no agents for studies" (2026-12-25).
 - 2026-12-27: **The study of the default's `τ̂²` step is done** (S254, `studies/runs/tau-step.js`): protocol in the chat "Next work priorities", run in a Sonnet chat, results worked on in the first chat. No default changes without the owner's decision.
 - 2026-12-27: **Article 3 gets the border for volume `w` against `w·p`** (Finding 201, `notes/roadmap.md` 2r), with a short printed proof; done in a new Default chat.
 - 2026-12-27: **Article 3 goes to SSRN, if SSRN approves article 1** and the owner has read article 3 ("I'll try to read article 3 and post it on SSRN as well"). This replaces alphaXiv as the plan for article 3
