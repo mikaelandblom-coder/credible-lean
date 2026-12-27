@@ -163,7 +163,8 @@ gets feedback that bears on it. No new results. The editing pass (text after Rem
 (`a3/CHANGELOG.md`). Left for posting (on alphaXiv, owner, 2026-12-23; full list of changes: `ALPHAXIV.md` §3):
 
 - [ ] Posting details: article 1's SSRN DOI (also in `a8/article.tex`), the version line, the AI statement (owner's decision on its wording).
-- **Reader pass wanted** (owner, 2026-12-27; later): abstract (586 words) and introduction rewritten after `WRITING.md`, as for article 2, with the sentence check and a figure; content stays closed.
+- **Reader pass wanted** (owner, 2026-12-27; later): abstract (586 words) and introduction rewritten after `WRITING.md`, as for article 2, with the sentence check and a figure.
+- **Not frozen** (owner, 2026-12-27; replaces "content closed" above): work on article 3 was only parked because there seemed to be no more to do. An unpublished article is improved whenever we find something that can be better, content included; only posted articles are frozen.
 
 ### Prompt for external reviewers
 

@@ -36,3 +36,4 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 - 2026-12-25: **Next Opus task:** when does pulling a cohort's noise variance towards the pooled one help (`notes/roadmap.md` 2q)? Agreed with Claude's reason: the default does it on simulation alone.
 - 2026-12-25: `CLAUDE.md` is split into skills; a `sceptic` agent and this catch-up are added. No agents for Lean proofs or studies: the owner wants to
   follow and steer those chats. Reason: less of the owner's time spent asking the same questions.
+- 2026-12-27: **Unpublished articles are not frozen.** Article 3 was only parked, because there seemed to be no more to do; if we find something to improve in an unpublished article, we do it. Only posted articles are frozen.
