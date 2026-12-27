@@ -41,11 +41,11 @@ State 2026-12-23: 19 pages, about 12,100 words in the PDF, abstract about 480 wo
 **Must (correctness and honesty)**
 - [x] (applied 2026-12-25) Finding 123's correction: "carried whole by the projection" and "nearly a mature year's weight" are too strong. They stand in the
   abstract, the introduction, Section 5 (the paragraph after the CAS prices) and the conclusion. Figures: `SERIES.md`, "Finding 123 corrected".
-- [ ] Article 8 is retired: repoint its citations (Andblom 2026c) to the companion paper, §8 (article 10 is retired too).
+- [x] (checked 2026-12-27) Article 8 is retired: its citations (Andblom 2026c) point to the living paper, §8 (article 10 is retired too).
 - [ ] AI statement: say plainly whether the author has read the article in full. It says that the proofs were not checked line by line, which
   a reader may take to mean that the rest was.
 - [ ] Article 1's reference: its SSRN DOI, or its status on that day.
-- [ ] Rerun the number scripts named in the header of `a3/article.tex`; read the PDF for layout; run `scripts/novelty_check.py --strict`.
+- [ ] Rerun the number scripts named in the header of `a3/article.tex`; read the PDF for layout; run `scripts/novelty_check.py --strict`. (2026-12-27: all reran identical; changed pages of the 24-page PDF looked at; strict check: no stale place and nothing in article 3, but untagged phrases elsewhere. Redo after the last edit.)
 - [ ] The owner's minimum read: abstract, introduction, conclusion, AI statement (about 2,700 words of source, 5 pages or so).
   The author's name is on it, and nobody after us checks it.
 
