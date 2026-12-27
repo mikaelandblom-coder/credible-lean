@@ -2892,6 +2892,33 @@
   }
 
   /**
+   * Opt-in (Finding 141): a resampled range for Bühlmann–Straub's k = σ̂²/τ̂² and what it would cost if the truth were at an end.
+   * Cohorts are drawn with replacement `B` times; `lo`, `hi` are the percentiles of k̂ at `level` (∞ where τ̂² is cut at 0).
+   * **The range is too narrow with few cohorts:** asked for 95 %, it held k in 87 % (normal levels) and 81 % (exponential) of
+   * cases with 20 cohorts, missing with k below it (S225). Per cohort, if the true k is an end of the range and the fitted one
+   * is used: `avg` = (1 − ẑ/z)², the share of the best rule's gain over the average that is lost, and `own` = (1 − (1 − ẑ)/(1 − z))²,
+   * of its gain over own experience (one cohort, mean known; for a portfolio a weighted mean of such terms, Finding 141 (b)).
+   * A share above 1 means the fitted rule is then worse than that simple rate; ∞ means that end leaves nothing to gain and the
+   * fitted rule moves all the same.
+   */
+  function kRange(data, opts) {
+    const o = opts || {}, B = o.B || 2000, level = o.level || 0.95, u = rng(o.seed === undefined ? 1 : o.seed), J = data.X.length;
+    const kOf = (d) => { const f = fitBS(d); return f.tau2 > 0 ? f.sigma2 / f.tau2 : Infinity; };
+    const k = kOf(data), ks = [];
+    for (let b = 0; b < B; b++) {
+      const ix = Array.from({ length: J }, () => Math.floor(u() * J));
+      ks.push(kOf({ X: ix.map((j) => data.X[j]), w: ix.map((j) => data.w[j]) }));
+    }
+    ks.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));   // not a − b: ∞ − ∞
+    const at = (q) => ks[Math.min(B - 1, Math.max(0, Math.round(q * (B - 1))))];
+    const lo = at((1 - level) / 2), hi = at((1 + level) / 2);
+    const zOf = (w, kk) => (kk === Infinity ? 0 : w / (w + kk));
+    const cost = (zh, z) => ({ avg: z > 0 ? (1 - zh / z) ** 2 : zh === 0 ? 0 : Infinity, own: z < 1 ? (1 - (1 - zh) / (1 - z)) ** 2 : zh === 1 ? 0 : Infinity });
+    const cohorts = data.w.map((row) => { const w = sum(row), z = zOf(w, k); return { z, ifLo: cost(z, zOf(w, lo)), ifHi: cost(z, zOf(w, hi)) }; });
+    return { k, lo, hi, level, B, noSpread: ks.filter((x) => x === Infinity).length / B, cohorts };
+  }
+
+  /**
    * Is the fitted factor worth it at all (Findings 128, 129)? J cohorts, T years: the threshold `z` above which the fitted
    * rate beats the portfolio average (balanced, normal, untruncated τ̂²; sufficient for the truncated fit) and h = τ̂² in
    * standard errors (large-portfolio threshold on the true h: 0.84). Information, never a switch. null for J ≤ 3 or
@@ -3446,7 +3473,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, projectPSDNoise, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
