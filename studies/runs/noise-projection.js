@@ -22,6 +22,8 @@
 //   Already seen: the random-table numbers of Finding 200 (Frobenius worse in 199 of 6,701 tables, noise metric in none; between the two no
 //     ranking). Timing of the two modules' fits. Unit tests of the projection (PSD, unchanged when already PSD, Frobenius when the noise is I).
 //     No comparison of the two fits' errors in any world.
+// DEVIATION (2026-12-27): the first run (noise-projection.out.txt, commit a9b145d) printed NaN for every difference: the script read `.d` of
+// L.paired, which returns `.m`. Only the SEs and the shares of differing draws were seen. That line alone was changed; design and seed as above.
 // Run: node studies/runs/noise-projection.js [layer draws] [--jobs=k]
 'use strict';
 const L = require('./lib.js'), { E } = L;
@@ -73,7 +75,7 @@ function runWorld(p) {
   const { s, u, differ } = p.module === 'layers' ? runLayers(p) : runSlices(p);
   const compare = (t) => Object.fromEntries(Object.entries(t).map(([id, x]) => {
     const base = L.meanSE(x.frob).m, d = L.paired(x.noise, x.frob);
-    return [id, { d: 100 * d.d / base, se: 100 * d.se / base }];
+    return [id, { d: 100 * d.m / base, se: 100 * d.se / base }];
   }));
   return { p, differ, total: compare(s), perSlice: u ? compare(u) : null };
 }
