@@ -1,5 +1,6 @@
 [
 {"out": "article1-sim", "script": "article1-sim.js", "runs": [[]], "S": ["S177"], "seed": "177", "commit": "a08902f", "basis": "inferred", "sha": "c569bea62458", "today": {"commit": "fd43e48", "result": "identical", "secs": 8}},
+{"out": "article1-v2", "script": "article1-v2.py", "runs": [[]], "S": ["S249"], "seed": "1 and 2", "commit": "d665376", "basis": "saved", "sha": "4cdc3aef7fd2"},
 {"out": "article10-fitted-k", "script": "article10-fitted-k.py", "runs": [[]], "S": ["S220"], "seed": "220", "commit": "322affe", "basis": "inferred", "sha": "2c1d9e735914", "today": {"commit": "fd43e48", "result": "identical", "secs": 7}},
 {"out": "article10-gain-refit", "script": "article10-gain-refit.py", "runs": [[]], "S": ["S226"], "seed": "226", "commit": "e0dc278", "basis": "inferred", "sha": "24bb2740b233", "today": {"commit": "fd43e48", "result": "identical", "secs": 11}},
 {"out": "article10-heldout-loss", "script": "article10-heldout-loss.py", "runs": [[]], "S": ["S223"], "seed": "223; 5", "commit": "00a757b", "basis": "inferred", "sha": "6967b4b532f1", "today": {"commit": "fd43e48", "result": "identical", "secs": 4}},
