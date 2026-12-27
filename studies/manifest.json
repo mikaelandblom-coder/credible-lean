@@ -147,6 +147,7 @@
 {"out": "nfip-zone", "script": "nfip-zone.js", "runs": [[]], "S": ["S216"], "seed": "", "commit": "4896682", "basis": "inferred", "ci": true, "sha": "56155ed66688", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
 {"out": "nfip-zone-w10", "script": "nfip-zone.js", "runs": [["10"]], "S": ["S216"], "seed": "", "commit": "4896682", "basis": "inferred", "ci": true, "sha": "64d07a721b7a", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
 {"out": "nfip-zone-w5", "script": "nfip-zone.js", "runs": [["5"]], "S": ["S216"], "seed": "", "commit": "4896682", "basis": "inferred", "ci": true, "sha": "8971750d3367", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
+{"out": "noise-projection-coupled", "script": "noise-projection-coupled.js", "runs": [[]], "S": ["S250"], "seed": "3", "commit": "9cc6f66", "basis": "saved", "sha": "8fa2c9149a71"},
 {"out": "noise-projection", "script": "noise-projection.js", "runs": [[]], "S": ["S250"], "seed": "250", "commit": "a9b145d", "basis": "saved", "sha": "b9969fb8f1a0"},
 {"out": "noise-projection-2", "script": "noise-projection.js", "runs": [[]], "S": ["S250"], "seed": "250", "commit": "97992c4", "basis": "saved", "sha": "79a68abc46ec"},
 {"out": "nonneg-b", "script": "nonneg-b.js", "runs": [["2000"]], "S": ["S145"], "seed": "145", "commit": "2541c45", "basis": "verified", "sha": "87348c2241b2", "today": {"commit": "fd43e48", "result": "different", "detail": "55 of 67 lines, text or layout differs", "secs": 39}},

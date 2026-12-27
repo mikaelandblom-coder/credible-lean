@@ -1,0 +1,10 @@
+Mean squared error of the total per volume ± 2 SE, coupled draws, 200 of them.
+auto                   frobenius split 0.237 ± 0.026  cover 0.271 ± 0.032  joint 0.269 ± 0.033  pool 0.102 ± 0.007
+auto                   noise     split 0.237 ± 0.026  cover 0.285 ± 0.035  joint 0.304 ± 0.039  pool 0.102 ± 0.007
+auto, power shape      frobenius split 0.109 ± 0.009  cover 0.138 ± 0.012  joint 0.146 ± 0.014  pool 0.102 ± 0.007
+auto, power shape      noise     split 0.109 ± 0.009  cover 0.403 ± 0.206  joint 0.443 ± 0.180  pool 0.102 ± 0.007
+within                 frobenius split 0.526 ± 0.132  cover 0.529 ± 0.132  joint 0.528 ± 0.131  pool 0.102 ± 0.007
+within                 noise     split 0.526 ± 0.132  cover 0.529 ± 0.132  joint 0.528 ± 0.131  pool 0.102 ± 0.007
+auto, fitted pattern   frobenius split 0.436 ± 0.252  cover 0.564 ± 0.364  joint 1.411 ± 1.288  pool 0.104 ± 0.009
+auto, fitted pattern   noise     split 0.436 ± 0.252  cover 0.585 ± 0.365  joint 1.847 ± 1.564  pool 0.104 ± 0.009
+Reference: S250, seed 3, engine 9cc6f66
