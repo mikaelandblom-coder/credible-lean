@@ -1383,7 +1383,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `c̄` for a cell mean).
    *Prior art, read 2026-12-28 (`literature.md` §10ei):* Piepho, Williams & Ogutu (2013, Proposition 1), from field trials: subtract the full model's estimates of some effects, fit the rest alone, and the full BLUP comes out. (A) is a short step from it.
    <!-- novelty: N10 2026-12-28; novelty: N83 2026-12-28 -->
-   *Credit:* (A) short step (Piepho, Williams & Ogutu 2013); (B), (C) Copas (1983), George & Foster (2000), by abstract; (D) not found (register N83); closest work logged: Copas (1983), Sundt (1987a), Kézdi (2004), who assumes units independent of each other.
+   *Credit:* short step (Piepho, Williams & Ogutu 2013) for (A), Copas (1983) and George & Foster (2000), by abstract, for (B) and (C); not found (register N83) for (D); closest work logged: Sundt (1987a), Kézdi (2004), who assumes units independent of each other.
 
 56. **One common covariance needs nearly equal volumes (proved in `Credibility/Core/CommonCov.lean`:
    `CommonCov.avgCov_gt_iff`, `avgCov_le_of_ratio_le`, `avgCov_gt_of_dominant`, `avgCov_gt_iff_two`,
@@ -3719,7 +3719,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* the Poisson–gamma mixture, its EM algorithm and the link to credibility are standard (McLachlan 1997; Nelder & Verrall 1997); Gning & Pierre-Loti-Viaud (2013, Lemma 2, read) have, for counts with equal exposure and a fixed shape, that this likelihood is strictly concave and has a maximum if and only if the condition of (d) holds, in dual form: so (b) and (d) are known for the negative binomial fit, and also for the shared level of an entity with several rows (`literature.md` §10ef). They also give a sufficient condition with the shape estimated. Not there: the loop, (a), unequal volumes, rates that are not counts. That the published actuarial loop is this fit was not found stated, nor in Ohlsson (2008), read in full (§10ee). The linear counterpart (subtract the entity BLUPs, refit by least squares: the full model's BLUE) is in Piepho, Williams & Ogutu (2013, (17)–(19)), §10ei.
    <!-- novelty: N21 2026-12-28d -->
    **Lean** (`Core/TariffLoop.lean`): (a) `TariffLoop.sub_mul_level`, `TariffLoop.loopFixed_iff_weights`, `TariffLoop.loopFixed_iff_cred`; (b) `TariffLoop.loopFixed_unique`; (c) `TariffLoop.loopFixed_iff_isMax`; (d) `TariffLoop.exists_loopFixed_iff`, `TariffLoop.exists_loopFixed_oneWay_iff`.
-   *Credit:* not found (register N21); closest work logged: Nelder & Verrall (1997), Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010); (b), (d) a short step from Gning & Pierre-Loti-Viaud (2011), Gning & Pierre-Loti-Viaud (2013).
+   *Credit:* not found (register N21); closest work logged: Nelder & Verrall (1997), Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010); (b), (d) a short step from Gning & Pierre-Loti-Viaud (2011), Gning & Pierre-Loti-Viaud (2013); the linear counterpart: Piepho, Williams & Ogutu (2013).
 140. **Correlated noise carries over to the ratios to a tariff, but weaker between entities** (2026-12-23; a gap in the paper's section on ratios; → S214).
    **Claim** (in Lean, distribution layer: conditional second moments under a power variance function). Known tariff values `m, m'`, levels `U, U' ≥ 0` with any joint law, `Var(X | U) = φ(mU)ᵖ/w`, conditional correlation `ρ` between the two cells. Then
    `cov(X/m, X'/m') = cov(U, U') + ρφ E[(UU')^(p/2)]/√(w̃w̃')`, `w̃ = w m^(2 − p)`.
