@@ -2,7 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
-- 2026-12-28 (draft): the 1988 working paper of Yancey, Judge and Bohrer (1989) read: numerical risks for two one-sided hypotheses, nothing that takes Theorem 5.1; §1 says so. Han (1978) is still unread.
+- 2026-12-28 (draft): the 1988 working paper of Yancey, Judge and Bohrer (1989) read: numerical risks for two one-sided hypotheses, nothing that takes Theorem 5.1; §1 says so. Han (1978) read in full: the exact error of the tested `τ̂²` for equal cohorts, credited in §1; no theorem changed.
 - 2026-12-28 (draft): Efron and Morris (1973) and Kackar and Harville (1984) read in full. **Novelty corrected:** Theorem 6.3 is a short step from Efron and Morris's Lemma 2 (it said "not found in print"); the exact error of the truncated fit for equal cohorts is credited to Kackar and Harville (1984) as well. No theorem or number changed.
 - 2026-12-27 (draft): shorter proof of Theorem 5.1(c) in Appendix A, the one checked in Lean; the variance bound of Brascamp and Lieb (1976) is no longer needed and the reference is out. The theorem is unchanged.
 - 2026-12-27 (draft): the number 0.8399 (Theorem 4.1) and Theorem 5.1(b), (c) are now also proved in Lean, as statements about the limit functions; the limits themselves stay proved by hand. Changed in "Formalization" (§1), the AI statement and the concordance. No theorem changed.

@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-745 papers: 166 full text, 426 abstract only, 117 not read, 36 not stated; 153 in references.tex.
+745 papers: 167 full text, 425 abstract only, 117 not read, 36 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -284,7 +284,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | On parametric bootstrap methods for small area prediction | §4, §10bt | abstract only | no |
 | Hamman et al. | 2018 | Bias in meta-analyses using Hedges' d | §10j, §10bi, §10bt2, §10bz | full text | yes |
-| Han | 1978 |  | §10dw | abstract only | no |
+| Han | 1978 | Nonnegative and preliminary test estimators of variance components | §10dw, §10ee | full text | no |
 | Han & Wellner | 2017 | A sharp multiplier inequality with applications to heavy-tailed regression problems | §10dk | abstract only | no |
 | Han, Huang & Wang | 2024 | Model Assessment and Selection under Temporal Distribution Shift | §10cl | abstract only | yes |
 | Hansen | 2005 | A test for superior predictive ability | §10cl | abstract only | no |
