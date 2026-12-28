@@ -1,0 +1,94 @@
+
+== A1
+max rel err of z v: 4.440892098500626e-16  max |gain-claim|/(zv): 9.481568431189324e-14  bound violations: 0 of 6000
+
+== A2 exact identity: Ehat on 6 random tables, enumerated
+max rel error 5.710953397325214e-16
+
+== A2 consequence (pairwise covariances, normal, border 1/(T-2)) vs exact
+common correlation r, z=.5: r^2(T-2) and change in error / no-table error (negative = table better)
+ J=  3 T=  20 r=0.3: claim ratio 1.62; exact -0.008; with the TRUE table -0.038
+ J=  5 T=  10 r=0.4: claim ratio 1.28; exact +0.102; with the TRUE table -0.064
+ J= 10 T=  10 r=0.4: claim ratio 1.28; exact +0.730; with the TRUE table +0.216
+ J= 10 T=  20 r=0.3: claim ratio 1.62; exact +0.225; with the TRUE table +0.040
+ J= 50 T=  10 r=0.4: claim ratio 1.28; exact +25.752; with the TRUE table +16.856
+ J= 50 T=  50 r=0.2: claim ratio 1.92; exact +2.410; with the TRUE table +1.862
+ J=200 T=  50 r=0.2: claim ratio 1.92; exact +43.293; with the TRUE table +37.412
+ J=200 T=1000 r=0.05: claim ratio 2.50; exact +0.554; with the TRUE table +0.491
+exact border r^2*(T-2) for common r (1 = claim), z=.5; nan = table never better for r in (0,1)
+ J= 3: nan(up to r=nan)  1.50(up to r=1.00)  1.21(up to r=1.00)  1.10(up to r=1.00)  1.04(up to r=1.00)  1.02(up to r=1.00)   T=5,10,20,50,200,2000
+ J= 5: nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  1.43(up to r=0.58)  1.14(up to r=0.65)  1.05(up to r=0.66)   T=5,10,20,50,200,2000
+ J=10: nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  1.63(up to r=0.22)  1.12(up to r=0.25)   T=5,10,20,50,200,2000
+ J=30: nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  nan(up to r=nan)  1.75(up to r=0.06)   T=5,10,20,50,200,2000
+random worlds 20000: claim says table wins but loses 4367 (worst (np.float64(51.16243556063886), np.int64(10), np.int64(10), np.float64(6.21))); says loses but wins 17 (worst (np.float64(-0.0842814822956579), np.int64(6), np.int64(7), np.float64(0.91)))
+ eps=0.1: (exact-kept)/|E|^2 = 0.0114, /|E|^3 = 0.07
+ eps=0.01: (exact-kept)/|E|^2 = 0.0114, /|E|^3 = 0.67
+ eps=0.001: (exact-kept)/|E|^2 = 0.0114, /|E|^3 = 6.69
+
+== A2/A3 with Ehat from the SAME data (levels integrated out, noise simulated)
+  z=.5. columns: same-data change, independent-copy change (se), E khat, k^2/Var(khat) or r^2(T-2)
+ pair J=4 T=10 r=0.4 p=n own=n: same +0.0447 (0.0005) indep +0.0442 (0.0007)  Ekhat 0.401  ratio 1.28
+ pair J=4 T=10 r=0.4 p=0.02 own=n: same +2.2878 (0.0230) indep +0.8018 (0.0052)  Ekhat 0.400  ratio 1.28
+ pair J=4 T=10 r=0.4 p=0.02 own=0.1: same +2.4286 (0.0285) indep +0.7988 (0.0061)  Ekhat 0.400  ratio 1.28
+ pair J=4 T=20 r=0.4 p=0.02 own=n: same +0.7808 (0.0087) indep +0.3596 (0.0018)  Ekhat 0.400  ratio 2.88
+ pair J=4 T=10 r=0.4 p=sym own=n: same +1.8570 (0.0074) indep +0.8242 (0.0065)  Ekhat 0.398  ratio 1.28
+ one  J=4 T=10 r=0.4 p=n own=n: same +0.0017 (0.0006) indep +0.0007 (0.0006)  Ekhat 0.400  ratio 2.33
+ one  J=4 T=10 r=0.4 p=0.02 own=n: same +2.1732 (0.0242) indep +0.7564 (0.0044)  Ekhat 0.400  ratio 0.20
+ one  J=4 T=20 r=0.4 p=0.05 own=n: same +0.1527 (0.0018) indep +0.0871 (0.0007)  Ekhat 0.400  ratio 1.04
+ one  J=4 T=20 r=0.3 p=0.1 own=n: same -0.0012 (0.0006) indep -0.0006 (0.0006)  Ekhat 0.300  ratio 1.88
+ one  J=4 T=10 r=0.3 p=0.2 own=n: same +0.0137 (0.0007) indep +0.0063 (0.0004)  Ekhat 0.300  ratio 1.65
+ one  J=4 T=10 r=0.3 p=0.8 own=n: same +0.0144 (0.0007) indep +0.0064 (0.0006)  Ekhat 0.300  ratio 1.64
+ one  J=4 T=10 r=0.3 p=0.98 own=n: same +0.8736 (0.0113) indep +0.3988 (0.0027)  Ekhat 0.301  ratio 0.20
+ one  J=4 T=10 r=0.2 p=n own=0.1: same +0.0310 (0.0012) indep +0.0102 (0.0007)  Ekhat 0.200  ratio 1.04
+ one  J=4 T=40 r=0.3 p=0.02 own=n: same +0.0825 (0.0015) indep +0.0646 (0.0009)  Ekhat 0.300  ratio 0.79
+ one  J=4 T=80 r=0.3 p=0.02 own=n: same +0.0095 (0.0009) indep +0.0075 (0.0007)  Ekhat 0.300  ratio 1.59
+ one  J=4 T=60 r=0.1 p=0.02 own=n: same -0.0043 (0.0003) indep +0.0033 (0.0003)  Ekhat 0.100  ratio 0.85
+
+== A3: exact border, known-independent khat; one-step rule and full plug-in inverse
+ J=4 r=0.05: k^2/Var=10003.28: one-step -0.0018, full -0.0018 | k^2/Var=4.00: one-step -0.0013, full -0.0014 | k^2/Var=1.24: one-step -0.0002, full -0.0006 | k^2/Var=0.83: one-step +0.0006, full -0.0000 | k^2/Var=0.25: one-step +0.0061, full +0.0043
+ J=10 r=0.05: k^2/Var=10003.28: one-step -0.0045, full -0.0047 | k^2/Var=4.00: one-step -0.0028, full -0.0039 | k^2/Var=1.24: one-step +0.0010, full -0.0025 | k^2/Var=0.83: one-step +0.0037, full -0.0017 | k^2/Var=0.25: one-step +0.0224, full +0.0039
+ J=10 r=0.2: k^2/Var=10003.28: one-step -0.0180, full -0.0526 | k^2/Var=4.00: one-step +0.0225, full -0.0461 | k^2/Var=1.24: one-step +0.1131, full -0.0237 | k^2/Var=0.83: one-step +0.1777, full +nan | k^2/Var=0.25: one-step +0.6274, full +nan
+ J=50 r=0.05: k^2/Var=10003.28: one-step +0.0061, full -0.0141 | k^2/Var=4.00: one-step +0.0230, full -0.0132 | k^2/Var=1.24: one-step +0.0606, full -0.0112 | k^2/Var=0.83: one-step +0.0875, full -0.0099 | k^2/Var=0.25: one-step +0.2745, full -0.0022
+ J=200 r=0.05: k^2/Var=10003.28: one-step +0.4914, full -0.0213 | k^2/Var=4.00: one-step +0.6762, full -0.0209 | k^2/Var=1.24: one-step +1.0899, full -0.0192 | k^2/Var=0.83: one-step +1.3852, full -0.0178 | k^2/Var=0.25: one-step +3.4395, full -0.0081
+ J=1000 r=0.01: k^2/Var=10003.28: one-step +0.0997, full -0.0042 | k^2/Var=4.00: one-step +0.1370, full -0.0041 | k^2/Var=1.24: one-step +0.2207, full -0.0039 | k^2/Var=0.83: one-step +0.2804, full -0.0036 | k^2/Var=0.25: one-step +0.6956, full -0.0024
+ J=200 r=0.001: k^2/Var=10003.28: one-step -0.0000, full -0.0000 | k^2/Var=4.00: one-step -0.0000, full -0.0000 | k^2/Var=1.24: one-step -0.0000, full -0.0000 | k^2/Var=0.83: one-step +0.0000, full -0.0000 | k^2/Var=0.25: one-step +0.0002, full +0.0000
+ negative common corr -.2, J=5: k^2/Var=1.00 one-step -0.0240
+ negative common corr -.2, J=5: k^2/Var=0.83 one-step -0.0184
+ negative common corr -.2, J=5: k^2/Var=0.71 one-step -0.0128
+
+== B: E(BS)-E(BSy) by integration over SS and enumeration/moments of f
+normal shock: max rel diff between numerical and claimed border 2.3843149676849862e-11
+ J=4 T=2: min over 3-point laws at rho=1/(2(JT-1)): +0.09184 (>0 BSy better); two-point +-1 border = 0.9453 x claimed bound
+ J=4 T=3: min over 3-point laws at rho=1/(2(JT-1)): +0.02479 (>0 BSy better); two-point +-1 border = 0.9690 x claimed bound
+ J=5 T=2: min over 3-point laws at rho=1/(2(JT-1)): +0.04938 (>0 BSy better); two-point +-1 border = 0.9449 x claimed bound
+ J=5 T=3: min over 3-point laws at rho=1/(2(JT-1)): +0.01361 (>0 BSy better); two-point +-1 border = 0.9681 x claimed bound
+ J=8 T=2: min over 3-point laws at rho=1/(2(JT-1)): +0.02178 (>0 BSy better); two-point +-1 border = 0.9445 x claimed bound
+ J=8 T=3: min over 3-point laws at rho=1/(2(JT-1)): +0.00618 (>0 BSy better); two-point +-1 border = 0.9670 x claimed bound
+direct simulation (common draws), incl. versions cut at zero: BS minus BSy, summed error, (se)
+ J=8 T=3 rho=0.5 tau2=0.3 p=0: uncut +1.52708 (0.00897) exact +1.53509 | cut at 0 +0.09296 (0.00087)
+ J=8 T=3 rho=0.5 tau2=0.3 p=0.02: uncut +8.03282 (0.07548) exact +7.98538 | cut at 0 +0.03201 (0.00054)
+ J=8 T=5 rho=0.05 tau2=0.1 p=0: uncut +0.03869 (0.00058) exact +0.03873 | cut at 0 -0.00765 (0.00013)
+ J=8 T=3 rho=0.005 tau2=0.05 p=0: uncut -0.04200 (0.00139) exact -0.03892 | cut at 0 -0.01263 (0.00022)
+ J=8 T=3 rho=0.05 tau2=0.02 p=0: uncut +0.08710 (0.00213) exact +0.08695 | cut at 0 -0.03604 (0.00028)
+ J=8 T=3 rho=0.05 tau2=1 p=0: uncut +0.02284 (0.00063) exact +0.02304 | cut at 0 +0.01239 (0.00037)
+ J=8 T=3 rho=0.2 tau2=0.0 p=0: uncut +0.73476 (0.00566) exact +0.73967 | cut at 0 -0.09482 (0.00044)
+ J=8 T=3 rho=0.3 tau2=0.02 p=0.5: uncut +1.07604 (0.00607) exact +1.07421 | cut at 0 -0.12392 (0.00051)
+ J=8 T=3 rho=0.5 tau2=3.0 p=0: uncut +0.29332 (0.00303) exact +0.29167 | cut at 0 +0.25274 (0.00134)
+
+== F
+enumeration over permutations, very heavy tails: max rel error 5.551115123125783e-16
+ MC iid T=3: 0.9987 (0.0011)
+   OUTSIDE assumptions: one year 10x sd in both: E r^2*(T-1) = 1.61; in one cohort only: 1.001
+ MC iid T=10: 0.9976 (0.0031)
+   OUTSIDE assumptions: one year 10x sd in both: E r^2*(T-1) = 4.65; in one cohort only: 0.999
+
+== A2: missing second-order term; B: version cut at zero, border search
+ eps=0.1: exact-kept 1.3089e-03; sum_(i!=k)(1-z_i)(1-z_k)r_ik^2/(T-1) = 1.3008e-03
+ eps=0.01: exact-kept 4.4104e-06; sum_(i!=k)(1-z_i)(1-z_k)r_ik^2/(T-1) = 4.4284e-06
+ eps=0.001: exact-kept 5.1248e-08; sum_(i!=k)(1-z_i)(1-z_k)r_ik^2/(T-1) = 5.1233e-08
+ fresh random worlds where claim says the table wins: 8685  of these it loses: 4266
+ cut at 0, J=8 T=3 tau2=0.02, normal shock, BS-BSy (se): rho=0.05: -0.0351 (0.0004)  rho=0.1: -0.0560 (0.0005)  rho=0.3: -0.1122 (0.0007)  rho=1.0: -0.1923 (0.0010)  rho=3.0: -0.2421 (0.0012)
+ cut at 0, J=8 T=3 tau2=0.1, normal shock, BS-BSy (se): rho=0.05: -0.0257 (0.0004)  rho=0.1: -0.0385 (0.0005)  rho=0.3: -0.0694 (0.0007)  rho=1.0: -0.1029 (0.0010)  rho=3.0: -0.1129 (0.0012)
+ cut at 0, J=8 T=3 tau2=0.3, normal shock, BS-BSy (se): rho=0.05: -0.0051 (0.0004)  rho=0.1: +0.0013 (0.0006)  rho=0.3: +0.0433 (0.0010)  rho=1.0: +0.2004 (0.0016)  rho=3.0: +0.4226 (0.0021)
+ cut at 0, J=8 T=3 tau2=1.0, normal shock, BS-BSy (se): rho=0.05: +0.0125 (0.0005)  rho=0.1: +0.0395 (0.0007)  rho=0.3: +0.1748 (0.0014)  rho=1.0: +0.7953 (0.0035)  rho=3.0: +2.1470 (0.0061)
+done

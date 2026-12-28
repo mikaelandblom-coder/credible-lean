@@ -86,6 +86,8 @@
 {"out": "damping-vhat", "script": "damping-vhat.js", "runs": [[]], "S": ["S11", "S12", "S13", "S14", "S15", "S16", "S17"], "seed": "2026", "commit": "9b6fdde", "basis": "inferred", "sha": "bd363065f8c1", "today": {"commit": "4a6da76", "result": "identical", "secs": 202}},
 {"out": "diagnostics-diagonal", "script": "diagnostics-diagonal.js", "runs": [[]], "S": ["S142"], "seed": "", "commit": "c12c05d", "basis": "inferred", "sha": "d203f69911e0", "today": {"commit": "fd43e48", "result": "identical", "secs": 1}},
 {"out": "equalcov-converse", "script": "equalcov-converse.js", "runs": [[]], "S": ["S168"], "seed": "", "commit": "2123455", "basis": "inferred", "sha": "4b97e7e3df19", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
+{"out": "estimated-corr-checkA", "script": "estimated-corr-checkA.py", "runs": [[]], "S": [], "seed": "", "commit": "904c377", "basis": "saved", "sha": "90c24495803c"},
+{"out": "estimated-corr-checkC", "script": "estimated-corr-checkC.py", "runs": [[]], "S": [], "seed": "", "commit": "904c377", "basis": "saved", "sha": "e18fe15bf0d9"},
 {"out": "estimated-corr", "script": "estimated-corr.js", "runs": [[]], "S": ["S255"], "seed": "255", "commit": "3e63f4e", "basis": "saved", "sha": "8905a244b07f"},
 {"out": null, "script": "eumtpl-data.py", "runs": [[]], "S": [], "seed": "", "commit": "f4ba602", "basis": "no saved output", "today": {"commit": "c752318", "result": "failed", "detail": "IndexError: list index out of range", "secs": 0}},
 {"out": "eumtpl-span", "script": "eumtpl-span.js", "runs": [[]], "S": ["S124", "S125"], "seed": "", "commit": "f4ba602", "basis": "inferred", "sha": "9f440cd6e629", "today": {"commit": "fd43e48", "result": "identical", "secs": 0}},
