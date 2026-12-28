@@ -4724,4 +4724,4 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Review* (`sceptic`): no counterexample; one wrong rate and three gaps, repaired. *General:* yes, within the setting.
    *Added 2026-12-28 (S263):* the restriction to the sum is needed. One cohort with volume tending to zero, among independent cohorts that meet every condition here, can have price over gain 1.61, 2.07, 2.38 at `h` = 1 and 100, 1000, 3000 cohorts (simulated; normal data 0.69, 0.66): skewed noise links its step and the best rule's error to `τ̂²`. The sign can also be the other. This also sharpens 129 (c), whose example had correlated cohorts.
    <!-- novelty: N84 2026-12-28 -->
-   *Credit:* not found (register N84); closest work logged: Withers & Nadarajah (2011), Saleh & Sen (1987), Chen, Lahiri & Rao (2025).
+   *Credit:* not found (register N84); closest work logged: Withers & Nadarajah (2011), Saleh & Sen (1987), Chen, Lahiri & Rao (2025), Xie, Kou & Brown (2012), Ali Shah, Lisawadi & Ahmed (2017).

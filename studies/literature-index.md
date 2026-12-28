@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-762 papers: 184 full text, 422 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+764 papers: 184 full text, 423 abstract only, 117 not read, 40 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -411,6 +411,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kubokawa & Srivastava | 2003 | Improved Empirical Bayes Ridge Regression Estimators under Multicollinearity | §10dx | not stated | no |
 | Kudryavtsev | 2010 | Credibility and other shrinkage estimators | §10ao | abstract only | no |
 | Kulinskaya & Dollinger | 2018 | Contribution to the discussion of "When should meta-analysis avoid making hidden normality assumptions?" | §10dv, §10ec | abstract only | no |
+| Kutta, Schumann & Dette | 2025 | Inference for forecasting accuracy: pooled versus individual estimators in high-dimensional panel data | §10eu | not stated | no |
 | Kézdi | 2004 | Robust standard error estimation in fixed-effects panel models | §9 | full text | no |
 | Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an | full text | yes |
 | Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di, §10dj | abstract only | no |
@@ -611,7 +612,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sacks | 1963 | Generalized Bayes solutions in estimation problems | §10dw | not read | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
 | Sadoun et al. | 2017 | On Bayesian Premium Estimators for Gamma Lindley Model under Squared Error Loss Function and Linex Loss Function | §10bu | abstract only | no |
-| Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek | abstract only | no |
+| Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek, §10eu | abstract only | no |
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
 | Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | not read | no |
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
@@ -635,6 +636,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Senneret, Malevergne & Abry | 2016 | Covariance versus precision matrix estimation for efficient asset allocation | §10br | abstract only | no |
 | Seshadri | 1963 | Constructing uniformly better estimators | §10cv | full text | no |
 | Shah | 1964 | Use of inter-block information to obtain uniformly better estimators | §10cv | full text | yes |
+| Shah, Lisawadi & Ahmed | 2017 | Merging data from multiple sources: pretest and shrinkage perspectives | §10eu | abstract only | no |
 | Shanken | 1992 |  | §10ed | not read | no |
 | Shao | 1993 | Linear model selection by cross-validation | §10ah | not read | no |
 | Shao | 1997 | An asymptotic theory for linear model selection | §10ah | not read | no |
@@ -737,11 +739,11 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
 | Wilks | 1941 |  | §10ed | not read | no |
-| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds, §10du, §10dx, §10ek | full text | no |
+| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds, §10du, §10dx, §10ek, §10eu | full text | no |
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |
-| Xie, Kou & Brown | 2012 | SURE estimates for a heteroscedastic hierarchical model | §5, §10de, §10dl | abstract only | no |
+| Xie, Kou & Brown | 2012 | SURE estimates for a heteroscedastic hierarchical model | §5, §10de, §10dl, §10eu | abstract only | no |
 | Xie & Gan | 2023 | Estimating Territory Risk Relativity Using Generalized Linear Mixed Models and Fuzzy C-Means Clustering | §10bp | abstract only | no |
 | Xie, Gan & Lawniczak | 2024 | Gaussian Mixture Regression Model with Sparsity for Clustering of Territory Risk in Auto Insurance | §10bp | abstract only | no |
 | Xie | 2026 | Nonparametric empirical Bayes confidence intervals | §10bt | abstract only | no |
