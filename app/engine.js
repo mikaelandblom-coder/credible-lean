@@ -2311,6 +2311,60 @@
   function keepTotal(f, data) { return balanceFit(f, data); }
 
   /**
+   * Opt-in (Finding 204 (a); Lean: Credibility.TotalSpread): the squared error of the portfolio total's LEVEL from the spread of its yearly totals,
+   * Ŝ = [Σ aₜ²(Rₜ − R̄)²/(1 − 2aₜ)] / [1 + Σ aₜ²/(1 − 2aₜ)] (equal years: s²/T, from two years on), aₜ year t's share of all volume, Rₜ the portfolio's
+   * rate that year. It is for a fit `f` of `data` whose total is own experience's (BS/1, or E.keepTotal(fit, data)). It changes no rate.
+   * No number (variance and se null) when the fit's total is something else, or when the years are unequal and one has half of the volume or more.
+   * A number, marked outside the proof, when the cohorts' shares of the volume change between years (a cohort missing in a year is such a change).
+   * Returns { total, variance, se, years, outside: [sentences on conditions that fail], text: [all sentences to print beside the number] }.
+   * Years without any volume are left out. Uncorrelated years and constant levels are assumed and cannot be checked here.
+   */
+  function totalSpread(f, data) {
+    const J = data.w.length, T = data.w[0].length, tol = 1e-9;
+    if (!f.rates || f.rates.length !== J) throw new Error('totalSpread: the fit and the data have different numbers of cohorts');
+    const { wt, m } = cohortMeans(data), wall = sum(wt), seen = wt.map((x, j) => j).filter((j) => wt[j] > 0);
+    const total = sum(seen.map((j) => wt[j] * f.rates[j])) / wall, own = sum(seen.map((j) => wt[j] * m[j])) / wall;
+    const vol = [], R = [], ts = [];
+    for (let t = 0; t < T; t++) {
+      const v = sum(data.w.map((row) => row[t]));
+      if (!(v > 0)) continue;
+      ts.push(t); vol.push(v); R.push(sum(seen.map((j) => (data.w[j][t] > 0 ? data.w[j][t] * data.X[j][t] : 0))) / v);
+    }
+    const n = ts.length, a = vol.map((v) => v / wall), outside = [];
+    const equal = a.every((x) => Math.abs(x * n - 1) <= tol);
+    let missing = 0, change = 0;
+    for (const j of seen) {
+      if (ts.some((t) => !(data.w[j][t] > 0))) missing++;
+      ts.forEach((t, i) => { change = Math.max(change, Math.abs(data.w[j][t] / vol[i] - wt[j] / wall)); });
+    }
+    let why = '';
+    const off = total - own;
+    if (!(Math.abs(off) <= tol * sum(seen.map((j) => wt[j] * Math.abs(m[j]))) / wall)) why = `the fit’s total (${total.toPrecision(4)}) is not own experience’s (${own.toPrecision(4)}), and the spread estimates the error of own experience’s total only; pass E.keepTotal(fit, data)`;
+    else if (n < 2) why = 'one year of data has no spread';
+    else if (!equal && a.some((x) => x >= 0.5 - tol)) why = n === 2 ? 'two years of unequal volume have no such formula (two equal years do)' : `one year has ${(100 * Math.max(...a)).toFixed(0)}% of all volume, and every year must have less than half`;
+    let variance = null;
+    if (!why) {
+      const mean = sum(R.map((r, i) => a[i] * r)), q = R.map((r) => (r - mean) * (r - mean));
+      if (equal) variance = sum(q) / (n - 1) / n;
+      else variance = sum(q.map((x, i) => a[i] * a[i] * x / (1 - 2 * a[i]))) / (1 + sum(a.map((x) => x * x / (1 - 2 * x))));
+    }
+    const se = variance === null ? null : Math.sqrt(variance);
+    if (why) outside.push(`No error stated: ${why}.`);
+    else {
+      if (change > tol) outside.push(`Outside the proof: ${missing ? `${missing} cohort(s) are missing in some years, and ` : ''}cohorts’ shares of a year’s volume move by up to ${(100 * change).toFixed(1)} points from their share of all years. The yearly totals then also move with the mix, which makes the number too large on average (levels fixed, volumes set without regard to the results).`);
+      if (variance === 0) outside.push('The yearly totals are all equal: the 0 does not mean that the total is certain.');
+    }
+    const text = why ? outside.slice() : [
+      `Error of the total’s level: ±${se.toPrecision(3)} (standard error${total > 0 ? `, ${(100 * se / total).toFixed(1)}% of the total ${total.toPrecision(4)}` : ''}), from the spread of ${n} yearly totals. It is not the error of next year’s outcome.`,
+      ...outside,
+      `It rests on ${n} years: one estimate from so few is itself very uncertain, and more cohorts do not help.`,
+      `${change > tol ? 'With constant shares its square would be right on average; either way it' : 'Its square is right on average; it'} gives no interval with a kept probability (a bad year that has not happened is not in it).`,
+      'It assumes uncorrelated years and levels that do not change, neither checked here: too small when years move together (on real data, murder counts, S257, the error built on it was still too small), too large with a trend.',
+    ];
+    return { total, variance, se, years: n, outside, text };
+  }
+
+  /**
    * Opt-in (Findings 170, 186; owner 2026-12-25: an option, not the default): the fit with all adjustments from own experience multiplied by
    * g = min(1, √(B/G)), G = Σ wⱼ* (rateⱼ − μ̂ⱼ)², B = Σ sⱼ, sⱼ = Σₜ wⱼₜ(Xⱼₜ − μ̂ⱼ)²/(Tⱼ − 1) the cohort's own noise estimate, not shrunk (Lean: pullBack).
    * Then, for any fit and any claims law with a variance, the mean of Σ wⱼ* (rateⱼ − μⱼ)² is at most four times own experience's if B is on average at
@@ -3473,7 +3527,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, projectPSDNoise, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, totalSpread, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,

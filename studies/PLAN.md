@@ -383,9 +383,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
-The owner answered the five open questions of the 2026-12-28 catch-up the same day (`notes/decisions.md`); what is left is one task.
-
-- [ ] (2026-12-28, Findings 204, 205; package) **Decided by the owner: yes, package only, opt-in.** State the error of the portfolio total from the spread of the yearly totals (`Ŝ`), with its number of years, beside a fit whose total is own experience's (`E.keepTotal`), with its limits printed beside it: right on average, not with a kept probability (204 (d)); too small when years move together (it was on the murder data, S257). No fit, default or page change, no fitted shock (S255).
+No open items.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

@@ -181,9 +181,39 @@ How far this goes:
   `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on
   its rounded columns; the fits of that time). Both are estimates, so this does not measure the true second term. The jackknife was right within about ±15 % (S19), its `g₃` up to
   2.7 times too large at `T = 5` (S22), and it has no cross term for a blend (S23).
+- **The total's error from the yearly totals** (opt-in `E.totalSpread`, next section) is not in the table: it is not built from the fit's moments, so the price of fitting does not apply to it.
 - **Young years in the ultimates steps** (Finding 201; checked 2026-12-27, code read): `ultimates.js` and `monthly-ultimates.js` use volume `w·p̂` with one noise level and fit no part belonging to the accident year or month. `BSy/1` does not either: it takes out an effect shared by all cohorts in a year. With such a part the volume `w·p̂` gives large, mature years too much weight and can be worse than `w` (Findings 123, 201); no fit for it is in the package.
 - Only `engine.js` was checked. The errors of `ultimates.js`, `lines.js`, `monthly*.js` and the other modules
   were not.
+
+## The portfolio total's error from its yearly totals (opt-in, `E.totalSpread`)
+
+`E.totalSpread(fit, data)` states the error of the total's **level** from the spread of the portfolio's yearly rates (Finding 204 (a), `Ŝ`): no correlation between cohorts is estimated, and no rate, fit or default changes.
+`fit`'s total must be own experience's: `BS/1` as it is, any other fit through `E.keepTotal(fit, data)`.
+
+```js
+const fit = E.keepTotal(L.fit('corrBS/3')(data), data);
+const r = E.totalSpread(fit, data);   // { total, variance, se, years, outside, text }
+console.log(r.text.join('\n'));       // the number with its limits: print all of it, not r.se alone
+```
+
+`total` is the volume-weighted rate, `se = √variance`, `years` the number of years it rests on, `outside` the sentences on conditions that fail (also in `text`).
+
+| Data | What comes out |
+|---|---|
+| Shares constant, every year under half of all volume | `Ŝ`; right on average (Lean, `TotalSpread.integral_spreadError_shifted`) |
+| All years of equal total volume, two or more | `s²/T` (Lean, `integral_sampleVar_div`) |
+| Cohorts' shares change, or a cohort is missing in some years | `Ŝ`, with "Outside the proof" and the largest change in points. The yearly totals then also move with the mix: too large on average if the levels are fixed and volumes do not react to results (by hand, not in Lean) |
+| A year with half the volume or more (unequal years), two unequal years, one year | no number (`variance`, `se` null) and the reason |
+| The fit's total is not own experience's | no number; the message names `E.keepTotal` |
+| Years without any volume | left out, not counted in `years` |
+
+Changed shares give a number because real volumes are never in exact proportion, and the error then goes to the safe side under the condition above; how far is not estimated, and the other limits below still hold.
+The others give none because the formula is then undefined or about another total.
+
+**Limits** (printed with the number). Right on average, not with a kept probability: with rare bad years the true total lay above its 95 % limit far more often than 5 % (Finding 204 (d), S255). Too small when years move together
+(stated 66, 31, 10 % of the true squared error with AR(1) noise of 0.2, 0.5, 0.8 over 5 years, by hand; on US murder counts, S257, not insurance, the error built on it was still too small), too large with a trend. It is not the
+error of next year's outcome, and not of any cohort's rate. From few years it is itself very uncertain (relative standard deviation 71 % at 5 normal years with a shock equal for all, Finding 204 (c)), and more cohorts do not help.
 
 ## Cautions when fitting
 
