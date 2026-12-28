@@ -4106,7 +4106,7 @@ How read: alphaXiv's PDF reader on the URL named, which returns the pages it jud
 - *Verdict:* not found: a condition in moments for a fixed pull of a noise variance, or an example that the moments leave the answer open. Weak: two searches.
 
 ### 10dr. Prior art for Finding 194: Bühlmann–Straub at its expected `τ̂²` on correlated cohorts (2026-12-25; SciSpace two searches, abstracts only; environment *lean*)
-- **Strand (1974)**, *Coefficient Errors Caused by Using the Wrong Covariance Matrix in the General Linear Model*, Annals of Statistics. An approximate bound on the mean squared error of a regression estimate computed with a wrong covariance matrix, from the Frobenius norm of the difference. For us: compare (19, 20, 194): fixed coefficients, no random level and no fitted `τ²` as far as the abstract tells; unread. Credits: Finding 194 (closest).
+- **Strand (1974)**, *Coefficient Errors Caused by Using the Wrong Covariance Matrix in the General Linear Model*, Annals of Statistics. An approximate bound on the mean squared error of a regression estimate computed with a wrong covariance matrix, from the Frobenius norm of the difference. For us: compare (19, 20, 194): fixed coefficients, no random level and no fitted `τ²` as far as the abstract tells; *read in full since, §10es.* Credits: Finding 194 (closest).
 - **Yang & Wang (2022)**, *Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk*, Communications in Statistics. Estimators of the structural parameters when risks are correlated. For us: compare (49): they fit the correlation; what ignoring it costs is not in the abstract; unread. Credits: Finding 49 (closest).
 - *Seen again, nothing on our question:* Wen and Deng (2011), Poon and Lu (2015), Ebrahimzadeh and others (2013): credibility with dependent risks, best rules and estimators, not the cost of the classical fit.
 - *Verdict:* not found: a bound on the cost of the classical rule when correlation both is ignored and lowers `τ̂²`. Weak: two searches, abstracts only.
@@ -4459,6 +4459,12 @@ the eigenvalue ratio of the noise correlation matrix, when the average noise cov
 **Searched.** Our log (§10dr, §10ae); web: Strand (1974) on Project Euclid (the automated fetch is refused by the site), and one search in small-area, meta-analysis and finance wording. Nothing closer. No new paper read.
 
 **Verdict: closest paper not to be had** (Strand 1974; free on Project Euclid to a person with a browser). With the true level variance the bound is a short step (N4, §10eq); what is left of N66 is the biased level variance, which is not that step.
+
+*Update, the same day: the owner attached the PDF.*
+
+- **Strand (1974)**, *Coefficient errors caused by using the wrong covariance matrix in the general linear model*, Annals of Statistics 2(5), 935–949, read in full. Full-rank linear model with **fixed** coefficients, fitted by generalized least squares with a wrong matrix `S̃`. An exact expression for the extra mean squared error (Theorem 2.1), an approximate (second-order) upper bound over all `S` within a Frobenius distance `ε` of `S̃`, computed as the largest eigenvalue of an operator (§§3–4), and for unit weights against `S = I + ΔS` the bound `ε²/2 + O(ε³)` on the error of the fitted values (Theorem 5.1). **Not there:** random effects, a level variance, estimated or biased, or a bound in the eigenvalue ratio of a correlation matrix. *For us: compare* (19, 20, 194): it bounds by how far the matrix is off, additively; ours is a multiple in the eigenvalues. Credits: Finding 194 (closest).
+
+**Verdict now: not found**, closest paper read in full. It does not imply the claim.
 
 ### 10et. Check of the old claims, N78: the cost of ignoring a correlation, and the border for a shared year effect (2026-12-28; environment *Default*)
 

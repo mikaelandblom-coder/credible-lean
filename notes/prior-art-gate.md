@@ -38,7 +38,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007); DeMiguel et al. (2009) read in part, does not imply it, §10er |
-| N66 | to build on | **Closest paper not to be had:** Strand (1974), §10es |
+| N66 | to build on | **Stands (not found):** Strand (1974) read in full, fixed coefficients only, §10es |
 | N78 | to build on | **Stands in part:** (a) a short step, (c) not found, nearest works in abstract only, §10et |
 
 **Outcome (2026-12-28, all ten done):** four fell (N1, N3, N72, N4), all to a short step; none was found word for word in print. Four wait for a PDF (N24, N74, N20, N66), one is unclear (N6), one stands in part (N78). None stands outright.

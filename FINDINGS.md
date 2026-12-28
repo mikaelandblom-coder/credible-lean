@@ -4457,6 +4457,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    above 600 for `c̄ < 0` came from numerically singular matrices and were dropped. Those scripts are not kept.
    *Prior art* (`literature.md` §10dr): not found (two searches, abstracts only).
    <!-- novelty: N66 2026-12-25 -->
+   *Credit:* not found (register N66); closest work logged: Strand (1974).
 
 195. **Bühlmann–Straub with its own random `τ̂²`: bounded against the best rule for equal volumes, not for very unequal ones; the good constants need normal-like claims** (2026-12-25; roadmap §2g (c), left open by 49, 50, 194;
    `Price/FittedAgainstBest.lean`, `FittedTwo`, `FittedEqual`, `FittedAnyLaw`; `Distribution/FittedBestNormal.lean`, `FittedNoBound`; → 7, 49, 50, 127, 164, 194).
