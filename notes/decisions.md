@@ -7,9 +7,11 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 
 ## Open: waiting for the owner
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
-  Ohlsson and Johansson (2010, ch. 4), unread and not openly available; can the owner get them?
+  Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
+  Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
+  and Isotalo's dissertation (`trepo.tuni.fi/bitstream/10024/67741/1/978-951-44-7018-9.pdf`).
+- SSRN had not answered about article 1 on 2026-12-28 (owner).
 - 2026-12-27: **The theory of roadmap 2q after Finding 202:** park it? (asked in the chat "Next work priorities"; the study asked about at the same time is decided, below)
-- 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
 ## To do, no decision needed
@@ -17,6 +19,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-28: **No extra study of volume `w` against `w·p` before article 3.** Agreed with Claude's reason: the exact border is in the article (Finding 201, Proposition 5.5), and the data at hand have already been looked at.
 - 2026-12-28: **Five package and app questions**, all as recommended by the app catch-up: (1) the error of a total from the yearly totals (204) goes into the package, opt-in, with its limits printed; not on the page; (2) no new study now of the default on claim counts with 30 cohorts or more (202, S254), until there is a real portfolio not used before;
   (3) one fitted weight against `corrBS/3` (150): closed, not tested; (4) the safe stated total error (165): closed, not built; (5) the range of `k` (`E.kRange`, 141): not on the page, stays in the package.
 - 2026-12-28: **The goal "when is an estimated correlation worth modelling" is parked**, rates and total, after all its stages (Findings 203 to 205, S255 to S257). Record and when to return: `notes/estimated-correlation.md`, "Parked". Next: catch-up of the thesis proposal.

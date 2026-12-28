@@ -103,8 +103,7 @@ its part's folder and a blueprint chapter.
   goes up after approval (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
 - **Article 3** (*the cohort mean, immature years*): draft, next to post, around 2027-01-19 (about one a month), on alphaXiv's AI Track
   unless the owner reads it properly (`paper/journal/ALPHAXIV.md`, checklist in §3). Audited and corrected 2026-12-26
-  (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. Open for the owner: a study of
-  volume `w` against `w·p` before posting (`decisions.md`).
+  (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. No further study of volume `w` against `w·p` (owner, 2026-12-28).
 - **Article 2** (*fitting*): draft, after article 3; same audit.
 - **Articles 8 and 10:** retired; content in the paper and article 2.
 - Order, scores and later candidates: `paper/journal/SERIES.md`. Publication plan of the paper itself: `paper/outline.md`.
@@ -401,7 +400,7 @@ For the rates, a border against Bühlmann–Straub; for the total, an honest sta
 
 Agreed with the owner 2026-12-26.
 
-1. **Article 3 ready to post** (around 2027-01-19): the study of volume `w` against `w·p` if the owner wants it (`decisions.md`), a second read of the
+1. **Article 3 ready to post** (around 2027-01-19): a second read of the
    sentences changed on 2026-12-26, the checklist in `paper/journal/ALPHAXIV.md` §3, the owner's own read.
 2. **Article 1, version 2:** drafted 2026-12-27 (`paper/journal/v2/`). Left: the owner's read, then upload when SSRN has approved version 1 (`paper/journal/article1-next-version.md`, "How").
 3. **Our own code library** (before the app page, and in place of an R version, 2d): the open package items in `studies/PLAN.md`. First the stated errors that leave
