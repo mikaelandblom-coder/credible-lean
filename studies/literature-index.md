@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-761 papers: 178 full text, 427 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+762 papers: 181 full text, 425 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cai & Ma | 2013 | Optimal hypothesis testing for high dimensional covariance matrices | §10ed | abstract only | no |
 | Campo & Antonio | 2022 | Insurance pricing with hierarchically structured data: an illustration with a workers' compensation insurance portfolio | §10cu, §10ee | full text | no |
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
-| Candel | 2004 | Performance of empirical Bayes estimators of random coefficients in multilevel analysis: some results for the random intercept-only model | §10eh, §10en | abstract only | no |
+| Candel | 2004 | Performance of empirical Bayes estimators of random coefficients in multilevel analysis: some results for the random intercept-only model | §10eh, §10en | full text | no |
 | Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3, §10cj | abstract only | no |
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
 | Casella | 1980 |  | §10dh | abstract only | no |
@@ -327,7 +327,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
 | Hirose & Lahiri | 2017 | A new model variance estimator for an area-level small area model | §10ao | abstract only | no |
 | Hirose & Lahiri | 2018 | Estimating variance of random effects to solve multiple problems simultaneously | §10bg | abstract only | no |
-| Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw, §10en | abstract only | yes |
+| Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw, §10en | full text | yes |
 | Holst & Jørgensen | 2010 | Efficient and Robust Estimation for a Class of Generalized Linear Longitudinal Mixed Models | §10eg | not stated | no |
 | Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
 | Hong | 2025 |  | §10ed | abstract only | no |
@@ -583,6 +583,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ranney | 2023 | A Practical Model for Bayesian Trend Credibility | §10cm | abstract only | no |
 | Rao | 1967 |  | §10cj, §10ed | abstract only | no |
 | Rao | 1971 | Estimation of variance and covariance components: MINQUE theory | §10h, §10t | full text | yes |
+| Rao | 1975 |  | §10en | full text | no |
 | Rao & Kleffe | 1988 | Estimation of Variance Components and Applications | §10h, §10l | abstract only | no |
 | Rao & Yu | 1994 | Small area estimation by combining time series and cross-sectional data | §10d, §10h | not read | no |
 | Rao-Yu | 1994 | Small-area estimation by combining time-series and cross-sectional data | §10av | not stated | no |
