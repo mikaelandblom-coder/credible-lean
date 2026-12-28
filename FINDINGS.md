@@ -4664,7 +4664,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits.* (a) knows the parameters. The simulated worlds have one shock and volumes constant over the years. Relativities are scored, not rates.
    *Review* (`sceptic`): stands if reworded; the wording above is after it. *Prior art:* `literature.md` §10ed. *General:* yes, (a) to (d), under their assumptions.
    <!-- novelty: N78 2026-12-28 -->
-   *Credit:* not found (register N78); closest work logged: Schäfer & Strimmer (2005), Pesaran & Smith (2024).
+   *Credit:* short step ((a): the excess-error form of Goldberger (1962) and Harville (1976); `studies/literature.md` §10et); not found (register N78, (c)); closest work logged: Schäfer & Strimmer (2005), Pesaran & Smith (2024).
    **Lean** (`Price/IgnoredCorr.lean`), (a) only: the rate that ignores the correlation `Core.Estimates.mse_ownRate`; the best rule's error `mse_knownRate`, and no rule `c + Σ dᵢYᵢ` below it `mse_knownRate_le`; the cost `Core.predMse_ignoring_sub_best`;
    the two bounds `Core.ignoredShare_bounds_of_eigenvalues`, from the quadratic form `Core.ignoredShare_bounds`. The exact cost holds for every `τ²` with `K ≻ 0`; the bounds use `τ² > 0` and `vᵢ > 0`. *Not in Lean:* (b) to (e) and everything simulated.
 

@@ -39,4 +39,8 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007), DeMiguel et al. (2009), §10er |
 | N66 | to build on | **Closest paper not to be had:** Strand (1974), §10es |
-| N78 | to build on | |
+| N78 | to build on | **Stands in part:** (a) a short step, (c) not found, nearest works in abstract only, §10et |
+
+**Outcome (2026-12-28, all ten done):** four fell (N1, N3, N72, N4), all to a short step; none was found word for word in print. Four wait for a PDF (N24, N74, N20, N66), one is unclear (N6), one stands in part (N78). None stands outright.
+**Stop rule:** two or more fell, so ask the owner about the next ten. PDFs wanted, most important first: Dickens (1990, REStat 72(2), 328–333); Strand (1974, Ann. Statist. 2(5), free on Project Euclid); Candel (2004, Statistica Neerlandica 58);
+Schmidt (1977, J. Econometrics 5, 365–377); Kan and Zhou (2007, JFQA 42); DeMiguel, Garlappi and Uppal (2009, RFS 22).
