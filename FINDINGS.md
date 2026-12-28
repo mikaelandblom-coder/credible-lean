@@ -1252,7 +1252,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven, ten of them a tenth of the target's volume (S239, simulated). The random `τ̂²`, cut at
    zero, is often positive where its expected value is zero, and that helps. So these bounds are neither above nor below the real fit in general; no bound for it is proved.
    *(Since then: bounds for the random `τ̂²`, two cohorts or equal volumes, in Finding 195.)*
-   *Credit:* not assessed. Closest read: Poon and Lu (2015), one simulation that shows the mechanism; closest work logged: Yang & Wang (2022).
+   *Credit:* not assessed. Closest read: Poon and Lu (2015), one simulation that shows the mechanism; closest work logged: Yang & Wang (2022), Sun & Stephens (2018).
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:
@@ -3602,7 +3602,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art:* optimal ridge-type estimates of an inverse covariance and the risk of regularised discriminant analysis use the same trace formulas (`literature.md` §10cq); the comparison with the average, (a) and (b) were not found in a search mostly of abstracts. *General:* (a), (b) as stated; the comparison of rules is a ranking in the worlds visited. *Open:* skewed claims, volume-weighted MSE. The blend (the app's rate): Finding 196; the condition does **not** carry over to its GLS average.
    <!-- novelty: N20 2026-12-27 -->
    **Lean** (`Price/DampedTable.lean`, `K̂` given, second moments only): (a) `Core.sumMse_contrastFit_sub`, `Core.sumMse_contrastFit_le`, `Core.lt_sumMse_contrastFit`, `Core.sumMse_contrastFit_sub_add_const` (shared noise); (b) `Core.sumMse_damped_le` (any `Σ`), `Core.sumMse_damped_indep_le_of_half`, `Core.sumMse_damped_indep_le`, `Core.sumMse_damped_equicorr_le_of_half`, `Core.sumMse_damped_equicorr_le`, `Core.lt_sumMse_damped_equicorr` (the border). Not in Lean: sharpness as `J/n → ∞` for an estimated `Σ̂`, (c), (d), (e).
-   *Credit:* not found (register N20); closest work logged: Stein (1990), Wei & Trenkler (1995), Dobriban & Wager (2018).
+   *Credit:* not found (register N20); closest work logged: Stein (1990), Wei & Trenkler (1995), Dobriban & Wager (2018), Schäfer & Strimmer (2005).
 
 133. **If `k` is within a factor two of the right one, credibility is never worse than the tariff and never worse than own experience** (2026-12-22; S210; → 132, 20, 95).
    **Claim** (all in Lean, second moments only; `notes/goal-safety.md`). Data `y`, `Cov y = K`, target `θ` with `Cov(y, θ) = ℓ`, any design `X`. The rule is the BLUP on working moments `K̂ ≻ 0`, `ℓ̂`, not taken from `y`: a fixed part plus the own-data part `cᵀy`, `c = R̂ℓ̂`, `Xᵀc = 0`.

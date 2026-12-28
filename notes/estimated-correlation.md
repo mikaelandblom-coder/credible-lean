@@ -67,3 +67,5 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 ## Log
 
 - 2026-12-27: plan written. Nothing derived or searched yet, apart from the by-hand limit under Q3.
+- 2026-12-28, **stage 0 done** (`studies/literature.md` §10ed). Q1: a border for the rates not found in print; for the error of the covariance table itself it is one line from Schäfer & Strimmer (2005). Q2: the pieces are elementary or known (yearly totals as the only independent observations).
+  Q3: known in kind; He (arXiv:2612.40279, 24 Dec 2026) has the exact number of observations a kurtosis bound needs, for a mean. The guess "no honest upper limit with only a finite variance" stands and is a short step from it.
