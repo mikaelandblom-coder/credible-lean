@@ -1837,7 +1837,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    With 10 years it is ahead: 0.72 against 0.86 (J 200), 0.82 against 0.90 at J 1000 (Δ −0.084 ± 0.022). With the true
    rates in h it beats the product at every size, so the gap is the noise of the counts target. For practice: the
    product on typical portfolios; the closed-form span only with thousands of cohort-years of policy-level counts.
-   *Credit:* not found (register N12); closest work logged: Boucher & Denuit (2008).
+   *Credit:* not found (register N12); closest work logged: Boucher & Denuit (2008), Oh et al. (2020).
+   Short step for the conjugacy it uses: Diaconis & Ylvisaker (1979).
+   *Note 2026-12-28:* with a conjugate prior for the severity too, split is the Bayes premium and the ranking is
+   immediate; what the statement adds is that two moments of the severity suffice. Whether that is a short step is
+   open (§10ez). <!-- novelty: N12 2026-12-28 -->
 73. **Split frequency × severity loses to BS on the totals by at most the severity's heterogeneity times the
    frequency credibility's miss of the Bayes frequency, for every count law (proved; Lean
    `FreqSev.split_le_totals_add`, `integral_sq_mul_bsSev_sub_le`, `integral_sq_sub_condExp_le_affine`, file

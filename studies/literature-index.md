@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-769 papers: 184 full text, 425 abstract only, 118 not read, 42 not stated; 159 in references.tex.
+772 papers: 184 full text, 427 abstract only, 118 not read, 43 not stated; 162 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -236,6 +236,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1, §10ea | abstract only | yes |
 | Frees, Young and Luo | 1999 | A longitudinal data analysis interpretation of credibility models | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
+| Frees | 2003 | Multivariate credibility for aggregate loss models | §10ez | abstract only | yes |
 | Frees | 2004 | Longitudinal and Panel Data | §10f | not stated | no |
 | Frees, Lee & Yang | 2016 | Multivariate frequency-severity regression models in insurance | §10ag | not read | no |
 | Frees & Shi | 2026 | Spatially Dependent Risk Pools | §10cw | full text | no |
@@ -280,7 +281,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
 | Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | no |
 | Goulet | 2001 | A generalized crossed classification credibility model | §8 | abstract only | no |
-| Goulet, Forgues & Lu | 2006 | Credibility for severity revisited | §7, §10ca | full text | no |
+| Goulet, Forgues and Lu | 2006 | Credibility for severity revisited | §7, §10ca, §10ez | full text | no |
 | Grace | 2023 | Loss ratio dynamics | §10bc | abstract only | no |
 | Granger & Ramanathan | 1984 | Improved methods of combining forecasts | §10u | not read | no |
 | Greenshtein, Mantzura & Ritov | 2019 | Nonparametric empirical Bayes improvement of shrinkage estimators with applications to time series | §10ct, §10dm | abstract only | no |
@@ -324,6 +325,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch, §10dw | not read | no |
 | Hesselager | 1992 | Rates of risk convergence of empirical linear Bayes estimators | §10cz | abstract only | no |
 | Hewitt | 1967 | Loss ratio distributions: a model | §10cy | not stated | no |
+| Hewitt | 1970 | Credibility for severity | §10ez | abstract only | no |
 | Hewitt | 1971 | Credibility for severity | §7 | not stated | no |
 | Hindmarsh & Steel | 2021 | Estimating the RMSE of small area estimates without the tears | §10ao | abstract only | no |
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
@@ -536,6 +538,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | NIPS, and Giraud | 2008 | Mixing Least-Squares Estimators when the Variance is Unknown | §10dg | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Norberg | 1980 | Empirical Bayes credibility | §10ct, §10ec | abstract only | no |
+| Oh, Lee, Zhu and Ahn | 2020 | Predictive risk analysis in collective risk model: choices between historical frequency and aggregate severity | §10ez | not stated | yes |
 | Ohlsson & Johansson | 2003 | Credibility theory and GLM revisited | §10cu, §10dd | full text | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | yes |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10cu, §10dc, §10ee, §10bf | abstract only | yes |
@@ -783,5 +786,5 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zhang, Ham & Jasin | 2026 | Conformal confidence intervals with an application to small area estimation | §10bt, §10bx, §10cv | full text | yes |
 | Zhao & Poudyal | 2025 | Robust quadratic credibility | §10ap, §10dp | abstract only | no |
 | Zhao & Poudyal | 2026 | Robust quadratic credibility | §10l | abstract only | no |
-| Zhu & Timmermann | 2020 | Can two forecasts have the same conditional expected accuracy | §10cl | abstract only | no |
+| Zhu & Timmermann | 2020 | Can two forecasts have the same conditional expected accuracy | §10cl | abstract only | yes |
 | Zimmerman & Cressie | 1992 | Mean squared prediction error in the spatial linear model with estimated covariance parameters | §10dc, §10dd | full text | yes |
