@@ -219,4 +219,4 @@ for it in range(20000):
 print(" fresh random worlds where claim says the table wins:",cnt[0]," of these it loses:",cnt[1])
 for tau2 in (.02,.1,.3,1.):
     print(f" cut at 0, J=8 T=3 tau2={tau2}, normal shock, BS-BSy (se): "+"  ".join("rho={}: {:+.4f} ({:.4f})".format(q,*simB(8,3,q,tau2,0,200000)[2:4]) for q in (.05,.1,.3,1.,3.)))
-print(f"done {time.time()-t0:.0f}s")
+print("done")
