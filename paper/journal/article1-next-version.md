@@ -60,6 +60,7 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] Benchmarking, novelty table (2026-12-28): Bell, Datta and Ghosh (2013, Theorem 2), read in full, have the shift from the BLUP as best for any covariance matrices; version 1 credits this only to papers with independent areas or a posterior mean. Added to the draft.
 - [x] The factor and its range (2026-12-28, check of old claims, `studies/literature.md` §10ej): a short step from Boor (1992), *Credibility based on accuracy*. Version 1 presents them as its own (abstract, introduction, table of
   contributions). Draft: Boor cited in the abstract's sentence, the table, the remark after the factor theorem (`rem:zreg`), changes list and references.
+- [x] When the price of the blend is zero (2026-12-28, `studies/literature.md` §10el): two lines from the BLUP, so a short step; version 1 presents it as its own. Draft: abstract sentence, related-work text, table and changes list.
 
 ## How (when SSRN has approved version 1)
 

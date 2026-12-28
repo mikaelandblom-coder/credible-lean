@@ -31,7 +31,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | Claim | Where | Result |
 |---|---|---|
 | N1 | article 1 | **Fell: short step** from Boor (1992), §10ej |
-| N3 | article 1 | |
+| N3 | article 1 | **Fell: short step** from the BLUP formula, §10el |
 | N6 | article 1 | |
 | N24 | article 2 | Candel (2004) unread and near (§10eh) |
 | N72 | article 3 | |

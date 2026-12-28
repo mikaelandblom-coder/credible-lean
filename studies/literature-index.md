@@ -339,7 +339,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hürlimann | 2009 | Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited | §10ax, §10bi | abstract only | yes |
 | Ibragimov & Müller | 2010 | t-statistic based correlation and heterogeneity robust inference | §10ed | abstract only | no |
 | Inada | 1984 | A minimax regret estimator of a normal mean after preliminary test | §10dn, §10dw | abstract only | no |
-| Isotalo & Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg, §10ee | full text | no |
+| Isotalo and Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg, §10ee, §10el | full text | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
 | Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy, §10ea | abstract only | no |
@@ -566,7 +566,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
 | Pitman | 1937 |  | §10ed | not read | no |
 | Poon | 2013 | Spatial cross-sectional credibility models with general dependence structure among risks | §10q, §10q2, §10ai | full text | yes |
-| Poon and Lu | 2015 | A spatial cross-sectional credibility model with dependence among risks | §10q, §10s, §10ai, §10bi, §10dr | full text | yes |
+| Poon and Lu | 2015 | A spatial cross-sectional credibility model with dependence among risks | §10q, §10s, §10ai, §10bi, §10dr, §10el | full text | yes |
 | Porter, Wikle & Holan | 2014 | Small area estimation via multivariate Fay–Herriot models with latent spatial dependence | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | A credibility-based Erlang mixture model for pricing crop reinsurance | §10s, §10by | abstract only | no |
 | Portugal | 2023 | Portfolio Claims Reserving with Univariate and Multivariate Generalized Link Ratios | §10bd | abstract only | no |
@@ -728,7 +728,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wei & Trenkler | 1995 | Mean square error matrix superiority of empirical Bayes estimators under misspecification | §10cq, §10cv, §10dg | abstract only | no |
 | Weinstein, Ma, Brown & Zhang | 2018 | Group-linear empirical Bayes estimates for a heteroscedastic normal mean | §10di | abstract only | yes |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10dk, §10q | full text | yes |
-| Wen and Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao, §10dr, §10dt | full text | yes |
+| Wen and Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao, §10dr, §10dt, §10el | full text | yes |
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs, §10dp | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |

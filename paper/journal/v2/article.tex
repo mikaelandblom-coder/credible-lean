@@ -72,8 +72,8 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 The model and the predictor are known.
-% novelty: N1 2026-12-28; novelty: N3 2026-12-23; novelty: N5 2026-12-28
-The factor's range is a few lines from known work on combining two estimates; the price and the balance results we have not found in print. We give unbiased estimators, not
+% novelty: N1 2026-12-28; novelty: N3 2026-12-28; novelty: N5 2026-12-28
+The factor's range is a few lines from known work on combining two estimates; the price follows from the classical predictor; the balance results we have not found in print. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
 
@@ -195,7 +195,7 @@ Poon and Lu (2015), building on Poon (2013), have our model: noise that is corre
 uncorrelated across periods. They derive the best linear predictor of a cohort's level, which mixes all cohorts' estimates,
 and unbiased estimators of the noise covariances, and they remark that the best premium need not have the blend form. We ask instead what happens
 when the rate keeps that form: its factor, its price and its balance. The excess error of any unbiased rule as a quadratic form in $K$ is
-in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, and what we add is when it is zero, and its size in examples.
+in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, when it is zero follows in two lines from the predictor, and we add its size in examples.
 Matching rates to a total is called benchmarking in small-area estimation (Wang, Fuller and Qu 2008); adding one amount to all of them is one way to do it, and the base there is the BLUP. Ours is the blend, which under correlation is in general not the BLUP. Table~\ref{tab:novelty} sums this up.
 
 Dependence in credibility has mostly been modelled through effects shared by all risks in every period, or through
@@ -225,7 +225,7 @@ particular covariance (Frees, Young and Luo 1999).
   Goldberger (1962); Harville (1976) &
   The BLUP under any covariance; the excess of any unbiased rule as a
   quadratic form in $K$ &
-  The blend located in that identity; when its price is zero; its size \\
+  The blend located in that identity, and when its price is zero (a few lines); its size in examples \\
   Wang, Fuller and Qu (2008); Datta et al.\ (2011); Bell, Datta and Ghosh (2013) &
   Benchmarking by a common shift, optimal when the base predictor is the
   BLUP (Bell et al.: for any covariance matrices) or a posterior mean &
@@ -1502,6 +1502,7 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
   \item The abstract gave two results for every positive definite $K$. That the own-data weight exceeds $b_j$ by at most one needs $K \succeq \tau^2I$, which holds in the model; that the price is zero if and only if the cohort's covariances
     are equal needs $b \ne e_j$. The theorems said so.
   \item Version 1 presented the factor and its range as not in earlier work. Both are a few lines from the best weight between two estimates with correlated errors (Boor 1992), now cited.
+  \item Version 1 presented the condition for the price of the blend form to be zero as not in earlier work. It follows in two lines from the best linear unbiased predictor.
   \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
