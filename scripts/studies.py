@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS, MANIFEST = ROOT / 'studies/runs', ROOT / 'studies/manifest.json'
-LOCAL_DATA = ['studies/data/lgpif', 'studies/data/rma']  # not in git: downloaded (see the scripts' headers)
+LOCAL_DATA = ['studies/data/lgpif', 'studies/data/rma', 'studies/data/swbus']  # not in git: downloaded (see the scripts' headers)
 TIMING = re.compile(r'^\s*\(\d+(\.\d+)? s\)\s*$')
 NUM = re.compile(r'[-−+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?')
 
@@ -57,7 +57,7 @@ def sandbox(at, dest):
     dest.mkdir(parents=True)
     if at == 'WORK':
         for d in ('app', 'studies', 'scripts', 'paper'):
-            shutil.copytree(ROOT / d, dest / d, symlinks=True, ignore=shutil.ignore_patterns('lgpif', 'rma', '__pycache__'))
+            shutil.copytree(ROOT / d, dest / d, symlinks=True, ignore=shutil.ignore_patterns('lgpif', 'rma', 'swbus', '__pycache__'))
     else:
         have = [d for d in ('app', 'studies', 'scripts', 'paper') if git('ls-tree', '--name-only', at, d).strip()]
         p = subprocess.Popen(['git', 'archive', at, *have], cwd=ROOT, stdout=subprocess.PIPE)
