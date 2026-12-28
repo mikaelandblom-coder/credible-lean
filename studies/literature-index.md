@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-761 papers: 177 full text, 427 abstract only, 118 not read, 39 not stated; 155 in references.tex.
+761 papers: 178 full text, 427 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -616,7 +616,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
 | Saville & Herring | 2009 | Testing random effects in the linear mixed model using approximate Bayes factors | §10co | full text | no |
 | Schaible | 1978 | Choosing weights for composite estimators for small area statistics | §10cz, §10da | not read | no |
-| Schmidt | 1977 | J. Econometrics | §10em | not read | no |
+| Schmidt | 1977 | J. Econometrics | §10em | full text | no |
 | Schmidt & Schnaus | 1996 | An extension of Mack's model for the chain ladder method | §10bm | full text | no |
 | Schmitter | 2004 | The sample size needed for the calculation of a GLM tariff | §10ca | not read | no |
 | Schnapp, Driscoll, Zacharias & Josephson | 2000 | Ratemaking considerations for multiple peril crop insurance | §10q, §10q2, §10ac, §10ai | full text | yes |

@@ -387,6 +387,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `(wᵢ*wⱼ*/Sᵢⱼ)(1 − ωᵢ)(1 − ωⱼ) > 0`, which sharpens the `T ≥ 2` of Finding 7
    (`Unequal.den_of_overlap_singleton`, `sigRhoHat_unbiasedMean`,
    `tauHat_unbiasedMean`, `KHat_unbiasedMean`, *proved*).
+   *Credit:* not found (register N6); closest work logged: Poon (2013), Schmidt (1977).
 
 10. **Balance survives unequal lengths (new).** In the Bühlmann–Straub case
    (`σⱼₜ = σ/√wⱼₜ`, `ρᵢⱼ = δᵢⱼ`) with cohort `j` observed in `Tⱼ`, the

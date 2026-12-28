@@ -4372,6 +4372,12 @@ credibility with unbalanced periods. No source with the divisor was seen; snippe
 **Verdict: unclear, left for an Opus chat.** (a) The divisor is one expectation computed for the cross product that Poon and Lu (2015, read) use with equal periods; if that counts as a few lines from a named source, N6 is a `short step`. (b) The nearest other work,
 Schmidt (1977, *J. Econometrics* 5, 365–377), is not read: closest paper not to be had. Status unchanged.
 
+*Update, the same day: the owner attached the PDF.*
+
+- **Schmidt (1977)**, *Estimation of seemingly unrelated regressions with unequal numbers of observations*, Journal of Econometrics 5, 365–377, read in full. Two equations, one with extra periods; efficient coefficients for a known disturbance covariance, and five consistent estimators of it (the common periods only, two that also use the extra ones, Hocking and Smith, maximum likelihood), compared by simulation. In the first four, each equation's residuals come from its own fit on all its periods, which is our setting with an intercept only, and the cross product over the common periods is divided by their number `T` (then sometimes rescaled). **Not there:** an unbiased divisor, volume weights, or sets of periods that only partly overlap. *For us: compare* (9): the nearest setting seen; it asks only for consistency. Credits: Finding 9 (closest).
+
+**Verdict now: still unclear, for an Opus chat**, on (a) only: Schmidt is read and does not have the divisor, so what is left is whether one expectation on top of Poon and Lu (2015) makes it a `short step`.
+
 ### 10en. Check of the old claims, N24: the common border for beating the average (2026-12-28; environment *Default*)
 
 **The claim without our words.** Many units share a variance component estimated by a moment estimator cut at zero, and each is shrunk towards the common mean by it. For many units, whether a unit's fitted prediction beats the common mean depends only on the true
