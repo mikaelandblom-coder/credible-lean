@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-762 papers: 183 full text, 423 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+762 papers: 184 full text, 422 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -372,7 +372,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee | full text | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
-| Kan and Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed, §10er | abstract only | no |
+| Kan and Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed, §10er | full text | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
 | Karoui | 2010 | High-dimensionality effects in the Markowitz problem and other quadratic programs with linear constraints: risk underestimation | §10ed | abstract only | no |
 | Katz | 1961 | Admissible and minimax estimates of parameters in truncated spaces | §10co | full text | no |

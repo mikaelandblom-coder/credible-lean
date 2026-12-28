@@ -37,10 +37,11 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
 | N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
-| N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007); DeMiguel et al. (2009) read in part, does not imply it, §10er |
+| N20 | to build on | **Stands (not found):** Kan and Zhou (2007) read in full, DeMiguel et al. (2009) in part; neither implies it, §10er |
 | N66 | to build on | **Stands (not found):** Strand (1974) read in full, fixed coefficients only, §10es |
 | N78 | to build on | **Stands in part:** (a) a short step, (c) not found, nearest works in abstract only, §10et |
 
 **Outcome (2026-12-28, all ten done):** four fell (N1, N3, N72, N4), all to a short step; none was found word for word in print. Four waited for a PDF (N24, N74, N20, N66), one was unclear (N6), one stands in part (N78). None stood outright.
 **Stop rule:** two or more fell, so ask the owner about the next ten.
-**Update, the same day (the owner attached five PDFs):** Dickens (1990), Strand (1974), Candel (2004) and Schmidt (1977) were read in full and DeMiguel, Garlappi and Uppal (2009) in part. None of them implies a claim, so no further claim fell. N24, N74 and N66 now stand as "not found"; N6 stays unclear, for an Opus chat; N20 still waits for one PDF, Kan and Zhou (2007, JFQA 42, 621–656, *Optimal portfolio choice with parameter uncertainty*).
+**Update, the same day (the owner attached five PDFs):** Dickens (1990), Strand (1974), Candel (2004) and Schmidt (1977) were read in full and DeMiguel, Garlappi and Uppal (2009) in part. None of them implies a claim, so no further claim fell. N24, N74 and N66 now stand as "not found"; N6 stays unclear, for an Opus chat; N20 still waited for one PDF, Kan and Zhou (2007).
+**Last PDF, the same day:** Kan and Zhou read in full; N20 stands as "not found". **Score:** four fell (N1, N3, N72, N4); four stand as not found (N24, N74, N20, N66); N78 stands in part; N6 is unclear. No paper is waited for. The four "fell" verdicts are one chat's own judgment; no second review has tried to break them.
