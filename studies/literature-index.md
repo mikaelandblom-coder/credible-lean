@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-768 papers: 184 full text, 425 abstract only, 117 not read, 42 not stated; 158 in references.tex.
+769 papers: 184 full text, 425 abstract only, 118 not read, 42 not stated; 159 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -346,6 +346,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Isotalo and Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg, §10ee, §10el | full text | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
+| Ito and Kubokawa | 2021 | Empirical best linear unbiased predictors in multivariate nested-error regression models | §10ey | not read | yes |
 | Jackson, White & Riley | 2013 | A matrix-based method of moments for fitting the multivariate random effects model for meta-analysis and meta-regression | §10ev | not stated | no |
 | Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy, §10ea | abstract only | no |
 | Jana, Polyanskiy & Wu | 2022 | Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods | §10ar | abstract only | no |

@@ -1541,6 +1541,11 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    region of doubt. Literature: the first-order price is Kackar–Harville / Prasad–Rao's `g₃` for the matrix
    blend; the `(P + 1)/n` is the Wishart second moment (Anderson). Not covered: unequal volumes (then `B` is
    weighted and `n_B` an effective count), and the PSD projection.
+   *Correction 2026-12-28:* the price was claimed as not found in print. Under normal noise it is: Ito and Kubokawa
+   (2021), Theorem 2, give the same closed form for the multivariate nested error regression model (our substitution
+   for equal unit sizes; preprint read in part). The fourth-cumulant part and the border against split are short steps.
+   <!-- novelty: N11 2026-12-28 -->
+   Credit: short step (Ito and Kubokawa 2021).
 
 64. **Removing a year effect forces the mean residual covariance (proved: `YearEffect.removed_cov_weighted`,
    `removed_offDiag_mean`, `pair_sum_removed`, `rhoPooled_removed`, `rhoPooled_removed_le`; S106 (a)).** A common

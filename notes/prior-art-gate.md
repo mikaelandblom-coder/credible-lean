@@ -56,7 +56,7 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 | N2 | paper | **Fell: short step** (model in print in meta-analysis; estimators one line from Poon's pair estimators), §10ev |
 | N7 | paper | **Stands in part; closest paper not to be had:** pooling = k-means is a short step; the blend half not found, Fisher (1953) unread, §10ew |
 | N9 | paper | **Fell in part: short step** (38: the term is in Sugasawa and Kubokawa 2017, eq. (3.7), as a special case); 39 and 40 not found, now N85, §10ex |
-| N11 | paper | |
+| N11 | paper | **Fell: short step** (the closed form under normal noise is Ito and Kubokawa 2021, Theorem 2; §10ey) |
 | N12 | paper | |
 | N13 | paper | |
 | N14 | paper | |
