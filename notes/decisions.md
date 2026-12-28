@@ -16,6 +16,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-28: **The goal "when is an estimated correlation worth modelling" is parked**, rates and total, after all its stages (Findings 203 to 205, S255 to S257). Record and when to return: `notes/estimated-correlation.md`, "Parked". Next: catch-up of the thesis proposal.
 - 2026-12-27: **New main goal: when is an *estimated* correlation worth modelling, for the rates and for the total?** Plan: `notes/estimated-correlation.md`. The owner chose it from three proposals ("I like the first suggestion"),
   does not mind the usage and does not expect it to work at the first try. The first round (literature and derivations) runs unattended with ultracode, started by the owner: an exception to "no agents for studies" (2026-12-25).
 - 2026-12-27: **The study of the default's `τ̂²` step** (S254): the owner wanted it, with the protocol written in the chat "Next work priorities" and run in a Sonnet chat. Outcome by the protocol's rule: neither candidate passes, `corrBS/3` stays.

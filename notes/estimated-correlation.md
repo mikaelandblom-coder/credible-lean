@@ -2,6 +2,8 @@
 
 Chosen by the owner 2026-12-27 as the next main goal. Rough plan, expected to change; it is not expected to work at the first try.
 
+**Parked by the owner 2026-12-28, after all stages.** What was done, what came out and when to return: "Parked" at the end.
+
 **Question in one sentence.** Cohorts share noise within a year. The correlation is not known but estimated from a few years of skewed claims, with unequal volumes.
 When does modelling it beat plain Bühlmann–Straub for the rates, and what can honestly be stated about the error of the portfolio total?
 
@@ -81,8 +83,23 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
   *Changed on the way:* stage 1 was done on the general formula at once, since it was no harder than the smallest case; the total is tied to own experience's instead of a fitted table, because then nothing about the correlation has to be estimated.
   *Dead ends:* a border `1/(T − 2)` in the average squared correlation (false); "what hurts can be seen" (a misreading); a better unbiased error of the total from the cohorts (there is none under a normal shock equal for all).
 
-## Next step (2026-12-28)
+## Last steps (2026-12-28)
 
 1. **Stage 4, Lean: done 2026-12-28.** Finding 203 (a) with its two bounds (`Price/IgnoredCorr.lean`) and Finding 204 (a) (`Price/TotalSpread.lean`), both as claimed, no extra hypothesis. The rest of Findings 203 to 205 is still by hand.
 2. **Stage 5, real data: done 2026-12-28** (S257, see the log). Not done: insurance data with many portfolios and years that no study has used; a test of the level error `Ŝ` by itself (needs many later years).
-3. **Rates: proposed to park** (the owner decides). Left open: a border for the full inverse; when the year effect pays with `τ̂²` cut at zero.
+3. **Rates: parked** (owner, 2026-12-28). Left open: a border for the full inverse; when the year effect pays with `τ̂²` cut at zero.
+
+## Parked (owner, 2026-12-28)
+
+**What we did.** Literature (`studies/literature.md` §10ed); derivations by hand, checked with separate code (S256) and by `sceptic`; a simulation with a protocol (S255, 360 worlds); Lean for the two parts that need second moments only; one real data set with a protocol (S257).
+
+**What came out.**
+- *Rates (Finding 203).* Proved: what ignoring a known correlation costs, exactly, with two bounds. Not found: a usable border for when an *estimated* correlation pays. The size of the correlations and the number of years do not decide it. Two borders of our own were false and are corrected there.
+- *Total (Finding 204).* Proved: the spread of the yearly totals is on average exactly the squared error of own experience's total, for any correlation between cohorts, if years are uncorrelated, shares constant and levels constant.
+  On US county murders it was less wrong than Bühlmann–Straub's own stated error but still too small, no better than the correlated fit at 5 years and better at 10; most of the gain over Bühlmann–Straub came from a noise variance per county (post hoc). A weak test of the theorem, and no confirmation.
+- *Limit (Finding 205, by hand).* No upper limit for a total from the years alone without an assumption on the claims law, however many cohorts.
+
+**For practice.** The spread of the yearly totals is a simple cross-check of a stated error, shown with its number of years; it is not a guarantee, and it is too small when years move together.
+
+**Return when** there are insurance data with many portfolios and years that no study has used, or a new idea for the border of the full inverse. *Still by hand:* Findings 203 (b) to (e), 204 (b) to (e), 205.
+**Not closed by parking:** the owner's choice whether the package and app show `Ŝ` (`studies/PLAN.md`, Pending), and the Pending lines of the handbook, paper and thesis proposal.
