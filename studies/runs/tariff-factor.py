@@ -21,11 +21,18 @@ Question: which of these hold?
     (true tariff and kappa), minus 100. COMPARISONS, paired by replication: refit - loop; refit - loop with rescaled tariff;
     refit - loop with prices scaled to the total. AGAINST the refit: a difference >= 0, or within 2 standard errors of 0, at n = 50.
     Runs that do not converge in 500 rounds are counted and kept.
-All cases are printed. Run: python3 studies/runs/tariff-factor.py   (numpy, scipy; some minutes)
+All cases are printed. Run: python3 studies/runs/tariff-factor.py   (numpy; some minutes)
 """
 import numpy as np
-from scipy.optimize import brentq, root
 rng = np.random.default_rng(260)
+
+def brentq(f, a, b, args=()):                            # bisection; f(a) and f(b) must differ in sign
+    fa = f(a, *args); assert fa * f(b, *args) <= 0, 'no sign change'
+    for _ in range(60):
+        h = (a + b) / 2
+        if f(h, *args) * fa > 0: a = h
+        else: b = h
+    return (a + b) / 2
 
 def Z(c, z0, p): r = z0 / (1 - z0) * c ** (2 - p); return r / (1 + r)
 def G(c, R, q, z0, p):                                   # one entity type's part of the loop's equation
@@ -66,7 +73,13 @@ for p in (1.2, 1.5, 2.0):
 X4 = np.array([[1, 0, 0], [1, 0, 1], [1, 1, 0], [1, 1, 1]], float)
 def solve(F, laws, zs, p):
     f = lambda b: sum(X4[i] * F(np.exp(X4[i] @ b), *laws[i], zs[i], p) for i in range(4))
-    s = root(f, np.zeros(3), tol=1e-12); assert np.abs(f(s.x)).max() < 1e-8; return np.exp(X4 @ s.x)
+    b = np.zeros(3)
+    for _ in range(60):                                  # Newton, numerical derivative, steps halved until the equation improves
+        f0 = f(b); J = np.column_stack([(f(b + 1e-6 * e) - f(b - 1e-6 * e)) / 2e-6 for e in np.eye(3)]); d = np.linalg.solve(J, -f0)
+        while np.abs(f(b + d)).max() > np.abs(f0).max() and np.abs(d).max() > 1e-12: d = d / 2
+        b = b + d
+        if np.abs(d).max() < 1e-11: break
+    assert np.abs(f(b)).max() < 1e-8; return np.exp(X4 @ b)
 def rescale(c, laws, zs, p): f = lambda a: sum(H(a * c[i], *laws[i], zs[i], p) for i in range(4)); return c * brentq(f, .1, 10)
 def law(z, t2, n=20000): R = draw(z, t2, n); R = np.maximum(R, 1e-300) / R.mean(); return R, np.full(n, 1 / n)
 def show(name, laws, zs, p):
