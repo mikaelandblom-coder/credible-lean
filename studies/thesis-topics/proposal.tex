@@ -37,8 +37,8 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,21,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,119,120,124,125,135,136,137,138,139,143,150,151,155,157,160,161,163,164,165,167,168,173,174,175,176,178,179,180,181,182,183,184,185,186,187,191}
-\deftags{D}{23,88,94}
+\deftags{P}{14,17,21,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,119,120,124,125,135,136,137,138,139,143,150,151,155,157,160,161,163,164,165,167,168,173,174,175,176,178,179,180,181,182,183,184,185,186,187,191,192,193,194,195,196,197,198,200,201,202,203,204}
+\deftags{D}{23,88,94,205}
 \deftags{N}{35,41,83,84,85,86,87,90,100}
 \makeatother
 % \tocheck{items}: the D or N claims of a topic, kept out of its re-derive list.
@@ -163,10 +163,16 @@ correlated noise. A first task is to check that claim against the papers. The pr
 the correlation has a fitted version too: Bühlmann--Straub fitted on correlated cohorts estimates
 $\tau^2$ minus the volume-weighted average noise covariance, yet for two cohorts still costs at most
 $1/(1 - \rho^2)$ (Finding \F{49}), and with equal noise covariances $c$ at most $v_j/(v_j - c)$, $v_j$ the noise variance of $\hmu_j$, for any number
-of cohorts (Finding \F{50}). Equal covariances are the natural one-parameter model only with equal
+of cohorts (Finding \F{50}). With any number of cohorts, unequal covariances and one base noise
+variance, the blend with $\hat\tau^2$ at its expected value (cut at zero) costs at most $A/a$ times the best, where the eigenvalues of
+the noise correlation matrix lie in $[a, A]$, $a > 0$, and the volume-weighted average noise covariance is not negative (Finding
+\F{194}, Result \hb{res:pseudoTrue}); this is not the fit with its own random $\hat\tau^2$ (A9). With the parameters known, what ignoring the
+correlation costs cohort $j$ is exactly $z_j^2E_j^{\mathsf T}K^{-1}E_j$, $E_j$ its noise covariances with the others and $z_j$ its own
+credibility $\tau^2/(\tau^2 + v_j)$ (Finding \F{203}): the other cohorts matter by the squared correlation, the more the less their own data
+are believed. Equal covariances are the natural one-parameter model only with equal
 volumes: with one correlation $\rho$ and noise $\sigma^2/w_j$, the average covariance exceeds the largest
 cohort's noise variance once its volume is more than $1/\rho^2$ times every other, and its credibility
-factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding \F{56}). A sharp bound for three or more cohorts with unequal covariances is open.
+factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding \F{56}). The sharp constant for three or more cohorts is open.
 
 \textbf{The recipe.} Every result follows from one matrix.
 \begin{enumerate}\setlength{\itemsep}{1pt}
@@ -292,8 +298,17 @@ These are sizes for one triangle, not for the cards.
 If all cards' volumes follow the same profile over the years, a common year effect of any size leaves the 2023
 $\hat\tau^2$ and the predicted differences between cards untouched, but breaks plain Bühlmann--Straub's; with
 different profiles no table of pair covariances helps (Finding \F{143}, Result \hb{res:yearCentred}). How different
-are the cards' profiles?}
+are the cards' profiles? Is a fitted common effect worth it with this many cards and years?}
 {Results \hb{res:shock}, \hb{res:shock_est}, \hb{res:sharedPrice}, \hb{res:sharedFree}}{medium}
+\tocheck{\item When a year effect pays, for equal volumes, a shock equal for all and normal data: taking the year effect out
+   before estimating the noise makes the summed error of the differences between cards smaller than plain Bühlmann--Straub's iff $(J - 1)(T + 1)\rho^2 + 4\rho(T - 1/J) > 2/J$
+   ($J \ge 4$, $\rho$ the shock's variance over a card's own yearly variance, $\hat\tau^2$ \emph{not} cut; Finding \F[D]{203}).
+   With $\hat\tau^2$ cut at zero, as in use, it turns round when levels are close (computed): where is the border then?
+ \item For a shock with a loading per card: can a common effect be fitted from the data? In simulation a shock equal for all
+   gained where the shock was strong and cost little without one; a loading per card was worth fitting only with tens of cards
+   and only when the residual correlations stood out, with some large losses under skewed claims (study S255\tg{N}); on the one public
+   data set where a year effect was tried it gained nothing (study S245\tg{N}). No usable rule in the size of the correlations
+   and the number of years was found (Finding \F[D]{203}).}
 
 \ext{E3. The best linear predictor of any target}
 {The blend is one linear predictor among many, and it targets the level $\mu_j$. A price is for
@@ -388,8 +403,20 @@ true moments.}
    that assumes a distribution: say so).
  \item The bias of estimated weights, $\sum_i \cov(\hat d_i, \hmu_i)$, and why balancing the
    total premium removes it at portfolio level.
- \item An estimated table need not be positive definite. Projecting it onto valid tables never
-   increases the error.
+ \item An estimated table need not be positive definite. Projecting it onto valid tables never takes
+   the \emph{table} further from the truth. Rates computed from it can still be worse: they are no worse for a
+   table of the levels with a known tariff and the same noise variance everywhere, or when the contrasts of the table are
+   projected in units of the noise (Finding \F{200}; compared with rates from the unprojected table, where those are a
+   model's at all). Find a two-cohort example where projecting raises the error.
+ \item The blend around a GLS average on a wrong table: the exact difference between the error of the blend and of its
+   average, and why no condition on the variances of the differences between cohorts protects the blend unless the average
+   is weighted by the credibility factors (Finding \F{196}). That average is often the worse one in itself.
+ \item Own noise variances and under-pricing (independent cohorts with the same expected claims $\mu$ before the level is
+   known, no correlation). The total of the rates minus own experience's is
+   $-(1/\tau^2)\sum_j z_j(\sigma_j^2 - \bar\sigma^2)(m_j - \bar m)$, with $m_j$ cohort $j$'s own mean, $\bar m$ the fitted
+   level and $\bar\sigma^2$ the $z$-weighted mean of the variances. With $\tau^2$ known the rates are at or below $\mu$ on
+   average if noisy records run high; Poisson claim counts with claim sizes that do not depend on the level give that, if each
+   cohort's volume is the same every year. Right skew alone does not (Finding \F{198}).
  \item Standard errors of the moment estimators: their variance needs third and fourth moments
    (the general formula is Handbook Result \hb{res:varQuad}). Estimated from a cohort's own
    years it is low by a relative $O(1/T)$, and the exact correction is known, but it makes the rates
@@ -400,11 +427,15 @@ true moments.}
  \item Balancing the total premium costs exactly $E(T - \bar\mu)^2 - E(\bar r - \bar\mu)^2$: it pays
    iff the total you balance to estimates the portfolio level better than the fit does (Finding \F{46}).}
 {How skewed and how heavy-tailed are the residuals? Is the booked total a better estimate of the
-portfolio level than the fit, i.e.\ should the cards be balanced?}
+portfolio level than the fit, i.e.\ should the cards be balanced? Do claim sizes move with a card's level? How far is the
+total of the fitted rates from own experience's total?}
 {Results \hb{res:randomWeights}, \hb{res:plugIn}, \hb{res:valid_tables}, \hb{res:balanceCost},
 \hb{res:vcW}}{medium}
-\tocheck{\item Why the weight bias of item 2 is negative for right-skewed claims: simulated in the app
-   (Finding \F{35}), not proved. The effect is known from small-area estimation (Wang 2000).
+\tocheck{\item The sign of the weight bias with $\hat\tau^2$ from the same claims, a fitted correlation or partly pooled
+   variances: only simulated (Findings \F{35}, \F[N]{198}). If claim sizes move with the level, or volumes differ strongly
+   between years, the sign can turn (computed). The first-order effect is known from small-area estimation (Wang 2000).
+ \item How far to pull sample correlations towards zero: Schäfer and Strimmer (2005) give the best factor for the error of
+   the \emph{table}; for the rates no usable border was found (Finding \F[D]{203}).
  \item In the studies the fit with $\hat\rho$ is even slightly better than Bühlmann--Straub at
    $\rho = 0$, and an earlier loss there came from the variance blend, not from $\hat\rho$
    (simulation\tg{N}); the second order and unequal volumes are open (Section~\ref{sec:open}).}
@@ -435,7 +466,7 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {A card's recent months are immature: only a share $p$ of the final amount has been paid. Pricing from
 developed months only throws them away. Instead, estimate the development pattern from the same data and
 use a young month for what it is worth: its chain-ladder ultimate is an observation of the level with
-volume $w\,p$ in place of $w$ (Finding \F{89}).}
+volume $w\,p$ in place of $w$ (Finding \F{89}), if the only noise is that of the cells.}
 {Per card (or cover, or layer) a triangle of accident months by development months, increments with variance
 proportional to volume times pattern, a level per card with $K$ as before, and one pattern pooled over cards or
 one per cover.}
@@ -446,10 +477,16 @@ one per cover.}
    costly mistake.
  \item The weight can be estimated from one triangle only if accident months share their variance parameters
    (Findings \F{77}, \F{78}).
- \item The error of a pattern pooled over cards hits them all alike, so it looks like a common shock (Finding \F{91}).}
+ \item The error of a pattern pooled over cards hits them all alike, so it looks like a common shock (Finding \F{91}).
+ \item A period with its own part: noise variance $A + \varphi/(w_tp_t)$. For one card's mean, weights $w$ beat $w\,p$ iff
+   $\varphi(J(w) - J(wp)) < A(H(wp) - H(w))$, with $H(v) = \sum v_t^2/(\sum v_t)^2$ and
+   $J(v) = \bigl(\sum v_t^2/(w_tp_t)\bigr)/(\sum v_t)^2$; weights $1/(q + 1/(w_tp_t))$ with a cautious guess $0 \le q \le A/\varphi$
+   are never worse than $w\,p$. When larger volumes are the less developed periods (growth) there may be no border at all.
+   For the whole rate there is no border in $A\,w/\varphi$ and the pattern alone (Finding \F{201}).}
 {Does the pattern differ by cover, layer or country, and how far out is it identified? Are the layers cut in amounts, or
 as shares of each cover's sum insured? With amounts, a cover with a low limit has empty top layers and many claims at
-exactly its limit, so check which covers a pooled pattern mixes (Finding \F{96}).}
+exactly its limit, so check which covers a pooled pattern mixes (Finding \F{96}). Do the accident months have a part of
+their own beside the cells' noise, and are the young months the large ones?}
 {Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPooled}, \hb{res:ultErr}, \hb{res:ultCL}, \hb{res:ultCurrent},
 \hb{res:patternExact}; Mack (1993), Gisler and W\"uthrich (2008)}{large}
 \tocheck{\item An \emph{estimated} pattern: the results above hold for a known one. The extra error is known to first order only
@@ -697,10 +734,22 @@ state's year effect, and the fitted correlation predicts only 2.5 (study S113). 
 price: the plug-in excess is exactly $\hat g^{\mathsf T}Q\hat g \le \hat g^{\mathsf T}K^{-1}\hat g$, a bound that
 needs the gate on the \emph{fitted} weights, or a floor on $\hat K$ (Finding \F{102}, Results \hb{res:totalGate},
 \hb{res:totalGateTrue}). On the cards: the
-total of one country's cards, which share its demand shocks (E2, E5).}
+total of one country's cards, which share its demand shocks (E2, E5).
+
+A second route estimates no correlation. With levels constant over the years, uncorrelated years, constant volume shares
+and each year's share $a_t < \tfrac12$, the spread of the yearly total rates gives an unbiased estimate of the squared error of
+own experience's total, whatever the correlation between cards:
+$\hat S = \sum_t \frac{a_t^2Q_t}{1 - 2a_t} \big/ \bigl(1 + \sum_t \frac{a_t^2}{1 - 2a_t}\bigr)$, $Q_t$ the squared distance of
+year $t$'s total rate from the average; equal years give $s^2/T$. It holds for any fit whose rates are shifted to that total
+(Finding \F{204}). It is right on average, not a kept probability: years that move together (autocorrelation) make it far too
+small, and a bad year not yet seen is not in it. No finite upper limit for the mean or the variance of
+a year's total, computed from the years alone, holds for every claims law, however many cards (Finding \F{205}). On public US county murder data (not insurance) the spread
+gave a less wrong error than Bühlmann--Straub's own, still too small, and better than the correlated fit only at ten years, not
+at five (study S257\tg{N}); this tests the formula weakly and confirms nothing.}
 {Model the correlation for the variance of totals, not the rates: does a fitted structure (by
 distance for the crop data, a common factor for the cards) give totals' prediction intervals that
-cover held out, where independence under-covers? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
+cover held out, where independence under-covers? How does the spread of the yearly totals compare, with its number of years?
+Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
 whatever the local structure (Finding \F{64}): look by distance or by group.}
 {Handbook Results \hb{res:totalVar}, \hb{res:totalGate}, \hb{res:heldout}, \hb{res:shock}; Findings \F{64}, \F{65}, \F{67}, \F{102};
 Schnapp et al.\ (2000); Poon and Lu (2015); Miranda and Glauber (1997); Coble et al.\ (2010) for
@@ -716,9 +765,21 @@ year's outcome.
     change the border (Findings \F{135}--\F{137}, \F{161}, Results \hb{res:safeK}--\hb{res:safeLevels}). Shrinking a
     card's noise variance towards the others' can cost any multiple of what the card's own estimate costs, unless the change is bounded;
     with skewed claims no condition on $\tau^2$, volumes and spread makes it safe for every claims law
-    (Findings \F{150}, \F{155}, \F{191}).
-  \item \emph{A factor fitted on the same data.} With the Bühlmann--Straub $\hat\tau^2$ there is no guarantee against
-    own experience; with the Fay--Herriot one, or anything larger, the total error is below four times own
+    (Findings \F{150}, \F{155}, \F{191}). Where the noise grows with the level, as with claim counts, and the collective mean and
+    $\tau^2$ are known, a \emph{small} trust in the own variance beats full pooling if the level is no more skewed than a gamma
+    law and claim sizes are positive and not all equal (Finding \F{192}); for half pooling or none no condition in the first few
+    moments decides every case (Finding \F{193}).
+  \item \emph{Pooling the variances in the whole fit.} As the number of independent cohorts grows, with the same number of years, noise per unit of
+    volume the same on average at every volume, and the level's mean and variance not depending on the volume, \emph{full}
+    pooling reaches the error of the best linear rule on a cohort's own mean, for any claims law with two moments. A partial
+    pull that wins with $\tau^2$ known can lose when $\tau^2$ is fitted, depending on how (Finding \F{202}).
+  \item \emph{A factor fitted on the same data.} With the Bühlmann--Straub $\hat\tau^2$ and three or more very unequal cohorts
+    there is no guarantee against own experience. For two cohorts, or equal volumes, the error is under four times own
+    experience's (equal volumes: in total; the noise estimate not too high on average); under $\tfrac52$ for two independent cohorts with unbiased claims given the risk and
+    $\sigma^2$ known. Against the best fixed rule there is no constant when volumes are very unequal, and the sharper bound
+    $\max(\text{own}, 2\cdot\text{best})$ is proved for jointly normal levels and noise and can fail with heavy tails even
+    without skewness (Findings \F{195}, \F{197}, Result
+    \hb{res:fittedRandom}). With the Fay--Herriot one, or anything larger, the total error is below four times own
     experience's, if the noise is not overestimated (Findings \F{164}, \F{186}, Results \hb{res:fitGuarantee},
     \hb{res:budget}). Choosing $k$ by an unbiased score costs at most an order $\sqrt J$ cards' noise against the
     best $k$ (independent cards), also with own noise variances, a year index and changing volumes, while own
@@ -753,14 +814,29 @@ Not expected, and not part of the core: take one only if the card data make it m
     loss can then be, a safe rule that still protects cohorts without claims, a bound on one chosen factor without
     the term in the squared distance to the reference (Finding \F{157}); a factor fitted without the cohort on real
     data, and shocks with unknown loadings.
-  \item Pooling noise variances when the level multiplies the claim count (skewed claims, fitted $\hat\tau^2$ and
-    average): explored only (numerical), near the best without rare large claims and far off with them; a condition
-    in the two skewnesses would be the topic.
+  \item Pooling noise variances when the level multiplies the claim count (A9): the size of the gain of a small pull; a
+    proof that two Poisson claim laws with the same moments can give opposite answers (computed, not proved); and Finding
+    \F{202}'s reversal with claim counts in place of a law built for it, where so far there is only simulation.
+  \item Bühlmann--Straub with its own random $\hat\tau^2$, two cohorts: a proved bound under a cap on the kurtosis, so that
+    $\max(\text{own}, 2\cdot\text{best})$ holds (a search finds it broken from kurtosis 6; normal is 3; Finding \F{197}).
+  \item Under-pricing with own variances (E8): the sign when $\hat\tau^2$ comes from the same claims, and how uneven the yearly
+    volumes may be before it turns (Finding \F{198}).
+  \item The blend on a wrong table (E8): how much damping of one pooled correlation keeps the blend with a GLS average from
+    ever losing to the average, with unequal volumes (Finding \F{196}).
+  \item Repairing an invalid table fitted from the same unbalanced data: does projecting still not hurt the rates, and which
+    of the two projections predicts better, and when (Finding \F{200})?
+  \item Young periods (E10): weights $w$ against $w\,p$ for the whole rate when cards have different periods or growing volumes,
+    and when a period's own part can be estimated well enough to use (Finding \F{201}).
+  \item A year effect with $\hat\tau^2$ cut at zero (E2): the border between paying and not (Finding \F[D]{203}).
+  \item The stated error of a total (A8): what replaces the spread of the yearly totals when years depend on each other, and
+    how many years are \emph{enough} for a limit on its variance if the kurtosis is at most $\kappa$; about $3(\kappa + 1.5)$ are
+    needed at 95\% (Findings \F[D]{204}, \F{205}).
   \item Credibility on top of a GLM fitted on the same data (A1) with the variance parameters re-estimated in the loop.
   \item Year effects with volume profiles over the years that differ between cards (E2): the size of the damage, the price of a mean per year, and
     how often Bühlmann--Straub is immune on real portfolios.
-  \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
-    unequal covariances (Section~2; Findings \F{49}, \F{50}).
+  \item The sharp constant for Bühlmann--Straub at the expected $\hat\tau^2$ with three or more cohorts, already for equal
+    correlations (found 1.635 at three cohorts and correlation 0.5, proved at most 4; Findings \F{49}, \F{194}), and then a
+    bound with the random $\hat\tau^2$ for correlated cohorts.
   \item Next year's level under an autocorrelated common year effect (E2): the target loads the
     effect's next value, so there the autocorrelation is something to use, not only to remove
     (Finding \F{124}).
@@ -823,7 +899,8 @@ other items that are numerical, are collected after the list as ``to prove or ch
   \item\label{rv:three} \textbf{Bühlmann--Straub fitted on correlated cohorts misses twice} (Finding \F{49}, Result
     \hb{res:pseudoTrue}): its $\hat\tau^2$ estimates $\tau^2$ minus the average noise covariance,
     and its weights ignore the covariance; for two cohorts, with $\hat\tau^2$ at its expected value, its error is still at most $1/(1 - \rho^2)$
-    times the best, but not for three (numerical\tg{N}).
+    times the best, but not for three (numerical\tg{N}); for any number, with one base noise variance and a
+    nonnegative average noise covariance, it is at most $A/a$ times the best (Finding \F{194}).
   \item \textbf{A short history's own variance is never fully trusted} (Finding \F{51}, Result
     \hb{res:vcKappa}): with its noise taken from the volumes, the trust is at most
     $(T_j - 1)/(T_j + 1)$ for any data, so a loss-free cohort no longer gets a rate of zero.
@@ -874,6 +951,16 @@ other items that are numerical, are collected after the list as ``to prove or ch
     keeping the weights of the model without it costs an exact quadratic maximum with one unknown per
     column, and a mean per column makes the price zero. A first check is one line: average the
     cross-products of different cohorts' residuals in the same year.
+  \item \textbf{Own noise variances under-charge because claims arrive one by one} (Finding \F{198}): not because of
+    skewness, and not if the cohorts with few large claims are the cheap ones.
+  \item \textbf{A table nearer the truth can give worse rates} (Finding \F{200}): what counts is which table is projected,
+    and in which metric.
+  \item \textbf{No border between weights $w$ and $w\,p$ for the whole rate} (Finding \F{201}), though there is one for a
+    company's mean.
+  \item \textbf{Full pooling of noise variances keeps its guarantee, a partial pull need not} (Finding \F{202}).
+    Norberg (1980) comes close to the first half.
+  \item \textbf{The spread of the yearly totals is an unbiased error of the total under any correlation between cohorts}
+    (Finding \F{204}): a short step from Ibragimov and M\"uller (2010).
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
     Lu 2015). Checked against it and the common-effect papers (repository,
@@ -882,7 +969,8 @@ other items that are numerical, are collected after the list as ``to prove or ch
     were checked less thoroughly (item 11 was searched in the repository's literature notes,
     \S10bd, item 17 in \S10bp, item 18 in \S10bt and item 19 in \S10cj, where conditions for a zero
 price are known (Rao's class; Haslett and Puntanen) and the closest work on the size of the loss
-(Cantet 1997) was read in abstract only; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
+(Cantet 1997) was read in abstract only; items 20--24 were searched mostly in abstracts (literature notes \S10dv, \S10dy,
+\S10dz, \S10ec, \S10ed); the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
 
@@ -1117,6 +1205,11 @@ series basics, simulation, R or Python.
   \item El-Bassiouni, M. Y. (1991). A mixed model for loss ratio analysis. \emph{ASTIN Bull.} 21(2),
     231--238 (random time effects common to all companies). Haslett, S. J. and Puntanen, S. (2011). On the
     equality of the BLUPs under two linear mixed models. \emph{Metrika} 74.
+  \item Norberg, R. (1980). Empirical Bayes credibility. \emph{Scand.\ Actuar.\ J.} Amemiya, Y. (1985). What should be done
+    when an estimated between-group covariance matrix is not nonnegative definite? \emph{The American Statistician}.
+  \item Schäfer, J. and Strimmer, K. (2005). A shrinkage approach to large-scale covariance matrix estimation and
+    implications for functional genomics. \emph{Stat.\ Appl.\ Genet.\ Mol.\ Biol.} 4, art.\ 32. Ibragimov, R. and M\"uller, U. K.
+    (2010). $t$-statistic based correlation and heterogeneity robust inference. \emph{J. Bus.\ Econ.\ Statist.} 28.
   \item Wang, J. (2000). \emph{Topics in small area estimation with applications to the National Resources
     Inventory}. PhD thesis, Iowa State University.
   \item Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.}
