@@ -53,7 +53,7 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 | Claim | Where | Result |
 |---|---|---|
 | N84 | article 2 | **Stands (not found):** nothing nearer than Withers and Nadarajah (2011), read in full, §10eu |
-| N2 | paper | |
+| N2 | paper | **Fell: short step** (model in print in meta-analysis; estimators one line from Poon's pair estimators), §10ev |
 | N7 | paper | |
 | N9 | paper | |
 | N11 | paper | |

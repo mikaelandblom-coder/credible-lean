@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-764 papers: 184 full text, 423 abstract only, 117 not read, 40 not stated; 155 in references.tex.
+766 papers: 184 full text, 423 abstract only, 117 not read, 42 not stated; 156 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -344,6 +344,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Isotalo and Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg, §10ee, §10el | full text | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
+| Jackson, White & Riley | 2013 | A matrix-based method of moments for fitting the multivariate random effects model for meta-analysis and meta-regression | §10ev | not stated | no |
 | Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy, §10ea | abstract only | no |
 | Jana, Polyanskiy & Wu | 2022 | Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods | §10ar | abstract only | no |
 | Jang | 2026 | Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift | §10cw | abstract only | no |
@@ -568,7 +569,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pinquet, Guillén & Bolancé | 2001 | Allowance for the age of claims in bonus-malus systems | §10c, §10h, §10bs | full text | no |
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
 | Pitman | 1937 |  | §10ed | not read | no |
-| Poon | 2013 | Spatial cross-sectional credibility models with general dependence structure among risks | §10q, §10q2, §10ai | full text | yes |
+| Poon | 2013 | Spatial cross-sectional credibility models with general dependence structure among risks | §10q, §10q2, §10ai, §10ev | full text | yes |
 | Poon and Lu | 2015 | A spatial cross-sectional credibility model with dependence among risks | §10q, §10s, §10ai, §10bi, §10dr, §10el, §10em | full text | yes |
 | Porter, Wikle & Holan | 2014 | Small area estimation via multivariate Fay–Herriot models with latent spatial dependence | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | A credibility-based Erlang mixture model for pricing crop reinsurance | §10s, §10by | abstract only | no |
@@ -580,6 +581,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Preda & Ciumara | 2008 | On bounds for ratios of posterior expectations under asymmetric loss functions | §10bu | abstract only | no |
 | Pukelsheim | 1981 | Linear models and convex geometry: aspects of non-negative variance estimation | §10h, §10dk | abstract only | no |
 | Purcaru & Denuit | 2003 | Dependence in dynamic claim frequency credibility models | §10bm | full text | no |
+| Pustejovsky & Tipton | 2022 | Meta-analysis with robust variance estimation: expanding the range of working models | §10ev | not stated | yes |
 | Raknerud | 2002 | Identification, estimation and testing in panel data models with attrition: the role of the missing at random assumption | §10f | not stated | no |
 | Ranney | 2023 | A Practical Model for Bayesian Trend Credibility | §10cm | abstract only | no |
 | Rao | 1967 |  | §10cj, §10ed | abstract only | no |

@@ -426,7 +426,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    *Correction 2026-12-27:* this entry said "new"; it is a short step from Wen and Wu 2011.
    *Credit:* short step (Wen and Wu 2011, Lemma 2.1, on the observed cells). The block condition for existence is elementary.
 
-13. **With group levels, `τ̂²` is biased by the within-group pairs (new).**
+13. **With group levels, `τ̂²` is biased by the within-group pairs.**
    Let the cohort levels share `φτ²` within groups and nothing across them
    (`cov(μᵢ, μⱼ) = τ²`, `φτ²` or `0`). Then the thesis estimator (39) has
    `E τ̂² = τ² − φτ²π`, with `π` the share of same-group pairs among pairs of
@@ -441,6 +441,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    is not identifiable (`tauHat_unbiasedG`, `KHat_unbiasedG_iff`,
    `pairHat_unbiasedG`, `phiTauHat_unbiasedG`, *proved*). Distribution-free:
    `Noise.integral_quad` makes `Unbiased` the actual expectation.
+   *Correction 2026-12-28:* this entry said "new". The model is in print and the rest is a line each.
+   <!-- novelty: N2 2026-12-28 -->
+   *Credit:* short step (Pustejovsky & Tipton 2022 for the model, correlation inside a group; Poon (2013) for the pair estimators, Thm 4.5; `studies/literature.md` §10ev); also near: Jackson, White & Riley (2013).
 
 14. **Optimal cohorts are intervals for pooling, and for the blend with a
    common variance, but not in general (new; positive halves proved:
