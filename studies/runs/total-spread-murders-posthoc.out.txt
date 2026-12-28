@@ -1,0 +1,39 @@
+
+T = 5 (coverage order: spread / bs / corr; median murders a year 188)
+  inside, 1.645 for all: 77.3 / 60.5 / 73.1
+  inside, t quantile for all: 86.5 / 70.6 / 82.8
+  all (n 453): inside 90 % 86.5 / 60.5 / 73.1
+    vs bs: score -4.82 (SE 2.04), coverage 26.0 points (SE 3.8), spread better in 56 %
+    vs corr: score -0.06 (SE 0.29), coverage 13.5 points (SE 2.6), spread better in 51 %
+  without jumps (n 414): inside 90 % 86.0 / 59.9 / 72.2
+    vs bs: score -4.87 (SE 2.22), coverage 26.1 points (SE 3.7), spread better in 56 %
+    vs corr: score -0.12 (SE 0.31), coverage 13.8 points (SE 2.7), spread better in 50 %
+  only jumps (n 39): inside 90 % 92.3 / 66.7 / 82.1
+    vs bs: score -4.22 (SE 2.95), coverage 25.6 points (SE 11.8), spread better in 54 %
+    vs corr: score 0.59 (SE 0.70), coverage 10.3 points (SE 7.1), spread better in 54 %
+  small states (n 226): inside 90 % 91.2 / 73.9 / 83.6
+    vs bs: score -0.41 (SE 0.59), coverage 17.3 points (SE 5.5), spread better in 49 %
+    vs corr: score 0.44 (SE 0.27), coverage 7.5 points (SE 3.0), spread better in 50 %
+  large states (n 227): inside 90 % 81.9 / 47.1 / 62.6
+    vs bs: score -9.20 (SE 3.80), coverage 34.8 points (SE 4.5), spread better in 63 %
+    vs corr: score -0.55 (SE 0.53), coverage 19.4 points (SE 3.7), spread better in 52 %
+
+T = 10 (coverage order: spread / bs / corr; median murders a year 194)
+  inside, 1.645 for all: 76.4 / 54.4 / 73.4
+  inside, t quantile for all: 83.3 / 58.9 / 78.3
+  all (n 263): inside 90 % 83.3 / 54.4 / 73.4
+    vs bs: score -8.38 (SE 2.88), coverage 28.9 points (SE 4.0), spread better in 63 %
+    vs corr: score -0.65 (SE 0.21), coverage 9.9 points (SE 2.6), spread better in 56 %
+  without jumps (n 230): inside 90 % 83.5 / 54.3 / 73.5
+    vs bs: score -8.44 (SE 3.21), coverage 29.1 points (SE 4.3), spread better in 64 %
+    vs corr: score -0.65 (SE 0.23), coverage 10.0 points (SE 3.3), spread better in 56 %
+  only jumps (n 33): inside 90 % 81.8 / 54.5 / 72.7
+    vs bs: score -8.01 (SE 5.95), coverage 27.3 points (SE 10.9), spread better in 61 %
+    vs corr: score -0.66 (SE 0.68), coverage 9.1 points (SE 7.1), spread better in 55 %
+  small states (n 131): inside 90 % 89.3 / 69.5 / 84.0
+    vs bs: score -1.40 (SE 0.92), coverage 19.8 points (SE 6.1), spread better in 56 %
+    vs corr: score -0.03 (SE 0.09), coverage 5.3 points (SE 3.2), spread better in 55 %
+  large states (n 132): inside 90 % 77.3 / 39.4 / 62.9
+    vs bs: score -15.31 (SE 5.20), coverage 37.9 points (SE 5.8), spread better in 70 %
+    vs corr: score -1.27 (SE 0.37), coverage 14.4 points (SE 3.9), spread better in 57 %
+Reference: S257, seed none (no random numbers), engine 89b968b, data countymurders.csv 1d185f1a
