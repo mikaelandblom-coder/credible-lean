@@ -35,7 +35,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N6 | article 1 | **Unclear, for Opus** (short step from Poon and Lu?); Schmidt (1977) read in full, does not have it, §10em |
 | N24 | article 2 | **Stands (not found):** Candel (2004) read in full, its yardstick is the own mean, §10en; 0.8399 stays Hjort's |
 | N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
-| N74 | article 3 | **Closest paper not to be had:** Dickens (1990), §10ep |
+| N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007), DeMiguel et al. (2009), §10er |
 | N66 | to build on | **Closest paper not to be had:** Strand (1974), §10es |

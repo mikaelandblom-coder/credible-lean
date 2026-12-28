@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-762 papers: 181 full text, 425 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+762 papers: 182 full text, 424 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -185,7 +185,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Diaconis & Ylvisaker | 1979 | , Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate prior on the natural parameter is characterized by `E[E(X\|θ) \| X] = aX + b`. | §10ap, §10aq, §10bi | abstract only | yes |
 | Diao, Smith & Datta | 2014 | Accurate Confidence Interval Estimation of Small Area Parameters Under the Fay–Herriot Model | §10bt | abstract only | no |
 | Diao & Weng | 2019 | Regression tree credibility model | §10x | not read | no |
-| Dickens | 1990 | Error components in grouped data: is it ever worth weighting? | §10ep | abstract only | no |
+| Dickens | 1990 | Error components in grouped data: is it ever worth weighting? | §10ep | full text | no |
 | Diebold & Mariano | 1995 | Comparing predictive accuracy | §10i | not read | no |
 | Dobriban & Wager | 2018 | High-dimensional asymptotics of prediction: ridge regression and classification | §10cq | abstract only | no |
 | Donald & Lang | 2007 |  | §10ed | not read | no |

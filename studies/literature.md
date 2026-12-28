@@ -4419,6 +4419,12 @@ shrunk estimate, what is each one's worst case, and is a too low guess of the co
 
 **Verdict: closest paper not to be had** (Dickens). The rules and the mean of the noise level stay known in part, as before.
 
+*Update, the same day: the owner attached the PDF.*
+
+- **Dickens (1990)**, the published note, read in full. Regression on group means whose error has a part shared by the group and a part that shrinks with group size, so the error variance is `σ_γ² + σ_u²/N`. Weights `√N` are wrong when the shared part is there; the note proposes testing for it (squared residuals on group size) and fitting the ratio (two-step generalized least squares or maximum likelihood). In the labour supply example, unweighted least squares is nearly as efficient as the ideal weights while weighting by size loses between 4 % and 95 % of the efficiency and understates the standard errors; in the Engel curve examples either of the two can win. **Not there:** a border between the two weightings, a shrunk estimate, a second size factor, a worst case, or a too low guess of the shared part. *For us: compare* (201): credit it, beside meta-analysis and Cochran, for the known fact that size weights mislead when a common part exists. Credits: Finding 201 (closest).
+
+**Verdict now: not found**, closest paper read in full. It does not imply the claim.
+
 ### 10eq. Check of the old claims, N4: the cost of ignoring correlation when the mean is estimated (2026-12-28; environment *Default*)
 
 **The claim without our words.** A best linear unbiased predictor is computed with a wrong covariance matrix, the mean being estimated. Its error over the smallest possible is bounded through the extreme ratios of true to wrong variance, here those of the noise
