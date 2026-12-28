@@ -675,7 +675,7 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter, thm:TariffLoopPow_unique}
   The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
 % novelty: N33 2026-12-28
-  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). The balance statements cover Ohlsson's (2008) loop, variances re-estimated in each round included; uniqueness and convergence need a fixed $\kappa$. Not covered: an overall level re-estimated by the credibility step (Campo and Antonio 2022). Crossed tariffs and convergence: Theorem~\ref{thm:TariffLoop_converges}.
+  Cure: refit the GLM without offset in the weights $w(1 - z)$ (the estimating function of Ma and J{\o}rgensen 2007), or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). The balance statements cover Ohlsson's (2008) loop, variances re-estimated in each round included; uniqueness and convergence need a fixed $\kappa$. Not covered: an overall level re-estimated by the credibility step (Campo and Antonio 2022). Crossed tariffs and convergence: Theorem~\ref{thm:TariffLoop_converges}.
 \end{remark}
 
 \begin{definition}[The GLM behind the loop]\label{def:TariffLoop_joint}
@@ -720,6 +720,15 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   \uses{thm:TariffLoop_converges, rem:TariffLoop_power}
   With $\kappa$ given the loop is a slow way to fit one GLM, and for $p > 1$ that fit has the wrong balance of Finding 151. By hand: a fixed point exists iff no $d \ne 0$ has $Xd \le 0$ with $y = 0$ wherever $Xd < 0$.
 % novelty: N39 2026-12-28
+\end{remark}
+
+\begin{remark}[Finding 206: how far off the loop's tariff is (by hand)]\label{rem:TariffLoop_factor}
+  \uses{rem:TariffLoop_power, rem:TariffLoop_converges}
+  Many entities, one row each, $1 < p \le 2$, $\kappa$ fixed; $c$ the loop's tariff over the true one, $R$ claims over true tariff premium with mean $1$ and variance $v$, $z$ the credibility factor at the true tariff.
+  One class, one size, any law of $R \ge 0$ with $v > 0$: $1 - v((1 - z)^{1-p} - 1) \le c < 1$ when the left side is positive, attained for $p = 2$. To first order $c = 1 - (p - 1)\tau^2$ in every cell of any tariff with a constant, if $\kappa$ is right, $\tau^2$ common and few entities are without claims. For $p = 2$ the loop may have no limit when many are.
+  With unequal $\tau^2$ or a wrong $p$ the relativities are wrong too, and one cell can be too high. The refit in the weights $w(1 - z)$ has the true tariff as the only root of its mean equation, for any tariff, $\kappa$ and $p$: known, Ma and J{\o}rgensen (2007).
+% novelty: N82 2026-12-28
+  Proofs: \texttt{notes/tariff-factor-proofs.md}; not in Lean.
 \end{remark}
 
 \section{Damping}

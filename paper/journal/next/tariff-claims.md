@@ -13,7 +13,7 @@ Words: *entity* = company or car model with its own level; *class* = tariff clas
 2. **What is left after scaling to the total: the gap between classes.** To first order in `τ²` a class is charged `1 − (p − 1)(1 − z)τ²` of its claims (`z` weighted by the GLM's volumes). So after scaling, classes of small entities are too cheap against classes of large ones, by about `(p − 1)τ²` times the difference in `z`.
    [hand, our derivation, no search made; checked numerically for equal entities and gamma ratios in S258: within 0.003 at `τ² = 0.05`, off by up to 0.031 at `τ² = 0.25`]
    Factors 0.2 against 0.8: severity with `τ² = 0.25`, charged 0.831 and 0.953, a gap of 15 %; `p = 1.5` with `τ² = 0.1`, 0.963 and 0.990, a gap of 3 %.
-3. **More rounds do not help (160).** With `κ` fixed and `1 ≤ p < 2` there is at most one resting point, and the loop goes to it from any start if it exists. [Lean] The repair is the GLM without offset in the weights `w(1 − z)`. [Lean: it balances. Not proved: that it predicts better for `p ≠ 1`]
+3. **More rounds do not help (160).** With `κ` fixed and `1 ≤ p < 2` there is at most one resting point, and the loop goes to it from any start if it exists. [Lean] The repair is the GLM without offset in the weights `w(1 − z)`. [Lean: it balances. By hand: right limit for any tariff, known from Ma & Jørgensen (2007), Finding 206]
 4. **Counts: no loop needed (139).** With `κ` given and **one row per entity**, the limit is one negative binomial GLM. [Lean] If an entity has rows in several classes (a company with old and new buses) it is not: see "Corrected" below.
 5. *Background, not ours:* **`τ̂²` is read too low after a tariff fit (138).** The repair is Sundt's (1987a, §3.3); the bias and its sign are a short step from him (N81). Exact bias, never positive when the tariff has a base level; dividing by the volumes' share left after the fit removes it. [Lean, for least squares; for a log link only approximate, S214 [sim]]
 6. *Extra, left out:* when a tariff column is worth its price (146). Another question; it would cost focus.
@@ -69,7 +69,19 @@ No article of its own now. Use the material as the tariff section of article 4 (
 "With `κ` given, fit one negative binomial GLM" needs **one row per entity**, its periods added up and all in one class. The theorem (139, Lean) has one row per entity and stands; our advice left the condition out.
 With several rows per entity the loop still solves one likelihood, `Σⱼ [Σₜ Nⱼₜ log mⱼₜ − (Yⱼ + κ) log(Mⱼ + κ)]` with `Yⱼ`, `Mⱼ` the entity's claims and tariff premium [hand; score zero at the loop's limit in S258], but no plain GLM routine fits it. 160 covers such entities as it stands.
 
-## A sharper lead, not proved (added later on 2026-12-28, after the score)
+## The lead below, worked out (2026-12-28; Finding 206, S260, `notes/tariff-factor-proofs.md`; all by hand)
+**Half true, and its repair is known.**
+- *True:* for `1 < p ≤ 2` the loop's tariff is too low (some cell; every class with one parameter per class), for any claims law, if the loop has a limit. With one `τ²`, the right `κ` and few entities without claims it is one factor, `1 − (p − 1)τ²` to first order, for every cell of any tariff. One class, one size: at most `τ²((1 − z)^(1−p) − 1)/z` too low, sharp for `p = 2`. The extra error has an exact formula and an upper bound.
+- *True, but in print:* the refit in the weights `w(1 − z)` has the right limit for any tariff, `κ`, `p` and `τ²` by class. It is the optimal estimating function of Ma & Jørgensen (2007). The loop itself is repaired by multiplying its GLM weights by `Û^(p−1)`.
+- *False in general:* "one factor, whatever the class". With `τ²` unequal between classes, one `κ` for unequal `τ²`, or a wrong `p`, the relativities are wrong as well, a cell can be too high, and scaling the tariff before the credibility step does not repair it.
+<!-- novelty: N82 2026-12-28 -->
+- *No lower bound for the loss* from `z` and `τ²` alone: it depends on the skewness.
+- *Finite samples, all estimated (simulation):* the refit beats the loop, also with prices scaled, at 50 entities per cell, but not the loop with the *tariff* scaled (no difference, one `τ²` and right `p`); at 3 per cell no gain is seen, and in one of four worlds it is worse.
+- *The step to `κ` re-estimated* holds with one common factor: `z` ends right, the level wrong.
+
+**What this changes for a score (owner decides; not rescored):** "one class per entity" and "not shown to predict better" are answered for large classes; the repair can no longer be claimed; the bus data still do not show the effect. Read Ma & Jørgensen (2007) and Lee & Ha (2010) in full before anything is written.
+
+## A sharper lead, as it stood before the proofs (added earlier on 2026-12-28, after the score)
 **"Scale the tariff, not the prices."** The loop puts the *whole tariff* too low by about one factor, `1 − (p − 1)τ²`, whatever the class's credibility [hand, first order; S259, one favourable world]. The relativities are then nearly right and the gap between classes comes only from the credibility step on a wrong level.
 So practice's cure, scaling the prices to the total, repairs the wrong thing: it left about half of the extra squared error at low `z` in S259. Scaling the tariff until the ratios average to one in the credibility weights, then credibility once, removed nearly all of it. So did the refit.
 To prove, in this order (stop at the first that fails):

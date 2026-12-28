@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-747 papers: 170 full text, 424 abstract only, 117 not read, 36 not stated; 153 in references.tex.
+753 papers: 170 full text, 428 abstract only, 117 not read, 38 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -89,6 +89,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Braun | 2004 | The prediction error of the chain ladder method applied to correlated run-off triangles | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
 | Bravo & MacGibbon | 1988 | Improved shrinkage estimators for the mean vector of a scale mixture of normals with unknown variance | §10dj | abstract only | no |
 | Brehm | 2002 | Correlation and the aggregation of unpaid loss distributions | §10bm | not read | no |
+| Breslow & Lin | 1995 | Bias correction in generalised linear mixed models with a single component of dispersion | §10eg | abstract only | no |
 | Brindley & Bradley | 1985 | Some new results on Grubbs' estimators | §10dk | abstract only | no |
 | Brown & Cohen | 1974 | Point and confidence estimation of a common mean and recovery of interblock information | §10cv | full text | yes |
 | Brown | 1976 | Asymptotic behavior of MINQUE-type estimators of variance components | §10h | abstract only | no |
@@ -323,6 +324,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hirose & Lahiri | 2017 | A new model variance estimator for an area-level small area model | §10ao | abstract only | no |
 | Hirose & Lahiri | 2018 | Estimating variance of random effects to solve multiple problems simultaneously | §10bg | abstract only | no |
 | Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw | not read | yes |
+| Holst & Jørgensen | 2010 | Efficient and Robust Estimation for a Class of Generalized Linear Longitudinal Mixed Models | §10eg | not stated | no |
 | Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
 | Hong | 2025 |  | §10ed | abstract only | no |
 | Hong & Reed | 2026 | Is UWLS Really Better for Medical Research? | §10dz | abstract only | no |
@@ -428,14 +430,16 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ledolter-Klugman-Lee | 1991 | Credibility Models with Time-Varying Trend Components | §10av | not stated | no |
 | Ledwina | 2017 | Validation of positive expectation dependence | §10dv | not read | no |
 | Lee & Nelder | 1996 | Hierarchical Generalized Linear Models | §10df | abstract only | no |
+| Lee & Ha | 2010 | Orthodox BLUP versus h-likelihood methods for inferences about random effects in Tweedie mixed models | §10eg | abstract only | no |
 | Lee & Shi | 2019 | A dependent frequency–severity approach to modeling longitudinal insurance claims | §10ag | not read | no |
-| Lee, Barber & Willett | 2023 | Distribution-free inference with hierarchical data | §10cc | abstract only | no |
+| Lee, Barber & Willett | 2023 | Distribution-free inference with hierarchical data | §10cc, §10eg | abstract only | no |
 | Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp | abstract only | no |
 | Lee, Kim & So | 2026 | Counting models with excessive zeros ensuring stochastic monotonicity | §10aq | abstract only | no |
 | Leeb & Pötscher | 2006 | Performance limits for estimators of the risk or distribution of shrinkage-type estimators, and some general lower risk-bound results | §10dj | abstract only | no |
 | Li | 1986 | Asymptotic optimality of C_L and generalized cross-validation in ridge regression with application to spline smoothing | §10de | not read | no |
 | Li, Wu & Diaz | 2025 | Asymptotically efficient data-adaptive penalized shrinkage estimation with application to causal inference | §10dk | abstract only | no |
 | Li, Zhang & Jiang | 2026 | Small area causal inference | §10aw, §10bx | full text | yes |
+| Lin & Breslow | 1996 |  | §10eg | abstract only | no |
 | Lindholm, Lindskog & Wahl | 2020 | Estimation of conditional mean squared error of prediction for claims reserving | §10ba | abstract only | no |
 | Lindholm | 2023 | Local bias adjustment, duration-weighted probabilities, and automatic construction of tariff cells | §10bp | abstract only | no |
 | Lindskog & McNeil | 2003 | Common Poisson shock models | §10af, §10bm | abstract only | yes |
@@ -450,6 +454,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Lukacs | 1955 | A characterization of the gamma distribution | §10dv | not read | no |
 | Luo & Wu | 2026 | Zero-affected multivariate Tweedie models with common-shock dependence | §10cd | full text | no |
 | Lyu, Berg & Hofmann | 2020 | EB small area prediction under a zero-inflated lognormal model with correlated random area effects | §10ao | abstract only | no |
+| Ma | 1999 |  | §10eg | not stated | no |
+| Ma & Jørgensen | 2007 | Nested generalized linear mixed models: an orthodox best linear unbiased predictor approach | §10eg | abstract only | no |
 | Ma, Nguyen & Jiang | 2025 | Developing a practical measure: an asymmetric mean squared prediction error for small area estimation | §10bt, §10o | full text | no |
 | Mack | 1990 | Improved estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Mack | 1993 | Distribution-free calculation of the standard error of chain ladder reserve estimates | §4, §7b, §10ay, §10ba, §10bk, §10bl, §10bm | full text | yes |
