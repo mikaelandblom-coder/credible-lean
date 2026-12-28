@@ -514,6 +514,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    6% (10×, `ρ ≤ 0.95`), 13.5% (100×, `ρ ≤ 0.95`); with `σⱼ` free of `uⱼ` (σ² spread 100×) up to 40%. So the
    shift is near-optimal for moderate correlation and volume spread; the proved bound above is the general
    statement, and a relative bound would need such limits as hypotheses.
+   *Prior art, read 2026-12-28 (`literature.md` §10ef):* Wang (2000, thesis, Theorem 4.1), the source behind Wang–Fuller–Qu: from the BLUP, independent
+   areas, the correction with weights `∝ uⱼ/φⱼ` is the unique best among *all* linear unbiased rules that keep the total. A base that is not the BLUP is not treated.
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -948,6 +950,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    *2026-12-26 (Finding 198), correction to (c):* the sign was argued to first order for any right skew. That is not true in general: a skewed
    three-point law makes the fit over-price by 8.7 %, and so can Poisson counts with very uneven yearly volumes and hardly any difference between cohorts.
    For frequency–severity claims with even yearly volumes and `τ²` known the sign is now proved, at any size.
+   *2026-12-28:* the mechanism and its direction are older still, in words: Cochran (1954, p. 117, repeating Yates & Cochran 1938) warns that when large
+   responses also vary more, weights from the own variances favour the low ones and the mean is biased (`literature.md` §10ef).
    <!-- novelty: N8 2026-12-25 -->
 36. **Clipping `z` to `[0, 1]` is harmless exactly when the best `z` lies in `[0, 1]` (new; PLAN G3;
    Lean: `BlendMoments.errVar_clipZ_le_iff`, `errVar_clipZ_le`, `errVar_clipZ_bestZ`).** The thesis
@@ -4528,7 +4532,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Open:** `τ̂²` from the same claims; how uneven the volumes may be; strictness in Lean.
    <!-- novelty: N70 2026-12-26 -->
    **Lean:** (a) `WeightSign.total_sub_own`; (b) `WeightSign.integral_rate_le`, `WeightSign.integral_rate_own_le`, `WeightSign.integral_avg_rate_shrunk_le`; (c) `FreqSev.noisyRunsHigh`, `FreqSev.integral_rate_own_le`, `FreqSev.integral_avg_rate_shrunk_le`, `WeightSign.noisyRunsHigh_of_indep_split`; (d) `WeightSign.RightSkewed.overprices`; (e) `WeightSign.UnevenYears.exists_quiet_runs_high`.
-   *Credit:* not found (register N70); closest work logged: Houdré, Pérez-Abreu & Surgailis (1998), Zhang (2007), Sen (2012), Kulinskaya & Dollinger (2018).
+   *Credit:* not found (register N70); closest work logged: Houdré, Pérez-Abreu & Surgailis (1998), Zhang (2007), Sen (2012), Kulinskaya & Dollinger (2018), Cochran (1954).
 199. **With four moments only, the price of a score-chosen `k` cannot fall to a constant with the best rule's own error: a term of order `log J` must stay** (2026-12-26; owner's question after reading Kneip, `literature.md` §10dx; `Selection/ScoreLog.lean`; → 167).
    Question: 167 caps the price by a constant times `√J` cohorts' noise. Can it be `C₁√(J·R) + C₂`, `R` the best `k`'s mean loss per cohort in units of `σ²`, with constants set by the kurtosis? For light tails Kneip (1994) has this. **Answer: no.** Setting, *score* and *price* as in 167 with a given tariff.
    **Claim** (Lean). For every `K` there are `J = (4^K − 1)/3` independent cohorts, volumes and claims laws with mean zero, `Var εⱼ = 1/wⱼ` (known) and `Var(wⱼεⱼ²) ≤ 2`, normal noise's value, with every level at the tariff, so that relying on the tariff alone loses 0, while **every** `k̂` with the smallest score has mean total loss at least `K/32` cohorts' noise. `K = log₄(3J + 1)`; here `R = 0`, so no `C₁`, `C₂` can work.
@@ -4577,10 +4581,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Limits.** Known shares: fitted link ratios correlate years and companies. No effect shared by companies or carried over time. Not next year's loss ratio. `τ²`, the portfolio mean known and the noise level replaced by its mean. (c) needs equal premiums over the years and the same years for all: with five developed companies and one young one (shares 0.3, 0.25, 0.2; premiums, `A`, `φ` all 1) the young one gets *less* credibility from `w·p`.
    Strict inequality in (b) and (c) is by hand.
    *Review* (AI, before logging): no formula broke in 60,000 random cases; it corrected the wording: a first version said that `w` is the safer rule for the credibility factor (wrong for small companies), and left out the same years in (c) and the form of the year part in (f).
-   *Prior art* (`literature.md` §10dz): `w·p` with one noise level is "unrestricted weighted least squares" in meta-analysis, `w` with equal premiums the unweighted mean; the border of (a) may be in Cochran (1954), unread. The whole-rate comparison, (e)'s skewness and (f) not found (abstracts only). *General:* yes.
-   <!-- novelty: N74 2026-12-26 -->
+   *Prior art* (`literature.md` §10dz): `w·p` with one noise level is "unrestricted weighted least squares" in meta-analysis, `w` with equal premiums the unweighted mean; the border of (a) is not stated in Cochran (1954), read in full (§10ef), but is one line from his variances; the worst case of `w` in (e) at `A = 0`, and that equal weights state their own error right, are his. The whole-rate comparison, (e)'s skewness and (f) not found (abstracts otherwise). *General:* yes.
+   <!-- novelty: N74 2026-12-28 -->
    **Lean:** (a) `VolumeRule.meanVar_volume_lt_iff`, `VolumeRule.meanVar_const_lt_iff`, `VolumeRule.variance_weightedMean`; (b) `VolumeRule.meanVar_volume_mul_le_of_le`, `VolumeRule.growing_company`, `VolumeRule.sum_sq_volume_le_of_monovary`, `VolumeRule.meanVar_volume_invVolume_le`; (c) `VolumeRule.oneLevelZ_volume_le`, `VolumeRule.rateErr_volume_le`, `VolumeRule.within_const`, `VolumeRule.within_volume_mul_le`, `VolumeRule.integral_withinSS`; (d) `VolumeRule.below_border`, `VolumeRule.small_company`; (e) `VolumeRule.worst_volume_iff`, `VolumeRule.worst_sub_worst`, `VolumeRule.worst_volume_mul_le`, `VolumeRule.worst_mostly_young`; (f) `VolumeRule.meanVar_guess_le`, `VolumeRule.meanVar_lowGuess_le`.
-   *Credit:* not found (register N74); known in part (Stanley, Ioannidis, Maier et al. (2026)); closest work logged: Hong & Reed (2026).
+   *Credit:* not found (register N74); known in part (Stanley, Ioannidis, Maier et al. (2026); Cochran (1954)); closest work logged: Hong & Reed (2026).
 
 202. **Pulling noise variances in the whole fit: full pooling keeps its guarantee, a pull can win with known `τ²` and lose with a fitted one** (2026-12-27; roadmap §2q, "the whole fit"; `Price/ShrinkWholeFit.lean`, `Price/ShrinkWholeFitTails.lean`, S253; → 191, 192, 193, 111).
    *Setting.* Cohorts drawn independently from one law, uncorrelated, equal numbers of years, bounded unequal volumes `wⱼ`. Plugged in: `Wσ̂ⱼ² + (1 − W)σ̂²` with a fixed `W < 1`, `σ̂²` the plain average of the own estimates, right on average.

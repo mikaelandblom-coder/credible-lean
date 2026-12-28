@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-745 papers: 167 full text, 425 abstract only, 117 not read, 36 not stated; 153 in references.tex.
+746 papers: 169 full text, 424 abstract only, 117 not read, 36 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -141,7 +141,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
 | Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
-| Cochran | 1954 | The combination of estimates from different experiments | §10dz | abstract only | no |
+| Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef | full text | no |
 | Cockroft | 2004 | Bayesian credibility for excess of loss reinsurance rating | §10af | not stated | no |
 | Consonni & Veronese | 1992 | , JASA 87: a conjugate prior on the | §10aq, §10bi | abstract only | yes |
 | Copas | 1983 | Regression, prediction and shrinkage | §10ah, §10bi | abstract only | yes |
@@ -266,7 +266,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gleser | 1986 | Minimax estimators of a normal mean vector for arbitrary quadratic loss and unknown covariance matrix | §10cp | abstract only | no |
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
-| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu | abstract only | no |
+| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | abstract only | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
@@ -705,9 +705,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wacek | 2007 | The Path of the Ultimate Loss Ratio Estimate | §10bb | abstract only | no |
 | Wainer & Cawley | 2021 | Nested cross-validation when selecting classifiers is overzealous for most practical applications | §10cl | abstract only | no |
 | Wallace | 1972 | Weaker criteria and tests for linear restrictions in regression | §10dc, §10dd | abstract only | no |
-| Wang | 2000 | Topics in small area estimation with applications to the National Resources Inventory | §10do, §10dv | abstract only | yes |
+| Wang | 2000 | Topics in small area estimation with applications to the National Resources Inventory | §10do, §10dv, §10ef | abstract only | yes |
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2, §10do, §10dv | full text | yes |
-| Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg | abstract only | yes |
+| Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg, §10ef | abstract only | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
 | Wang & Liu | 2013 | The equalities of BLUPs for linear combinations under two general linear mixed models | §10cj | abstract only | no |
 | Wang, Pan, Tong & Zhu | 2015 | Shrinkage estimation of large dimensional precision matrix using random matrix theory | §10cq | abstract only | no |
@@ -732,6 +732,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Yancey, Judge & Bohrer | 1989 | Sampling performance of some joint one-sided preliminary test estimators under squared error loss | §10dw, §10ee | full text | no |
 | Yang & Wang | 2022 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §10q, §10q2, §10dr | full text | no |
 | Yang, Y. & Wang, L. | 2024 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §3 | abstract only | yes |
+| Yates & Cochran | 1938 |  | §10ef | full text | no |
 | Yatracos | 2005 | Artificially augmented samples, shrinkage, and mean squared error reduction | §10dk | abstract only | no |
 | Ye | 1998 | On Measuring and Correcting the Effects of Data Mining and Model Selection | §10x, §10bq | abstract only | no |
 | Yeo & Valdez | 2006 | Claim dependence with common effects in credibility models | §3, §10q, §10aj, §10dk | full text | yes |
