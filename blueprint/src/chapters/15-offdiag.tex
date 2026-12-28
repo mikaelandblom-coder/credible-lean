@@ -673,8 +673,8 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
 \begin{remark}[Finding 151: the loop with a Tweedie or gamma GLM underprices]\label{rem:TariffLoop_power}
   \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter, thm:TariffLoopPow_unique}
   The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
-% novelty: N33 2026-12-24
-  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). Not covered: $\kappa$ or the level re-estimated in each round (Ohlsson 2008). Crossed tariffs and convergence: Theorem~\ref{thm:TariffLoop_converges}.
+% novelty: N33 2026-12-28
+  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). The balance statements cover Ohlsson's (2008) loop, variances re-estimated in each round included; uniqueness and convergence need a fixed $\kappa$. Not covered: an overall level re-estimated by the credibility step (Campo and Antonio 2022). Crossed tariffs and convergence: Theorem~\ref{thm:TariffLoop_converges}.
 \end{remark}
 
 \begin{definition}[The GLM behind the loop]\label{def:TariffLoop_joint}
@@ -718,7 +718,7 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
 \begin{remark}[Finding 160: the loop is one GLM]\label{rem:TariffLoop_converges}
   \uses{thm:TariffLoop_converges, rem:TariffLoop_power}
   With $\kappa$ given the loop is a slow way to fit one GLM, and for $p > 1$ that fit has the wrong balance of Finding 151. By hand: a fixed point exists iff no $d \ne 0$ has $Xd \le 0$ with $y = 0$ wherever $Xd < 0$.
-% novelty: N39 2026-12-24
+% novelty: N39 2026-12-28
 \end{remark}
 
 \section{Damping}

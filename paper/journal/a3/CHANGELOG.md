@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-28 (draft): Isotalo and Puntanen (2006) read in full. **Novelty corrected:** Theorem 3.1(iv) *is* their criterion for a vector of targets, rewritten (it said "may be no more than"). No theorem changed.
 - 2026-12-27 (draft, later the same day): **added** Proposition 5.5, volume `w` against `w p` for a company's mean, with its proof, two examples for the
   whole rate, and its consequence in Conclusion 1; the passage on the five year-effect models shortened. **Corrected:** the all-company cost of the `w p`
   rule is 2–28 %, not 2–27 %; "`w` better than `w p` in four of five models" holds over all companies, and in the smallest third it is the other way; the AI statement

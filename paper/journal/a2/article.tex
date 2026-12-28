@@ -158,16 +158,17 @@ The regime, a variance of the size of its own standard error, is that of Stern a
 Molina, Rao and Datta (2015) simulate the resulting predictor for $15$ areas. They find it practically equal to always fitting for tests at $20\%$ and above, and conclude that one might always fit. They have no theorem on the error of either rule.
 Marhuenda, Morales and Pardo (2016), whom we know from the abstract, excerpts and later accounts, simulate it too. Of the older work on estimators after a preliminary test we have seen abstracts and titles only, among it Han (1978) and Yancey, Judge and Bohrer (1989).
 
-\emph{The exact errors for equal cohorts} are those of Peixoto and Harville (1986), with and without truncation, and of Peixoto (1988) for models with period effects. The condition for beating the average is a short step from their formulas. They do not treat unequal volumes.
+\emph{The exact errors for equal cohorts} are those of Kackar and Harville (1984, eq.~(4.4)), with truncation, of Peixoto and Harville (1986), with and without it, and of Peixoto (1988) for models with period effects. The condition for beating the average is a short step from their formulas. They do not treat unequal volumes.
+For independent normal means with \emph{unequal} variances and a known mean, Efron and Morris (1973, Lemma~2) give the exact loss of any fitted factor that reads the data through their squares, as a share of what the best factor gains over own experience. Theorem~\ref{thm:unequal} is built on the same step.
 
-\emph{The split of the error}, and the vanishing cross term for normal data, are due to Kackar and Harville (1984). The first-order price is that of Prasad and Rao (1990) and of Das, Jiang and Rao (2004). We know the first two, and Kackar and Harville (1981), from abstracts, excerpts and later accounts, and have read the third in part.
+\emph{The split of the error}, and the vanishing cross term for normal data, are due to Kackar and Harville (1984). The first-order price is that of Prasad and Rao (1990) and of Das, Jiang and Rao (2004). We know Prasad and Rao, and Kackar and Harville (1981), from abstracts, excerpts and later accounts, and have read Das, Jiang and Rao in part.
 Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term for independent areas with known sampling variances and a moment estimate of $\tau^2$.
 \paragraph{What is new, as far as we have found.}
 \begin{enumerate}
   % novelty: N24 2026-12-26
   \item \emph{From one parameter to a portfolio.} Under the two named conditions and for normal data, the border $0.84$ holds for the fitted rate of every cohort that fitting moves, for all volumes and noise correlations (Theorem~\ref{thm:limit}). No cut-off is better than always fitting for all $h$, and each helps only below half of its own value (Theorem~\ref{thm:switch}). We have not found either in print.
-  % novelty: N23 2026-12-23
-  \item \emph{Unequal volumes.} For normal data and a known noise pattern, the price over the gain of each cohort has an exact formula for every number of cohorts (Theorem~\ref{thm:unequal}). We have not found the formula in print.
+  % novelty: N23 2026-12-28
+  \item \emph{Unequal volumes.} For normal data and a known noise pattern, the price over the gain of each cohort has an exact formula for every number of cohorts (Theorem~\ref{thm:unequal}). It is a short step from Efron and Morris (1973): their lemma holds for each uncorrelated contrast between the cohorts, and we add up the contrasts for one cohort, with an estimated mean, correlated noise and the average as yardstick.
   \item \emph{The cross term.} For one common mean, Theorem~\ref{thm:general} extends the formula of Chen, Lahiri and Rao to every quadratic unbiased fit. The moments of quadratic forms behind it are standard. We have not read Rao and Kleffe (1988), who may have more of it.
 \end{enumerate}
 
@@ -485,7 +486,7 @@ Fitting the correlation as well costs little here: $c$ is $1 + \frac{J-1}{J(T-1)
 A common shock cancels from the fit altogether, whatever its law. The formula is eq.~(3.10) of Peixoto and Harville (1986) in case (I), and for a common shock eq.~(2.10) of
 Peixoto (1988) with period effects; we give the proof because it covers one correlation of either sign and the estimators used here.
 
-The first-order price, the one usually quoted, is \eqref{eq:exact} without the factor $(J-1)/(J-3)$, which is the one behind the $J - 3$ usually credited to Efron and Morris (1973). For six independent cohorts, case (I), five periods and $z = 0.2$ it is $161\%$ of $(1-z)\tau^2$; the exact price is $269\%$ without truncation and $51\%$ with it. At $z = 0.8$ it is $10.1\%$, below the exact price of the truncated fit, $11.9\%$. So it does not describe the fit in use, and can err in both directions.
+The first-order price, the one usually quoted, is \eqref{eq:exact} without the factor $(J-1)/(J-3)$, whose $J - 3$ is that of Efron and Morris (1973, eq.~(7.1)), who shrink towards the average as we do. The exact price of the truncated fit below is also eq.~(4.4) of Kackar and Harville (1984). For six independent cohorts, case (I), five periods and $z = 0.2$ it is $161\%$ of $(1-z)\tau^2$; the exact price is $269\%$ without truncation and $51\%$ with it. At $z = 0.8$ it is $10.1\%$, below the exact price of the truncated fit, $11.9\%$. So it does not describe the fit in use, and can err in both directions.
 
 \begin{theorem}[The fitted rate against the portfolio average]\label{thm:worth}
   In case (I) or (C) let levels, shocks and noise be normal, $J > 3$ and $c = 1 + \frac{J-1}n$. The untruncated fitted rate has a smaller
@@ -563,7 +564,7 @@ With unequal volumes there is no single $z$, but the comparison is still exact w
 \]
 The $\eta_i$ are uncorrelated contrasts, and $z_i$ is the credibility factor of the $i$th. For independent cohorts there is one $z_i$ between each two neighbours in the ordered list of the cohorts' own factors.
 
-% novelty: N23 2026-12-23
+% novelty: N23 2026-12-28
 \begin{theorem}[Any volumes, known noise pattern]\label{thm:unequal}
   Let levels and noise be normal, $J \ge 2$, $\tau^2 > 0$ and $\Sigma = \sigma^2D$ positive definite with $D$ known. Let $\hat\tau^2 \ge 0$ and $\hat\sigma^2 > 0$ be functions of the squares $\eta_1^2, \dots, \eta_{J-1}^2$ and of variables that are independent of the cohort means and the levels together. Then for every cohort $j$ that the fit moves ($v_j > 0$)
   \begin{equation}\label{eq:unequal}
@@ -585,8 +586,8 @@ The $\eta_i$ are uncorrelated contrasts, and $z_i$ is the credibility factor of 
 
 The theorem covers the classical estimator, with $Q = P/\tr P$, and the one with $Q = P^2/\tr P^2$, both truncated at zero, and maximum likelihood and restricted maximum likelihood with an independent sum of squares for $\sigma^2$: all read the means only through the squares $\eta_i^2$. It does not cover other weights, robust estimators, or a correlation fitted from the same data. What $\hat\sigma^2$ uses besides the squares $\eta_i^2$ must be independent of the means and the levels together, as the residual sum of squares is under the conditions in Section~\ref{sec:many}.
 
-% novelty: N23 2026-12-23
-Each expectation has the contrast's part in its own fit in one place: $\mathrm E[\zeta_i^2g(\zeta_i^2)] = \mathrm E[g(\chi^2_3)]$, a chi-square variable with three degrees of freedom in place of one. For independent cohorts with equal volumes and one $\sigma^2$ all $z_i$ are equal, and \eqref{eq:unequal} follows from the errors in Peixoto and Harville (1986) by one subtraction; they do not state the comparison with the average. The coordinates $\eta_i$ are those of Reich and Hodges (2008), and the step without cross term is that of Kackar and Harville (1984). We have not found the formula for unequal volumes in print; of Efron and Morris (1973), who measure the loss of empirical Bayes rules by such a ratio, we have read later accounts only.
+% novelty: N23 2026-12-28
+Each expectation has the contrast's part in its own fit in one place: $\mathrm E[\zeta_i^2g(\zeta_i^2)] = \mathrm E[g(\chi^2_3)]$, a chi-square variable with three degrees of freedom in place of one. This is Lemma~2 of Efron and Morris (1973), for one mean at a time and with own experience as yardstick; here it is used for each contrast. For independent cohorts with equal volumes and one $\sigma^2$ all $z_i$ are equal, and \eqref{eq:unequal} follows from the errors in Peixoto and Harville (1986) by one subtraction; they do not state the comparison with the average. The coordinates $\eta_i$ are those of Reich and Hodges (2008), and the step without cross term is that of Kackar and Harville (1984). What we add to these is the sum over the contrasts for one cohort, in which the cross terms vanish, and the comparison with the average.
 The same proof gives the comparison with the cohort's own mean, with $1 - (1-\hat z_i)/(1-z_i)$ in the square and the weights $m_{ij}(1-z_i)^2/z_i^2$.
 
 With few cohorts the border need not be the same for all of them, because the weights in \eqref{eq:unequal} depend on the cohort. For example, take ten independent cohorts with volumes spread evenly on a log scale over a factor of $30$, five periods, the classical fit, and $\sigma^2$ such that a cohort with the median volume (the mean of the two middle ones) would have the factor $0.2$. Price over gain is $2.3$ for the smallest cohort and $0.34$ for the largest; for the errors summed over the cohorts it is $0.88$. With forty cohorts the three numbers are $0.65$, $0.17$ and $0.32$. (These numbers are simulated; with ten, twenty and forty cohorts and three levels of the factor the price in \eqref{eq:unequal}, with its expectations evaluated on the same simulated data and divided by the simulated gain, agreed with the simulated price within three standard errors in all $54$ comparisons: $27$ prices, each against two simple rates.) So in a small portfolio a fit can pay for the cohorts together and not for each: of the ten, the five smallest lose, and of the forty none does.

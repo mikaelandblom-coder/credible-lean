@@ -16,8 +16,9 @@ entity with volume has `0 < z < 1` and a ratio other than one.
 `[0, 1]`: it may differ between entities and depend on the data and the fixed point, so variances
 re-estimated in each round are covered. `credPow` is Bühlmann–Straub's `Vⱼ/(Vⱼ + κ)`. The collective
 is one, as in Ohlsson & Johansson (2006, after their Corollary 3.1), who state this loop for
-`1 ≤ p ≤ 2`; their 2004 paper has the Poisson case only. A loop that also re-estimates the overall
-level (Ohlsson 2008) is not covered. Nothing is assumed about the law of `y`.
+`1 ≤ p ≤ 2`, and in Ohlsson (2008, §2.1), who re-estimates the variances in each round; their 2004
+paper has the Poisson case only. A loop whose credibility step also re-estimates the overall level
+(Campo & Antonio 2022) is not covered. Nothing is assumed about the law of `y`.
 
 Fixed point, for given data:
 
