@@ -1,0 +1,43 @@
+limit: rho(h) for fit, rho_c(h) for switch, h^2 for average; price in units s^2 v^2
+volumes 1:1 h=0.25: LIMIT fit 0.53 switch 0.35 avg 0.06 | order J^-1/2 cross term at J=100: fit +0.09 switch +0.05
+   J=  100 fit 0.32 (0.01) sw-true 0.24 (0.01) sw-robust 0.10 (0.00) sw-normal 0.32 (0.01) avg 0.05 | sd check 0.99 | robust-fit -0.21 (0.01)
+   J= 1000 fit 0.45 (0.02) sw-true 0.32 (0.02) sw-robust 0.22 (0.01) sw-normal 0.45 (0.02) avg 0.06 | sd check 1.01 | robust-fit -0.23 (0.01)
+   J=10000 fit 0.47 (0.03) sw-true 0.30 (0.03) sw-robust 0.27 (0.03) sw-normal 0.48 (0.03) avg 0.06 | sd check 0.96 | robust-fit -0.20 (0.02)
+volumes 1:1 h=0.5: LIMIT fit 0.59 switch 0.58 avg 0.25 | order J^-1/2 cross term at J=100: fit +0.22 switch +0.15
+   J=  100 fit 0.30 (0.01) sw-true 0.34 (0.01) sw-robust 0.23 (0.00) sw-normal 0.35 (0.01) avg 0.18 | sd check 0.99 | robust-fit -0.06 (0.00)
+   J= 1000 fit 0.46 (0.01) sw-true 0.47 (0.01) sw-robust 0.40 (0.01) sw-normal 0.51 (0.01) avg 0.22 | sd check 0.98 | robust-fit -0.07 (0.01)
+   J=10000 fit 0.52 (0.03) sw-true 0.52 (0.03) sw-robust 0.48 (0.03) sw-normal 0.57 (0.03) avg 0.24 | sd check 0.96 | robust-fit -0.03 (0.01)
+volumes 1:1 h=1.0: LIMIT fit 0.76 switch 1.21 avg 1.00 | order J^-1/2 cross term at J=100: fit +0.53 switch +0.50
+   J=  100 fit 0.23 (0.00) sw-true 0.49 (0.00) sw-robust 0.44 (0.00) sw-normal 0.32 (0.00) avg 0.49 | sd check 1.00 | robust-fit +0.21 (0.00)
+   J= 1000 fit 0.56 (0.01) sw-true 0.93 (0.01) sw-robust 0.92 (0.01) sw-normal 0.66 (0.01) avg 0.80 | sd check 1.00 | robust-fit +0.36 (0.01)
+   J=10000 fit 0.72 (0.04) sw-true 1.14 (0.03) sw-robust 1.15 (0.03) sw-normal 0.82 (0.04) avg 0.93 | sd check 1.03 | robust-fit +0.43 (0.01)
+volumes 1:1 h=1.5: LIMIT fit 0.89 switch 1.75 avg 2.25 | order J^-1/2 cross term at J=100: fit +0.89 switch +1.04
+   J=  100 fit 0.12 (0.00) sw-true 0.44 (0.00) sw-robust 0.34 (0.00) sw-normal 0.16 (0.00) avg 0.73 | sd check 0.99 | robust-fit +0.23 (0.00)
+   J= 1000 fit 0.56 (0.01) sw-true 1.24 (0.01) sw-robust 1.19 (0.01) sw-normal 0.66 (0.01) avg 1.61 | sd check 0.99 | robust-fit +0.63 (0.01)
+   J=10000 fit 0.76 (0.03) sw-true 1.58 (0.03) sw-robust 1.58 (0.03) sw-normal 0.88 (0.04) avg 2.01 | sd check 0.97 | robust-fit +0.82 (0.03)
+volumes 1:10 h=0.25: LIMIT fit 0.53 switch 0.35 avg 0.06 | order J^-1/2 cross term at J=100: fit +0.09 switch +0.05
+   J=  100 fit 0.29 (0.01) sw-true 0.23 (0.01) sw-robust 0.09 (0.00) sw-normal 0.29 (0.01) avg 0.05 | sd check 0.99 | robust-fit -0.20 (0.01)
+   J= 1000 fit 0.47 (0.02) sw-true 0.34 (0.02) sw-robust 0.20 (0.01) sw-normal 0.48 (0.02) avg 0.06 | sd check 1.02 | robust-fit -0.27 (0.01)
+   J=10000 fit 0.55 (0.04) sw-true 0.38 (0.04) sw-robust 0.33 (0.04) sw-normal 0.56 (0.04) avg 0.06 | sd check 1.01 | robust-fit -0.22 (0.02)
+volumes 1:10 h=0.5: LIMIT fit 0.59 switch 0.58 avg 0.25 | order J^-1/2 cross term at J=100: fit +0.22 switch +0.15
+   J=  100 fit 0.25 (0.01) sw-true 0.29 (0.00) sw-robust 0.21 (0.00) sw-normal 0.30 (0.00) avg 0.16 | sd check 0.98 | robust-fit -0.04 (0.00)
+   J= 1000 fit 0.47 (0.01) sw-true 0.49 (0.01) sw-robust 0.39 (0.01) sw-normal 0.52 (0.01) avg 0.22 | sd check 0.98 | robust-fit -0.08 (0.01)
+   J=10000 fit 0.56 (0.04) sw-true 0.56 (0.04) sw-robust 0.52 (0.04) sw-normal 0.61 (0.04) avg 0.24 | sd check 0.98 | robust-fit -0.04 (0.01)
+volumes 1:10 h=1.0: LIMIT fit 0.76 switch 1.21 avg 1.00 | order J^-1/2 cross term at J=100: fit +0.53 switch +0.50
+   J=  100 fit 0.16 (0.00) sw-true 0.38 (0.00) sw-robust 0.34 (0.00) sw-normal 0.24 (0.00) avg 0.41 | sd check 1.01 | robust-fit +0.18 (0.00)
+   J= 1000 fit 0.55 (0.01) sw-true 0.90 (0.01) sw-robust 0.87 (0.01) sw-normal 0.65 (0.01) avg 0.76 | sd check 1.01 | robust-fit +0.32 (0.01)
+   J=10000 fit 0.70 (0.03) sw-true 1.10 (0.03) sw-robust 1.11 (0.03) sw-normal 0.79 (0.03) avg 0.92 | sd check 1.03 | robust-fit +0.41 (0.01)
+volumes 1:10 h=1.5: LIMIT fit 0.89 switch 1.75 avg 2.25 | order J^-1/2 cross term at J=100: fit +0.89 switch +1.04
+   J=  100 fit 0.03 (0.00) sw-true 0.21 (0.00) sw-robust 0.09 (0.00) sw-normal 0.03 (0.00) avg 0.36 | sd check 0.99 | robust-fit +0.06 (0.00)
+   J= 1000 fit 0.51 (0.01) sw-true 1.17 (0.01) sw-robust 1.09 (0.01) sw-normal 0.62 (0.01) avg 1.52 | sd check 1.01 | robust-fit +0.57 (0.01)
+   J=10000 fit 0.77 (0.04) sw-true 1.58 (0.03) sw-robust 1.56 (0.03) sw-normal 0.88 (0.04) avg 1.97 | sd check 1.00 | robust-fit +0.80 (0.03)
+PART 2: volumes 1:1000, volume-weighted errors
+ h=0.25: LIMIT fit 0.53 switch 0.35 avg 0.06
+   J= 1000 fit 0.36 (0.01) sw-true 0.27 (0.01) sw-robust 0.12 (0.01) avg 0.05 (0.00) | robust-fit -0.23 (0.01)
+   J=10000 fit 0.52 (0.04) sw-true 0.39 (0.04) sw-robust 0.26 (0.03) avg 0.06 (0.00) | robust-fit -0.26 (0.02)
+ h=1.0: LIMIT fit 0.76 switch 1.21 avg 1.00
+   J= 1000 fit 0.32 (0.01) sw-true 0.62 (0.01) sw-robust 0.57 (0.01) avg 0.58 (0.01) | robust-fit +0.25 (0.01)
+   J=10000 fit 0.59 (0.03) sw-true 0.97 (0.02) sw-robust 0.97 (0.02) avg 0.84 (0.01) | robust-fit +0.39 (0.01)
+ h=1.5: LIMIT fit 0.89 switch 1.75 avg 2.25
+   J= 1000 fit 0.23 (0.01) sw-true 0.67 (0.01) sw-robust 0.55 (0.01) avg 0.97 (0.01) | robust-fit +0.32 (0.01)
+   J=10000 fit 0.62 (0.03) sw-true 1.33 (0.03) sw-robust 1.31 (0.03) avg 1.73 (0.01) | robust-fit +0.69 (0.03)
