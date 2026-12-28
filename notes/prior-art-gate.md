@@ -23,24 +23,5 @@ Measure, set before the first use: of the first ten claims that pass, **at most 
 ## Check of the old claims
 Protocol, written 2026-12-28 before any of these ten was looked at for this purpose. For each: gate steps 1 to 3 on the claim as its N-row states it. A claim has **fallen** if its status must change to `known` or `short step`,
 or if a part the article calls its own turns out to be in print. "Closest paper not to be had" is its own answer, neither fallen nor standing.
-**Stop rule:** review after ten. At most one fallen: stop, and check the rest only when we build on them. Two or more: ask the owner about the next ten.
-
-Chosen by rule, not by suspicion: all claims still "not found" that articles 1 to 3 make, except N5, checked today; then four we would build on next (Claude's choice).
-Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 2026-12-28, §10ei; they came from the test that led here.
-
-| Claim | Where | Result |
-|---|---|---|
-| N1 | article 1 | **Fell: short step** from Boor (1992), §10ej |
-| N3 | article 1 | **Fell: short step** from the BLUP formula, §10el |
-| N6 | article 1 | **Unclear, for Opus** (short step from Poon and Lu?); Schmidt (1977) read in full, does not have it, §10em |
-| N24 | article 2 | **Stands (not found):** Candel (2004) read in full, its yardstick is the own mean, §10en; 0.8399 stays Hjort's |
-| N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
-| N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
-| N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
-| N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007); DeMiguel et al. (2009) read in part, does not imply it, §10er |
-| N66 | to build on | **Stands (not found):** Strand (1974) read in full, fixed coefficients only, §10es |
-| N78 | to build on | **Stands in part:** (a) a short step, (c) not found, nearest works in abstract only, §10et |
-
-**Outcome (2026-12-28, all ten done):** four fell (N1, N3, N72, N4), all to a short step; none was found word for word in print. Four wait for a PDF (N24, N74, N20, N66), one is unclear (N6), one stands in part (N78). None stands outright.
-**Stop rule:** two or more fell, so ask the owner about the next ten. PDFs wanted, most important first: Dickens (1990, REStat 72(2), 328–333); Strand (1974, Ann. Statist. 2(5), free on Project Euclid); Candel (2004, Statistica Neerlandica 58);
-Schmidt (1977, J. Econometrics 5, 365–377); Kan and Zhou (2007, JFQA 42); DeMiguel, Garlappi and Uppal (2009, RFS 22).
+**Stop rule:** two or more fell, so ask the owner about the next ten.
+**Update, the same day (the owner attached five PDFs):** Dickens (1990), Strand (1974), Candel (2004) and Schmidt (1977) were read in full and DeMiguel, Garlappi and Uppal (2009) in part. None of them implies a claim, so no further claim fell. N24, N74 and N66 now stand as "not found"; N6 stays unclear, for an Opus chat; N20 still waits for one PDF, Kan and Zhou (2007, JFQA 42, 621–656, *Optimal portfolio choice with parameter uncertainty*).
