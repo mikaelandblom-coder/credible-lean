@@ -1014,7 +1014,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the levels' cumulant does not enter (`covariance_statB_statP_of_balanced_cumulants`, 2026-11-24).
 
 38. **Estimating the noise variance flips the sign of the noise kurtosis in the plug-in's cross term
-   (new; `studies/literature.md` §10m; Lean: `Cumulants.crossTerm_of_balanced_cumulants`,
+   (`studies/literature.md` §10m; Lean: `Cumulants.crossTerm_of_balanced_cumulants`,
    `crossTerm_of_balanced_cumulants_known`, in `FitCrossTerm.lean`).** Expected (Chen, Lahiri &
    Rao 2025, `D` known): the first-order cross term `2E[AB]` of the Bühlmann–Straub plug-in, relative
    to `(1 − z)τ²`, has the level part `−2z(1 − z)γL/J`. Found, balanced world, levels and noise with
@@ -1048,6 +1048,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `hᵢ = Σₜ aᵢₜ²`. It matches `firstOrder` in the study to all printed digits. The sign is not general
    (Finding 39). The balanced theorems are now its equal-volumes corollaries (2026-11-25).
 
+   *Correction 2026-12-28:* this entry said "new". The term is in print as a special case.
+   <!-- novelty: N9 2026-12-28 -->
+   *Credit:* short step (Sugasawa & Kubokawa 2017, eq. (3.7), specialized to equal groups, two misprints repaired as we read it; `studies/literature.md` §10ex). Known sampling variances: Chen, Lahiri & Rao (2025).
 39. **Heavy-tailed noise can raise the Bühlmann–Straub plug-in's MSE: Finding 38's sign fails when a
    region's volume sits in one year (new; Lean: `Cumulants.crossTerm_bs_pos_example`, with
    `crossTerm_bs_noise_pos_value`, in `FitCrossTerm.lean`; `studies/runs/cross-term.js` for the general
@@ -1070,6 +1073,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    uneven years). Consequence: the sign of the kurtosis correction to the price of fitting BS depends
    on the volumes; use the general formula (`crossTerm_bs_of_cumulants`), not the balanced one.
 
+   <!-- novelty: N85 2026-12-28 -->
+   *Credit:* not found (register N85); closest work logged: Sugasawa & Kubokawa (2017).
 40. **The level part of the cross term has no sign for the BLUP on corrBS's K̂ (new; exact check
    `studies/runs/blup-level-sign.py`, search `studies/runs/blup-level-sign.js`; not in Lean).** Expected: like BS
    (`Cumulants.crossTerm_bs_level_nonpos`), the level part of the first-order cross term `2E[AⱼBⱼ]` is ≤ 0
@@ -1093,6 +1098,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `0.01², 37.1², 5.03², 5.01²`, τ² = 30, region 1: `+2.5·10⁻⁷` per unit γL), and the size grows with ρ
    (even years: at most `+0.002%` for ρ ≤ 0.5, `+0.2%` at 0.8, `+2.5%` at 0.999 with sizes 10⁶ apart).
 
+   <!-- novelty: N85 2026-12-28 -->
+   *Credit:* not found (register N85); closest work logged: Sugasawa & Kubokawa (2017).
 41. **With its own `τ²` per group, optimal groups need not be intervals, even with equal volumes (new;
    numerical, `notes/group_variances.py`; not in Lean).** Question from the spatially clustered Fay–Herriot
    model (literature §10p): cohorts with fixed levels `θⱼ` and noise `Dⱼ` are split into groups, and each

@@ -2569,7 +2569,10 @@ $-2(1 - \frac1J)z(1-z)(\gamma_L + \gamma_N/T)/J$, so in total heavy tails \emph{
 first-order error of the Bühlmann--Straub fit (\finding{38},
 \hb{res:bsPrice}{80}). The noise part has the opposite
 sign to the small-area result with known sampling variances (Chen, Lahiri and Rao 2025), because the
-noise variance is estimated from the same cells. With any volumes the term is a closed form over
+noise variance is estimated from the same cells. That term is not ours: Sugasawa and Kubokawa (2017, eq.~(3.7))
+give it without normality with the error variance estimated, and for even volumes their formula is this one after
+% novelty: N9 2026-12-28
+two misprints, as we read it. With any volumes the term is a closed form over
 the cohorts (\hb{res:bsPrice}{80}). Its level part is never
 positive, but its noise part can turn positive when a cohort's volume sits in one year
 (\finding{39}). For the best linear predictor on a correlated $\hat K$, even the level part can be
@@ -4681,12 +4684,12 @@ was read in full or only from an abstract or summary.
   most of it. Not seen there: the exact identity behind it, or exact balance in every design. In meta-analysis the
   same kind of bias (an estimated weight correlated with what it weights) arises without skew, from the variance
   formula of Hedges' $d$ & Wang's thesis in part; Doncaster and Spake, Hamman et al.\ full; Wang and Fuller's journal version not read (§10do, §10j, §10bz) \\
-% novelty: N9 2026-12-23
-  Sign of the noise-kurtosis term in the plug-in's cross term with estimated noise variances; it can be positive for
-  Bühlmann--Straub; no sign for the level part on the BLUP (\finding{38}--\finding{40}) &
-  Chen, Lahiri and Rao (2025); Lahiri and Rao (1995); Kackar and Harville (1984) &
-  They have the cross term for known noise variances; estimating them flips the sign, with a Lean statement and
-  a counterexample & Chen et al.\ full (arXiv v2); others abstracts (§10m) \\
+% novelty: N85 2026-12-28
+  The kurtosis term can be positive for Bühlmann--Straub with uneven volumes; no sign for the level part on the
+  BLUP (\finding{39}, \finding{40}) &
+  Sugasawa and Kubokawa (2017); Chen, Lahiri and Rao (2025); Lahiri and Rao (1995) & Sugasawa and Kubokawa have the term, for independent
+  groups, and do not discuss its sign; Chen et al.\ take the noise variances as known &
+  in part (§10ex); Chen et al.\ full; Lahiri and Rao abstract \\
 % novelty: N10 2026-12-28; novelty: N83 2026-12-28
   Tariff first, then experience, is one two-level BLUP; Copas' shrinkage is its moment estimator (\finding{55}) &
   Piepho, Williams and Ogutu (2013); Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
