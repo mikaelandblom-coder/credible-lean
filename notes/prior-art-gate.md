@@ -36,7 +36,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N24 | article 2 | **Closest paper not to be had:** Candel (2004); nothing else new found, §10en |
 | N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
 | N74 | article 3 | **Closest paper not to be had:** Dickens (1990), §10ep |
-| N4 | to build on | |
+| N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | |
 | N66 | to build on | |
 | N78 | to build on | |

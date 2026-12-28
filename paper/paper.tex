@@ -4524,11 +4524,9 @@ bounds the efficiency of a predictor built on a wrong covariance by
 $(a+b)^2/(4ab)$, with $a$ and $b$ the extreme ratios of presumed to true
 variances, for known means, and notes that the wrong covariance misstates the
 predictor's MSE by up to the factor $a$ or $b$, a first-order error against a
-% novelty: N4 2026-12-23
-second-order loss in efficiency. \emph{New here:} the version with an
-estimated collective mean, $a$ and $b$ read off the noise correlations alone,
-free of $\tau^2$ and the noise variances, and sharpness within credibility
-models for equal correlations and for damping (\finding{19}, \finding{20}).
+% novelty: N4 2026-12-28
+second-order loss in efficiency. The version with an estimated collective mean, $a$ and $b$ read off the noise
+correlations alone, is a few lines from Stein's theorem applied to contrasts (\finding{19}, \finding{20}).
 
 \paragraph{Small-area estimation.}
 
@@ -4620,11 +4618,6 @@ was read in full or only from an abstract or summary.
   one equal shock per period on a run-off triangle with independent levels &
   model (restated in their 2012 paper); Bühlmann and Moriconi, article except
   the appendices \\
-% novelty: N4 2026-12-23
-  Cost of ignoring correlation in credibility form (\finding{19}, \finding{20}) &
-  Stein (1999, §3.2), Cleveland (1971); Bloomfield and Watson (1975), Styan (1983) &
-  Their bound, two-sided, for known means; here with an estimated mean, free
-  of $\tau^2$, sharp within credibility models for equal correlations & Stein §3.2 \\
 % novelty: N5 2026-12-28
   For the blend, the shift is best iff the blend's error has the same covariance with the imbalance for every
   cohort; otherwise it loses at most the blend's own price

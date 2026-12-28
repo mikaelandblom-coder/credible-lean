@@ -662,7 +662,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5, §10di | not read | yes |
 | Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
-| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs | full text | yes |
+| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq | full text | yes |
 | Stephenson, Frangella, Udell & Broderick | 2021 | Can we globally optimize cross-validation loss? Quasiconvexity in ridge regression | §10di | abstract only | no |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |

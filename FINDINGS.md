@@ -650,6 +650,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `A = (1 + δ₊)/(1 + θδ₊)`; checked on 80000 random cases (equicorrelated and
    general correlation matrices), never violated, attained. Halfway damping at
    `J = 3`, `r = 0.5` cuts the worst case from 56% to 12.5%.
+   *Corrected 2026-12-28:* "new here are the estimated-mean version, `a`, `A` from the noise correlations alone" is too strong: with weights `d₀` summing to one, the BLUP is `d₀ᵀx` plus the best linear predictor of the rest from the contrasts, which have mean zero, so Stein's theorem applies as it stands.
+   *Credit:* short step (Stein (1999), §3.2, after Cleveland (1971): the bound, known means; `studies/literature.md` §10eq).
 
 21. **A known trend moves no weight, but an estimated one moves relativities (new;
    `Unequal.K_detrend`, `Unequal.bestZ_detrend`, `Unequal.Noise.relativity_detrend`).**
