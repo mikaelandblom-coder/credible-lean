@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-745 papers: 164 full text, 427 abstract only, 118 not read, 36 not stated; 152 in references.tex.
+745 papers: 165 full text, 427 abstract only, 117 not read, 36 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -661,7 +661,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sugasawa, Tamae & Kubokawa | 2017 | Bayesian Estimators for Small Area Models Shrinking Both Means and Variances | §10an, §10az, §10by, §10do | abstract only | no |
 | Sun & Stephens | 2018 | Solving the empirical Bayes normal means problem with correlated noise | §10ed | abstract only | no |
 | Sundt | 1981 | Recursive credibility estimation | §10c, §10h | not read | no |
-| Sundt | 1987 |  | §10ee | not read | no |
+| Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee | full text | yes |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
 | Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |

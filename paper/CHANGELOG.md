@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-28
+- §8, tariffs fitted on the same data: the leverage correction of the level variance is credited to Sundt (1987).
 - §5, the price of a `k` fitted on the same data for unequal volumes: a short step from Efron and Morris (1973), now read in full; it said "not found in print".
 
 ## 2026-12-27

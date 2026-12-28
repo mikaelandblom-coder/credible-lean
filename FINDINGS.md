@@ -1371,7 +1371,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    level of a cell of a hundred entities. Counterexample to using the sandwich `γ`: S98's `γ = 0.86` against a
    held-out optimum near 0.3. The year-to-year spread is the thesis' correlated noise one level up (Finding 49's
    `c̄` for a cell mean).
-   *Credit:* not found (register N10); closest work logged: Copas (1983); for the entity-clustered sandwich in (D), Kézdi (2004), who assumes units independent of each other.
+   *Credit:* not found (register N10); closest work logged: Copas (1983), Sundt (1987a); for the entity-clustered sandwich in (D), Kézdi (2004), who assumes units independent of each other.
 
 56. **One common covariance needs nearly equal volumes (proved in `Credibility/Core/CommonCov.lean`:
    `CommonCov.avgCov_gt_iff`, `avgCov_le_of_ratio_le`, `avgCov_gt_of_dominant`, `avgCov_gt_iff_two`,
@@ -3689,10 +3689,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **The extra hypothesis, with a counterexample** (in Lean). "Biased low" needs the constant in the tariff (a base level). Without it: two entities, volumes `9, 1`, tariff `β·(1, 3)`: `E τ̂² = (20τ² − σ²)/9`, too *high* whenever `σ² < 11τ²`.
    *Why.* The tariff parameters absorb part of the levels, and more of it the larger the entity is in its class; Bühlmann–Straub only accounts for one fitted mean.
    *Not covered:* log-link ratios (they divide by the random fitted level: only approximately unbiased, S214), truncation at zero, the variance of the corrected estimator (S214: noisier with 1–2 entities per cell).
-   *Prior art:* (a) is Henderson's method III (fitting constants; Prasad & Rao 1990 for area means) and a case of `Core.henderson_unbiased`'s forms. Ohlsson & Johansson (2004) and Ohlsson (2008, read in full, §10ee) note that their `τ̂²` is not unbiased after the fit, without sign or size. The exact bias of Bühlmann–Straub on residuals and its sign were not found in a short search (`literature.md` §10cu).
-   <!-- novelty: N21 2026-12-28 -->
+   *Prior art:* (a) is **Sundt (1987a, §3.3)**, for exactly this problem: car models with a regression on technical data, the residual sum of squares after a fit in the volumes, the same constant. Read 2026-12-28; until then this entry said "not found" for (a) as a credibility result. (b) is one line from his (3.10), (c) from `hᵢ ≥ wᵢ/W`; he states neither. In general (a) is Henderson's method III (fitting constants; Prasad & Rao 1990 for area means) and a case of `Core.henderson_unbiased`'s forms. Ohlsson & Johansson (2004) and Ohlsson (2008, read in full, §10ee) note that their `τ̂²` is not unbiased after the fit, without sign or size. So (b) and (c) are a short step (`literature.md` §10cu, §10ee); the counterexample without a base level was not looked for.
+   <!-- novelty: N81 2026-12-28 -->
    **Lean** (`Fitting/TariffTau2.lean`): (a) `TariffTau2.unbiasedMean_resSS`, `TariffTau2.unbiasedMean_resSS_level`, `TariffTau2.integral_tau2Lev`; (b) `TariffTau2.integral_tau2BS_resid`, `TariffTau2.integral_tau2BS_resid_equal`; (c) `TariffTau2.div_le_leverage`, `TariffTau2.integral_tau2BS_resid_le`, `TariffTau2.integral_tau2BS_resid_lt`; counterexample `TariffTau2.integral_tau2BS_resid_noConst`.
-   *Credit:* not found (register N21); closest work logged: Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010).
+   *Credit:* short step (Sundt 1987a; register N81): the correction (a) is his, bias and sign (b), (c) follow in a line or two; also logged: Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010).
 139. **The loop between a Poisson GLM and credibility solves one negative binomial GLM** (2026-12-23; S214, H2; → 55, 138).
    **Claim** (in Lean; the score equations as such, no law for the data). Log-link tariff `m = exp(Xβ)`, rates `y`, volumes `w > 0`, `κ = σ²/τ² > 0` held fixed, `z = wm/(wm + κ)`. The loop (Ohlsson & Johansson 2004): GLM with offset `log U`, then `U = z·y/m + 1 − z`.
    (a) `y − mU = (1 − z)(y − m)` entity by entity. So `β` is a fixed point **iff** it solves the GLM without offset in the weights `w(1 − z)`, `z` at `β` itself; equivalently, **iff** in every tariff class the ratios `y/m` average to one in the credibility weights `z`.
@@ -3704,7 +3704,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* with `κ` given, do not loop: fit one negative binomial GLM with shape `κ`, then credibility once.
    Convergence: Finding 160. *Not covered:* `κ` re-estimated in each round (what the published loop does; its degenerate solutions, S214). `p ≠ 1`: Finding 151.
    *Prior art:* the Poisson–gamma mixture, its EM algorithm and the link to credibility are standard (McLachlan 1997; Nelder & Verrall 1997); Gning & Pierre-Loti-Viaud (2013) give a sufficient condition for existence with the shape estimated too (abstracts only, `literature.md` §10cu). That the published actuarial loop is this fit was not found stated, nor in Ohlsson (2008), read in full (§10ee).
-   <!-- novelty: N21 2026-12-28 -->
+   <!-- novelty: N21 2026-12-28b -->
    **Lean** (`Core/TariffLoop.lean`): (a) `TariffLoop.sub_mul_level`, `TariffLoop.loopFixed_iff_weights`, `TariffLoop.loopFixed_iff_cred`; (b) `TariffLoop.loopFixed_unique`; (c) `TariffLoop.loopFixed_iff_isMax`; (d) `TariffLoop.exists_loopFixed_iff`, `TariffLoop.exists_loopFixed_oneWay_iff`.
    *Credit:* not found (register N21); closest work logged: Nelder & Verrall (1997), Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010), Gning & Pierre-Loti-Viaud (2013).
 140. **Correlated noise carries over to the ratios to a tariff, but weaker between entities** (2026-12-23; a gap in the paper's section on ratios; → S214).
@@ -4267,7 +4267,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Which is common?* A judgement, no source: regression towards the average and slow walks are both plausible in pricing, an exactly fixed level is not.
    *Reviewed* by an agent that had not written it: no Lean statement false; the draft put moving levels into the wrong term, 173 in the wrong row, and called the bound of (c) far from sharp.
    *Prior art* (§10dm): credibility with levels that change is old (Gerber & Jones 1975; Frees, Young & Luo 1999); not found: which law-free bounds on choosing `k` survive a drift.
-   *Credit:* not found (register N61); closest work logged: Jones & Copas (1987), Ledolter & Lee (1993).
+   *Credit:* not found (register N61); closest work logged: Jones & Copas (1987), Sundt (1987b), Ledolter & Lee (1993).
 188. **The guard without a known noise variance: 6 % for any number of years, 10 % when it is divisible by three, instead of 1.8 %; a cap on what it can cost, and a tariff that may be fitted on the other cohorts** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 176).
    It needs one cohort with three or more years and no portfolio size; the guarantee is the same for normal and rare claims. Mostly a cap: a gain over own experience is proved only for a cohort within about half a standard error of its tariff. About the mean over the claims. The rule sees the cohort's separate years and the tariff.
    Setting and rule of 183: `y` the plain mean of the `T ≥ 3` independent years measured from the tariff, `v` its unknown variance, any laws with a variance, also different ones by year. Rate: `y − η·m·S/(S + m²)`, averaged over the `T` ways to cut `3⌊T/3⌋` consecutive years into three blocks (`m`, `S` the mean of the block means and its usual variance estimate); at three years `y − η·y·S/(S + y²)`. Now for any share `0 ≤ η ≤ 1/2` instead of `η = 1/8`. *Price*: mean error minus the best fixed credibility's.
