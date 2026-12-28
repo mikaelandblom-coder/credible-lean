@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-759 papers: 177 full text, 426 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+760 papers: 177 full text, 426 abstract only, 118 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -246,6 +246,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gao & Wakefield | 2023 | A spatial variance-smoothing area level model for small area estimation of demographic rates | §10by | abstract only | no |
 | Gao, Bien & Witten | 2024 | Selective inference for hierarchical clustering | §10x, §10bp, §10cc | abstract only | no |
 | García-Escudero, Gordaliza & Matrán | 2009 | A robust maximal F-ratio statistic to detect clusters structure | §10bp | abstract only | no |
+| Garrick, Taylor & Fernando | 2009 | Deregressing estimated breeding values and weighting information for genomic regression analyses | §10eo | not read | no |
 | Gendre | 2012 | Model selection and estimation of a component in additive regression | §10di | abstract only | no |
 | George & Foster | 2000 | Calibration and empirical Bayes variable selection | §10ah | not read | no |
 | Gerber & Jones | 1975 | Credibility formulas of the updating type | §7, §10c, §10h, Bibliography | not read | yes |

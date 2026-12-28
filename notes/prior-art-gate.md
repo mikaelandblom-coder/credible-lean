@@ -34,7 +34,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N3 | article 1 | **Fell: short step** from the BLUP formula, §10el |
 | N6 | article 1 | **Unclear, for Opus** (short step from Poon and Lu?); Schmidt (1977) not to be had, §10em |
 | N24 | article 2 | **Closest paper not to be had:** Candel (2004); nothing else new found, §10en |
-| N72 | article 3 | |
+| N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
 | N74 | article 3 | |
 | N4 | to build on | |
 | N20 | to build on | |
