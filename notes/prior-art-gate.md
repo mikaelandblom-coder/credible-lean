@@ -45,3 +45,20 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 **Stop rule:** two or more fell, so ask the owner about the next ten.
 **Update, the same day (the owner attached five PDFs):** Dickens (1990), Strand (1974), Candel (2004) and Schmidt (1977) were read in full and DeMiguel, Garlappi and Uppal (2009) in part. None of them implies a claim, so no further claim fell. N24, N74 and N66 now stand as "not found"; N6 stays unclear, for an Opus chat; N20 still waited for one PDF, Kan and Zhou (2007).
 **Last PDF, the same day:** Kan and Zhou read in full; N20 stands as "not found". **Score:** four fell (N1, N3, N72, N4); four stand as not found (N24, N74, N20, N66); N78 stands in part; N6 is unclear. No paper is waited for. The four "fell" verdicts are one chat's own judgment; no second review has tried to break them.
+
+## Check of the old claims, second ten
+The owner asked for it on 2026-12-28. Same protocol, same meaning of "fallen", and the same stop rule, counted for these ten alone. Chosen by rule before any was looked at for this purpose (only the one-line rows were seen): every claim still "not found"
+that a `novelty:` tag puts in the paper or an article (handbook included) and that the first round did not take up. That is exactly ten; take them in this order, the article's first.
+
+| Claim | Where | Result |
+|---|---|---|
+| N84 | article 2 | |
+| N2 | paper | |
+| N7 | paper | |
+| N9 | paper | |
+| N11 | paper | |
+| N12 | paper | |
+| N13 | paper | |
+| N14 | paper | |
+| N15 | paper | |
+| N83 | paper | |
