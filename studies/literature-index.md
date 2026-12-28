@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-746 papers: 169 full text, 424 abstract only, 117 not read, 36 not stated; 153 in references.tex.
+747 papers: 170 full text, 424 abstract only, 117 not read, 36 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -266,7 +266,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gleser | 1986 | Minimax estimators of a normal mean vector for arbitrary quadratic loss and unknown covariance matrix | §10cp | abstract only | no |
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
-| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | abstract only | no |
+| Gning & Pierre-Loti-Viaud | 2011 | On the existence of maximum likelihood estimators in a Poisson-gamma HGLM and a negative binomial regression model | §10ef | full text | no |
+| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu | abstract only | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
