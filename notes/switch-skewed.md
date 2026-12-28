@@ -25,7 +25,7 @@ A *rule* is `f(A)` with any random `A`, `0 ≤ A ≤ τ̂²₊`, using the data 
 7. *Consequence (2):* `A/s = ĥ·1{ĥ > c}` up to an event of vanishing probability, and squares are uniformly integrable. *(3):* `Σwⱼ⁴(xⱼ² − 1/wⱼ)²` has mean of order `S₂` and relative deviation `O(a)`, as `Σwⱼ⁴ ≤ a²S₂²`; replacing `dⱼ` by `xⱼ` and `τ̂²₊` by 0 costs `O(a)`. ∎
 
 ## Limits
-- *Summed and weighted by volume.* A single cohort: plausible for fitting and tests among independent cohorts of similar size, but not proved nor simulated, and not for arbitrary `A`; a very small cohort can fail, since its correction is mostly the common term `Σw²x/W`, which skewed claims link to `τ̂²`. With other weights than volumes, many tiny cohorts can break it.
+- *Summed and weighted by volume.* A single cohort: plausible for fitting and tests among independent cohorts of similar size, but not proved nor simulated, and not for arbitrary `A`; a very small cohort does fail in an example (S263: price over gain 1.6 to 2.4 at `h` = 1), since its correction is mostly the common term `Σw²x/W`, which skewed claims link to `τ̂²`. With other weights than volumes, many tiny cohorts can break it.
 - *Independent cohorts* (or one shock alike for all). Other correlation is open.
 - *Known noise variances.* Estimated ones are open.
 - *A limit, and slow:* with skewness 2.8 the prices at 100 cohorts are far below their limits (S262), and with volumes 1:1000 still at 10,000 cohorts (0.62 against 0.89 at `h` = 1.5), and the order-`J^{-1/2}` cross term is only one of several corrections of that order.

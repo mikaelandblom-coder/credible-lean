@@ -17,13 +17,13 @@ Section 7 of that draft (first-order cross term, repaired fits; Theorems 7.1 and
 | Proposition 3.4 price against gain | `Core.Target.plugIn_mse_of_normal` | Theorem 3.2(a), applied twice; the comparison itself is by hand; positive definite covariance matrix of the data in Lean, as for Theorem 3.2 |
 | Theorem 4.1 one threshold: the limits | — | Finding 129 (a); by hand; proof re-derived and its identities and inequalities tested with separate code, S205. Numbers in the remarks: S203 `uniform` (example). Balanced borders in `h` (0.39 to 0.71): S201 part 1, truncated, `T = 5`, converted by `h = u/√(2(1+u)²/(J−1) + 2/(J(T−1)))`, `u = z/(1−z)` |
 | Theorem 4.1 the number `h* = 0.8399…` | `SwitchNormal.existsUnique_rho_eq_sq`, `SwitchNormal.hStar_mem`, `SwitchNormal.rho_lt_sq_iff`; closed form of `ρ`: `SwitchNormal.rho_eq` | about the function `ρ` of one normal variable: one positive solution of `ρ(h) = h²`, `0.8399 < h* < 0.84`, and `ρ(h) < h²` iff `h > h*`. That price and gain tend to `ρ(h)` and `h²` is by hand |
-| Remark 4.2 skewed claims, one cohort | — | Finding 129 (c); counterexample S203 `driver`; `notes/worth-any-k.md` |
+| Remark 4.2 skewed claims, one cohort | — | Finding 207, note of 2026-12-28; counterexample S263 (`studies/runs/tiny-cohort.py`), by simulation |
 | §4 a whole estimated table: slope `n/(n − J)` | — | Finding 131 (a); by hand, `notes/worth-estimated-table.md`; S207 |
 | §4 a damped table; the "twice the variance" condition | `Core.sumMse_damped_indep_le_of_half`, `Core.sumMse_contrastFit_le` | Finding 132 (a), (b); Lean takes the table as given, which covers an estimate independent of the cohort means and the levels together; the average is the fit's own, from the same table, on both sides; the table has the true variances on its diagonal; `notes/worth-damped-table.md`; S208 |
 | Theorem 5.1(a) switching, the limit | — | Finding 129 (d); by hand |
 | Theorem 5.1(b), (c) | `SwitchNormal.rho_le_one`, `SwitchNormal.rho_le_sq_add_half`, `SwitchNormal.existsUnique_switch` | `SwitchNormal.risk c h` is `ρ_c(h)`, `SwitchNormal.rho` is `ρ = ρ₀` (`SwitchNormal.risk_zero`). About one normal variable, not about portfolios. The proof of (c) in Appendix A is the one in Lean. Not in Lean: that `ρ` tends to 1 |
 | Theorem 5.1, other remarks and checks | — | the bound 1 in (b) and the minimax remark: Katz (1961), S209; classical estimator and estimated scale: S205, last line; proof re-derived and its identities and inequalities tested with separate code, S205 |
-| Theorem 5.2 skewed claims, the whole portfolio | — | Finding 207; by hand; `notes/switch-skewed.md`; S262 (`studies/runs/switch-skewed.py`), part 1 with volumes 1:1 for the example |
+| Theorem 5.2 skewed claims, the whole portfolio | — | Finding 207; by hand; `notes/switch-skewed.md`; S262 (`studies/runs/switch-skewed.py`), part 2 for volumes 1:1000 (times 1.142, the theorem's unit); the example with equal cohorts: S263 part B |
 | Table 1 | — | S203 `limit`, S205 |
 | §5 standard errors for skewed claims | — | S203 `rule` |
 | Table 2 hospitals | — | S204 (`studies/runs/hospitals.py`) |
@@ -35,7 +35,7 @@ Section 7 of that draft (first-order cross term, repaired fits; Theorems 7.1 and
 | §6 own mean | — | Finding 128 (d); `studies/runs/peixoto-harville-check.py` |
 | §6 a common shock, volumes proportional over time | — | by hand (Finding 177) |
 | §8 open questions | — | seen in S246 (rare large claims), S203 `rule`, S201 part 4, S222, S209; nothing proved |
-| Appendix B, designs | — | S200, S201, S203, S262 |
+| Appendix B, designs | — | S200, S201, S203, S222, S246, S262, S263 |
 | §7 item 2, largest losses in a fixed unit | — | exact calculation: `studies/runs/article2-yardsticks.py`; relative losses also S246 |
 | Figure 1 | — | (a) the two limits of Theorem 4.1; (b) exact calculation, balanced and independent, `T = 5`: `studies/runs/article2-figure.py` |
 | §1 example (gain and price at `J = 10`) | — | `studies/runs/article2-reading.py` part 2 |

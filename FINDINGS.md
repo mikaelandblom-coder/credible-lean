@@ -4722,5 +4722,6 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits:* the sum weighted by volume, not each cohort; not for other correlation than one shock alike for all; not for estimated noise variances, nor rare huge claims in small cohorts. Slow: with skewness 2.8 and `h = 1` always fitting has 0.23, 0.56, 0.72 at 100, 1000, 10,000 equal cohorts, limit 0.76.
    Replaces the sketch behind 129 (b) for independent cohorts, and answers article 2's old open question 1 for them.
    *Review* (`sceptic`): no counterexample; one wrong rate and three gaps, repaired. *General:* yes, within the setting.
+   *Added 2026-12-28 (S263):* the restriction to the sum is needed. One cohort with volume tending to zero, among independent cohorts that meet every condition here, can have price over gain 1.61, 2.07, 2.38 at `h` = 1 and 100, 1000, 3000 cohorts (simulated; normal data 0.69, 0.66): skewed noise links its step and the best rule's error to `τ̂²`. The sign can also be the other. This also sharpens 129 (c), whose example had correlated cohorts.
    <!-- novelty: N84 2026-12-28 -->
    *Credit:* not found (register N84); closest work logged: Withers & Nadarajah (2011), Saleh & Sen (1987), Chen, Lahiri & Rao (2025).
