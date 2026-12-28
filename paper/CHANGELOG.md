@@ -11,8 +11,10 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-28
+- §5, the price of a `k` fitted on the same data for unequal volumes: a short step from Efron and Morris (1973), now read in full; it said "not found in print".
+
 ## 2026-12-27
-- 2026-12-28: §5, the price of a `k` fitted on the same data for unequal volumes: a short step from Efron and Morris (1973), now read in full; it said "not found in print".
 - Credit, §5 and Related work: the price of estimated weights, `(J − 1)/(n − J)`, and borders against a fixed portfolio are known in finance (Kempf and Memmel 2006; Frahm and Memmel 2008); the threshold 0.84 is Hjort's (1994). §8: volume `w·p` in pricing is in Korn (2015), one vector per accident year in Happ, Maier and Merz (2014).
 - Corrected, §5: skewness alone does not decide whether a noise variance per cohort under-prices; the proved case and its conditions are stated (Finding 198), and the open question in §11 narrowed.
 - Corrected, §5: the damping guarantee is against the fit's own average, not the portfolio average in general, and is for the best linear predictor, not the blend (Findings 132, 196).
