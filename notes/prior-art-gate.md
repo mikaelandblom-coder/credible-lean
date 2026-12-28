@@ -33,7 +33,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N1 | article 1 | **Fell: short step** from Boor (1992), §10ej |
 | N3 | article 1 | **Fell: short step** from the BLUP formula, §10el |
 | N6 | article 1 | **Unclear, for Opus** (short step from Poon and Lu?); Schmidt (1977) not to be had, §10em |
-| N24 | article 2 | Candel (2004) unread and near (§10eh) |
+| N24 | article 2 | **Closest paper not to be had:** Candel (2004); nothing else new found, §10en |
 | N72 | article 3 | |
 | N74 | article 3 | |
 | N4 | to build on | |
