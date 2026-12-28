@@ -38,6 +38,14 @@ The proofs were not redone. What the cited papers say was compared with the earl
 | Fails to reject in 48 % | Table 2, row `τ² = 0.0177` | simulated, one design; the text names it |
 | Own noise variance falls as one over volume | §2, (M2) and (S) | for a period cell |
 
+**Added with Theorem 5.2, 2026-12-28 (a self-check; the theorem itself was read by a separate session of the same assistant before it was rewritten for the article):**
+
+| Claim | Source | Conditions, and where the text carries them |
+|---|---|---|
+| Skewed claims: same limits for the errors summed by volume | Thm 5.2 | independent cohorts, limit, summed by volume (abstract); known noise variances (§1, §8); eighth moments, no rare huge claims (§5, §8) |
+| 0.23, 0.56, 0.72; 0.44, 0.92, 1.15; 0.10, 0.22, 0.27 against 0.32, 0.45, 0.47 | S262, volumes 1:1, columns `fit` and `sw-robust` | an example of the limit; design in Appendix C |
+| Withers and Nadarajah: error larger than the differences | their Theorem 2.1, `O_p(p^(-1/2))`; ours of order `s²·Σπ²/J`, that is `1/J` | read in full |
+
 **Corrected while checking:** the guide's example abstract said "for every cohort"; a cohort the fit does not move ties. It also left out that the 5 % test does
 better than always fitting when the cohorts do not differ (30 % against 69 %), and the other yardstick was missing from the introduction.
 

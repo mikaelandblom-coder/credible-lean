@@ -18,7 +18,7 @@ Measure, set before the first use: of the first ten claims that pass, **at most 
 
 | # | Date | Claim (Finding, N-row) | Fields searched | Closest, read in full | Outcome since |
 |---|---|---|---|---|---|
-| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (`notes/switch-skewed.md`; no N-row yet) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | **Closest unread:** Withers & Nadarajah (2011, J. Stat. Comput. Simul.); read: their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Not passed; waits for the PDF |
+| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28 |
 
 ## Check of the old claims
 Protocol, written 2026-12-28 before any of these ten was looked at for this purpose. For each: gate steps 1 to 3 on the claim as its N-row states it. A claim has **fallen** if its status must change to `known` or `short step`,
