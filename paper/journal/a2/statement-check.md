@@ -1,5 +1,7 @@
 # Statement check of article 2
 
+**2026-12-28:** Section 7 left the article. Rows below on Theorems 7.1 and 7.3, Corollary 7.2 and Table 5 are about `../next/article2-section7.tex`; "§8" is now §7, "§9" §8 and "Appendix C" Appendix B.
+
 ## Abstract and introduction, sentence by sentence (2026-12-27)
 
 **Who:** the assistant that rewrote them, in the same session: a self-check, **not a human check and not an independent review.**

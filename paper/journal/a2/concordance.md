@@ -1,9 +1,10 @@
 # Article 2: statement concordance
 
 Each numbered result of `article.tex` with its Lean declaration (names in `Credibility.`). The PDF links to this file on `main`, so it must never move.
-Numbers are those LaTeX assigns (one counter per section), for the restructured draft of 2026-12-22 (lead: Theorems 4.1 and 5.1). §§1 and 8 add no results (the §1 example is a computed number, listed last).
+Numbers are those LaTeX assigns (one counter per section), for the restructured draft of 2026-12-22 (lead: Theorems 4.1 and 5.1). §§1 and 7 add no results (the §1 example is a computed number, listed last).
 The estimators, the repair of `K̂` and the one-correlation fit left the article that day (`../next/estimators-and-repair.tex`; their Lean names are in this file as of commit 39fa72c).
-`statement-check.md` refers to the older numbering.
+Section 7 of that draft (first-order cross term, repaired fits; Theorems 7.1 and 7.3, Corollary 7.2, Table 5) left it on 2026-12-28 (`../next/article2-section7.tex`; its Lean names are in this file as of commit be0a4de). Sections 8 and 9 are now 7 and 8, Appendix C is B.
+`statement-check.md` refers to older numberings.
 
 | Article | Lean | Note |
 |---------|------|------|
@@ -27,24 +28,14 @@ The estimators, the repair of `K̂` and the one-correlation fit left the article
 | §5 standard errors for skewed claims | — | S203 `rule` |
 | Table 2 hospitals | — | S204 (`studies/runs/hospitals.py`) |
 | Theorem 6.1 exact price, normal data | — | by hand; case (I) by quadrature and simulation, S200 part 2; case (C) by quadrature and from raw data, S201 (`studies/runs/article2-worth.py`) parts 1, 2; both cases against the formulas of Peixoto and Harville (1986) and Peixoto (1988), truncated fit included, in `studies/runs/peixoto-harville-check.py` |
-| Theorem 6.2 fitted rate against the portfolio average | — | by hand; S201 parts 1, 2. Unequal volumes with a fitted correlation: an open question (§9); S201 parts 3 (volume-weighted average) and 4 (the fit's own average) |
+| Theorem 6.2 fitted rate against the portfolio average | — | by hand; S201 parts 1, 2. Unequal volumes with a fitted correlation: an open question (§8); S201 parts 3 (volume-weighted average) and 4 (the fit's own average) |
 | Theorem 6.3 any volumes, known noise pattern | — | Finding 142; by hand; moved here 2026-12-23 from the retired article 10 (its Theorem 4.1, `../a10/article.tex`); S222 (`studies/runs/article10-same-data.py`), 54 of 54 comparisons within three standard errors, independent cohorts only |
 | Table 3 borders | — | `studies/runs/article2-worth.py`, part 1 |
 | Table 4 test first, few cohorts | — | S206 (`studies/runs/test-first.py`); relative losses, two periods: S246 (`studies/runs/article2-audit-numbers.py`) |
 | §6 own mean | — | Finding 128 (d); `studies/runs/peixoto-harville-check.py` |
-| Theorem 7.1 covariance and cross term | `Cumulants.covariance_henderson`, `Cumulants.covariance_henderson_mul`, `Cumulants.crossTerm_henderson`, `Cumulants.crossTerm_henderson_of_orth`, `Core.Target.crossTerm_blup`, `Core.Target.crossTerm_blup_deriv` | exact for `B₁`; that `B ≈ B₁` is not bounded, in Lean or by hand |
-| §7.1 independent sources, (eq:sources) | `Cumulants.sum_kappa4_sources` | Lean takes the fourth-cumulant table of independent sources as a hypothesis |
-| Corollary 7.2 depends on the fit | `Core.Target.crossTerm_fit_eq`, `Core.Target.crossTerm_fit_sub`, `Core.Target.crossTerm_fit_surj` | Lean: for the best linear predictor on the data the fit reads (with its `K` invertible); the article's statement for any rule whose first sum vanishes is the same linearity, by hand |
-| §7.1 example, two fits under a shock | `YearShock.crossTerm_yearShock`, `YearShock.crossTerm_yearShock_balanced`, `YearShock.crossTerm_yearShock_balanced_minque` | numbers: `studies/runs/yearshock-forms.out.txt` |
-| Theorem 7.3 price of Bühlmann–Straub | `Cumulants.bsPrice_of_balanced`, `Cumulants.bsPrice_le_of_balanced`, `Cumulants.bsPrice_of_balanced_cells`, `Cumulants.bsPrice_of_balanced_cumulants`, `Cumulants.crossTerm_of_balanced_cumulants` | the Lean versions of the estimation term assume zero third cumulants; the proof in the article does not need it. That the Lean expression (curvature times the delta-method variance of `ẑ`) equals the article's `V₁` is by hand |
-| Known noise variance (after Theorem 7.3) | `Cumulants.crossTerm_of_balanced_cumulants_known` | |
-| §7.2 cross term for any volumes (statement only) | `Cumulants.crossTerm_bs_of_cumulants`, `Cumulants.crossTerm_bs_level_nonpos`, `Cumulants.crossTerm_bs_pos_example` | S200 part 3 |
-| §7.1 what the first order leaves out | — | order count by hand, no bound |
-| Table 5 repaired fit | — | simulation, S180; errors of the heavy-tailed columns: `studies/runs/article2-blocks.out.txt` |
 | §6 a common shock, volumes proportional over time | — | by hand (Finding 177) |
-| §9 open questions | — | seen in S246 (rare large claims), S203 `rule`, S201 part 4, S222, S180, S209; nothing proved |
-| Appendix C, designs | — | S180, S200, S201, S203 |
-| §7.4 two cohorts, classical fit (bound only) | `TwoCohorts.linMse_pseudoTrue_le` | for `τ̂²` at its expected value, as the article says; not a limit for long histories, since two cohorts show one squared difference however many years (corrected 2026-12-25); `article2-check.py` part 5 |
-| §8 item 2, largest losses in a fixed unit | — | exact calculation: `studies/runs/article2-yardsticks.py`; relative losses also S246 |
+| §8 open questions | — | seen in S246 (rare large claims), S203 `rule`, S201 part 4, S222, S209; nothing proved |
+| Appendix B, designs | — | S200, S201, S203, S262 |
+| §7 item 2, largest losses in a fixed unit | — | exact calculation: `studies/runs/article2-yardsticks.py`; relative losses also S246 |
 | Figure 1 | — | (a) the two limits of Theorem 4.1; (b) exact calculation, balanced and independent, `T = 5`: `studies/runs/article2-figure.py` |
 | §1 example (gain and price at `J = 10`) | — | `studies/runs/article2-reading.py` part 2 |

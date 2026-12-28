@@ -1,0 +1,253 @@
+% Moved out of article 2 on 2026-12-28 (owner), unchanged: Section 7 "Beyond normal data, and repaired fits" (Theorem 7.1, Corollary 7.2,
+% Theorem 7.3, Table 5), its proofs (Appendix B) and the design of Table 5 (Appendix C). Not built.
+% Its content for readers is in the paper: Sections "Estimating the parameters", "Beyond second moments" (there also Table 5) and "Monthly data with a common factor".
+% Labels and notation: paper/journal/a2/article.tex as of commit be0a4de; Lean names: a2/concordance.md in that commit.
+
+\section{Beyond normal data, and repaired fits}\label{sec:price}
+
+Without normality the cross term of \eqref{eq:split} returns. The closed forms in this section are first order in the estimation error; no bound on their remainder is given, and
+Section~\ref{sec:repaired} shows how far off they can be for a short history of a few cohorts.
+
+\subsection{The first order, for any quadratic fit}\label{sec:firstorder}
+
+Let the weights $d(\vartheta)$ depend smoothly on parameters $\vartheta = (\vartheta_l)$ that enter the covariances of the data
+linearly. These are $\tau^2$ and the $c_{ij}$ under (M2), and $\tau^2$, the $C_{ij}$ and the $s_j^2$ under (S). Let
+\[
+  \hat\vartheta_l = y^\top\mathcal Q_ly, \qquad \mathcal Q_l \text{ symmetric},\quad \mathcal Q_l\one = 0,\quad
+  \mathrm E\,\hat\vartheta_l = \vartheta_l .
+\]
+The usual unbiased estimators have this form before any truncation, among them those of article~1 (Theorem~8.1), the
+analysis-of-variance estimators of Henderson (1953) and the MINQUE of Rao (1971). To first order,
+\begin{equation}\label{eq:B1}
+  B \approx B_1 = \sum_l(\hat\vartheta_l - \vartheta_l)\,g_l^\top y, \qquad g_l = \frac{\partial d}{\partial\vartheta_l},
+  \quad g_l^\top\one = 0 .
+\end{equation}
+Write $\mathcal C$ for the covariance matrix of the joint vector $(y, Y)$ and $\kappa_{pqrs}$ for its fourth cumulants. Extend
+$g_l$ and $\mathcal Q_l$ by zeros at the target, and let $a = (d, -1)$, so that $A = a^\top(y, Y)$.
+
+\begin{theorem}[Covariance of the fit and cross term]\label{thm:general}
+  Let the data and the target have four moments. Then, exactly,
+  \begin{align}
+    \cov(\hat\vartheta_l, \hat\vartheta_m) &= 2\operatorname{tr}(\mathcal Q_l\mathcal C\mathcal Q_m\mathcal C)
+      + \sum_{p,q,r,s}(\mathcal Q_l)_{pq}(\mathcal Q_m)_{rs}\kappa_{pqrs}, \label{eq:covfit}\\
+    2\,\mathrm E[AB_1] &= 4\sum_l(\mathcal Ca)^\top\mathcal Q_l(\mathcal Cg_l) + 2\sum_l\sum_{p,q}(\mathcal Q_l)_{pq}F_l(p,q), \label{eq:crossfit}
+  \end{align}
+  where $F_l(p,q) = \sum_{r,s}a_r(g_l)_s\kappa_{pqrs}$.
+  If $A$ is uncorrelated with every contrast of $y$, the first sum in \eqref{eq:crossfit} is zero.
+\end{theorem}
+
+The proof is in Appendix~\ref{app:proofs}. Three things can be read off. Skewness enters neither formula, because all
+the linear forms involved have mean zero. For the best rule on the period data, and for the best rule on the means under the
+conditions of Theorem~\ref{thm:normal}(c), the cross term is to first order a pure kurtosis term. And if the data are built from
+independent sources $\xi_s$ (levels, shocks, noise) with fourth cumulants $c_{4,s}$, so that $(y,Y)$ is a constant vector plus $L\xi$, then
+\begin{equation}\label{eq:sources}
+  \sum_{p,q}(\mathcal Q_l)_{pq}F_l(p,q) = \sum_sc_{4,s}\,(L^\top\mathcal Q_lL)_{ss}\,(L^\top a)_s\,(L^\top g_l)_s ,
+\end{equation}
+one number per source.
+
+By the \emph{first-order estimation term} we mean
+$V_1 = \sum_{l,m}(g_l^\top\mathcal Cg_m)\cov(\hat\vartheta_l, \hat\vartheta_m)$, the form of Prasad and Rao (1990) and
+Das, Jiang and Rao (2004). It is an approximation to $\mathrm E\,B_1^2$, which contains moments up to order six, and so
+a second step away from $\mathrm E\,B^2$.
+
+\paragraph{What the first order leaves out.}
+Suppose that the number of parameters is fixed, that the data and the target have at least six moments, and that the errors $\hat\vartheta_l - \vartheta_l$ are of order $n^{-1/2}$, where $n$ measures the amount of data (in Section~\ref{sec:bsprice}, the number of cohorts at a fixed $z$). Then $V_1$ and $2\,\mathrm E[AB_1]$ are of order $1/n$. The next term of $B$ is $B_2 = \frac12\sum_{l,m}(\hat\vartheta_l - \vartheta_l)(\hat\vartheta_m - \vartheta_m)g_{lm}^\top y$, with
+$g_{lm} = \partial^2d/\partial\vartheta_l\partial\vartheta_m$, and
+\[
+  2\,\mathrm E[AB_2] = \sum_{l,m}\mathrm E[A\,g_{lm}^\top y]\,\cov(\hat\vartheta_l, \hat\vartheta_m) + O(n^{-2}) .
+\]
+If $A$ is uncorrelated with every contrast, the sum is zero, and $V_1 + 2\,\mathrm E[AB_1]$ is the whole price to order $1/n$. The sum is also zero for the best rule on the cohort means, as in the example after Theorem~\ref{thm:normal}: $g_{lm}^\top y$ is then a contrast of the cohort means, and $A$ is uncorrelated with those. For other rules, for example the factor for independent cohorts used on correlated ones, the sum is in general itself of order $1/n$, and $2\,\mathrm E[AB_1]$ is only a part of the leading cross term. This is a count of orders and not a proof with a bound, and it does not cover truncation.
+
+\begin{corollary}[The cross term belongs to the fit]\label{cor:fit}
+  Let the first sum in \eqref{eq:crossfit} vanish. Two unbiased fits $\mathcal Q$ and $\mathcal Q'$ of the same model have first-order cross terms that differ by
+  $2\sum_l\sum_{p,q}(\mathcal Q_l - \mathcal Q'_l)_{pq}F_l(p,q)$, where $F_l$ does not depend on the fit. If there are symmetric
+  matrices $\Delta_l$ with $\Delta_l\one = 0$ and $\mathrm E[y^\top\Delta_ly] = 0$ for all parameter values,
+  for which $\sum_l\sum_{p,q}(\Delta_l)_{pq}F_l(p,q) \ne 0$, then unbiased fits of this kind reach every real value of it.
+\end{corollary}
+\begin{proof}
+  The first claim is \eqref{eq:crossfit}, linear in $\mathcal Q$. For the second, $\mathcal Q + t\Delta$ is
+  again unbiased with $(\mathcal Q_l + t\Delta_l)\one = 0$, and its cross term is an affine function of $t$ that is not constant.
+\end{proof}
+
+This is a statement about the first-order formula, and no recipe for a small error. A large $|t|$ makes the covariances \eqref{eq:covfit} grow as $t^2$, and with them the estimation term, and $B_1$ no longer approximates $B$. The true cross term is bounded by $2(\mathrm E\,A^2\,\mathrm E\,B^2)^{1/2}$.
+
+So with heavy tails there is no cross term of ``the model''. For example, take six cohorts and four periods under a common shock with equal
+loadings ($C_{ij} = 0.5$), $\tau^2 = 1$, one process variance $s_j^2 = 2$, volumes proportional to $0.4$, $0.8$, $1.5$, $2.5$, $4$ and $6$, with mean one and constant over time, every source with excess kurtosis $6$, and
+the best rule on the period data. By \eqref{eq:sources}, the smallest cohort's first-order cross term is $-79\%$ of the known-parameter error with
+the analysis-of-variance fit and $-24\%$ with MINQUE at the true parameters. (The former equates three sums of squares of the data, centred at their unweighted mean, to their expectations: of the period totals, of the cohort totals, and of the cells weighted by $1/w_{jt}$. MINQUE does the same after multiplying the generalized least squares residuals by the inverse of the covariance matrix of the data.) The sizes depend on the parameters, and percentages this large also
+say that the first order is being used outside its range. A
+published correction for non-normal data is therefore a correction for one estimator.
+
+\subsection{B\"uhlmann--Straub with kurtosis}\label{sec:bsprice}
+
+The balanced portfolio has a closed form for any law. Take case (I) of Section~\ref{sec:few}, write $v$ for $v'$ and $\hat v$ for $\hat D$, and put $s = \tau^2 + v$. We give errors relative to $(1 - z)\tau^2$, the error of the true
+rule with a known portfolio mean; with estimated mean the known-parameter error is
+$(1-z)\tau^2\bigl(1 + \frac{1-z}{Jz}\bigr)$.
+
+\begin{theorem}[The first-order price of fitting B\"uhlmann--Straub]\label{thm:bs}
+  In this balanced portfolio let all levels $\mu_j$ and all noises $e_{jt}$ be mutually independent, with four moments and excess kurtoses $\gamma_L$ (levels) and $\gamma_N$ (noise).
+  Relative to $(1 - z)\tau^2$, the first-order estimation term and cross term are
+  \begin{gather*}
+    \frac2J\Bigl(1 + \frac{J-1}{J(T-1)}\Bigr)\frac{1-z}z
+      + \Bigl(1 - \frac1J\Bigr)\frac{z(1-z)}J\Bigl(\gamma_L + \frac{\gamma_N}T\Bigr), \\
+    -2\Bigl(1 - \frac1J\Bigr)\frac{z(1-z)}J\Bigl(\gamma_L + \frac{\gamma_N}T\Bigr).
+  \end{gather*}
+  Their sum is $\dfrac2J\Bigl(1 + \dfrac{J-1}{J(T-1)}\Bigr)\dfrac{1-z}z
+  - \Bigl(1 - \dfrac1J\Bigr)\dfrac{z(1-z)}J\Bigl(\gamma_L + \dfrac{\gamma_N}T\Bigr)$.
+\end{theorem}
+
+The proof is in Appendix~\ref{app:proofs}. The first part of the estimation term is at most $\frac2J\frac T{T-1}\frac{1-z}z$: for a given $z$
+and normal data the first-order price falls about as $1/J$ with the number of cohorts, while more periods at most halve it (from $T = 2$ on). The formulas are exact for $V_1$ and $2\,\mathrm E[AB_1]$ and need four moments; as an approximation to the price of the untruncated fit they are meant for many cohorts, a fixed $z$ strictly between $0$ and $1$, and at least six moments (Section~\ref{sec:firstorder}).
+In that regime positive excess kurtosis, $\gamma_L + \gamma_N/T > 0$, raises the estimation term and lowers the cross term by twice as much, so an estimate of
+the price that corrects only the former for kurtosis moves in the wrong direction. When the noise variance is known, noise kurtosis raises the
+cross term (Chen, Lahiri and Rao 2025); here the variance is estimated from the same data, and the sign turns.
+
+With unequal volumes the first-order cross term still has a closed form, but not a fixed sign: kurtosis of the levels lowers it for any volumes, while
+kurtosis of the noise can raise it, for example for a cohort with most of its volume in one period (see the concordance).
+
+\subsection{What a repaired fit costs}\label{sec:repaired}
+
+With correlated cohorts the estimated $\hat K$ need not be invertible. The usual repair truncates $\hat\tau^2$ and the variances at zero and \emph{damps} the estimated noise covariances, multiplying them by a factor $\theta < 1$ (article~1, Section~8; Andblom 2026b). The
+first-order formulas do not cover that: truncation is not smooth, and damping moves the
+centre of $\hat K$. The split \eqref{eq:split} covers it. As an example we computed its terms by simulation from raw period data, for six cohorts of different
+size over six periods with unequal histories, with unbiased estimators of the noise table for each model, truncated and damped
+with $\theta = \frac12$, and the best predictor on the cohort means. Appendix~\ref{app:designs} gives the parameters and the estimators. Table~\ref{tab:repaired} gives the result.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    & & normal & gamma & Student $t_5$ & Lomax \\
+    \multicolumn{2}{@{}l}{excess kurtosis} & 0 & 3 & 6 & 70.8 \\
+    \midrule
+    (M2), smallest cohort & $\mathrm E\,B^2$ & 16.3 & 22.3 & 21.1 & 40.1 \\
+      & $2\,\mathrm E[AB]$ & $-0.1$ & $-11.3$ & $-14.0$ & $-52.6$ \\
+      & price & 16.3 & 11.0 & 7.1 & $-12.6$ \\
+    \addlinespace
+    (M2), largest cohort & $\mathrm E\,B^2$ & 8.4 & 10.2 & 10.2 & 14.5 \\
+      & $2\,\mathrm E[AB]$ & 0.0 & $-0.5$ & $-1.5$ & $-8.3$ \\
+      & price & 8.4 & 9.6 & 8.7 & 6.1 \\
+    \addlinespace
+    (S), smallest cohort & $\mathrm E\,B^2$ & 38.7 & 47.5 & 46.4 & 67.2 \\
+      & $2\,\mathrm E[AB]$ & $-0.3$ & $-12.5$ & $-19.2$ & $-59.8$ \\
+      & price & 38.4 & 35.0 & 27.2 & 7.4 \\
+    \addlinespace
+    (S), largest cohort & $\mathrm E\,B^2$ & 34.7 & 39.0 & 38.6 & 51.3 \\
+      & $2\,\mathrm E[AB]$ & $-0.3$ & $-11.1$ & $-11.9$ & $-50.8$ \\
+      & price & 34.4 & 27.8 & 26.7 & 0.5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The price of a repaired fit, in $\%$ of the known-parameter error of the same rule. Simulation with $100\,000$ data sets per
+    column and model; levels, shocks and noise all follow the law named in the column. Two standard errors of the price are at
+    most $1.2$ points for the first three laws. For the Lomax law, which has no fifth moment, the usual estimate gives at most $1.9$, but ten further blocks of $100\,000$ data sets spread as if it were up to $2.7$. Terms may not add up because of rounding.}
+  \label{tab:repaired}
+\end{table}
+
+This is one design; other portfolios can give other sizes and signs. It shows three things that can happen. First, the first-order estimation term $V_1$ can be far off, as in the balanced portfolio of Section~\ref{sec:few}. Computed with the
+simulated second moments of the error of the repaired table, it was $4.6$ times the simulated $\mathrm E\,B^2$ for the smallest cohort under (S) with normal data. Second, with heavy tails the cross term can cancel most of the estimation term, or more than all of it. It is negative in this example, as Theorem~\ref{thm:bs} says to first order for a balanced portfolio with positive excess kurtosis; with unequal volumes the sign is not fixed (Section~\ref{sec:bsprice}). Third, the price can be negative. That is not a gain over the best
+rule. The reference is the best \emph{linear} rule on the cohort means with true parameters. With heavy tails a fitted
+rule, which is not linear in the data, can do better.
+
+\subsection{Which rule is the reference}\label{sec:reference}
+
+All prices above compare a rule with itself. A fitted rule built on a \emph{wrong} model also has an error that is not estimation error: it remains however many cohorts the fit has to learn from.
+The classical fit on correlated cohorts is the main case:
+under (M2) with one $\sigma^2$, or with equal and constant volumes, it estimates $\tau^2 - \bar c$, not $\tau^2$, where $\bar c$ is the volume-weighted average noise covariance between cohort means (article~1, Remark~4.10). With other volumes and noise levels that differ per unit of volume, as under (S), a further bias of either sign is added. With $\tau^2 - \bar c$ in place of the estimate, and the true noise variances of the means, two cohorts whose means have noise correlation $r$, and $\tau^2 - \bar c$ plus either noise variance positive,
+the error is up to $1/(1-r^2)$ times that of the best rule (article~1, Remark~4.10; in Lean, see the concordance). Longer histories remove this shortfall when the noise is independent between periods; more cohorts do not.
+That is a statement about the expected value: the fit with the random estimate can cost more or less.
+
+
+% --- Appendix B
+\section{Proofs for Section~\ref{sec:price}}\label{app:proofs}
+
+All first-order results rest on one expansion. For
+variables $X_1, \dots, X_4$ with mean zero and four moments the fourth cumulant is defined by
+\begin{equation}\label{eq:four}
+  \begin{split}
+    \mathrm E[X_1X_2X_3X_4] &= \cov(X_1,X_2)\cov(X_3,X_4) + \cov(X_1,X_3)\cov(X_2,X_4) \\
+      &\quad + \cov(X_1,X_4)\cov(X_2,X_3) + \kappa(X_1,X_2,X_3,X_4),
+  \end{split}
+\end{equation}
+and $\kappa$ is linear in each argument.
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+  Since $\mathcal Q_l\one = 0$ and $\mathcal Q_l$ is symmetric, $\hat\vartheta_l$ is unchanged when $y$ is replaced by its centred version, and
+  $a$ and $g_l$ have weights summing to zero, so $A$ and $g_l^\top y$ are linear in the centred vector $x$ of $(y, Y)$ as well. Third moments therefore never
+  appear. Apply \eqref{eq:four} to $\mathrm E[x_px_qx_rx_s]$, multiply by $(\mathcal Q_l)_{pq}(\mathcal Q_m)_{rs}$ and sum: the first
+  product gives $\mathrm E\,\hat\vartheta_l\,\mathrm E\,\hat\vartheta_m$ and the other two give
+  $\operatorname{tr}(\mathcal Q_l\mathcal C\mathcal Q_m\mathcal C)$ each. This is \eqref{eq:covfit}. With $a_r(g_l)_s$ in place of
+  $(\mathcal Q_m)_{rs}$ the first product gives $\vartheta_l\,\mathrm E[A\,g_l^\top y]$ and the other two
+  $(\mathcal Ca)^\top\mathcal Q_l(\mathcal Cg_l)$ each, so
+  \[
+    \mathrm E[(\hat\vartheta_l - \vartheta_l)\,A\,g_l^\top y] = 2(\mathcal Ca)^\top\mathcal Q_l(\mathcal Cg_l) + \sum_{p,q}(\mathcal Q_l)_{pq}F_l(p,q) ,
+  \]
+  and \eqref{eq:crossfit} is twice the sum over $l$. The entries of $\mathcal Q_l\mathcal Ca$ are the covariances of $A$ with the
+  contrasts whose weights are the rows of $\mathcal Q_l$; they vanish if $A$ is uncorrelated with every contrast.
+  Equation \eqref{eq:sources} is $\kappa_{pqrs} = \sum_\nu c_{4,\nu}L_{p\nu}L_{q\nu}L_{r\nu}L_{s\nu}$, inserted.
+\end{proof}
+
+In the remaining proofs the first sum of \eqref{eq:crossfit} is zero, and only \eqref{eq:sources} is needed: for each source $\nu$ the
+product of its fourth cumulant, the diagonal entry of the quadratic form at $\nu$, and the coefficients of $A$ and of the contrast at $\nu$. The
+sources are the levels $L_p = \mu_p - \mu$, with fourth cumulant $\gamma_L\tau^4$, and the noises $e_{pt}$, with fourth cumulant
+$\gamma_N(\Var e_{pt})^2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bs}]
+  The diagonal entry of $S^2$ is $\frac1{J-1}\sum_i(\delta_{ip} - \frac1J)^2 = \frac1J$ at $L_p$, hence $\frac1{JT^2}$ at $e_{pt}$. That of
+  $\hat v = \frac1{JT(T-1)}\sum_{j,t}r_{jt}^2$ is $0$ at $L_p$ and $\frac{1 - 1/T}{JT(T-1)} = \frac1{JT^2}$ at $e_{pt}$. The noise has
+  $\Var e_{pt} = Tv$, so its fourth cumulant is $\gamma_NT^2v^2$.
+
+  \emph{Estimation term.} The residuals and the means are uncorrelated, so by \eqref{eq:covfit} and \eqref{eq:sources}
+  \[
+    \Var\hat v = \frac{2v^2}{J(T-1)} + \frac{\gamma_Nv^2}{JT}, \quad
+    \Var S^2 = \frac{2s^2}{J-1} + \frac{\gamma_L\tau^4 + \gamma_Nv^2/T}J, \quad
+    \cov(\hat v, S^2) = \frac{\gamma_Nv^2}{JT} .
+  \]
+  To first order $\hat z - z = -\frac{\hat v - v}s + \frac v{s^2}(S^2 - s)$, with variance
+  \[
+    \frac{\Var\hat v}{s^2} - \frac{2v}{s^3}\cov(\hat v, S^2) + \frac{v^2}{s^4}\Var S^2
+    = (1-z)^2\Bigl(\frac2{J(T-1)} + \frac2{J-1} + \frac{\gamma_Lz^2}J + \frac{\gamma_Nz^2}{JT}\Bigr),
+  \]
+  where the noise kurtosis collects as $1 - 2(1-z) + (1-z)^2 = z^2$. The weights move along $\hmu_j - \bar\mu$, of variance
+  $(1 - \frac1J)s$, so $V_1$ is that variance times this one. Divide by $(1-z)\tau^2$ and use $(1-z)s/\tau^2 = (1-z)/z$ and
+  $\frac{J-1}J\bigl(\frac2{J(T-1)} + \frac2{J-1}\bigr) = \frac2J\bigl(1 + \frac{J-1}{J(T-1)}\bigr)$.
+
+  \emph{Cross term.} By Theorem~\ref{thm:normal}(c) the first sum in \eqref{eq:crossfit} is zero. Let $\delta = \delta_{pj}$. At $L_p$, $A$ has the
+  coefficient $-(1-z)(\delta - \frac1J)$ and $\hmu_j - \bar\mu$ has $\delta - \frac1J$; at $e_{pt}$ they are
+  $\frac1T(z\delta + \frac{1-z}J)$ and $\frac1T(\delta - \frac1J)$. As $\sum_p(\delta - \frac1J)^2 = 1 - \frac1J$ and $\sum_p(\delta - \frac1J) = 0$, the
+  sums \eqref{eq:sources} for $\hat v$ and $S^2$ are
+  \[
+    \Bigl(1 - \frac1J\Bigr)\frac{\gamma_Nv^2z}{JT} \qquad\text{and}\qquad
+    \Bigl(1 - \frac1J\Bigr)\frac1J\Bigl(\frac{\gamma_Nv^2z}T - (1-z)\gamma_L\tau^4\Bigr).
+  \]
+  Twice the combination with factors $-\frac1s$ and $\frac v{s^2} = \frac{1-z}s$ is
+  $-2(1 - \frac1J)\frac1J\bigl(\frac{\gamma_Nv^2z^2}{sT} + \frac{(1-z)^2\gamma_L\tau^4}s\bigr)$. Dividing by $(1-z)\tau^2 = zv$ and using
+  $v/s = 1-z$, $\tau^2/s = z$ gives the stated term.
+\end{proof}
+
+
+% --- from Appendix C
+\paragraph{Section~\ref{sec:repaired}, repaired fits.} Table~\ref{tab:design} has the parameters. Here $\tau^2 = 1$ and $w_{jt}$ is the size of cohort $j$ times a period factor, $1$, $1.3$, $0.7$, $1.6$, $0.9$, $1.2$ for $t = 1, \dots, 6$. Under (M2) $\rho_{ij} = l_il_j$; under (S) $C_{ij} = \lambda_i\lambda_j$. The gamma law has shape $2$ and the Lomax law shape $5$. The estimates are those above. The repair sets negative
+$\hat C_{jj}$ and $\hat s_j^2$ to zero, and with them the covariances of such a cohort, and multiplies the other covariances between cohorts by $\theta = \frac12$; $\hat K$ was then positive definite in every data set.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    cohort & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    size & 0.4 & 0.8 & 1.5 & 2.5 & 4 & 6 \\
+    first period & 1 & 1 & 2 & 2 & 3 & 3 \\
+    $\sigma_j^2$ under (M2), $s_j^2$ under (S) & 1.4 & 2 & 2.6 & 2 & 1.6 & 2.4 \\
+    $l_j$ & 0.5 & 0.6 & 0.7 & 0.8 & 0.7 & 0.9 \\
+    $\lambda_j$ & 0.35 & 0.45 & 0.4 & 0.5 & 0.45 & 0.55 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The design of Table~\ref{tab:repaired}. Every cohort is observed from its first period to period $6$.}
+  \label{tab:design}
+\end{table}
+
+
+% --- references cited only here
+\bib{Henderson, C. R. (1953). Estimation of variance and covariance components. \emph{Biometrics} 9(2), 226--252.}
+\bib{Rao, C. R. (1971). Estimation of variance and covariance components---MINQUE theory. \emph{J. Multivariate Anal.} 1(3), 257--275.}
+\bib{Rao, C. R. and Kleffe, J. (1988). \emph{Estimation of Variance Components and Applications.} North-Holland.}

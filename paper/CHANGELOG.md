@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-28
+- New, §7 ("Beyond second moments"), moved from article 2: what the first-order price leaves out, and a table with an example of what a cut and damped fit costs under four laws.
 - Corrected, appendix on novelty: the common shift is the best balance *if* the blend is the BLUP, not only then; the exact condition is stated.
 - Credit: from the BLUP the shift is best for any covariance matrices (Bell, Datta and Ghosh 2013); "tariff first, then experience" is a short step from Piepho, Williams and Ogutu (2013).
 - §8, tariffs fitted on the same data: the leverage correction of the level variance is credited to Sundt (1987).

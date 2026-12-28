@@ -2575,6 +2575,48 @@ positive, but its noise part can turn positive when a cohort's volume sits in on
 (\finding{39}). For the best linear predictor on a correlated $\hat K$, even the level part can be
 slightly positive (\finding{40}). So the app shows the sign it computes and does not assume one.
 
+\paragraph{What the first order leaves out.}
+These formulas are first order in the estimation error. For a fixed number of parameters and many cohorts, claims with six moments and a
+fit that is not cut or repaired, the estimation part and the cross term are both of order one over the number of cohorts. If the best rule's error is
+uncorrelated with every difference in the data the fit reads, they are then the whole price to that order. This is a count of orders, not a proof with a bound.
+A fit in use is outside it: a variance cut at zero is not a smooth function of the data, and damping moves the centre of the fitted table.
+The split into $E A^2$, $E B^2$ and $2E[AB]$ still holds exactly, so it can be computed by simulation.
+
+Table~\ref{tab:repaired} is an example (\study{180}): six cohorts with sizes from $0.4$ to $6$, six years, unequal histories, estimated variances cut at zero, covariances
+damped halfway, and the best linear predictor on the cohort means. It shows three things that can happen; other portfolios can give other sizes and signs.
+The first-order price can be far off: with the simulated second moments of the repaired table it is $4.6$ times the simulated $E B^2$ for the smallest cohort under a common shock with normal data.
+With heavy tails the cross term can cancel most of the estimation part. And the price can be negative. That is no gain over the best rule: the yardstick
+is the best \emph{linear} rule with true parameters, and a fitted rule is not linear in the data.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{@{}llrrrr@{}}
+    \toprule
+    & & normal & gamma & Student $t_5$ & Lomax \\
+    \multicolumn{2}{@{}l}{excess kurtosis} & 0 & 3 & 6 & 70.8 \\
+    \midrule
+    fixed correlation, smallest cohort & $E B^2$ & 16.3 & 22.3 & 21.1 & 40.1 \\
+      & $2\,E[AB]$ & $-0.1$ & $-11.3$ & $-14.0$ & $-52.6$ \\
+      & price & 16.3 & 11.0 & 7.1 & $-12.6$ \\
+    \addlinespace
+    fixed correlation, largest cohort & $E B^2$ & 8.4 & 10.2 & 10.2 & 14.5 \\
+      & $2\,E[AB]$ & 0.0 & $-0.5$ & $-1.5$ & $-8.3$ \\
+      & price & 8.4 & 9.6 & 8.7 & 6.1 \\
+    \addlinespace
+    common shock, smallest cohort & $E B^2$ & 38.7 & 47.5 & 46.4 & 67.2 \\
+      & $2\,E[AB]$ & $-0.3$ & $-12.5$ & $-19.2$ & $-59.8$ \\
+      & price & 38.4 & 35.0 & 27.2 & 7.4 \\
+    \addlinespace
+    common shock, largest cohort & $E B^2$ & 34.7 & 39.0 & 38.6 & 51.3 \\
+      & $2\,E[AB]$ & $-0.3$ & $-11.1$ & $-11.9$ & $-50.8$ \\
+      & price & 34.4 & 27.8 & 26.7 & 0.5 \\
+    \bottomrule
+  \end{tabular}
+  \caption{An example of what a repaired fit costs, in $\%$ of the known-parameter error of the same rule. Simulation, $100\,000$ data sets per column and model;
+    levels, shocks and noise all follow the law named in the column. Two standard errors of the price are at most $1.2$ points, for the Lomax law up to $2.7$. Terms may not add up because of rounding.}
+  \label{tab:repaired}
+\end{table}
+
 \paragraph{Symmetric and normal noise.}
 
 Two exact statements need a little more than second moments. With symmetric
