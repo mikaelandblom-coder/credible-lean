@@ -37,7 +37,7 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
 | N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
-| N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007), DeMiguel et al. (2009), §10er |
+| N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007); DeMiguel et al. (2009) read in part, does not imply it, §10er |
 | N66 | to build on | **Closest paper not to be had:** Strand (1974), §10es |
 | N78 | to build on | **Stands in part:** (a) a short step, (c) not found, nearest works in abstract only, §10et |
 

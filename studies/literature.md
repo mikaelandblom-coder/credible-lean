@@ -4213,7 +4213,7 @@ Asked by the owner: do we use finance theory enough? Finding 131's earlier searc
 - **Kan & Zhou (2007)**, *Optimal portfolio choice with parameter uncertainty*, JFQA 42, 621–656. Abstract and extracts only (**not read**: the author copy's address answers 404, the publisher's is not an open copy by our rule). Exact finite-sample expected loss of plug-in weights under normality with a Wishart table, and the best shrinking factors.
   *For us: compare* (131): **from memory, not checked in the text**, its case "mean known, table estimated" says when the plug-in weights beat holding nothing, with the same inverse-Wishart moments as our Theorem 1. *To read* (owner can attach the PDF).
 - **DeMiguel, Garlappi & Uppal (2009)**, *Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy?*, Review of Financial Studies 22, 1915–1953. Abstract only (**not read**: NBER draft's address answers 404). Of 14 estimated rules none beats `1/N` consistently; the estimation window needed is about 3000 months for 25 assets.
-  *For us: background*: the best-known statement that estimated weights need long histories; driven mostly by estimated means, which is not our setting. Credits: none.
+  *For us: background*: the best-known statement that estimated weights need long histories; driven mostly by estimated means, which is not our setting. *Read in part since (§10er): Proposition 1 has the case of a known mean and an estimated table.* Credits: Finding 131 (closest).
 - **Jagannathan & Ma (2003)** (§10dy): still abstract only (nber.org refused). *For us:* unchanged. Credits: none.
 - *The border 0.293 is a few lines from classical moments (our check, 2026-12-27).* For independent equal cohorts and `τ²` small against the noise, the fitted correction is `τ²Σ̂⁻¹y`. Its error against none is `τ⁴(m₂ − 2m₁)` with `m₁ = E tr Σ̂⁻¹/J`, `m₂ = E tr Σ̂⁻²/J`, which for `J/n → γ` are `1/(1 − γ)` and `1/(1 − γ)³`: it helps iff `(1 − γ)² > 1/2`, i.e. `γ < 1 − 1/√2`. This is plug-in weights with a known mean against no position.
 - *Verdict.* Finding 131 (a): **known** (Kempf & Memmel; Frahm & Memmel). The border `1 − 1/√2` at small differences: **short step**. Borders against a simple benchmark in periods per unit: known for the weights. Not found, with these reads: the comparison of the whole fitted credibility rate (correction plus average, on the same history) with the average at `τ² > 0`, and 132 (a), (b). Weak: the two nearest papers on the correction's side (Kan & Zhou, DeMiguel et al.) are unread.
@@ -4444,6 +4444,12 @@ no new paper read, so no new Credits line; the credit is on Findings 19 and 20].
 and the London Business School repository is not reachable from this environment. No new paper read.
 
 **Verdict: closest paper not to be had** (Kan and Zhou 2007; DeMiguel, Garlappi and Uppal 2009). 131 (a) stays known and the border at small differences a short step, as before (§10ea).
+
+*Update, the same day: the owner attached the PDF.*
+
+- **DeMiguel, Garlappi & Uppal (2009)**, the published article. Read: the introduction, the analytical section (§4, Proposition 1) and the empirical summary; not the list of models or the simulations in full. Normal returns, plug-in mean-variance weights against equal weights `1/N`, expected utility. Proposition 1 gives exact borders after Kan and Zhou's method, among them **mean known, covariance table estimated**: the plug-in rule wins iff `k S*² − S_ew² > 0`, with `S*²` and `S_ew²` the squared Sharpe ratios of the best and the equal weights and `k < 1` an inverse-Wishart factor in the history length `M` and the number of assets `N`. **Not there:** a correction added to the average and judged against it with a level variance, a table shrunk towards its diagonal, or a damped correction. *For us: compare* (131): an exact border of the same kind for a fitted whole table against a simple benchmark, so the finance side of 131 (a) is classical, as already recorded. Credits: Finding 131 (closest).
+
+**Verdict now: closest paper not to be had** (Kan and Zhou 2007 only). DeMiguel and others does not imply the claim.
 
 ### 10es. Check of the old claims, N66: fitted Bühlmann–Straub on correlated cohorts at the expected `τ̂²` (2026-12-28; environment *Default*)
 
