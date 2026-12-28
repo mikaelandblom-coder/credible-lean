@@ -68,3 +68,16 @@ No article of its own now. Use the material as the tariff section of article 4 (
 ## Corrected on the way (2026-12-28)
 "With `κ` given, fit one negative binomial GLM" needs **one row per entity**, its periods added up and all in one class. The theorem (139, Lean) has one row per entity and stands; our advice left the condition out.
 With several rows per entity the loop still solves one likelihood, `Σⱼ [Σₜ Nⱼₜ log mⱼₜ − (Yⱼ + κ) log(Mⱼ + κ)]` with `Yⱼ`, `Mⱼ` the entity's claims and tariff premium [hand; score zero at the loop's limit in S258], but no plain GLM routine fits it. 160 covers such entities as it stands.
+
+## A sharper lead, not proved (added later on 2026-12-28, after the score)
+**"Scale the tariff, not the prices."** The loop puts the *whole tariff* too low by about one factor, `1 − (p − 1)τ²`, whatever the class's credibility [hand, first order; S259, one favourable world]. The relativities are then nearly right and the gap between classes comes only from the credibility step on a wrong level.
+So practice's cure, scaling the prices to the total, repairs the wrong thing: it left about half of the extra squared error at low `z` in S259. Scaling the tariff until the ratios average to one in the credibility weights, then credibility once, removed nearly all of it. So did the refit.
+To prove, in this order (stop at the first that fails):
+1. *Literature first:* conditional against marginal means in GLMs with random effects; Lee and Nelder; Campo and Antonio (2022), whose loop takes the level from the credibility step.
+2. With `κ` fixed and many entities, for **any** tariff: the refit's class tariffs tend to the true ones (its equations have mean zero at the truth), the loop's do not when `p ≠ 1`. The exact limit in one class, and the first-order factor with a bound.
+3. The extra error of the loop, about `(1 − z)(p − 1)²τ²` of the best rule's, as an inequality.
+4. What is left when `κ` is estimated, and when `τ²` differs between classes: a counterexample is as useful.
+
+*If* 2 and 3 hold and are not in print, the lead answers what the score marked down (one class per entity, "scaling hides it", "not shown to predict better"). Guess, not a score: 18 or 19. The bus data still do not show it, so P stays 3 until a cost portfolio does.
+
+**Fit with article 4, corrected:** weaker than the recommendation above says. Article 4 is about *which covariance matrix*; the tariff as a change of units (paper §8, `sec:ratio`) is that, the loop is about *how the tariff is fitted*. In article 4 the loop results are one warning paragraph; if article 4 is split, they fit the part "groups and tariffs".

@@ -1,0 +1,42 @@
+
+p 1.0 tau2 0.10, loop rounds 96. Loop tariff / true tariff over the 12 cells: 0.992 to 1.013 (by hand 1.000); refit 0.992 to 1.013
+  loop                   premium/true by A (z .2 .5 .8): 1.011 1.003 1.001 | extra error, % of best:   0.1   0.0  -0.0 (se 0.1 0.0 0.0)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 1.010 1.001 0.999 | extra error, % of best:   0.0   0.0  -0.0 (se 0.1 0.0 0.1)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.011 1.003 1.001 | extra error, % of best:   0.1   0.0  -0.0 (se 0.1 0.0 0.0)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 1.011 1.003 1.001 | extra error, % of best:   0.1   0.0  -0.0 (se 0.1 0.0 0.0)
+  by hand for the loop:   0.0   0.0   0.0
+
+p 1.0 tau2 0.25, loop rounds 91. Loop tariff / true tariff over the 12 cells: 0.979 to 1.013 (by hand 1.000); refit 0.979 to 1.013
+  loop                   premium/true by A (z .2 .5 .8): 1.000 1.001 1.002 | extra error, % of best:   0.1   0.1  -0.1 (se 0.1 0.1 0.1)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 0.998 0.999 1.000 | extra error, % of best:   0.1   0.1  -0.1 (se 0.1 0.1 0.1)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.000 1.001 1.002 | extra error, % of best:   0.1   0.1  -0.1 (se 0.1 0.1 0.1)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 1.000 1.001 1.002 | extra error, % of best:   0.1   0.1  -0.1 (se 0.1 0.1 0.1)
+  by hand for the loop:   0.0   0.0   0.0
+
+p 1.5 tau2 0.10, loop rounds 110. Loop tariff / true tariff over the 12 cells: 0.939 to 0.952 (by hand 0.950); refit 0.990 to 1.004
+  loop                   premium/true by A (z .2 .5 .8): 0.971 0.984 0.994 | extra error, % of best:   2.1   2.2   0.1 (se 0.4 0.4 0.3)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 0.981 0.993 1.004 | extra error, % of best:   1.3   1.3  -0.2 (se 0.3 0.3 0.2)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.001 1.000 1.000 | extra error, % of best:  -0.0   0.1   0.0 (se 0.0 0.1 0.0)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 0.998 1.000 1.000 | extra error, % of best:   0.0   0.1   0.0 (se 0.0 0.1 0.0)
+  by hand for the loop:   2.0   1.5   0.9
+
+p 1.5 tau2 0.25, loop rounds 117. Loop tariff / true tariff over the 12 cells: 0.855 to 0.912 (by hand 0.875); refit 0.986 to 1.023
+  loop                   premium/true by A (z .2 .5 .8): 0.946 0.953 0.985 | extra error, % of best:   3.7   4.2   2.7 (se 0.5 0.7 0.6)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 0.971 0.978 1.010 | extra error, % of best:   2.0   2.0   1.1 (se 0.4 0.4 0.4)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.024 0.994 1.000 | extra error, % of best:   0.3   0.1   0.0 (se 0.2 0.1 0.1)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 1.013 0.993 1.001 | extra error, % of best:   0.1   0.1   0.0 (se 0.1 0.1 0.1)
+  by hand for the loop:   5.0   3.7   2.2
+
+p 2.0 tau2 0.10, loop rounds 120. Loop tariff / true tariff over the 12 cells: 0.894 to 0.908 (by hand 0.900); refit 0.997 to 1.012
+  loop                   premium/true by A (z .2 .5 .8): 0.941 0.969 0.989 | extra error, % of best:   8.1   6.5   4.2 (se 0.8 0.7 0.7)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 0.960 0.989 1.009 | extra error, % of best:   4.8   3.2   1.8 (se 0.6 0.5 0.4)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.001 1.001 1.001 | extra error, % of best:   0.0  -0.0  -0.0 (se 0.0 0.1 0.0)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 1.000 1.002 1.001 | extra error, % of best:  -0.0  -0.1  -0.0 (se 0.0 0.1 0.0)
+  by hand for the loop:   8.0   5.9   3.5
+
+p 2.0 tau2 0.25, loop rounds 135. Loop tariff / true tariff over the 12 cells: 0.722 to 0.770 (by hand 0.750); refit 0.999 to 1.014
+  loop                   premium/true by A (z .2 .5 .8): 0.868 0.912 0.967 | extra error, % of best:  18.0  18.0   9.2 (se 1.1 1.2 1.1)
+  loop, prices to total  premium/true by A (z .2 .5 .8): 0.919 0.966 1.024 | extra error, % of best:  10.0   9.4   3.6 (se 0.8 0.8 0.6)
+  loop, tariff rescaled  premium/true by A (z .2 .5 .8): 1.029 0.993 0.999 | extra error, % of best:   0.6  -0.0   0.0 (se 0.2 0.0 0.0)
+  refit w(1-z)           premium/true by A (z .2 .5 .8): 1.008 0.992 1.000 | extra error, % of best:  -0.0  -0.0   0.0 (se 0.0 0.0 0.0)
+  by hand for the loop:  19.8  14.7   8.7

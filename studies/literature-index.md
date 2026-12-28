@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-745 papers: 165 full text, 427 abstract only, 117 not read, 36 not stated; 153 in references.tex.
+745 papers: 166 full text, 426 abstract only, 117 not read, 36 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -729,7 +729,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Xie & Gan | 2023 | Estimating Territory Risk Relativity Using Generalized Linear Mixed Models and Fuzzy C-Means Clustering | §10bp | abstract only | no |
 | Xie, Gan & Lawniczak | 2024 | Gaussian Mixture Regression Model with Sparsity for Clustering of Territory Risk in Auto Insurance | §10bp | abstract only | no |
 | Xie | 2026 | Nonparametric empirical Bayes confidence intervals | §10bt | abstract only | no |
-| Yancey, Judge & Bohrer | 1989 |  | §10dw | abstract only | no |
+| Yancey, Judge & Bohrer | 1989 | Sampling performance of some joint one-sided preliminary test estimators under squared error loss | §10dw, §10ee | full text | no |
 | Yang & Wang | 2022 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §10q, §10q2, §10dr | full text | no |
 | Yang, Y. & Wang, L. | 2024 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §3 | abstract only | yes |
 | Yatracos | 2005 | Artificially augmented samples, shrinkage, and mean squared error reduction | §10dk | abstract only | no |
