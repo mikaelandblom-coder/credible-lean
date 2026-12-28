@@ -172,7 +172,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | De Vylder | 1982 | Estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
 | Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn, §10dl | abstract only | no |
-| DeMiguel, Garlappi & Uppal | 2009 | Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy? | §10ea | abstract only | no |
+| DeMiguel, Garlappi and Uppal | 2009 | Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy? | §10ea, §10er | abstract only | no |
 | Denuit, Guillén & Purcaru | 2004 | Linear credibility models based on time series for claim counts | §10ao | abstract only | no |
 | Denuit, Hainaut & Trufin | 2019 |  | §10cf | abstract only | no |
 | Denuit, Trufin & Verdebout | 2021 | Testing for more positive expectation dependence with application to model comparison | §10dl | abstract only | no |
@@ -372,7 +372,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee | full text | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
-| Kan & Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed | abstract only | no |
+| Kan and Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed, §10er | abstract only | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
 | Karoui | 2010 | High-dimensionality effects in the Markowitz problem and other quadratic programs with linear constraints: risk underestimation | §10ed | abstract only | no |
 | Katz | 1961 | Admissible and minimax estimates of parameters in truncated spaces | §10co | full text | no |
