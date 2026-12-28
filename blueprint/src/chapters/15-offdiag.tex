@@ -540,7 +540,7 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
 
 \begin{remark}[Finding 139: no need to loop]\label{rem:TariffLoop}
   \uses{thm:TariffLoop_weights, thm:TariffLoop_unique, thm:TariffLoop_max, thm:TariffLoop_exists}
-  With $\kappa$ given, one negative binomial GLM replaces the loop of Ohlsson and Johansson (2004). Not covered:
+  With $\kappa$ given and one row per entity, one negative binomial GLM replaces the loop of Ohlsson and Johansson (2004); with an entity's rows in several classes it does not. Not covered:
   convergence, and $\kappa$ re-estimated in each round. Variance powers $p \ne 1$: Finding~151 below.
 \end{remark}
 

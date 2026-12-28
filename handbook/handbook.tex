@@ -972,8 +972,9 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   \lean{Credibility.TariffLoop.loopFixed_iff_isMax}
   \lean{Credibility.TariffLoop.exists_loopFixed_iff}
 \end{result}
-\use For claim counts with $\kappa$ given, do not loop: fit one negative binomial GLM with shape $\kappa$, then credibility once.
+\use For claim counts with $\kappa$ given and one row per entity (its periods added up, all in one class), do not loop: fit one negative binomial GLM with shape $\kappa$, then credibility once.
 \begin{caveat}
+  An entity with rows in several classes has one level for all of them: a negative binomial GLM on the rows is then another model, and not the loop's limit.
   Not covered: $\kappa$ re-estimated in each round. Convergence and $p \ne 1$: Result~\ref{res:tariffLoopPow}.
 \end{caveat}
 
@@ -1011,7 +1012,7 @@ Inputs: per entity $i$ and period, the key ratio $X$, its volume $w$, its tariff
   \]
   (Result~\ref{res:tariffTau2}: exact for additive residuals; for log-link ratios checked by simulation only).
   \item $z_i = \tilde W_i/(\tilde W_i + \hat\sigma^2/\widehat{\tau^2})$, and $z_i = 0$ if $\widehat{\tau^2} = 0$.
-  \item To bring the tariff and the factors into line (it matters when volumes are uneven), refit the tariff with weights $w(1 - z)$ and repeat step 4, keeping $\hat\sigma^2/\widehat{\tau^2}$. For $p = 1$ the limit solves the loop's equations (Result~\ref{res:tariffLoop}), and one negative binomial GLM gives it directly. For $p \ne 1$ the refit balances (Result~\ref{res:tariffLoopPow}); its accuracy is simulation only.
+  \item To bring the tariff and the factors into line (it matters when volumes are uneven), refit the tariff with weights $w(1 - z)$ and repeat step 4, keeping $\hat\sigma^2/\widehat{\tau^2}$. For $p = 1$ the limit solves the loop's equations (Result~\ref{res:tariffLoop}), and with one row per entity one negative binomial GLM gives it directly. For $p \ne 1$ the refit balances (Result~\ref{res:tariffLoopPow}); its accuracy is simulation only.
   \item Optional: shrink the tariff when its effects move from year to year. Refit it in each of the $T \ge 2$ years, compute $\hat\gamma_Q$ (Result~\ref{res:tariffThenExperience}), raise the relativities to that power and reset the level so that the ratios average to one in the credibility volumes:
   \[
     m = e^{c}g, \quad g = \exp(\hat\gamma_Q\,x^\top\hat\beta) \text{ ($\hat\beta$ without the intercept)}, \qquad

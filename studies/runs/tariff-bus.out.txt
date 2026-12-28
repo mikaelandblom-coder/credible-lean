@@ -1,0 +1,135 @@
+rows 1542, companies 666, companies x area 707, claims 3012, cost 32568337, bus-years 9648
+cells with claims and cost <= 0: 281 (625 claims); cost < 0: 60
+  area 1  companies  36  Central parts of Sweden's three largest cities
+  area 2  companies  12  Gotland (Sweden's largest island)
+  area 3  companies 109  Lesser towns except Gotland; Northern towns
+  area 4  companies 104  Northern countryside
+  area 5  companies  37  Northern towns
+  area 6  companies 339  Small towns; countryside except Gotland; Northern towns
+  area 7  companies  70  Suburbs; middle-sized cities
+
+=========== ALL COMPANIES
+
+frequency, tariff area, p = 1: 1542 cells, 707 entities
+  first GLM: sigma2 6.391, tau2 BS 0.1764, leverage 0.1982
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 8.906, tau2 0.2868, z median 0.03, z largest 0.83, GLM converged True
+  loop   rounds    65  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 8.906, tau2 0.2868, z median 0.03, z largest 0.83, GLM converged True
+  repair rounds    12  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+pure, tariff area, p = 1.5: 1542 cells, 707 entities
+  first GLM: sigma2 2.097e+04, tau2 BS -17.0243, leverage -17.3174
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 2.097e+04, tau2 -16.9498, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 2.097e+04, tau2 -16.9498, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+severity, tariff area, p = 2: 335 cells, 236 entities
+  first GLM: sigma2 36.83, tau2 BS -1.7331, leverage -2.1807
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 36.83, tau2 -1.5393, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 36.83, tau2 -1.5393, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+frequency, tariff area+age, p = 1: 1542 cells, 707 entities
+  first GLM: sigma2 2.648, tau2 BS 0.4371, leverage 0.5104 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 4.54, tau2 3.8055, z median 0.41, z largest 0.98, GLM converged True
+  loop   rounds   695  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 7.291, tau2 1.3987, z median 0.14, z largest 0.95, GLM converged True
+  repair rounds    31  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+pure, tariff area+age, p = 1.5: 1542 cells, 707 entities
+  first GLM: sigma2 1.233e+04, tau2 BS -5.3640, leverage -5.4303 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.000 | per area 0.995 0.950 0.983 0.996 1.005 1.001 1.030 | scaled 0.995 0.950 0.983 0.996 1.005 1.000 1.030 | range 0.080
+  loop: sigma2 1.233e+04, tau2 -5.3502, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 0.995 0.950 0.983 0.996 1.005 1.001 1.030 | scaled 0.995 0.950 0.983 0.996 1.005 1.000 1.030 | range 0.080
+  repair: sigma2 1.233e+04, tau2 -5.3502, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 0.995 0.950 0.983 0.996 1.005 1.001 1.030 | scaled 0.995 0.950 0.983 0.996 1.005 1.000 1.030 | range 0.080
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+severity, tariff area+age, p = 2: 335 cells, 236 entities
+  first GLM: sigma2 26.73, tau2 BS 0.1887, leverage 0.4535 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.044 | per area 0.935 2.268 1.061 1.059 1.266 1.011 1.001 | scaled 0.895 2.172 1.016 1.014 1.212 0.968 0.958 | range 1.277
+  loop: sigma2 27.1, tau2 0.0507, z median 0.01, z largest 0.60, GLM converged True
+  loop   rounds    19  total 1.010 | per area 0.923 2.214 1.051 1.045 1.240 0.957 0.995 | scaled 0.914 2.193 1.041 1.035 1.228 0.947 0.985 | range 1.279
+  repair: sigma2 24.59, tau2 -0.6138, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds  2000  total 1.044 | per area 0.935 2.268 1.061 1.059 1.266 1.011 1.001 | scaled 0.895 2.172 1.016 1.014 1.212 0.968 0.958 | range 1.277
+  loop/repair premium per area, both scaled to the total: 1.021 1.010 1.025 1.021 1.013 0.979 1.028
+
+=========== WITHOUT N145 (post hoc)
+
+frequency, tariff area, p = 1: 1533 cells, 704 entities
+  first GLM: sigma2 1.494, tau2 BS 0.1786, leverage 0.1881
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 1.64, tau2 0.2313, z median 0.11, z largest 0.86, GLM converged True
+  loop   rounds    44  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 1.64, tau2 0.2313, z median 0.11, z largest 0.86, GLM converged True
+  repair rounds     8  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+pure, tariff area, p = 1.5: 1533 cells, 704 entities
+  first GLM: sigma2 2.11e+04, tau2 BS -17.8352, leverage -18.0915
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 2.11e+04, tau2 -17.7554, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 2.11e+04, tau2 -17.7554, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+severity, tariff area, p = 2: 332 cells, 235 entities
+  first GLM: sigma2 33.2, tau2 BS -2.2003, leverage -2.2078
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 33.2, tau2 -2.1890, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 33.2, tau2 -2.1890, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+frequency, tariff area+age, p = 1: 1533 cells, 704 entities
+  first GLM: sigma2 1.003, tau2 BS 0.3118, leverage 0.3348 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop: sigma2 1.153, tau2 0.4010, z median 0.22, z largest 0.94, GLM converged True
+  loop   rounds    74  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  repair: sigma2 1.156, tau2 0.4026, z median 0.23, z largest 0.94, GLM converged True
+  repair rounds    11  total 1.000 | per area 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | scaled 1.000 1.000 1.000 1.000 1.000 1.000 1.000 | range 0.000
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+pure, tariff area+age, p = 1.5: 1533 cells, 704 entities
+  first GLM: sigma2 1.193e+04, tau2 BS -5.3625, leverage -5.3972 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.000 | per area 1.033 0.953 0.988 0.986 1.022 1.000 1.023 | scaled 1.033 0.953 0.988 0.987 1.022 1.000 1.023 | range 0.080
+  loop: sigma2 1.193e+04, tau2 -5.3486, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.000 | per area 1.033 0.953 0.988 0.986 1.022 1.000 1.023 | scaled 1.033 0.953 0.988 0.987 1.022 1.000 1.023 | range 0.080
+  repair: sigma2 1.193e+04, tau2 -5.3486, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.000 | per area 1.033 0.953 0.988 0.986 1.022 1.000 1.023 | scaled 1.033 0.953 0.988 0.987 1.022 1.000 1.023 | range 0.080
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+severity, tariff area+age, p = 2: 332 cells, 235 entities
+  first GLM: sigma2 29.43, tau2 BS -1.6141, leverage -1.5893 (approximate: cells of an entity differ in age)
+  GLM    rounds     0  total 1.001 | per area 1.140 1.396 0.988 0.979 1.063 0.995 0.979 | scaled 1.139 1.394 0.987 0.978 1.062 0.994 0.978 | range 0.416
+  loop: sigma2 29.43, tau2 -1.6090, z median 0.00, z largest 0.00, GLM converged True
+  loop   rounds     1  total 1.001 | per area 1.140 1.396 0.988 0.979 1.063 0.995 0.979 | scaled 1.139 1.394 0.987 0.978 1.062 0.994 0.978 | range 0.416
+  repair: sigma2 29.43, tau2 -1.6090, z median 0.00, z largest 0.00, GLM converged True
+  repair rounds     1  total 1.001 | per area 1.140 1.396 0.988 0.979 1.063 0.995 0.979 | scaled 1.139 1.394 0.987 0.978 1.062 0.994 0.978 | range 0.416
+  loop/repair premium per area, both scaled to the total: 1.000 1.000 1.000 1.000 1.000 1.000 1.000
+
+=========== FIXED KAPPA, frequency, area + age (post hoc): is the loop one negative binomial GLM?
+  kappa  0.5: rounds 1688, score of the shared-level likelihood 6.0e-10, cell-wise NB GLM / loop tariff: 0.666 to 2.399
+  kappa    2: rounds 540, score of the shared-level likelihood 6.9e-10, cell-wise NB GLM / loop tariff: 0.770 to 2.371
+  kappa   10: rounds 161, score of the shared-level likelihood 9.2e-10, cell-wise NB GLM / loop tariff: 0.858 to 2.151
+
+=========== SIZE (post hoc, by hand): premium/claims of one class of equal entities, against 1 - (p - 1)(1 - z) tau2
+  population equation, ratio R gamma with mean 1 and variance tau2/z, z held fixed (1e6 quantiles)
+  p 1.5 tau2 0.05  z 0.2: 0.981 (0.980)   z 0.5: 0.988 (0.988)   z 0.8: 0.995 (0.995)
+  p 1.5 tau2 0.10  z 0.2: 0.963 (0.960)   z 0.5: 0.976 (0.975)   z 0.8: 0.990 (0.990)
+  p 1.5 tau2 0.25  z 0.2: 0.915 (0.900)   z 0.5: 0.945 (0.938)   z 0.8: 0.976 (0.975)
+  p 2.0 tau2 0.05  z 0.2: 0.962 (0.960)   z 0.5: 0.976 (0.975)   z 0.8: 0.990 (0.990)
+  p 2.0 tau2 0.10  z 0.2: 0.926 (0.920)   z 0.5: 0.952 (0.950)   z 0.8: 0.980 (0.980)
+  p 2.0 tau2 0.25  z 0.2: 0.831 (0.800)   z 0.5: 0.890 (0.875)   z 0.8: 0.953 (0.950)

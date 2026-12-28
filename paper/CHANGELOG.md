@@ -14,6 +14,7 @@ are not listed.
 ## 2026-12-28
 - §8, tariffs fitted on the same data: the leverage correction of the level variance is credited to Sundt (1987).
 - §5, the price of a `k` fitted on the same data for unequal volumes: a short step from Efron and Morris (1973), now read in full; it said "not found in print".
+- Corrected, §8, tariff fitted on the same data: one negative binomial GLM replaces the loop only when each entity is in one class, with its periods added up; the condition was missing.
 
 ## 2026-12-27
 - Credit, §5 and Related work: the price of estimated weights, `(J − 1)/(n − J)`, and borders against a fixed portfolio are known in finance (Kempf and Memmel 2006; Frahm and Memmel 2008); the threshold 0.84 is Hjort's (1994). §8: volume `w·p` in pricing is in Korn (2015), one vector per accident year in Happ, Maier and Merz (2014).

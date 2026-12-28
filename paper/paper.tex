@@ -3901,7 +3901,7 @@ no bound is proved (open question, \S\ref{sec:open}).
 levels, so a large entity pulls its cell too hard. The credibility weights
 $w(1 - z)$ repair this. The published remedy is to iterate: a GLM with the
 levels as offset, then credibility, and so on (Ohlsson and Johansson 2004;
-Ohlsson 2008). For claim counts with $\kappa = \sigma^2/\tau^2$ held fixed, where
+Ohlsson 2008). For claim counts with $\kappa = \sigma^2/\tau^2$ held fixed and each entity in one class (its periods added up to one row), where
 that loop can come to rest is nothing new: it is the GLM in the weights $w(1 - z)$, and
 it is the maximum likelihood fit of a negative binomial GLM with shape $\kappa$
 (\hb{res:tariffLoop}{41}, \finding{139}). It exists and is unique under a plain
@@ -3924,7 +3924,7 @@ against the refit or the loop, has been measured only in simulated tariffs (open
 
 \paragraph{The recipe.} Fit the tariff; form ratios with volumes $w\,m^{2-p}$;
 estimate $\tau^2$ with the leverage correction; if volumes are uneven, refit the
-tariff with weights $w(1 - z)$ (for claim counts, fit the negative binomial GLM
+tariff with weights $w(1 - z)$ (for claim counts with each entity in one class, fit the negative binomial GLM
 directly); if the tariff's effects move from year to year, shrink its
 relativities and reset its level; price $m$ times the blend. The formulas, step by step, are in the
 handbook after \hb{res:tariffLoop}{41}. What is proved: the ratio model for a
