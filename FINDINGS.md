@@ -515,7 +515,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    6% (10×, `ρ ≤ 0.95`), 13.5% (100×, `ρ ≤ 0.95`); with `σⱼ` free of `uⱼ` (σ² spread 100×) up to 40%. So the
    shift is near-optimal for moderate correlation and volume spread; the proved bound above is the general
    statement, and a relative bound would need such limits as hypotheses.
-   *Prior art, read 2026-12-28 (`literature.md` §10ef):* Wang (2000, thesis, Theorem 4.1), also with proof in Wang & Fuller (2002, proceedings; year not confirmed): from the BLUP, independent
+   *Prior art, read 2026-12-28 (`literature.md` §10ef, §10eh):* Wang, Fuller & Qu (2008, Theorem 1), first in Wang (2000, thesis, Theorem 4.1): from the BLUP, independent
    areas, the correction with weights `∝ uⱼ/φⱼ` is the unique best among *all* linear unbiased rules that keep the total. A base that is not the BLUP is not treated.
 
 17. **The blend is continuous through the two-cohort singularity
@@ -3740,7 +3740,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    This answers the case left open in 135. *First order:* `(1 − z)²V` and `z²V`, `V` the relative mean squared error of `1/k̂`; for normal data and an unbiased `τ̂²` made from the contrasts, `σ²` known, `V ≥ 2/Σzᵢ²` (Fisher information, known).
    *Size:* 20 equal cohorts, five years, `z = 1/2`: 12 % (6 cohorts 27 %). Balanced case known: Kackar & Harville (1984), Peixoto & Harville (1986).
    *Prior art, corrected 2026-12-28:* a **short step**, no longer "not found". For each uncorrelated contrast the formula is Lemma 2 of Efron & Morris (1973; read in full, §10ee): unequal variances, any factor that is a function of the squares, the own square with three degrees of freedom. Ours is the sum over contrasts for one cohort, the noise scale fitted beside it, and the average as the second yardstick.
-   *Credit:* short step (Efron and Morris (1973), Lemma 2; register N23); balanced case known (Kackar and Harville (1984), Peixoto and Harville (1986)).
+   *Credit:* short step (Efron and Morris (1973), Lemma 2; register N23); balanced case known (Kackar and Harville (1984), Peixoto and Harville (1986)); closest unread: Candel (2004).
    <!-- novelty: N23 2026-12-28 -->
    **Against us** (S222): with skewed noise the largest cohort can lose more than the formula against its own experience (101 against 67 %). The smallest one can too, with skewed levels (up to twice). S221 (*post hoc*): on real portfolios `V` is, by a rough jackknife, a median four times its normal value. S222 had even volumes over the years only: with volume concentrated in one year, heavy-tailed noise can raise the price (39).
    *A bound* (by hand, `paper/journal/a10/claims.md` A.4): `σ²` known, `τ̂²` unbiased and quadratic, truncated at 0: share lost at most `(1 + 4s)` times the relative variance of `τ̂²`, `s ≤ 1` the largest share of one contrast in that variance. The constant is best possible and not attained.
