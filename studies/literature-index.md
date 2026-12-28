@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-753 papers: 170 full text, 428 abstract only, 117 not read, 38 not stated; 153 in references.tex.
+754 papers: 172 full text, 427 abstract only, 117 not read, 38 not stated; 153 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -268,7 +268,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
 | Gning & Pierre-Loti-Viaud | 2011 | On the existence of maximum likelihood estimators in a Poisson-gamma HGLM and a negative binomial regression model | §10ef | full text | no |
-| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu | abstract only | no |
+| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | full text | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
@@ -713,6 +713,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wainer & Cawley | 2021 | Nested cross-validation when selecting classifiers is overzealous for most practical applications | §10cl | abstract only | no |
 | Wallace | 1972 | Weaker criteria and tests for linear restrictions in regression | §10dc, §10dd | abstract only | no |
 | Wang | 2000 | Topics in small area estimation with applications to the National Resources Inventory | §10do, §10dv, §10ef | abstract only | yes |
+| Wang & Fuller | 2002 | Small Area Estimation Under a Restriction | §10ef | full text | no |
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2, §10do, §10dv | full text | yes |
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg, §10ef | abstract only | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
