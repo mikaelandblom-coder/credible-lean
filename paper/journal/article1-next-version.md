@@ -58,6 +58,8 @@ from the list of claims, every sentence checked against its theorem *and* the mo
   Tried 2026-12-27: no open copy, so not cited. Das, Jiang and Rao (2004, eq. (1.5), arXiv) credit the identity to Kackar and Harville (1981). Owner's choice the same day: cite that account (done in the draft).
   **Read in full 2026-12-28** (PDF from the owner): Section 2.1 has the statement, for any translation-invariant variance estimator. Now cited directly; Das, Jiang and Rao (2004) and Kackar and Harville (1981) are out of the reference list.
 - [x] Benchmarking, novelty table (2026-12-28): Bell, Datta and Ghosh (2013, Theorem 2), read in full, have the shift from the BLUP as best for any covariance matrices; version 1 credits this only to papers with independent areas or a posterior mean. Added to the draft.
+- [x] The factor and its range (2026-12-28, check of old claims, `studies/literature.md` §10ej): a short step from Boor (1992), *Credibility based on accuracy*. Version 1 presents them as its own (abstract, introduction, table of
+  contributions). Draft: Boor cited in the abstract's sentence, the table, the remark after the factor theorem (`rem:zreg`), changes list and references.
 
 ## How (when SSRN has approved version 1)
 

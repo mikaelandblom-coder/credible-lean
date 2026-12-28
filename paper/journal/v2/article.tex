@@ -72,8 +72,8 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 The model and the predictor are known.
-% novelty: N1 2026-12-23; novelty: N3 2026-12-23; novelty: N5 2026-12-28
-The factor's range, the price and the balance results we have not found in print. We give unbiased estimators, not
+% novelty: N1 2026-12-28; novelty: N3 2026-12-23; novelty: N5 2026-12-28
+The factor's range is a few lines from known work on combining two estimates; the price and the balance results we have not found in print. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
 
@@ -209,6 +209,10 @@ particular covariance (Frees, Young and Luo 1999).
   \toprule
   Work & What it has & What is added here \\
   \midrule
+  Boor (1992) &
+  The best weight between any two estimates with correlated errors, negative included &
+  Applied with the portfolio figure, built from the same data, as the second estimate: the factor in $b$ and $s^2$,
+  and its range in the noise covariances; a few lines \\
   B\"uhlmann and Straub (1970); B\"uhlmann and Gisler (2005) &
   Independent cohorts; factor in $(0, 1)$; balance for the exposures &
   The factor for any $K \succ 0$, with B\"uhlmann--Straub as diagonal $K$;
@@ -216,7 +220,7 @@ particular covariance (Frees, Young and Luo 1999).
   Poon and Lu (2015); Poon (2013) &
   Noise correlated within a period; the BLUP; pair estimators of the noise
   covariances; the remark that the best premium need not have the blend form &
-  The blend's factor under this noise, its range and the own-data weight; the
+  The blend's factor under this noise, its range (see Boor) and the own-data weight; the
   exact price of the blend form; balance; estimators for unequal histories \\
   Goldberger (1962); Harville (1976) &
   The BLUP under any covariance; the excess of any unbiased rule as a
@@ -524,6 +528,8 @@ random variables and is the quadratic that governs the choice of $z$.
 
 \begin{remark}\label{rem:zreg}
   Formula \eqref{eq:zj} is the regression coefficient of the target on the gap $\hmu_j - \hmu$.
+  It is the best weight between two estimates with correlated errors (Boor 1992), with the portfolio figure as the second;
+  that weight is known to leave $[0, 1]$ when the errors are correlated strongly enough.
   Its numerator is the real part of the gap, the cohort's own effect minus the share $b_j$ of it
   already inside $\hmu$, and its denominator is everything the gap varies by; that it is this
   simple is the equal-covariance property of Theorem~\ref{thm:gls}. The proof uses about the target
@@ -1495,6 +1501,7 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
   \item The same section called the loss small for moderate drift in the shares. It is not small at strong correlation; the numbers are now given.
   \item The abstract gave two results for every positive definite $K$. That the own-data weight exceeds $b_j$ by at most one needs $K \succeq \tau^2I$, which holds in the model; that the price is zero if and only if the cohort's covariances
     are equal needs $b \ne e_j$. The theorems said so.
+  \item Version 1 presented the factor and its range as not in earlier work. Both are a few lines from the best weight between two estimates with correlated errors (Boor 1992), now cited.
   \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
@@ -1542,6 +1549,7 @@ Issues of the repository named on the title page.
 \bib{Andblom, M. (2026). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
 \bib{Bell, W. R., Datta, G. S. and Ghosh, M. (2013). Benchmarking small area estimators. \emph{Biometrika} 100(1), 189--202.}
 \bib{Bloomfield, P. and Watson, G. S. (1975). The inefficiency of least squares. \emph{Biometrika} 62(1), 121--128.}
+\bib{Boor, J. A. (1992). Credibility based on accuracy. \emph{Proceedings of the Casualty Actuarial Society} 79, 166--185.}
 \bib{B\"uhlmann, H. (1967). Experience rating and credibility. \emph{ASTIN Bull.} 4(3), 199--207.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}

@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-756 papers: 177 full text, 424 abstract only, 117 not read, 38 not stated; 154 in references.tex.
+757 papers: 177 full text, 424 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -52,7 +52,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Baraud | 2000 | Model selection for regression on a fixed design | §10di | abstract only | no |
 | Barnhard | 2026 | Assumption-lean shrinkage and model averaging for spatial parameters | §10ao | abstract only | no |
 | Basak, Jagannathan & Ma | 2004 | Assessing the risk in sample minimum risk portfolios | §10dc, §10dd | abstract only | no |
-| Bates & Granger | 1969 | The combination of forecasts | §10u | not read | no |
+| Bates and Granger | 1969 | The combination of forecasts | §10u, §10ej | not read | no |
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 | Examining Sensitivity of Small Area Inferences to Uncertainty About Sampling Error Variances | §10by, §10cz, §10da | full text | yes |
@@ -76,7 +76,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1, §10cp, §10ea | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | Comparison of MINQUE and LMVQUIE by simulation | §10h | abstract only | no |
 | Bolancé, Guillén & Pinquet | 2008 |  | §10ci | abstract only | no |
-| Boor | 1992 | Credibility based on accuracy | §10ca | full text | no |
+| Boor | 1992 | Credibility based on accuracy | §10ca, §10ej | full text | yes |
+| Boor | 1996 | The complement of credibility | §10ej | not stated | no |
 | Boratyńska | 2008 | Posterior Regret Γ-Minimax Estimation of Insurance Premium in Collective Risk Model | §10bu | abstract only | no |
 | Borman, Goodwin & Coble | 2013 | Accounting for short samples and heterogeneous experience in rating crop insurance | §10by | abstract only | no |
 | Boucher & Denuit | 2008 | Credibility premiums for the zero-inflated Poisson model and new hunger for bonus interpretation | §10aq | abstract only | no |

@@ -295,6 +295,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the condition is independent of the between-cohort variance.
    *Contained in Finding 130* (2026-12-22; its two-cohort form is Finding 114 (i)): any `K ≻ 0`, no correlation or square
    roots; here `K₁₂ = σ₁σ₂ρ`.
+   *Credit:* short step (Boor (1992): the best weight between two estimates with correlated errors, negative included, with the portfolio estimate as the second; `studies/literature.md` §10ej).
 4. **Weights from credibility factors (new, two cohorts only).** For two
    cohorts the GLS weight is `b₁ = z₁ / (z₁ + z₂)` (`TwoCohorts.b1_eq_z`,
    *proved*), the same form as Bühlmann–Straub's `b_j = z_j / z_*`. This is
@@ -562,6 +563,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `J ≥ 3` needs all other weights zero. `cⱼ` differs from `zⱼ` in meaning:
    at `ρ = 0` in the example `z₁ = 0.5`, `c₁ = 0.947`. Restrict the blend,
    not `z`, if anything.
+   *Credit:* short step for the factor outside `[0, 1]` (Boor (1992), `studies/literature.md` §10ej); continuity and the bounded own-data weight were not looked for on their own.
 
 18. **The blend against the best linear unbiased predictor (new;
    `Core.blupWeight_optimal`, `Core.errVar_eq_blupWeight_add`,
@@ -3595,7 +3597,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    uses the true `K`; with an estimated `K̂` it describes the fitted optimum only. Numerical check `notes/own_weight.py`
    (`J = 2..7`, GLS and random weights).
    *Prior art.* The two-estimate weight is that of combining forecasts (Bates & Granger 1969, `studies/literature.md` §10u,
-   not read); new here is at most the reading for `bⱼ`, `zⱼ` and `J` cohorts. *Scope:* correlated levels are covered only by the six-moment form.
+   not read) and of Boor (1992), read in full (§10ej, 2026-12-28), negative weights included. *Scope:* correlated levels are covered only by the six-moment form.
+   *Credit:* short step (Boor (1992): the weight of two estimates and its sign, with `R` as the second estimate). Closest also: Boor (1996), the sign in the correlation of the two errors.
 
 131. **A whole estimated covariance table: the fitted rate overshoots, and more cohorts do not help** (2026-12-22; S207; → 129, 128).
    **Claim** (by hand; `notes/worth-estimated-table.md`). Normal data, unstructured `Σ̂`, `nΣ̂ ~ Wishart(n, Σ)` independent of the cohort means (same periods, proportional volumes, `n = T − 1`).

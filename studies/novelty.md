@@ -13,7 +13,7 @@ A new claim gets a row and a tag in the same commit.
 
 | Id | Claim | Status | Changed | Read | Posted | Note |
 |---|---|---|---|---|---|---|
-| N1 | The blend's factor for any positive definite `K`; when it leaves [0,1] (Findings 3, 17) | not found | 2026-12-23 | full | 1@2026-12-23 | Closest: Poon and Lu (2015) |
+| N1 | The blend's factor for any positive definite `K`; when it leaves [0,1] (Findings 3, 17) | short step | 2026-12-28 | full | 1@2026-12-28 | **Boor (1992), *Credibility based on accuracy*:** the best weight between any two estimators with correlated errors, negative included; our factor is it with the best average as the second estimator (three lines, §10ej). Also Boor (1996). Model and remark that the best premium need not be a blend: Poon and Lu (2015). Posted article 1 presents the factor and its range as its own: draft of version 2 |
 | N2 | Group levels with correlated noise, pair estimators (13) | not found | 2026-12-23 | part | — | Bühlmann and Moriconi (2015) |
 | N3 | Exact price of the blend form, and when it is zero (18) | not found | 2026-12-23 | full | 1@2026-12-23 | Goldberger (1962) has the identity it sits in |
 | N4 | Cost of ignoring correlation with an estimated mean, free of `τ²` (19, 20) | not found | 2026-12-23 | part | — | Stein (1999, §3.2), known means |
