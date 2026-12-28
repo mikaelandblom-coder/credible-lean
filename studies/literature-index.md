@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-766 papers: 184 full text, 423 abstract only, 117 not read, 42 not stated; 156 in references.tex.
+768 papers: 184 full text, 425 abstract only, 117 not read, 42 not stated; 157 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -216,6 +216,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Engelman & Hartigan | 1969 | Percentage Points of a Test for Clusters | §10bp, §10bq | abstract only | no |
 | Englund, Guillén, Gustafsson, Nielsen & Nielsen | 2008 | Multivariate latent risk: a credibility approach | §7a, §10bn | full text | no |
 | Englund, Gustafsson, Nielsen & Thuring | 2009 | Multidimensional credibility with time effects | §10c | not read | no |
+| Eubank | 1988 | Optimal grouping, spacing, stratification, and piecewise constant approximation | §10ew | abstract only | no |
 | Fabrizi, Salvati & Pratesi | 2012 | Constrained small area estimators based on M-quantile methods | §10di | abstract only | no |
 | Fan, Fan & Lv | 2008 | High dimensional covariance matrix estimation using a factor model | §10ed | abstract only | no |
 | Fan, Liao & Shi | 2015 | Risks of large portfolios | §10ed | abstract only | no |
@@ -224,7 +225,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fathi, Goldstein & Reinert | 2022 | Relaxing the Gaussian assumption in shrinkage and SURE in high dimension | §10dg | abstract only | no |
 | Fay & Herriot | 1979 |  | §10dc | full text | no |
 | Fay | 1987 | Application of multivariate regression to small domain estimation | §10bi | full text | yes |
-| Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2 | abstract only | yes |
+| Fisher, W. D. | 1953 | On a pooling problem from the statistical decision viewpoint | §10ew | abstract only | yes |
+| Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2, §10ew | abstract only | yes |
 | Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |

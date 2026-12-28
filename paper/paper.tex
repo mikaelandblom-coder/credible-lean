@@ -4641,9 +4641,11 @@ That optimal one-dimensional clusters are
 intervals, and can be found by dynamic programming over the sorted values,
 is classical (Fisher 1958). In credibility, van Rijn, Weber and Merz (2026)
 cluster credibility estimates with plain $k$-means to form risk groups, and
-% novelty: N7 2026-12-23
-set aside exposure-weighted $k$-means on the raw rates. \emph{New here:} that exposure-weighted
-credibility pooling is exactly weighted $k$-means, and the interval result
+% novelty: N7 2026-12-28
+set aside exposure-weighted $k$-means on the raw rates. That exposure-weighted
+pooling is exactly weighted $k$-means is a short step: it is the split of a group mean's error into bias and
+variance, and W. D. Fisher (1953), known to us by its abstract, already goes from a loss for estimates to a
+least-squares grouping. \emph{New here, as far as we have found:} the interval result
 for the blend with a common noise level (\finding{14}).
 
 \paragraph{Novelty, claim by claim.}
@@ -4666,10 +4668,11 @@ was read in full or only from an abstract or summary.
 % novelty: N6 2026-12-23
   Per-pair count for unequal histories (\finding{9}) &
   Poon (2013), Poon and Lu (2015) & Both assume all risks share the same periods & full \\
-% novelty: N7 2026-12-23
-  Exposure-weighted pooling is weighted $k$-means; intervals (\finding{14}) &
-  van Rijn, Weber and Merz (2026); Fisher (1958) & They cluster credibility
-  estimates with plain $k$-means & full \\
+% novelty: N7 2026-12-28
+  Intervals for the blend with a common noise level (\finding{14}) &
+  W. D. Fisher (1953); van Rijn, Weber and Merz (2026) & Fisher's grouping ends in a least-squares criterion, not
+  known to us to be a shrunk group mean; van Rijn et al.\ cluster credibility estimates with plain $k$-means &
+  Fisher abstract only; van Rijn et al.\ full \\
 % novelty: N8 2026-12-25
   Skewed claims can make fits with a variance per region under-price; Bühlmann--Straub, which balances in every data set, has no portfolio bias (\finding{35}); with claim counts and sizes that do not depend on the level, even years and known $\tau^2$, under-pricing is proved (\finding{198}) &
   Wang (2000), thesis, ch.~5; Wang and Fuller (2003); Hamman et al.\ (2018); Doncaster and Spake (2018) &

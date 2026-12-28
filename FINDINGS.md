@@ -446,7 +446,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    *Credit:* short step (Pustejovsky & Tipton 2022 for the model, correlation inside a group; Poon (2013) for the pair estimators, Thm 4.5; `studies/literature.md` §10ev); also near: Jackson, White & Riley (2013).
 
 14. **Optimal cohorts are intervals for pooling, and for the blend with a
-   common variance, but not in general (new; positive halves proved:
+   common variance, but not in general (positive halves proved:
    `pool_optimal_contiguous`, `blend_optimal_contiguous`).** Units with fixed levels `xᵢ` and uncorrelated estimates of
    variance `vᵢ` are grouped into at most `k` cohorts, each pooled by inverse
    variance. The exposure-weighted total MSE `Σ wᵢ MSEᵢ` (`wᵢ = 1/vᵢ`, the precision: it is the exposure only when `vᵢ = σ²/exposureᵢ` with one `σ²`) is
@@ -463,6 +463,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    intervals again (`blend_optimal_contiguous`, a swap argument: the loss
    depends on a cohort only through its size `n` and sum `S`, as
    `-f_n S² + z_n²V` with `f_n > 0`). Details: `notes/kmeans-bridge.md`.
+   *Correction 2026-12-28:* this entry said "new" for both halves. Pooling as weighted k-means is a short step.
+   <!-- novelty: N7 2026-12-28 -->
+   *Credit:* short step (pooling half: the risk of a projection estimator, intervals by Fisher (1958)); not found (the blend, register N7); closest work logged: W. D. Fisher (1953, abstract only), Eubank (1988), van Rijn, Weber & Merz (2026); `studies/literature.md` §10ew.
 15. **The best balanced blend: closed form, but a poor way to balance (new;
    `Core.bestBalanced_optimal`, `bestBalanced_cost`,
    `Estimates.bestBalanced_mse_optimal`).** Keep the GLS weights `b` and ask
