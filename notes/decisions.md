@@ -19,6 +19,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 ## To do, no decision needed
 - Credit backlog (2026-12-27), in Sonnet chats, a batch at a time: first match the papers read in full to our Findings (no new searching), then search for the most important Findings
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
+- 2026-12-28: **Article 4 as a synthesis article?** The last attempt found one theorem for "leave a shared term out, estimate it freely, or give it credibility", but it is mostly our own earlier results and textbook algebra (`paper/journal/next/article4-claims.md`). Choices: un-park the synthesis kind for this one, or put it in the paper (§8) and close article 4.
 
 ## Decided
 - 2026-12-28: **New math on the tariff question first**, literature before proofs, in a new Default chat (`paper/journal/next/tariff-claims.md`, "A sharper lead"). Whether there is a tariff article, and what goes into article 4, waits for its outcome. *Outcome (2026-12-28):* Finding 206, by hand: half true, the repair known (Ma & Jørgensen 2007). The owner's decision is open.

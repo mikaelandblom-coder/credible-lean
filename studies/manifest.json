@@ -228,6 +228,7 @@
 {"out": "tau-step", "script": "tau-step.js", "runs": [[]], "S": ["S254"], "seed": "254", "commit": "654fd41", "basis": "saved", "sha": "1e4dd027d41f"},
 {"out": "test-first", "script": "test-first.py", "runs": [[]], "S": ["S206"], "seed": "", "commit": "1522513", "basis": "inferred", "sha": "da30419a05f7", "today": {"commit": "c752318", "result": "identical", "secs": 8}},
 {"out": "thesis-shape-default", "script": "thesis-shape-default.js", "runs": [["2000"]], "S": ["S229"], "seed": "2029", "commit": "341ab4b", "basis": "saved", "sha": "c4a367f6cc72"},
+{"out": "three-choices", "script": "three-choices.py", "runs": [[]], "S": ["S261"], "seed": "261", "commit": "723198e", "basis": "saved", "sha": "6c6682095dd9"},
 {"out": "tilt-sigma", "script": "tilt-sigma.js", "runs": [["2000"]], "S": ["S149"], "seed": "2026", "commit": "49a5e91", "basis": "verified", "sha": "24f950eaf9c4", "today": {"commit": "c752318", "result": "different", "detail": "40 of 42 lines, text or layout differs", "secs": 20}},
 {"out": "total-spread-murders-posthoc", "script": "total-spread-murders-posthoc.js", "runs": [[]], "S": ["S257"], "seed": "none (no random numbers)", "commit": "89b968b", "basis": "saved", "sha": "d99979c22c03"},
 {"out": "total-spread-murders-posthoc2", "script": "total-spread-murders-posthoc2.js", "runs": [[]], "S": ["S257"], "seed": "none (no random numbers)", "commit": "0461634", "basis": "saved", "sha": "0b85e6176113"},

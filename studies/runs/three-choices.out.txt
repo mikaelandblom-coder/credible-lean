@@ -1,0 +1,7 @@
+A. 1000 random worlds: largest relative mismatch 4.6e-13; best above harmonic bound: 0
+   best/min(out,free): min 0.05 median 0.90 max 1.00
+B. working c*G: worlds worse than [left out, free]: {0.5: [0, 0], 1: [0, 0], 2: [0, 0], 4: [123, 0], 0.2: [0, 656]}
+C. 40 cohorts, 5 columns (years/zones); target one cohort's level; tau2=1; border beta* = u'Mu/u'u
+   complete table, equal volumes: e0 0.512, u'u 2.08e-32, free costs 4.00e-03 (0.8 %), border beta*/tau2 nan
+   complete table, unequal volumes: e0 0.371, u'u 3.72e-02, free costs 3.16e-03 (0.9 %), border beta*/tau2 0.085
+   each cohort in one column (rating factor): e0 0.853, u'u 5.14e-01, free costs 2.88e-02 (3.4 %), border beta*/tau2 0.056
