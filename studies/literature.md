@@ -4446,15 +4446,3 @@ inequality in the number of units, periods and the shock's share holds, and cutt
 **Verdict: stands in part.** (a) is a `short step`: the excess of any rule over the best is `(w − d*)ᵀK(w − d*)` (Goldberger 1962; Harville 1976), and for the rule without correlation `K(w − d*) = −zⱼEⱼ` [Finding 203 (a)]. (c) was not found, but the nearest
 works (borders of the same shape for control variates and joint regressions: Lavenberg and Welch 1981; Zellner 1963; Revankar 1974; Mehta and Swamy 1976) are known from abstracts or summaries only: a PDF question for an Opus or later chat to rank.
 No new paper read.
-
-### 10et. Check of the old claims, N78: the cost of ignoring a correlation, and the border for a shared year effect (2026-12-28; environment *Default*)
-
-**The claim without our words.** (a) A predictor that drops the noise covariances of one unit with the others loses exactly a quadratic form in those covariances. (c) With a shock common to all units, removing it before fitting beats leaving it in iff an explicit
-inequality in the number of units, periods and the shock's share holds, and cutting the level variance at zero can turn that round.
-
-**Searched.** The four-field search of the same day (§10ed: actuarial, econometrics, finance, statistics) and our log (§10ck, the mean-square criterion for a restriction). No new search: §10ed aimed at this claim.
-
-**Verdict: stands in part.** (a) is a `short step`: the excess of any rule over the best is `(w − d*)ᵀK(w − d*)` (Goldberger 1962; Harville 1976), and for the rule without correlation `K(w − d*) = −zⱼEⱼ` [Finding 203 (a)]. (c) was not found, but the nearest
-works (borders of the same shape for control variates and joint regressions: Lavenberg and Welch 1981; Zellner 1963; Revankar 1974; Mehta and Swamy 1976) are known from abstracts or summaries only: a PDF question for an Opus or later chat to rank.
-No new paper read.
-
