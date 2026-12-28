@@ -102,4 +102,4 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 **For practice.** The spread of the yearly totals is a simple cross-check of a stated error, shown with its number of years; it is not a guarantee, and it is too small when years move together.
 
 **Return when** there are insurance data with many portfolios and years that no study has used, or a new idea for the border of the full inverse. *Still by hand:* Findings 203 (b) to (e), 204 (b) to (e), 205.
-**Not closed by parking:** the owner's choice whether the package and app show `Ŝ` (`studies/PLAN.md`, Pending), and the Pending lines of the handbook, paper and thesis proposal.
+**Not closed by parking:** `Ŝ` in the package as an option, not on the page (owner, 2026-12-28; `studies/PLAN.md`, Pending), and the Pending lines of the handbook, paper and thesis proposal.

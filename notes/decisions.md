@@ -6,7 +6,6 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-27, at commit ad198da.
 
 ## Open: waiting for the owner
-- 2026-12-27: **After S254:** is the default (`corrBS/3`) the right one for claim counts at all, against plain Bühlmann–Straub? A new protocol, and a real portfolio not used before (`studies/PLAN.md`, Pending). (asked in the chat "Next work priorities")
 - 2026-12-27: **The theory of roadmap 2q after Finding 202:** park it? (asked in the chat "Next work priorities"; the study asked about at the same time is decided, below)
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
@@ -16,6 +15,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-28: **Five package and app questions**, all as recommended by the app catch-up: (1) the error of a total from the yearly totals (204) goes into the package, opt-in, with its limits printed; not on the page; (2) no new study now of the default on claim counts with 30 cohorts or more (202, S254), until there is a real portfolio not used before;
+  (3) one fitted weight against `corrBS/3` (150): closed, not tested; (4) the safe stated total error (165): closed, not built; (5) the range of `k` (`E.kRange`, 141): not on the page, stays in the package.
 - 2026-12-28: **The goal "when is an estimated correlation worth modelling" is parked**, rates and total, after all its stages (Findings 203 to 205, S255 to S257). Record and when to return: `notes/estimated-correlation.md`, "Parked". Next: catch-up of the thesis proposal.
 - 2026-12-27: **New main goal: when is an *estimated* correlation worth modelling, for the rates and for the total?** Plan: `notes/estimated-correlation.md`. The owner chose it from three proposals ("I like the first suggestion"),
   does not mind the usage and does not expect it to work at the first try. The first round (literature and derivations) runs unattended with ultracode, started by the owner: an exception to "no agents for studies" (2026-12-25).
