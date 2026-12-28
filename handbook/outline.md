@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-28) Finding 204, with its appendix line: the first real-data test (S257, county murders): less wrong than the fits' own stated errors, still too small; most of the gain over Bühlmann–Straub comes from county-specific noise variances. Do not write it as confirmed.
 - [ ] (2026-12-28) Findings 203, 204, 205 (203 (a) and 204 (a) in Lean: `Core.Estimates.mse_knownRate`, `Core.ignoredShare_bounds_of_eigenvalues`, `TotalSpread.integral_spreadError_shifted`; the rest by hand): three appendix lines. At stated errors: the spread of the yearly totals as the error of a total (204), with its two conditions (independent years, not a kept probability) and the number of years a limit needs (205). At ignoring correlation: the exact cost (203 (a)).
 - [ ] (2026-12-27) Finding 202: appendix line, and at the entry on pulling noise variances: with many cohorts of one kind full pooling reaches the best linear rule, everything fitted; the default's weak spot is few claims with rare very large ones and many cohorts (S253, simulation).
 - `res:columnWorth` (Finding 146), a sentence for its caveat: the rule needs `Var γ̂`, whose plug-in value is too small on average, so a column is kept too often (reasoned 2026-12-27, not measured; conditions in Finding 146).

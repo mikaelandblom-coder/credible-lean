@@ -1,0 +1,27 @@
+counties in the file: 2197; of 17031 (Cook), 4013 (Maricopa), 12086 and 12025 (Miami-Dade): none
+county-years with no murder in a county averaging 10 or more a year: 13
+
+T = 5 (n 453)
+  rho of the correlated fit: median 0.006, zero in 38 %
+  score corr - bs: -4.76 (SE 1.82)
+  score diag - bs: -4.04 (SE 1.63)
+  score own - bs: -4.69 (SE 1.79)
+  score spread - corr: -0.06 (SE 0.29)
+  score spread - diag: -0.77 (SE 0.48)
+  score spread - own: -0.13 (SE 0.33)
+  mean miss^2/v (right = 1): spread 2.74, bs 8.28, corr 2.89, diag 3.89, own 3.11
+  inside 90 %, same t quantile, spread - corr: 3.8 points (SE 2.1)
+  states carrying most of spread - bs: FIPS 36 30 %, FIPS 48 28 %; without them -2.13 (SE 0.86); median difference -0.13; spread better in 20 of 38 states
+
+T = 10 (n 263)
+  rho of the correlated fit: median 0.011, zero in 24 %
+  score corr - bs: -7.73 (SE 2.68)
+  score diag - bs: -6.65 (SE 2.46)
+  score own - bs: -7.11 (SE 2.56)
+  score spread - corr: -0.65 (SE 0.21)
+  score spread - diag: -1.73 (SE 0.55)
+  score spread - own: -1.27 (SE 0.44)
+  mean miss^2/v (right = 1): spread 2.02, bs 11.44, corr 2.88, diag 4.26, own 3.73
+  inside 90 %, same t quantile, spread - corr: 4.9 points (SE 2.5)
+  states carrying most of spread - bs: FIPS 48 25 %, FIPS 36 21 %; without them -4.75 (SE 1.43); median difference -0.35; spread better in 27 of 38 states
+Reference: S257, seed none (no random numbers), engine 0461634, data countymurders.csv 1d185f1a

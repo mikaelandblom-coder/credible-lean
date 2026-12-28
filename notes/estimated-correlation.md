@@ -69,6 +69,10 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 - 2026-12-27: plan written. Nothing derived or searched yet, apart from the by-hand limit under Q3.
 - 2026-12-28, **stage 0 done** (`studies/literature.md` §10ed). Q1: a border for the rates not found in print; for the error of the covariance table itself it is one line from Schäfer & Strimmer (2005). Q2: the pieces are elementary or known (yearly totals as the only independent observations).
   Q3: known in kind; He (arXiv:2612.40279, 24 Dec 2026) has the exact number of observations a kurtosis bound needs, for a mean. The guess "no honest upper limit with only a finite variance" stands and is a short step from it.
+- 2026-12-28, **stage 5 done** (S257, protocol first; US county murders 1980–96, not used before, 38 states as portfolios). Is the total's stated error from the yearly totals better than the fit's own?
+  *Against Bühlmann–Straub's own:* yes (log score −4.8 ± 2.0; 90 % interval held 86.5 % against 60.5 %, 70.6 % with the same quantile), but still too small, and over half of the score difference is two states.
+  *Against the correlated fit:* no difference in score at 5 years, better at 10. Post hoc: county-specific noise variances without correlation give most of the gain over Bühlmann–Straub.
+  *For Finding 204:* usable as a simple cross-check that needs no model of the cohorts; not a confirmation of (a), and not an honest error where years move together. One data set, crime counts, few independent years.
 - 2026-12-28, **stages 1 to 3 done** (Findings 203, 204, 205, all by hand; derivations `estimated-correlation-proofs.md`; S255, S256; `sceptic` on each claim: stands if reworded).
   *Rates (Q1).* The cost of ignoring a known correlation is exact and simple. No usable border for an estimated one was found: the average squared correlation and `T` do not decide it, and the border for a shock equal for all depends on `τ²` once `τ̂²` is cut at zero.
   Always fitting a shock with a loading per cohort failed the bar set beforehand; fitting it when it shows did well, but over all worlds no better than the package's one-correlation fit (post hoc).
@@ -80,5 +84,5 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 ## Next step (2026-12-28)
 
 1. **Stage 4, Lean: done 2026-12-28.** Finding 203 (a) with its two bounds (`Price/IgnoredCorr.lean`) and Finding 204 (a) (`Price/TotalSpread.lean`), both as claimed, no extra hypothesis. The rest of Findings 203 to 205 is still by hand.
-2. **Stage 5, real data, only for the total:** protocol first, data not used so far. Question: does the stated error of the total match next years' misses better than the fit's own? Dependence between years is the risk to look for.
+2. **Stage 5, real data: done 2026-12-28** (S257, see the log). Not done: insurance data with many portfolios and years that no study has used; a test of the level error `Ŝ` by itself (needs many later years).
 3. **Rates: proposed to park** (the owner decides). Left open: a border for the full inverse; when the year effect pays with `τ̂²` cut at zero.
