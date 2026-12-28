@@ -57,6 +57,7 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] Section 10, normal data: read Kackar and Harville (1984) and cite it if it has the statement (`studies/literature.md` has it from memory only).
   Tried 2026-12-27: no open copy, so not cited. Das, Jiang and Rao (2004, eq. (1.5), arXiv) credit the identity to Kackar and Harville (1981). Owner's choice the same day: cite that account (done in the draft).
   **Read in full 2026-12-28** (PDF from the owner): Section 2.1 has the statement, for any translation-invariant variance estimator. Now cited directly; Das, Jiang and Rao (2004) and Kackar and Harville (1981) are out of the reference list.
+- [x] Benchmarking, novelty table (2026-12-28): Bell, Datta and Ghosh (2013, Theorem 2), read in full, have the shift from the BLUP as best for any covariance matrices; version 1 credits this only to papers with independent areas or a posterior mean. Added to the draft.
 
 ## How (when SSRN has approved version 1)
 

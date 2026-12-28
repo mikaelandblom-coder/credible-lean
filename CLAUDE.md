@@ -136,10 +136,10 @@ ready and before logging a surprisingly good result. Give it the claim and where
   results assuming a noise family live in their own files (`*Normal.lean`,
   `PlugInSymmetric`, `VarianceFunction`), say so in their name and docstring
   ("under normal noise"), and nothing in the core depends on them.
-- Before deriving or proposing something new, search the literature
-  (credibility, small-area estimation / EBLUP, portfolio and covariance
-  shrinkage) and note what is used in `studies/literature.md`: combine the best
-  existing pieces in this framework rather than reinvent them.
+- Prior art before proofs (owner, 2026-12-28): before proving or claiming something as new, search in at least three
+  fields' vocabulary, read the closest paper in full (ask the owner for it if there is no open copy) and log both. Until
+  then it is *exploration*: no Lean, no novelty claim. Steps, exceptions and record: `notes/prior-art-gate.md`. Combine the
+  best existing pieces in this framework rather than reinvent them; note what is used in `studies/literature.md`.
 - Fitted models never need hand-set hyperparameters (`studies/PLAN.md` §1).
 - Never missed, whatever the task (details in the skills): no claim in the paper or an article on simulation alone; everything in
   an article is reproducible by an outside reader without this repo (owner, 2026-12-27); a posted article is frozen; never commit other people's papers; no upstream contributions or posts (Zulip, Mathlib, GitHub);

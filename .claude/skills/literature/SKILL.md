@@ -13,6 +13,9 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   (authors, title words or topic; all words must match). It searches `literature.md`, the
   weekly digests (candidates not yet used) and `FINDINGS.md`. The owner remembers papers by
   topic or title, not number.
+- Prior art before proofs (owner, 2026-12-28): a claim meant as new passes the gate in `notes/prior-art-gate.md` first: said without
+  our words, searched in at least three fields' vocabulary, the closest paper read in full, a row in the record. An abstract is
+  never enough for "not found"; name the closest unread paper to the owner and ask for the PDF.
 - Writing an entry in `studies/literature.md`: cite as `**Authors (year)**, *Title*, venue/arXiv id`
   (the index takes the title from the italics right after the year), add a "For us:" line
   (used, compare, or not used, and why; for the whole repo, not only the task that led to the paper: articles, paper,

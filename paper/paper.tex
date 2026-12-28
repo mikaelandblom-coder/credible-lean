@@ -4107,7 +4107,9 @@ predictor takes three steps (\finding{55}, \hb{res:tariffThenExperience}{37}):
   \item \emph{Blend each entity toward its shrunk tariff} with
     Bühlmann's $z_j = \tau^2/(\tau^2 + \sigma^2/w_j)$.
 \end{enumerate}
-So ``tariff first, then experience'' is not a convention but the optimum;
+So ``tariff first, then experience'' is not a convention but the optimum, a
+short step from two-stage fitting in mixed models (Piepho, Williams and Ogutu
+2013);
 what can go wrong is the weights and the factor. The factor must measure
 the instability a new year sees. If the entities of a tariff cell share a
 year shock, the pooled coefficients carry it whatever the number of
@@ -4543,15 +4545,16 @@ the balance of Section~\ref{sec:balance}: Pfeffermann and Barnard (1991),
 Wang, Fuller and Qu (2008), and Bell, Datta and Ghosh (2013) for several
 constraints. Two-fold nested error models (Stukel and Rao 1999) are the
 analogue of the group levels. The shift is the best correction when the
-base predictor is the BLUP (Wang, Fuller and Qu 2008), and in Bayesian form
+base predictor is the BLUP (Wang, Fuller and Qu 2008, for independent areas;
+Bell, Datta and Ghosh 2013, for any covariance matrices), and in Bayesian form
 for the posterior mean of any model (Datta et al.\ 2011), because then the
 base error is uncorrelated with the discrepancy. \emph{Used:} the
 decomposition of the fitted error, the jackknife, and the common shift as
-% novelty: N5 2026-12-23; novelty: N6 2026-12-23
-the way to balance. \emph{New here:} that for the blend the shift is best
-when the blend is the BLUP (independent cohorts, two cohorts, equal
-covariances; \finding{18}) and otherwise loses at most the blend's own price
-against the BLUP (\finding{16}); the
+% novelty: N5 2026-12-28; novelty: N6 2026-12-23
+the way to balance. \emph{New here:} when the blend is the BLUP, so that
+their result applies (independent cohorts, two cohorts, equal covariances;
+\finding{18}), and that otherwise the shift loses at most the blend's own
+price against the BLUP (\finding{16}); the
 per-pair count for cohorts with different histories (\finding{9}).
 
 \paragraph{Minimum-variance portfolios.}
@@ -4632,12 +4635,13 @@ was read in full or only from an abstract or summary.
   Stein (1999, §3.2), Cleveland (1971); Bloomfield and Watson (1975), Styan (1983) &
   Their bound, two-sided, for known means; here with an estimated mean, free
   of $\tau^2$, sharp within credibility models for equal correlations & Stein §3.2 \\
-% novelty: N5 2026-12-23
-  The shift is the best balance iff the blend is the BLUP; close otherwise
+% novelty: N5 2026-12-28
+  For the blend, the shift is best iff the blend's error has the same covariance with the imbalance for every
+  cohort; otherwise it loses at most the blend's own price
   (\finding{16}, \finding{18}) &
-  Wang, Fuller and Qu (2008), Datta et al.\ (2011), via Pfeffermann (2013)
-  and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP or
-  posterior mean; here the blend, which is not & full (the two surveys) \\
+  Bell, Datta and Ghosh (2013), Wang, Fuller and Qu (2008); Datta et al.\ (2011), via Pfeffermann (2013)
+  and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP (any covariance matrices) or
+  posterior mean; here the blend, which in general is not & full; Datta et al.\ by the two surveys \\
 % novelty: N6 2026-12-23
   Per-pair count for unequal histories (\finding{9}) &
   Poon (2013), Poon and Lu (2015) & Both assume all risks share the same periods & full \\
@@ -4659,11 +4663,11 @@ was read in full or only from an abstract or summary.
   Chen, Lahiri and Rao (2025); Lahiri and Rao (1995); Kackar and Harville (1984) &
   They have the cross term for known noise variances; estimating them flips the sign, with a Lean statement and
   a counterexample & Chen et al.\ full (arXiv v2); others abstracts (§10m) \\
-% novelty: N10 2026-12-23
+% novelty: N10 2026-12-28; novelty: N83 2026-12-28
   Tariff first, then experience, is one two-level BLUP; Copas' shrinkage is its moment estimator (\finding{55}) &
-  Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
-  They shrink the tariff, or regress with credibility weights; the two-level $K$ and the year-to-year
-  spread for cells that share shocks were not found in the abstracts; no open full text exists for these sources & abstracts only (§10ah, §10bi) \\
+  Piepho, Williams and Ogutu (2013); Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
+  The first is known in substance: Piepho et al.\ have two-stage fitting that gives the full model's BLUP. The others shrink the tariff, or regress with credibility weights. The year-to-year
+  spread for cells that share shocks was not found in the abstracts & Piepho et al.\ full (§10ei); others abstracts (§10ah, §10bi) \\
 % novelty: N11 2026-12-23
   Closed-form price of the fitted matrix blend against split slices (\finding{63}) &
   Prasad and Rao (1990); Fay (1987); Datta, Day and Basawa (1999); Benavent and Morales (2016) &

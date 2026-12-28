@@ -1,0 +1,41 @@
+# Prior art before proofs: the gate, its record, and the check of old claims
+
+Owner, 2026-12-28 ("Yes to all"). Why: claims were lost in two ways. A paper was logged but not read before the proof (Findings 139, 142, 120), or it was not found, because the search used one field's words
+(129, 138, N71). Evidence: `studies/literature.md` §10eh, "The test".
+
+## The gate
+For a statement we would call new, or spend a proof on because it seems new. Not for thesis results, corollaries and lemmas of what we have, refactors, or a known result we formalize and credit.
+1. **Say it without our words**, in one or two sentences, before searching.
+2. **Search in at least three fields' vocabulary.** Actuarial (credibility, experience rating); mixed models and small areas (BLUP, EBLUP, benchmarking); and at least one more that fits: meta-analysis, field trials and breeding,
+   econometrics and finance (portfolio weights, forecast combination), multilevel models, decision theory (Stein, ridge), survey sampling, time series and filtering. Search our own log first (`scripts/lit_refs.py --find`).
+3. **Read the closest paper in full**; name what it has and what it lacks. No open copy: ask the owner for the PDF.
+4. **Log it**: an entry in `studies/literature.md` and a row in the record below, before the proof starts.
+
+Until all four are done the work is *exploration*: no Lean, no "not found" in `FINDINGS.md`, no novelty claim. By hand and numerically it may go on. If the closest paper cannot be had, the owner decides whether to go on; the row then says "closest unread".
+
+## Record of the gate
+Measure, set before the first use: of the first ten claims that pass, **at most one** may later turn out to be known or a short step. At two, change the gate. "Later" means after the row is written; what the gate itself finds is the gate working.
+
+| # | Date | Claim (Finding, N-row) | Fields searched | Closest, read in full | Outcome since |
+|---|---|---|---|---|---|
+
+## Check of the old claims
+Protocol, written 2026-12-28 before any of these ten was looked at for this purpose. For each: gate steps 1 to 3 on the claim as its N-row states it. A claim has **fallen** if its status must change to `known` or `short step`,
+or if a part the article calls its own turns out to be in print. "Closest paper not to be had" is its own answer, neither fallen nor standing.
+**Stop rule:** review after ten. At most one fallen: stop, and check the rest only when we build on them. Two or more: ask the owner about the next ten.
+
+Chosen by rule, not by suspicion: all claims still "not found" that articles 1 to 3 make, except N5, checked today; then four we would build on next (Claude's choice).
+Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 2026-12-28, §10ei; they came from the test that led here.
+
+| Claim | Where | Result |
+|---|---|---|
+| N1 | article 1 | |
+| N3 | article 1 | |
+| N6 | article 1 | |
+| N24 | article 2 | Candel (2004) unread and near (§10eh) |
+| N72 | article 3 | |
+| N74 | article 3 | |
+| N4 | to build on | |
+| N20 | to build on | |
+| N66 | to build on | |
+| N78 | to build on | |

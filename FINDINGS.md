@@ -481,7 +481,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    blend class.
 
 16. **The common shift is the best balanced correction only without
-   correlation (new; `Core.bestCorrection_optimal`, `commonShift_optimal`,
+   correlation (title too strong, see "Corrected" below) (new; `Core.bestCorrection_optimal`, `commonShift_optimal`,
    `imbalanceCov_of_diag`, `Estimates.commonShift_mse_optimal`).** PLAN G7b
    asked whether shifting every blend by `D/Σuᵢ`, with imbalance
    `D = Σuᵢ(μ̂ᵢ − μ̂ᵢᵇ)`, is the best balanced correction of the form
@@ -517,6 +517,11 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    statement, and a relative bound would need such limits as hypotheses.
    *Prior art, read 2026-12-28 (`literature.md` §10ef, §10eh):* Wang, Fuller & Qu (2008, Theorem 1), first in Wang (2000, thesis, Theorem 4.1): from the BLUP, independent
    areas, the correction with weights `∝ uⱼ/φⱼ` is the unique best among *all* linear unbiased rules that keep the total. A base that is not the BLUP is not treated.
+   Bell, Datta & Ghosh (2013, Theorem 2; §10ei) have the same for **any** covariance matrices and several totals: so from the BLUP the shift is best with correlation too.
+   *Corrected 2026-12-28:* "only without correlation" is too strong, and so was "iff the blend is the BLUP" (register, paper's appendix). With correlation the shift is still best wherever the blend is
+   the BLUP (two cohorts, equal covariances; Finding 18), and also where `κⱼ` happens to be equal without that. Example [numerical]: four cohorts, `τ² = 1`, noise variances 1, correlation 0.5 between cohorts 1 and 2,
+   −0.3 between 3 and 4, 0.1 otherwise, `u = (2, 2, 1, 1)`, best `z`: every `κⱼ` is 0.0925, the shift is best, and the blend's weights differ from the BLUP's by up to 0.09.
+   The proved statement (constant `κⱼ`) and article 1 are right as they stand.
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -1376,7 +1381,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    level of a cell of a hundred entities. Counterexample to using the sandwich `γ`: S98's `γ = 0.86` against a
    held-out optimum near 0.3. The year-to-year spread is the thesis' correlated noise one level up (Finding 49's
    `c̄` for a cell mean).
-   *Credit:* not found (register N10); closest work logged: Copas (1983), Sundt (1987a); for the entity-clustered sandwich in (D), Kézdi (2004), who assumes units independent of each other.
+   *Prior art, read 2026-12-28 (`literature.md` §10ei):* Piepho, Williams & Ogutu (2013, Proposition 1), from field trials: subtract the full model's estimates of some effects, fit the rest alone, and the full BLUP comes out. (A) is a short step from it.
+   <!-- novelty: N10 2026-12-28; novelty: N83 2026-12-28 -->
+   *Credit:* (A) short step (Piepho, Williams & Ogutu 2013); (B), (C) Copas (1983), George & Foster (2000), by abstract; (D) not found (register N83); closest work logged: Copas (1983), Sundt (1987a), Kézdi (2004), who assumes units independent of each other.
 
 56. **One common covariance needs nearly equal volumes (proved in `Credibility/Core/CommonCov.lean`:
    `CommonCov.avgCov_gt_iff`, `avgCov_le_of_ratio_le`, `avgCov_gt_of_dominant`, `avgCov_gt_iff_two`,
@@ -3709,7 +3716,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* with `κ` given **and one row per entity** (its periods added up, all in one class), do not loop: fit one negative binomial GLM with shape `κ`, then credibility once.
    *Corrected 2026-12-28 (S258):* the condition on the rows was missing here, in the handbook, the paper and the blueprint. The theorem has one row per entity and stands. For an entity with rows in several classes the loop solves the likelihood of a *shared* gamma level, `Σⱼ [Σₜ Nⱼₜ log mⱼₜ − (Yⱼ + κ) log(Mⱼ + κ)]` (by hand), not a negative binomial GLM on the rows: on the Swedish bus data the latter's tariff is 0.67 to 2.4 times the loop's. Finding 160 covers such entities.
    Convergence: Finding 160. *Not covered:* `κ` re-estimated in each round (what the published loop does; its degenerate solutions, S214). `p ≠ 1`: Finding 151.
-   *Prior art:* the Poisson–gamma mixture, its EM algorithm and the link to credibility are standard (McLachlan 1997; Nelder & Verrall 1997); Gning & Pierre-Loti-Viaud (2013, Lemma 2, read) have, for counts with equal exposure and a fixed shape, that this likelihood is strictly concave and has a maximum if and only if the condition of (d) holds, in dual form: so (b) and (d) are known for the negative binomial fit, and also for the shared level of an entity with several rows (`literature.md` §10ef). They also give a sufficient condition with the shape estimated. Not there: the loop, (a), unequal volumes, rates that are not counts. That the published actuarial loop is this fit was not found stated, nor in Ohlsson (2008), read in full (§10ee).
+   *Prior art:* the Poisson–gamma mixture, its EM algorithm and the link to credibility are standard (McLachlan 1997; Nelder & Verrall 1997); Gning & Pierre-Loti-Viaud (2013, Lemma 2, read) have, for counts with equal exposure and a fixed shape, that this likelihood is strictly concave and has a maximum if and only if the condition of (d) holds, in dual form: so (b) and (d) are known for the negative binomial fit, and also for the shared level of an entity with several rows (`literature.md` §10ef). They also give a sufficient condition with the shape estimated. Not there: the loop, (a), unequal volumes, rates that are not counts. That the published actuarial loop is this fit was not found stated, nor in Ohlsson (2008), read in full (§10ee). The linear counterpart (subtract the entity BLUPs, refit by least squares: the full model's BLUE) is in Piepho, Williams & Ogutu (2013, (17)–(19)), §10ei.
    <!-- novelty: N21 2026-12-28d -->
    **Lean** (`Core/TariffLoop.lean`): (a) `TariffLoop.sub_mul_level`, `TariffLoop.loopFixed_iff_weights`, `TariffLoop.loopFixed_iff_cred`; (b) `TariffLoop.loopFixed_unique`; (c) `TariffLoop.loopFixed_iff_isMax`; (d) `TariffLoop.exists_loopFixed_iff`, `TariffLoop.exists_loopFixed_oneWay_iff`.
    *Credit:* not found (register N21); closest work logged: Nelder & Verrall (1997), Ohlsson & Johansson (2004), Ohlsson (2008), Ohlsson & Johansson (2010); (b), (d) a short step from Gning & Pierre-Loti-Viaud (2011), Gning & Pierre-Loti-Viaud (2013).

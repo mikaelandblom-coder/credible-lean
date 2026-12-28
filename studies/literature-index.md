@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-756 papers: 173 full text, 428 abstract only, 117 not read, 38 not stated; 153 in references.tex.
+756 papers: 177 full text, 424 abstract only, 117 not read, 38 not stated; 154 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 | Examining Sensitivity of Small Area Inferences to Uncertainty About Sampling Error Variances | §10by, §10cz, §10da | full text | yes |
-| Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh | abstract only | yes |
+| Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh, §10ei | full text | yes |
 | Bellec & Yang | 2019 | The cost-free nature of optimally tuning Tikhonov regularizers and other ordered smoothers | §10de, §10di | abstract only | no |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
 | Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. Credits: Finding 173 (closest). - | §10dj | abstract only | no |
@@ -551,16 +551,16 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pechon, Denuit & Trufin | 2021 | Home and Motor insurance joined at a household level using multivariate credibility | §10ao | abstract only | no |
 | Peixoto & Harville | 1986 | Comparisons of alternative predictors under the balanced one-way random model | §10cn | full text | yes |
 | Peixoto | 1988 | Prediction in a class of mixed models with two variance components | §10cn | full text | no |
-| Pereira & Coelho | 2012 | Small area estimation using a spatio-temporal linear mixed model | §10br, §10eh | abstract only | no |
+| Pereira & Coelho | 2012 | Small area estimation using a spatio-temporal linear mixed model | §10br, §10eh, §10ei | full text | no |
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
 | Pesaran & Smith | 2024 | Identifying and exploiting alpha in linear asset pricing models with strong, semi-strong, and latent factors | §10ed | abstract only | no |
 | Petrucci, Pratesi & Salvati | 2005 | Geographic information in small area estimation: small area models and spatially correlated random area effects | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 | Robust small area estimation combining time series and cross-sectional data | §10d | not stated | no |
-| Pfeffermann & Barnard | 1991 | Some new estimators for small-area means with application to the assessment of farmland values | §4 | abstract only | yes |
+| Pfeffermann & Barnard | 1991 | Some new estimators for small-area means with application to the assessment of farmland values | §4, §10ei | full text | yes |
 | Pfeffermann & Tiller | 2006 | Small-area estimation with state-space models subject to benchmark constraints | §10d | not stated | no |
 | Pfeffermann | 2013 | New important developments in small area estimation | §10q2 | abstract only | yes |
 | Phipson, Lee, Majewski, Alexander & Smyth | 2016 | Robust hyperparameter estimation protects against hypervariable genes and improves power to detect differential expression | §10de | not stated | no |
-| Piepho, Williams & Ogutu | 2013 | A two-stage approach to recovery of inter-block information and shrinkage of block effect estimates | §10eh | abstract only | no |
+| Piepho, Williams & Ogutu | 2013 | A two-stage approach to recovery of inter-block information and shrinkage of block effect estimates | §10eh, §10ei | full text | yes |
 | Pinquet, Guillén & Bolancé | 2001 | Allowance for the age of claims in bonus-malus systems | §10c, §10h, §10bs | full text | no |
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
 | Pitman | 1937 |  | §10ed | not read | no |

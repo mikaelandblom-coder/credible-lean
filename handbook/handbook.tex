@@ -3906,7 +3906,7 @@ which has the details. The paper explains each where it belongs.
   \item[{15. The best balanced blend: closed form, but poor.}] Balanced blends are $z_j = 1 - c\,b_j/u_j$; even the best has up to twice the optimal error.
   \lean{Credibility.Core.bestBalanced_optimal}
   \lean{Credibility.Core.Estimates.bestBalanced_mse_optimal}
-  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts. Otherwise the shift loses at most $\sum_j u_j(w_j - d^*_j)^\top K(w_j - d^*_j)$, the blends' price against the BLUP; the relative loss has no small world-free bound (12.8\% at $J = 7$, one large cohort, $\rho = 0.95$).
+  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts, and also with correlation wherever the blend is the BLUP (two cohorts, equal covariances): the title is too strong. Otherwise the shift loses at most $\sum_j u_j(w_j - d^*_j)^\top K(w_j - d^*_j)$, the blends' price against the BLUP; the relative loss has no small world-free bound (12.8\% at $J = 7$, one large cohort, $\rho = 0.95$).
   \lean{Credibility.Core.bestCorrection_optimal}
   \lean{Credibility.Core.commonShift_le_add_blendPrice}
   \lean{Credibility.Core.Estimates.commonShift_mse_optimal_of_diag}

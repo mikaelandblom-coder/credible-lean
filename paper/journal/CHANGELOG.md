@@ -12,6 +12,7 @@ statement on checks); typo fixes are not listed.
 
 ## Version 2 (draft in `v2/article.tex`, not posted)
 No theorem, proposition, lemma or corollary changed; the numbering is the same.
+- Credit: benchmarking from the BLUP under any covariance matrices is in Bell, Datta and Ghosh (2013).
 - **Corrected:** Remark 4.10, the two-cohort bound `1/(1 − ρ²)` is for the estimate of `τ²` at its expected value, not for "the fitted rule" (short proof added; a three-cohort example above the bound of part (a)).
 - **Corrected:** Section 3, cohort means lose nothing for constant volume shares or uncorrelated cohorts under (M2); under a common shock the volumes must be constant. Reason added.
 - **Corrected:** Section 3, the loss is not "small for moderate drift" at strong correlation: 0.2, 0.9 and 6.9 % at correlation 0.3, 0.6, 0.9 in the example given.

@@ -39,6 +39,11 @@ reads like the thesis; special cases are corollaries.
   non-duplicates go in its `EXEMPT` with a reason). Refactors are done in a
   dedicated chat, one file at a time, with `lake build` passing after each.
 
+## Before a new proof (owner, 2026-12-28)
+A statement we would call new needs its row in the record of `notes/prior-art-gate.md` before any Lean is written: three fields searched, the
+closest paper read in full. No row: stop, say so, and give a prompt for a Default chat that does the search. Not needed for thesis
+results, corollaries and lemmas of what is here, refactors, or a known result formalized with its credit.
+
 ## Lean workflow
 - One chat per file or batch of `sorry`s; one `sorry` at a time, `lake build`
   after each step. `lake` is in `~/.elan/bin` (add it to `PATH`).

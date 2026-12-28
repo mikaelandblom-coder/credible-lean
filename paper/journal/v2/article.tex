@@ -72,7 +72,7 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 The model and the predictor are known.
-% novelty: N1 2026-12-23, N3 2026-12-23, N5 2026-12-23
+% novelty: N1 2026-12-23; novelty: N3 2026-12-23; novelty: N5 2026-12-28
 The factor's range, the price and the balance results we have not found in print. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
@@ -222,9 +222,9 @@ particular covariance (Frees, Young and Luo 1999).
   The BLUP under any covariance; the excess of any unbiased rule as a
   quadratic form in $K$ &
   The blend located in that identity; when its price is zero; its size \\
-  Wang, Fuller and Qu (2008); Datta et al.\ (2011) &
+  Wang, Fuller and Qu (2008); Datta et al.\ (2011); Bell, Datta and Ghosh (2013) &
   Benchmarking by a common shift, optimal when the base predictor is the
-  BLUP or a posterior mean &
+  BLUP (Bell et al.: for any covariance matrices) or a posterior mean &
   For the blend, which under correlation is in general not the BLUP: the shift's loss is
   at most the blend's price \\
   \bottomrule
@@ -1540,6 +1540,7 @@ Issues of the repository named on the title page.
 \newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
 \bib{Andblom, M. (2023). Generalized B\"uhlmann--Straub credibility theory for correlated data. Master thesis 2023:2, Stockholm University.}
 \bib{Andblom, M. (2026). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Bell, W. R., Datta, G. S. and Ghosh, M. (2013). Benchmarking small area estimators. \emph{Biometrika} 100(1), 189--202.}
 \bib{Bloomfield, P. and Watson, G. S. (1975). The inefficiency of least squares. \emph{Biometrika} 62(1), 121--128.}
 \bib{B\"uhlmann, H. (1967). Experience rating and credibility. \emph{ASTIN Bull.} 4(3), 199--207.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}

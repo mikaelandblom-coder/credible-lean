@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-28
+- Corrected, appendix on novelty: the common shift is the best balance *if* the blend is the BLUP, not only then; the exact condition is stated.
+- Credit: from the BLUP the shift is best for any covariance matrices (Bell, Datta and Ghosh 2013); "tariff first, then experience" is a short step from Piepho, Williams and Ogutu (2013).
 - §8, tariffs fitted on the same data: the leverage correction of the level variance is credited to Sundt (1987).
 - §5, the price of a `k` fitted on the same data for unequal volumes: a short step from Efron and Morris (1973), now read in full; it said "not found in print".
 - Corrected, §8, tariff fitted on the same data: one negative binomial GLM replaces the loop only when each entity is in one class, with its periods added up; the condition was missing.
