@@ -64,11 +64,14 @@ that one. Only the struck part is contained. (Not a retraction: a wrong claim is
 | 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved | [`Cumulants.corrPrice_of_balanced`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.corrPrice_of_balanced) |
 | 58 | E | With a volume spread that share can be 9–15 times larger | numerical | [S102](studies/runs/zero-corr-unequal.py) |
 | 67 | A | A noise correlation too weak to move any rate still adds up in a total over the cohorts: variance `Σσ²(1 + r(n_eff − 1))` for one common `r` → 65 | proved | [`ProbabilityTheory.variance_sum_ge_of_correlation_ge`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/ProbabilityTheory.variance_sum_ge_of_correlation_ge) |
+| 203 | E | When does modelling a correlation from few years beat Bühlmann–Straub for the rates? Ignoring a known one costs exactly `zⱼ²·EⱼᵀK⁻¹Eⱼ` (second moments): own credibility times the squared correlations, each weighted by `1 − zᵢ`. Average squared correlation and `T` give no border. A shock equal for all: an exact border near zero, which turns round when `τ̂²` is cut at zero and levels are close. By hand; everything fitted: simulated only → 19, 49, 57, 131, 143 | numerical | [note](notes/estimated-correlation-proofs.md) · [S255](studies/runs/estimated-corr.js) · [S256](studies/runs/estimated-corr-checkA.py) |
 
 **Balance and portfolio level**
 
 | # | Part | Claim | Status | Evidence |
 |---|---|---|---|---|
+| 204 | E | An honest error for the total from the years alone: the weighted spread of the yearly totals is unbiased for the squared error of own experience's total, any claims law and any correlation between cohorts, years independent and shares constant. Right on average, not with a kept probability; dependence between years makes it too small. By hand → 67, 102 | numerical | [note](notes/estimated-correlation-proofs.md) · [S255](studies/runs/estimated-corr.js) · [S256](studies/runs/estimated-corr-checkC.py) |
+| 205 | E | What `T` years cannot show, however many cohorts: no finite upper limit for a total's mean or variance without an assumption on the claims law; with kurtosis at most `κ` about `3(κ + 1.5)` years are necessary at 95 %. With equal loadings and a normal shock the level's error has the floor `λ²φ/T`; more cohorts help only if loadings differ and levels do not follow them. By hand → 204, 173 | numerical | [note](notes/estimated-correlation-proofs.md) · [S256](studies/runs/estimated-corr-checkC.py) |
 | 15 | B | Best balanced blend: closed form, poor way to balance | proved | [`Core.bestBalanced_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestBalanced_optimal) |
 | 16 | B | The common shift is the best balanced correction only without correlation | proved | [`Core.bestCorrection_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestCorrection_optimal) |
 | 35 | G | Under skewed claims, estimated variances under-price; balance removes it | partly | [`Core.Target.blup_plugIn_unbiased_of_symmetric`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.Target.blup_plugIn_unbiased_of_symmetric) · [S92](studies/runs/variance-credibility.js) |
@@ -4612,3 +4615,52 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Credit:* not found (register N77), for (c); (a), (b) are a short step from Norberg (1980); closest work logged: Böhning, Malzahn & Dietz (2002).
    **Lean:** (a) `WholeFit.pooled_fit_best`; (b) `WholeFit.pooled_fit_ceiling`; (c) `WholeFit.pull_reverses`; the limits `WholeFit.Typical.tendsto_sqErr`, `tendsto_lossBS`, `tendsto_lossMQ`, `tendsto_lossMQ_zero`.
    <!-- novelty: N77 2026-12-27 -->
+
+203. **Rates: when is a correlation estimated from a few years worth modelling?** (2026-12-28; goal `notes/estimated-correlation.md` Q1; S255, S256; → 19, 20, 49, 57, 124, 131, 132, 143). **By hand, not in Lean**; derivations in `notes/estimated-correlation-proofs.md` §§1–3.
+   *Setting.* `T` years, independent between years, correlated between cohorts. `zⱼ` own credibility, `K` the covariance matrix of the cohort means, `Eⱼ` its noise covariances of cohort `j` with the others, `rᵢⱼ` the noise correlations. Error: mean squared error of the *level*, not of next year's outcome.
+   **Claim.**
+   (a) *Ignoring* (mean, `τ²` and noise variances known; second moments; true levels against the best linear rule that knows the correlation). The rate without correlation has error `zⱼvⱼ`; the best is better by exactly `zⱼ²·EⱼᵀK⁻¹Eⱼ`.
+   If the noise correlation matrix has eigenvalues in `[1 − d, 1 + D]`, that is a share between `zⱼSⱼ/(1 + D)` and `zⱼSⱼ/(1 − d)`, `Sⱼ = Σ(1 − zᵢ)rᵢⱼ²`. In words: own credibility times the squared correlations, each weighted by how little the other cohort's data are believed.
+   (b) *No border in the average squared correlation and `T` alone.* For one step of the correction with a table from other normal data, the price has a term that grows like the square of the number of cohorts (up to third order). Five cohorts, all correlations 0.4, `z = ½`, ten years: the average is 1.28 times `1/(T − 2)` and the table still loses.
+   For the full inverse nothing is proved.
+   (c) *A shock equal for all, equal volumes.* Fitted Bühlmann–Straub takes it for own noise. Taking a year effect out first (`BSy/1`) makes the summed error of the *differences* smaller iff `(J − 1)(T + 1)ρ² + 4ρ(T − 1/J) > 2/J` (normal levels, noise and shock, `J ≥ 4`, `ρ` = shock's over own yearly variance, `τ̂²` not cut); for any law of the shock `ρ ≥ 1/(2(JT − 1))` is enough.
+   **With `τ̂²` cut at zero, as in use, it turns round when levels are close:** at 8 cohorts, 3 years and `τ²` = 0.02 or 0.1 of own yearly noise plain Bühlmann–Straub was better at every shock tried; at 0.3 the year effect wins from about `ρ` = 0.1.
+   (d) *A shock that hits cohorts differently, equal volumes, many cohorts, fixed `T ≥ 3`.* If loadings do not follow the levels, there is one shock and own noise has one variance, some rule's error tends to that of a shock-free world with own noise raised by at most the factor `1 + 1/(T − 3)` on average (normal shock, `T ≥ 4`), however strong the shock. Bühlmann–Straub keeps the shock. A limit only: with a small spread of loadings it takes about a million cohorts.
+   (e) *Hidden and cheap.* Normal data, many years with many cohorts: some correlations no test can find (Cai & Ma 2013); those cost the average cohort at most about `1/(4T)` of its error.
+   **Simulated, everything fitted** (S255, 360 worlds, protocol first): a year effect beat plain Bühlmann–Straub in 66 of 72 equal-shock worlds with `ρ ≥ 0.5` (mean −25 %), never worse, and cost 0.2 % without a shock.
+   **Always fitting a shock with a loading per cohort fails the bar set beforehand**: at 30 cohorts or more and 5 years or more with `ρ ≥ 0.5` better than the year effect in 41 of 64 worlds and worse in 9 (allowed: 6); without a shock worse in 33 of 36; over all 360 worlds better in 61, worse in 219.
+   Fitting it only when the residual correlations stand out: 49 better, 2 worse of the same 64; over all 360, 85 better and 23 worse, 17 of the losses with skewed claims, one of 40 % (± 25).
+   *Post hoc:* the package's one-correlation fit (`BLUP/3`) is about as good over all worlds (that rule better in 113, worse in 103). Both package fits beat plain Bühlmann–Straub in most worlds (`corrBS/3` 310 better, 2 worse; `BLUP/3` 306 and 2, of 360).
+   **What it means.** The size of the correlations and the number of years do not tell an actuary whether a whole estimated table pays; no other usable border was found. In these worlds the package's fits with one correlation already beat plain Bühlmann–Straub. A fitted shock is worth it only with tens of cohorts and when it shows.
+   *Against:* on the one real data set where a year effect was tried it gained nothing (S245).
+   *Corrected on the way.* Two of our own claims were false: "it pays iff the average squared correlation is above `1/(T − 2)`" (the table lost in 4,266 of 8,685 random worlds where it said "pays"), and "a correlation strong enough to hurt shows itself" (a misreading of Cai & Ma).
+   *Limits.* (a) knows the parameters. The simulated worlds have one shock and volumes constant over the years. Relativities are scored, not rates.
+   *Review* (`sceptic`): stands if reworded; the wording above is after it. *Prior art:* `literature.md` §10ed. *General:* yes, (a) to (d), under their assumptions.
+   <!-- novelty: N78 2026-12-28 -->
+   *Credit:* not found (register N78); closest work logged: Schäfer & Strimmer (2005), Pesaran & Smith (2024).
+
+204. **Total: the spread of the yearly totals is an honest error, on average** (2026-12-28; goal `notes/estimated-correlation.md` Q2; S255, S256; → 67, 102, 131). **By hand, not in Lean**; `notes/estimated-correlation-proofs.md` §4.
+   **Claim.** Levels constant, years independent with any variances, any correlation between cohorts, any number of cohorts, any claims law with a variance, each cohort's share of the volume constant.
+   (a) With `aₜ` year `t`'s share of the volume (all under ½) and `Qₜ` the squared distance of year `t`'s total rate from the average, `Ŝ = [Σ aₜ²Qₜ/(1 − 2aₜ)]/[1 + Σ aₜ²/(1 − 2aₜ)]` is on average exactly the squared error of own experience's total. Equal years: `s²/T`. It holds for *any* fit whose rates are shifted to that total. No correlation is estimated.
+   (b) *The cost of that total.* Uncorrelated cohorts with noise `σ²/wⱼ`: at most `1/z̄` times the best linear total's error, `z̄` the volume-weighted credibility. With own noise levels the weights must be `sⱼ²vⱼ`, and it can cost more (5.9 times in an example with `1/z̄` = 1.85).
+   (c) *Normal data, equal volumes, a shock equal for all:* no unbiased estimate is better, so its relative standard deviation, `√(2/(T − 1))`, 71 % at 5 years, cannot be lowered without bias. Biased estimates can do a little better when the shock is small.
+   (d) *Not a kept probability.* The `t` limit is exact for normal data. With one bad year in ten and a shock of one sign the true total lay above the 95 % limit in 30 to 58 % of histories (S255, `ρ ≥ 0.5`): often no bad year was seen.
+   (e) *Next year:* the chance that next year's total exceeds the largest of `T` equal, exchangeable years is at most `1/(T + 1)`, for any law. 95 % needs 19 years.
+   **Simulated** (S255): the ratio of stated to true error was off by more than 3 standard errors in 2 of 360 worlds. Bühlmann–Straub's own stated error of the total was 1 to 30 % of the true one with a shock of one sign and `ρ ≥ 0.5`.
+   **Fails on the dangerous side** when years depend on each other: AR(1) noise of 0.2, 0.5, 0.8 over 5 years gives a stated error of 66, 31, 10 % of the true one. A trend makes it too large.
+   *Review* (`sceptic`): stands if reworded (own noise levels in (b), biased estimates in (c), dependence between years added). *General:* yes, (a) to (c), (e).
+   <!-- novelty: N79 2026-12-28 -->
+   *Credit:* short step (Ibragimov & Müller 2010); closest work logged: Fan, Fan & Lv (2008).
+
+205. **The limit: what no method can know from `T` years** (2026-12-28; goal `notes/estimated-correlation.md` Q3; S256; → 204, 203, 173, 180). **By hand, not in Lean**; `notes/estimated-correlation-proofs.md` §5.
+   **Claim.** Years independent with one law for the whole vector of cohorts.
+   (a) *No limit without an assumption.* An upper limit for the mean or the variance of a year's total that is right with probability `1 − α` under every law with a finite variance is infinite with probability at least `1 − α` under *every* law, for every `T` and any number of cohorts.
+   (b) *With kurtosis at most `κ`* (normal: 3) an always finite limit needs `(1 − p)ᵀ ≤ α`, `p(1 − p) = 1/(κ + 3)`: at 95 % 13 years at `κ = 3`, 32 at 9, about `3(κ + 1.5)`. Necessary; not shown to be enough for the variance. A known largest total changes the picture: then finite limits exist.
+   (c) *The floor.* Equal loadings `λ`, a *normal* shock with yearly variance `φ`, mean unknown: no estimate of the total's level has worst-case error under `λ²φ/T`, however many cohorts. For another known law less is possible.
+   (d) *When more cohorts help.* If loadings differ and levels do not follow them, the error of the average level tends to zero with cohorts at fixed `T ≥ 3` (if the shock moved in the window), slowly. If levels may follow loadings, the floor is back, `λ̄²φ/T` (normal shock), unless loadings average zero.
+   *Why.* A bad year so rare that it has probably not come yet looks, in the data, like a world without it, and all cohorts have it in the same year.
+   **What it means.** Two things to say with a stated error of a total: how many years it rests on, and which largest year is assumed possible. More cohorts replace neither.
+   *Corrected in the review:* a first version said that data cannot show whether levels follow loadings. A strong link shows; one of the order of the shock's size over `√T` does not, and that is the size that matters.
+   *Review* (`sceptic`): stands if reworded. *General:* yes.
+   <!-- novelty: N80 2026-12-28 -->
+   *Credit:* short step (He 2026).

@@ -69,3 +69,16 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 - 2026-12-27: plan written. Nothing derived or searched yet, apart from the by-hand limit under Q3.
 - 2026-12-28, **stage 0 done** (`studies/literature.md` §10ed). Q1: a border for the rates not found in print; for the error of the covariance table itself it is one line from Schäfer & Strimmer (2005). Q2: the pieces are elementary or known (yearly totals as the only independent observations).
   Q3: known in kind; He (arXiv:2612.40279, 24 Dec 2026) has the exact number of observations a kurtosis bound needs, for a mean. The guess "no honest upper limit with only a finite variance" stands and is a short step from it.
+- 2026-12-28, **stages 1 to 3 done** (Findings 203, 204, 205, all by hand; derivations `estimated-correlation-proofs.md`; S255, S256; `sceptic` on each claim: stands if reworded).
+  *Rates (Q1).* The cost of ignoring a known correlation is exact and simple. No usable border for an estimated one was found: the average squared correlation and `T` do not decide it, and the border for a shock equal for all depends on `τ²` once `τ̂²` is cut at zero.
+  Always fitting a shock with a loading per cohort failed the bar set beforehand; fitting it when it shows did well, but over all worlds no better than the package's one-correlation fit (post hoc).
+  *Total (Q2).* Own experience's total with the spread of the yearly totals: honest on average for any correlation between cohorts and any claims law; not with a kept probability. *Limit (Q3).* Firm: no law-free upper limit, whatever the number of cohorts.
+  *Against the goal's own list:* "the border depends on numbers that the data cannot show" is **met for the rates**. A direction to err in is only simulated: one correlation instead of none.
+  *Changed on the way:* stage 1 was done on the general formula at once, since it was no harder than the smallest case; the total is tied to own experience's instead of a fitted table, because then nothing about the correlation has to be estimated.
+  *Dead ends:* a border `1/(T − 2)` in the average squared correlation (false); "what hurts can be seen" (a misreading); a better unbiased error of the total from the cohorts (there is none under a normal shock equal for all).
+
+## Next step (2026-12-28)
+
+1. **Stage 4, Lean (environment *lean*), one chat:** Finding 203 (a) with its two bounds, and Finding 204 (a). Both are second moments only and fit the core.
+2. **Stage 5, real data, only for the total:** protocol first, data not used so far. Question: does the stated error of the total match next years' misses better than the fit's own? Dependence between years is the risk to look for.
+3. **Rates: proposed to park** (the owner decides). Left open: a border for the full inverse; when the year effect pays with `τ̂²` cut at zero.

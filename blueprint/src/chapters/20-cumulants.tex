@@ -599,6 +599,28 @@ price needs their covariances.
   $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
 \end{remark}
 
+\begin{remark}[Finding 203: rates under an estimated correlation]\label{rem:estimatedCorr_rates}
+  With known mean, $\tau^2$ and noise variances, ignoring a noise correlation costs cohort $j$ exactly $z_j^2\,E_j^\top K^{-1}E_j$ ($E_j$ its noise covariances with the other
+  cohorts, $K$ the covariance matrix of the cohort means). The average squared correlation and the number of years give no border for an estimated table. For a shock equal for all
+  cohorts the year effect has an exact border, close to no shock at all, which turns round when $\hat\tau^2$ is cut at zero and the levels are close. By hand, not in Lean.
+  See \texttt{notes/estimated-correlation-proofs.md}.
+% novelty: N78 2026-12-28
+\end{remark}
+
+\begin{remark}[Finding 204: an honest error for the total]\label{rem:estimatedCorr_total}
+  With independent years and constant shares of volume, a weighted spread of the yearly totals is unbiased for the squared error of own experience's total, for any correlation
+  between the cohorts and any claims law with a variance. It is not a kept probability, and dependence between years makes it too small. By hand, not in Lean.
+  See \texttt{notes/estimated-correlation-proofs.md}.
+% novelty: N79 2026-12-28
+\end{remark}
+
+\begin{remark}[Finding 205: what $T$ years cannot show]\label{rem:estimatedCorr_limit}
+  An upper limit for the mean or variance of a year's total that is valid for every law with a finite variance is infinite with probability at least $1 - \alpha$ under every law,
+  for any number of cohorts. With kurtosis at most $\kappa$ about $3(\kappa + 3/2)$ years are necessary at $95\,\%$. With equal loadings $\lambda$ and a normal shock of variance
+  $\varphi$ a year, no estimate of the total's level has worst-case error below $\lambda^2\varphi/T$. By hand, not in Lean. See \texttt{notes/estimated-correlation-proofs.md}.
+% novelty: N80 2026-12-28
+\end{remark}
+
 \begin{lemma}[Fixed part and own-data part]\label{lem:Safe_ownPart}
   \lean{Credibility.Core.blup_eq_add_residK, Credibility.Core.residK_quad,
         Credibility.Core.residK_mulVec_mulVec, Credibility.Core.mulVec_blup_zero,
