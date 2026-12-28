@@ -450,6 +450,9 @@ Placements for the outlines, not claims; no result here is an article of its own
   - *Article 3:* nothing. 176 and 180 (rules that are not linear) do not touch it, since it fixes linear rules throughout.
   - *Article 1 (frozen):* not checked in this audit.
 
+- **Findings 199–205 (2026-12-28; index rows and a word search of the drafts, not a full reread).** No contradiction seen with articles 1 (version 2), 2 and 3. 201 is in article 3 (Proposition 5.5).
+  203 (a) is the exact cost with a *known* mean; article 1's Proposition 4.9 bounds the cost with an estimated mean, so they are two settings. 204 and 205 have no article: the unbiased spread is a short step (N79) and did only partly well on real data (S257).
+
 ## Suggested order
 
 1 now. Then 3 (it closes the most visible scope gap of 1, and half of it exists). Then 2 (the
