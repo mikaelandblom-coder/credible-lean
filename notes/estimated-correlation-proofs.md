@@ -1,6 +1,6 @@
 # Estimated correlation: statements and derivations by hand
 
-2026-12-28, for the goal in [`estimated-correlation.md`](estimated-correlation.md). **By hand, not in Lean.** Numbers were checked by two agents with their own code, from the statements alone (S256), and the claims by two `sceptic` reviews; their corrections are in the text. Study: S255. Literature: `studies/literature.md` §10ed.
+2026-12-28, for the goal in [`estimated-correlation.md`](estimated-correlation.md). **By hand, except 1a and 4a, which are in Lean** (`Credibility/Price/IgnoredCorr.lean`, `Credibility/Price/TotalSpread.lean`). Numbers were checked by two agents with their own code, from the statements alone (S256), and the claims by two `sceptic` reviews; their corrections are in the text. Study: S255. Literature: `studies/literature.md` §10ed.
 
 ## 0. Setting
 

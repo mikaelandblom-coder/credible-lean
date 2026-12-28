@@ -366,7 +366,7 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
 
 ### 2s. Main goal: when is an estimated correlation worth modelling? (owner, 2026-12-27)
 For the rates, a border against Bühlmann–Straub; for the total, an honest stated error; and what no method can know from `T` years. Plan, bars and what would count against it:
-[`estimated-correlation.md`](estimated-correlation.md). Stages 0 to 3 done 2026-12-28 (Findings 203 to 205, by hand). Next: 203 (a) and 204 (a) in Lean, then real data for the total; the rates part is proposed for parking.
+[`estimated-correlation.md`](estimated-correlation.md). Stages 0 to 3 done 2026-12-28 (Findings 203 to 205, by hand). 203 (a) and 204 (a) in Lean since 2026-12-28. Next: real data for the total; the rates part is proposed for parking.
 
 ## 3. Open problems (research questions)
 

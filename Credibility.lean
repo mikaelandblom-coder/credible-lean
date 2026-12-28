@@ -182,6 +182,8 @@ import Credibility.Selection.ChooseByScore
 import Credibility.Selection.SafetyMultiplier
 import Credibility.Selection.PortfolioRegret
 import Credibility.Price.CoreTotal
+import Credibility.Price.IgnoredCorr
+import Credibility.Price.TotalSpread
 import Credibility.Price.FittedAgainstBest
 import Credibility.Price.FittedTwo
 import Credibility.Price.FittedEqual

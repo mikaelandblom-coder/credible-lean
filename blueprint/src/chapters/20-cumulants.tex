@@ -599,17 +599,128 @@ price needs their covariances.
   $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
 \end{remark}
 
+\begin{lemma}[The error of the rate that ignores the correlation]\label{lem:ignoredCorr_own}
+  \lean{Credibility.Core.offCol, Credibility.Core.ownZ, Credibility.Core.smul_one_apply_row, Credibility.Core.predMse_ignoring,
+        Credibility.Core.mulVec_own_sub}
+  \leanok
+  \uses{def:Blup}
+  Let $K = \tau^2I + V \succ 0$, $v_j = V_{jj}$, $z_j = \tau^2/(\tau^2 + v_j)$ and $E_j$ column $j$ of $V$ with its entry $j$ set to zero. The weights
+  $z_je_j$ have $\mathrm{mse}(z_je_j) = z_jv_j$ for the level $\mu_j$, whatever $E$ is, and $K(z_je_j) - \tau^2e_j = z_jE_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Both from $K_{jj} = \tau^2 + v_j$.
+\end{proof}
+
+\begin{theorem}[What ignoring a noise correlation costs, exactly]\label{thm:ignoredCorr_cost}
+  \lean{Credibility.Core.predMse_eq_known_add, Credibility.Core.predMse_ignoring_sub_best}
+  \leanok
+  \uses{def:Blup, lem:ignoredCorr_own}
+  With a known mean, any weights $d$ lose $(Kd - \ell)^\top K^{-1}(Kd - \ell)$ against the best ones, $K^{-1}\ell$. So the weights $z_je_j$ lose exactly
+  $z_j^2\,E_j^\top K^{-1}E_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_pythagoras, lem:ignoredCorr_own}
+  Lemma~\ref{lem:Blup_pythagoras} at $K^{-1}\ell$, where the gradient is zero; then the gradient of Lemma~\ref{lem:ignoredCorr_own}.
+\end{proof}
+
+\begin{theorem}[The cost in true mean squared error]\label{thm:ignoredCorr_mse}
+  \lean{Credibility.Core.Estimates.mse_affine, Credibility.Core.Estimates.mse_ownRate, Credibility.Core.Estimates.mse_knownRate,
+        Credibility.Core.Estimates.mse_knownRate_le}
+  \leanok
+  \uses{def:Core_Estimates, lem:ignoredCorr_own}
+  For any random estimates $Y_i$ and levels as in Definition~\ref{def:Core_Estimates} with mean $m$, $K = \tau^2I + V \succ 0$ and $L = \tau^2I$:
+  $m + z_j(Y_j - m)$ has mean squared error $z_jv_j$ for the level. The weights $K^{-1}(\tau^2e_j)$ on $Y_i - m$ have
+  $z_jv_j - z_j^2\,E_j^\top K^{-1}E_j$, and no rule $c + \sum_i d_iY_i$ has less.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ignoredCorr_cost, lem:ignoredCorr_own, lem:Core_moments_lin, lem:Blup_moments_lin}
+  The error of $c + \sum_i d_iY_i$ is $\mathrm{mse}(d)$ plus its squared bias; then Theorem~\ref{thm:ignoredCorr_cost}.
+\end{proof}
+
+\begin{theorem}[The cost between two bounds]\label{thm:ignoredCorr_bounds}
+  \lean{Credibility.Core.noiseCorr, Credibility.Core.corrLoad, Credibility.Core.offCol_quad_diag, Credibility.Core.ignoredShare_bounds,
+        Credibility.Core.dotProduct_mulVec_le_of_eigenvalues_le, Credibility.Core.noiseCorr_isHermitian,
+        Credibility.Core.ignoredShare_bounds_of_eigenvalues}
+  \leanok
+  \uses{lem:ignoredCorr_own}
+  Let also $\tau^2 > 0$, every $v_i > 0$ and let the noise correlation matrix $(r_{ij})$ have its eigenvalues in $[1 - d, 1 + D]$, $d < 1$. With
+  $S_j = \sum_{i \ne j}(1 - z_i)r_{ij}^2$,
+  \[ \frac{z_jS_j}{1 + D} \;\le\; \frac{z_j^2\,E_j^\top K^{-1}E_j}{z_jv_j} \;\le\; \frac{z_jS_j}{1 - d}. \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_total_gate_true, lem:rayleigh_eigenvalues}
+  With $A = \mathrm{diag}(\tau^2 + v_i)$, $(1 - d)A \preceq K \preceq (1 + D)A$ ($d, D \ge 0$, since the diagonal of a correlation matrix is one). The inverse
+  reverses the order (Theorem~\ref{thm:Core_total_gate_true}), and $E_j^\top A^{-1}E_j = v_jS_j$.
+\end{proof}
+
 \begin{remark}[Finding 203: rates under an estimated correlation]\label{rem:estimatedCorr_rates}
+  \uses{thm:ignoredCorr_cost, thm:ignoredCorr_mse, thm:ignoredCorr_bounds}
   With known mean, $\tau^2$ and noise variances, ignoring a noise correlation costs cohort $j$ exactly $z_j^2\,E_j^\top K^{-1}E_j$ ($E_j$ its noise covariances with the other
-  cohorts, $K$ the covariance matrix of the cohort means). The average squared correlation and the number of years give no border for an estimated table. For a shock equal for all
-  cohorts the year effect has an exact border, close to no shock at all, which turns round when $\hat\tau^2$ is cut at zero and the levels are close. By hand, not in Lean.
+  cohorts, $K$ the covariance matrix of the cohort means; Theorems~\ref{thm:ignoredCorr_mse} and~\ref{thm:ignoredCorr_bounds}).
+  The rest is by hand, not in Lean. The average squared correlation and the number of years give no border for an estimated table. For a shock equal for all
+  cohorts the year effect has an exact border, close to no shock at all, which turns round when $\hat\tau^2$ is cut at zero and the levels are close.
   See \texttt{notes/estimated-correlation-proofs.md}.
 % novelty: N78 2026-12-28
 \end{remark}
 
+\begin{theorem}[The spread of uncorrelated years]\label{thm:totalSpread_years}
+  \lean{Credibility.TotalSpread.spreadError, Credibility.TotalSpread.spreadError_denom_pos, Credibility.TotalSpread.spreadError_nonneg,
+        Credibility.TotalSpread.integral_sq_sub_mean,
+        Credibility.TotalSpread.integrable_sq_sub_mean, Credibility.TotalSpread.integral_spreadError}
+  \leanok
+  Let $R_1, \dots, R_T$ be square integrable with one mean, uncorrelated, with any variances. Let $\sum_ta_t = 1$, every $a_t < 1/2$,
+  $\bar R = \sum_ta_tR_t$ and $Q_t = (R_t - \bar R)^2$. Then
+  \[ \hat S = \frac{\sum_t a_t^2Q_t/(1 - 2a_t)}{1 + \sum_t a_t^2/(1 - 2a_t)} \ge 0, \qquad \mathbb E\,\hat S = \Var\bar R . \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:vr_moments}
+  $\mathbb E\,Q_t = (1 - 2a_t)\Var R_t + \Var\bar R$ and $\Var\bar R = \sum_ta_t^2\Var R_t$ (Lemma~\ref{lem:vr_moments}). Divide by $1 - 2a_t$, sum with weights $a_t^2$ and solve for
+  $\Var\bar R$.
+\end{proof}
+
+\begin{corollary}[Equal years]\label{cor:totalSpread_equal}
+  \lean{Credibility.TotalSpread.spreadError_equal, Credibility.TotalSpread.integral_sampleVar_div}
+  \leanok
+  \uses{thm:totalSpread_years}
+  With $a_t = 1/T$, $T \ge 3$, $\hat S = s^2/T$, $s^2$ the sample variance of the $R_t$. From $T = 2$ on $\mathbb E\,s^2/T = \Var\bar R$, whatever the
+  variances of the years.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:totalSpread_years, lem:vr_moments}
+  The mean of $Q_t$ in the proof of Theorem~\ref{thm:totalSpread_years}, summed over the years.
+\end{proof}
+
+\begin{theorem}[An honest error for the total of any rates]\label{thm:totalSpread_portfolio}
+  \lean{Credibility.TotalSpread.spreadError_const_add, Credibility.TotalSpread.shiftTo, Credibility.TotalSpread.sum_mul_shiftTo,
+        Credibility.TotalSpread.yearShare, Credibility.TotalSpread.yearRate, Credibility.TotalSpread.ownRate,
+        Credibility.TotalSpread.sum_share_mul_ownRate, Credibility.TotalSpread.integral_spreadError_portfolio,
+        Credibility.TotalSpread.integral_spreadError_shifted}
+  \leanok
+  \uses{thm:totalSpread_years}
+  Let cohort $j$ have rate $\theta_j + \varepsilon_{jt}$ and volume $w_{jt}$ in year $t$, its share $s_j = w_{jt}/\sum_iw_{it}$ the same every year, and
+  every year less than half of all volume. Let the noise be square integrable with mean zero and $\cov(\varepsilon_{it}, \varepsilon_{ju}) = 0$ for
+  $t \ne u$, any covariance within a year. Let $p_j$ be any rates with $\sum_js_jp_j$ equal to own experience's total, e.g.\ any rates shifted to it. Then,
+  with $a_t$ year $t$'s share of the volume and $R_t$ the portfolio's rate in year $t$,
+  $\mathbb E\,\hat S = \mathbb E\bigl(\sum_js_jp_j - \sum_js_j\theta_j\bigr)^2$. The levels may be fixed or random.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:totalSpread_years}
+  With constant shares own experience's total is $\sum_ta_tR_t$, and $R_t = \sum_js_j\theta_j + \sum_js_j\varepsilon_{jt}$. The level drops out of
+  $\hat S$; apply Theorem~\ref{thm:totalSpread_years} to the yearly noise $\sum_js_j\varepsilon_{jt}$.
+\end{proof}
+
 \begin{remark}[Finding 204: an honest error for the total]\label{rem:estimatedCorr_total}
+  \uses{thm:totalSpread_years, cor:totalSpread_equal, thm:totalSpread_portfolio}
   With independent years and constant shares of volume, a weighted spread of the yearly totals is unbiased for the squared error of own experience's total, for any correlation
-  between the cohorts and any claims law with a variance. It is not a kept probability, and dependence between years makes it too small. By hand, not in Lean.
+  between the cohorts and any claims law with a variance (Theorem~\ref{thm:totalSpread_portfolio}). By hand, not in Lean: it is not a kept probability, dependence between
+  years makes it too small, and what the total itself costs.
   See \texttt{notes/estimated-correlation-proofs.md}.
 % novelty: N79 2026-12-28
 \end{remark}

@@ -79,6 +79,6 @@ The price of choosing `k` (roadmap 2m–2p) and the random `τ̂²` thread (2g (
 
 ## Next step (2026-12-28)
 
-1. **Stage 4, Lean (environment *lean*), one chat:** Finding 203 (a) with its two bounds, and Finding 204 (a). Both are second moments only and fit the core.
+1. **Stage 4, Lean: done 2026-12-28.** Finding 203 (a) with its two bounds (`Price/IgnoredCorr.lean`) and Finding 204 (a) (`Price/TotalSpread.lean`), both as claimed, no extra hypothesis. The rest of Findings 203 to 205 is still by hand.
 2. **Stage 5, real data, only for the total:** protocol first, data not used so far. Question: does the stated error of the total match next years' misses better than the fit's own? Dependence between years is the risk to look for.
 3. **Rates: proposed to park** (the owner decides). Left open: a border for the full inverse; when the year effect pays with `τ̂²` cut at zero.
