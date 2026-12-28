@@ -38,5 +38,5 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 | N74 | article 3 | **Closest paper not to be had:** Dickens (1990), §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | **Closest paper not to be had:** Kan and Zhou (2007), DeMiguel et al. (2009), §10er |
-| N66 | to build on | |
+| N66 | to build on | **Closest paper not to be had:** Strand (1974), §10es |
 | N78 | to build on | |

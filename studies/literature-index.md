@@ -668,7 +668,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
 | Stoye | 2009 | Minimax regret treatment choice with finite samples | §10dc, §10dd | full text | no |
-| Strand | 1974 | Coefficient Errors Caused by Using the Wrong Covariance Matrix in the General Linear Model | §10dr | abstract only | no |
+| Strand | 1974 | Coefficient Errors Caused by Using the Wrong Covariance Matrix in the General Linear Model | §10dr, §10es | abstract only | no |
 | Strandén & Christensen | 2011 | Allele coding in genomic evaluation | §10db | abstract only | no |
 | Styan | 1983 | On some inequalities associated with ordinary least squares and the Kantorovich inequality | §3, §10ac | abstract only | yes |
 | Su, Stein & Robertson | 2023 | D-Ratios and Credibility in Experience Rating | §10bb | abstract only | no |
