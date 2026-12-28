@@ -19,6 +19,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 ## To do, no decision needed
 - Credit backlog (2026-12-27), in Sonnet chats, a batch at a time: first match the papers read in full to our Findings (no new searching), then search for the most important Findings
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
+- 2026-12-28: **Article 2, a theorem in place of open question 1?** By hand, reviewed once and repaired: for many independent cohorts, known noise variances and skewed claims, summed by volume, Theorem 5.1 holds as for normal data (`notes/switch-skewed.md`, S262). Proposed: replace most of Remark 4.2 and question 1 by it, proof in the appendix, length unchanged; then a new score. **Needs from the owner:** Withers and Nadarajah (2011), *Asymptotically optimal shrinkage estimates for non-normal data*, Journal of Statistical Computation and Simulation, the closest paper, unread.
 
 ## Decided
 - 2026-12-28: **Article 4 closed; its content goes to the paper (§8).** Owner: paper, unless a synthesis points to new results not generally known; it does not, except the comparison with a variance *fitted* from few levels, which is open and not started. Nothing moves to article 2, whose length is at risk (F 3). Article 2's question on skewed claims: go.

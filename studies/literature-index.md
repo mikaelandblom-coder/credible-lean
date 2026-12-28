@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-757 papers: 177 full text, 424 abstract only, 117 not read, 39 not stated; 155 in references.tex.
+758 papers: 177 full text, 425 abstract only, 117 not read, 39 not stated; 155 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -128,7 +128,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Lin & Reed | 2010 | A Monte Carlo evaluation of the efficiency of the PCSE estimator | §10cp | abstract only | no |
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
-| Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
+| Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc, §10ek | abstract only | yes |
 | Chen, Deb & Ignatiadis | 2026 | Normal approximations in nonparametric empirical Bayes | §10do, §10dq | full text | no |
 | Chernousova, Golubev & Krymova | 2013 | Ordered smoothers with exponential weighting | §10di, §10dj | abstract only | no |
 | Chernozhukov et al. | 2018 | Double/debiased machine learning for treatment and structural parameters | §10x | not read | no |
@@ -164,7 +164,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Datta, Day & Maiti | 1998 | Multivariate Bayesian small area estimation: an application to survey and satellite data | §10bi | full text | no |
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
 | Datta & Lahiri | 2000 | A unified measure of uncertainty of estimated best linear unbiased predictors in small area estimation problems | §10o, §10bt | full text | no |
-| Datta, Ghosh, Steorts & Maples | 2011 | Bayesian benchmarking with applications to small area estimation | §10ac, §10ak, §10co | full text | yes |
+| Datta, Ghosh, Steorts & Maples | 2011 | Bayesian benchmarking with applications to small area estimation | §10ac, §10ak, §10co, §10ek | full text | yes |
 | Datta & Mandal | 2015 | Small area estimation with uncertain random effects | §10co | abstract only | yes |
 | Davidian & Carroll | 1986 | Variance function estimation | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
@@ -608,6 +608,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sacks | 1963 | Generalized Bayes solutions in estimation problems | §10dw | not read | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
 | Sadoun et al. | 2017 | On Bayesian Premium Estimators for Gamma Lindley Model under Squared Error Loss Function and Linex Loss Function | §10bu | abstract only | no |
+| Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek | abstract only | no |
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
 | Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | not read | no |
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
@@ -732,7 +733,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
 | Wilks | 1941 |  | §10ed | not read | no |
-| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds, §10du, §10dx | full text | no |
+| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds, §10du, §10dx, §10ek | full text | no |
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |
