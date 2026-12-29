@@ -1,7 +1,7 @@
 # Always fit or test first, when the noise variances come from the same skewed claims
 
 2026-12-29. Exploration by hand; not in Lean; nothing here is claimed as new. Continues `notes/switch-skewed.md` (Finding 207, known noise variances). Simulation: `studies/runs/switch-estimated-noise.py`.
-*State: derivations written before the run.*
+*State: derivations written and committed before the run; results and one correction added after it (section 4).*
 
 **Which estimate has an actuary?** Bühlmann–Straub: one `σ²` per unit of volume, pooled from the year-to-year residuals of all cohorts, a handful of years `T`, tens to hundreds of cohorts `J`. A variance per cohort is used when lines differ in severity or limits; with `T` years it rests on `T − 1` degrees of freedom, however many cohorts there are. So the limit to take is `J → ∞` with `T` fixed. The two cases have different answers.
 
@@ -34,3 +34,17 @@ Equal volumes, `v = σ²/w = 1`, `d = T − 1` fixed, `J → ∞`, `h` fixed, `v
 
 ## 3. One very small cohort
 Remark 4.2 of article 2 (S263) had known variances. With a pooled scale the link between `τ̂²` and the portfolio mean vanishes in a balanced portfolio, by section 1, but not with unequal volumes. Whether the border fails there is left to the simulation.
+
+## 4. What the simulation showed (S266; protocol committed first)
+Gamma claims, skewness 2.8 per cohort and year; gamma levels, 5 years unless said. Standard errors in the output.
+- **Common scale: as derived.** Price of always fitting at `h = 1`, equal volumes, 30, 100, 1,000, 10,000 cohorts: 0.03, 0.32, 0.63, 0.74 (0.02), limit 0.76; the average 0.61, 0.83, 0.95, 0.99, limit 1; a 5 % test 0.38, 0.71, 1.07, 1.20, limit 1.21. The same picture with volumes 1:10 and uneven years.
+  At 0.84 price over gain is 0.16, 0.58, 0.91, 0.97 (0.03): 0.84 is approached from the safe side. At `h` = 0.5 it is 0.99, 1.69, 2.21, 2.36. The test is better at `h` = 0.25 in every portfolio, worse at 0.84 and above.
+  Normal-formula and robust test agree for equal volumes and even years at 1,000 cohorts and more; with uneven years the normal formula tests too mildly (`h` = 1.5: 1.26 against 1.61).
+- *Empty cells.* With 30 cohorts and `h` = 1 (unequal volumes) or 1.5 (all) the printed zeros mean that no such world exists: skewed levels make `s` grow with `τ²`, and `h` has a ceiling. They are not results. Just below the ceiling (`h` = 0.84, volumes 1:10, 30 cohorts) `τ²` is large and the fit wins for that reason.
+- **Own variance per cohort: fails.** Price over gain at `h` = 1, 100, 1,000, 10,000 cohorts. Normal data, own factors: 1.67, 4.70, 9.56 with 5 years; 1.02, 1.89, 2.62 with 9 (limit 3.24); 0.70, 1.06, 1.21 with 20 (limit 1.30). Skewed claims, 5 years, the fit's own average: 13, 259, 3,475; with the total kept 0.22, 3.9, 17. One common variance in the same worlds: 0.38, 0.67, 0.73.
+  With 100 cohorts and `h` = 2 the own variances still beat the average in every world. The failure is one of many cohorts, or small differences.
+- **Unequal true scales** (3 to 1), `h` = 1, 100, 1,000, 10,000 cohorts. Unrelated to volume: 0.24, 0.64, 0.77, as in section 1. Large cohorts noisier, pooled: 0.50, 10, 111; repaired 0.30, 1.23, 1.74 (0.05). Small ones noisier: pooled 0.49, 1.00, 1.00 (the fit has become the average), repaired 0.09, 0.24, 0.26.
+  **Error of mine in the protocol:** the printed "LIMIT repaired" divides by `h²`, but with the pooled rule the gain is `(2 − r)h²`. Right limits: 0.27 for noisier small cohorts, 1.92 for noisier large ones (printed: −0.03 and 1.55), 0.76 when unrelated. The formula for the loss against the average in section 1 is unchanged. Corrected after seeing the numbers; the saved output keeps the wrong ones.
+- **One very small cohort, S263's world, pooled scale:** price over gain 0.62 (0.06), 2.17 (0.37), 3.86 (0.92) at 100, 1,000, 3,000 cohorts; normal data 0.77 (0.06), 0.42 (0.40), 1.24 (0.98). So Remark 4.2's warning stays, and not with 100 cohorts here.
+
+**In terms of the credibility factor** (exploration, one scratch run of 10⁶ cohorts, `τ²` known, equal volumes, cell skewness 2.8): with own variances the border does not go to zero as the portfolio grows. The factor must be above about 0.27 (own factors, 5 years) or 0.32 (own average too); at 20 years 0.20 and 0.30. Normal data: 0.27 with 3 years, 0.15 with 5, zero from about 9. With one common variance it goes to zero like `0.84s`.
