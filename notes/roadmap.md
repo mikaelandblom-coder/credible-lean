@@ -68,6 +68,13 @@ Each names its part first (B) and the Core result it instantiates.
 - **General target (evolutionary credibility).** Predict a random `Y` with known
   `Cov(Y, μ̂)` (Gerber & Jones 1975; Bühlmann & Gisler ch. 9). `Core.Target`, `Blup`, and the
   Kalman forms (`Models/Kalman`, `KalmanMean`, Findings 103–104) already cover much; check what is new.
+- **Price of a fixed weighting of the years under drift** (owner, 2026-12-29; small, only when something needs it). Goal: the extra
+  error of any fixed year weights over the best linear rule when the level drifts, any drift and volumes, with the geometric rule
+  of Sundt (1988) (`studies/literature.md` §10fa) as a special case. Known mathematics, credit Sundt; no novelty claim. In Lean
+  already: the best weights and their error (`Models/Kalman`: `weight_eq_blup`, `predMse_weight`) and the general excess formula
+  (`Core/Blup`: `predMse_eq_blup_add`). Unverified idea, not tried in Lean: a short corollary of these. Needed by: a real-data
+  study comparing year weightings, a theorem on the price of a wrong drift, or the paper's part on time trends. The worst case
+  over all drifts is not part of it: only grid numbers exist (`notes/next-goal.md` §§9–10).
 - **Balanced loss.** `ω(δ − X̄)² + (1 − ω)(δ − target)²` (Zhang & Chen 2018,
   `studies/literature.md` §3): the best `z` should be a convex shift of eq. (26).
 - **Period shocks, interpreted.** One short theorem: a common period effect is an

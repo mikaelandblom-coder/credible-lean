@@ -22,6 +22,12 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.
+- Worth formalizing? (owner, 2026-12-29): for a paper read in full, ask whether something in it is worth having in Lean to support
+  later work, and end the "For us:" part (before "Credits:") with one line, `Lean:` and one of: `have it (declaration)`, after a
+  grep of `Credibility/`; `roadmap (step)`, when it is missing and you can name a later statement, study or document that would
+  use it; `no (why, in a few words)`. "Might be useful" with no named use is a no. A roadmap item gives the goal, the credit, what
+  Lean already has and what would need it; the proof waits until then. A known result may be formalized with credit, without
+  the prior-art gate, as long as nothing is called new. Papers read before this date: only when reread.
 - Credits (owner, 2026-12-27): every paper entry, a bullet that starts `**Authors (year)**`, ends with which of our results it bears
   on: `Credits: Finding 133 (short step), Finding 141 (closest).` or `Credits: none.` Kinds: `known` (the result is in the paper),
   `short step` (a few lines from it), `closest` (nearest work, not the result); `other (words)` for a result that is not a Finding.
