@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-840 papers: 219 full text, 453 abstract only, 125 not read, 43 not stated; 164 in references.tex.
+844 papers: 219 full text, 457 abstract only, 125 not read, 43 not stated; 164 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Boucher & Denuit | 2008 | Credibility premiums for the zero-inflated Poisson model and new hunger for bonus interpretation | §10aq | abstract only | no |
 | Boucher & Coulibaly | 2025 | Comparison of offset and ratio weighted regressions in Tweedie models with application to mid-term cancellations | §10dc | abstract only | no |
 | Boulesteix, Binder & Abrahamowicz | 2018 | On the necessity and design of studies comparing statistical methods | §10cl | abstract only | no |
-| Boylan & Johnston | 2003 |  | §10fa | abstract only | no |
+| Boylan & Johnston | 2003 | Optimality and robustness of combinations of moving averages | §10fa | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | Selection of rank and basis functions in the spatial random effects model | §10br | abstract only | yes |
 | Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
 | Brandwein & Strawderman | 1989 | James-Stein estimation | §10ds | not read | no |
@@ -230,6 +230,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Efron | 2010 | Large-Scale Inference | §10da | not read | no |
 | Eichenauer, Lehn & Rettig | 1988 |  | §10fa | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
+| Eklund, Kapetanios & Price | 2010 | Forecasting in the presence of recent structural change | §10fa | abstract only | no |
 | Ekvall and Bottai | 2025 | Uniform inference in linear mixed models | §10co, §10da | abstract only | no |
 | El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci, §10cj | abstract only | yes |
 | El-Bassiouni | 1993 | A mixed model for loss ratio analysis | §10bc | not read | no |
@@ -619,6 +620,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Peixoto | 1988 | Prediction in a class of mixed models with two variance components | §10cn | full text | no |
 | Pereira & Coelho | 2012 | Small area estimation using a spatio-temporal linear mixed model | §10br, §10eh, §10ei | full text | no |
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
+| Pesaran & Pick | 2011 | Forecast combination across estimation windows | §10fa | abstract only | no |
 | Pesaran & Smith | 2024 | Identifying and exploiting alpha in linear asset pricing models with strong, semi-strong, and latent factors | §10ed | abstract only | no |
 | Petrucci, Pratesi & Salvati | 2005 | Geographic information in small area estimation: small area models and spatially correlated random area effects | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 | Robust small area estimation combining time series and cross-sectional data | §10d | not stated | no |
@@ -751,6 +753,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sun & Stephens | 2018 | Solving the empirical Bayes normal means problem with correlated noise | §10ed | abstract only | no |
 | Sundt | 1981 | Recursive credibility estimation | §10c, §10h | not read | no |
 | Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee, §10fa | full text | yes |
+| Sundt | 1988 | Credibility estimators with geometric weights | §10fa | abstract only | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
 | Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |
@@ -784,6 +787,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Van Vleck | 1993 | Variance of prediction error with mixed model equations when relationships are ignored | §10cj | abstract only | no |
 | van Wieringen | 2015 | Lecture notes on ridge regression | §10cs | not read | no |
 | Varma & Simon | 2006 | Bias in error estimation when using cross-validation for model selection | §10x, §10cl | abstract only | no |
+| Vastola & Poor | 1984 | Robust Wiener–Kolmogorov theory | §10fa | abstract only | no |
 | Venezian | 1985 | Ratemaking methods and profit cycles in property and liability insurance | §10bc | abstract only | no |
 | Venter | 1986 | Classical Partial Credibility with Application to Trend | §10fa | full text | no |
 | Venter | 1989 | A three-way credibility approach to loss reserving | §10ax, §10bi | abstract only | yes |

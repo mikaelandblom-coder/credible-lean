@@ -1,7 +1,7 @@
 # The next main research goal: candidates, bar, and what survived
 
 **Where I am** (2026-12-29, night run finished): **no candidate survives as a main goal.** By the rule as written, candidate 5 (can a bigger claim lower the premium?) was the one to take on; its statement is true and proved by hand, but it changes nothing an actuary would do (§4).
-Candidate 7 (how many years) is the best lead: it still waits for two papers (two of the three PDFs read on 2026-12-29 were sister papers of those asked for, §8) and is stated as a problem in §6. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
+Candidate 7 (how many years) is the best lead: its constant is known (Johnston et al. 1999, read 2026-12-29), what is left is narrower (§9) and waits for Boylan & Johnston (2003) and Sundt (1988). Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
 
 Asked for by the owner: find the next main goal and take the best candidate as far as it honestly goes in one night. "None survives" is a full result.
 The owner decides whether it becomes the main goal; nothing here is decided.
@@ -155,7 +155,7 @@ None is new; each is a short step from the source in §3. *By hand* = the argume
 ## 7. Still unread, most wanted first
 
 1. ~~Grimmett & Ridenhour (1996)~~: read 2026-12-29, §8.
-2. Johnston, Boylan, Meadows & Shale (1999), *Some properties of a simple moving average when applied to forecasting a time series*, J. Oper. Res. Soc. 50, 1267–1271, doi 10.1057/palgrave.jors.2600823 (open copy at Warwick, doi 10.82444/warw.33526858, but the site refuses automated downloads: ask the owner): closest to candidate 7 and L1.
+2. ~~Johnston, Boylan, Meadows & Shale (1999)~~: read 2026-12-29, §9. **Now first:** Boylan & Johnston (2003), JORS 54(1), 109–115, doi 10.1057/palgrave.jors.2601472; Sundt (1988), IME 7(2), 113–122, doi 10.1016/0167-6687(88)90104-7.
 3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64, also NBER Technical Working Paper 163 (nber.org refuses automated downloads: ask the owner): L1.
 4. Bühlmann (1976), *Minimax credibility*, Scand. Actuar. J., doi 10.1080/03461238.1976.10405603: root of candidate 3.
 5. Rosenlund (2010), *Dispersion Estimates for Poisson and Tweedie Models*, ASTIN Bulletin 40, doi 10.2143/AST.40.1.2049229: candidate 10.
@@ -173,3 +173,28 @@ By the scale of §2 that is N = 2, so 5 would be dropped, and 7 would be the one
 - *Known:* a mix of a short and a long average is 9 to 14 % better than the best single one, and an equal mix needs no knowledge of the drift within a reasonable range.
 - *Computed* (scratch, their formulas against the best linear rule, error for the level now): best single average 1.19, 1.18, 1.17, 1.16 times the best rule at best lengths 3, 5, 10, 40; best mix of two 1.06, 1.06, 1.05, 1.05.
 - *What it means for L1:* the argument against L1 was that 3 to 10 years do not show the drift, so the best length is unknown. A mix may answer that. Sharper question, not searched: *how much worse than the best rule can one fixed mix of a short and a long average, blended with the tariff, be over all drifts in the class and volumes within a factor `c`?*
+
+## 9. How many years: the right paper read, the sharper question searched (2026-12-29, post hoc)
+
+**Known.** Johnston et al. (1999, *Some properties*) prove what §1 guessed: for a level that follows a random walk, equal volumes and an endless history, the best plain average is `2/√3` times the best rule in the limit (15 %), 19 % at a best length of 3. For next year's *outcome* the difference is at most 5 %: for long averages the yearly noise hides it.
+**Search** (sources in `studies/literature.md` §10fa): the question "one fixed weighting, drift unknown" is asked in print, for mixes of two averages (Boylan & Johnston 2003) and for geometric weights in credibility (Sundt 1988). Both unread, so gate step 3 is open: no proof, no novelty claim.
+
+**Is the sharper question of §8 well posed? Only partly.** *Computed* (scratch, exploration): 10 equal years, next year's level, correlation `ρ^h` with `ρ` from 0.02 to 1, blended with the tariff, error divided by that of the best linear rule.
+- *With a fixed `z`* the ratio has no bound: `z = 0.5` gives 40 when one year's noise variance is 1,000 times the variance of the levels. So `z` must follow the data, and only the *weights by year* can be fixed.
+- *With the best `z` for the given weights*, worst case over `ρ`:
+
+| Weights by year, fixed | noise/level 0.001 to 1,000 | noise/level 1 to 19 (*post hoc*) |
+|---|---|---|
+| last 3 | 3.33 | 2.75 |
+| last 5 | 2.09 | 1.83 |
+| all 10 | 3.55 | 1.36 |
+| equal mix of last 3 and all 10 | 2.15 | 1.50 |
+| geometric 0.7 / 0.8 / 0.9 per year | 1.87 / 2.24 / 2.84 | 1.73 / 1.33 / 1.22 |
+| best found: 30 % last 3 + 70 % all 10 | – | 1.19 |
+| best found: geometric 0.86 | – | 1.18 |
+
+- The wide range has its worst cases at its edge (almost no noise), so those numbers grow with the range. The second range is one-year credibility 5 to 50 %; it was chosen after the first was seen.
+- *Against §8:* a mix of two averages has no advantage here over plain geometric weights, and the equal mix is worse than simply using all ten years.
+- *Not covered:* unequal volumes, several `ρ` at once, `z` estimated.
+
+**What is left of the lead.** If one year's credibility is between 5 and 50 %, weights that fall by about 14 % a year may never be more than about 20 % from the best rule, without knowing the drift. That is a number from a grid, not a statement for every portfolio. *As a problem:* find the smallest worst ratio over all drifts in the class of L1, as a function of the range of one-year credibility, the number of years and `c`. *First* read the two papers.
