@@ -1,7 +1,7 @@
 # The next main research goal: candidates, bar, and what survived
 
 **Where I am** (2026-12-29, night run finished): **no candidate survives as a main goal.** By the rule as written, candidate 5 (can a bigger claim lower the premium?) was the one to take on; its statement is true and proved by hand, but it changes nothing an actuary would do (§4).
-Candidate 7 (how many years) is the best lead: it waits for two papers and is stated as a problem in §6. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
+Candidate 7 (how many years) is the best lead: it still waits for two papers (two of the three PDFs read on 2026-12-29 were sister papers of those asked for, §8) and is stated as a problem in §6. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
 
 Asked for by the owner: find the next main goal and take the best candidate as far as it honestly goes in one night. "None survives" is a full result.
 The owner decides whether it becomes the main goal; nothing here is decided.
@@ -150,14 +150,26 @@ None is new; each is a short step from the source in §3. *By hand* = the argume
 
 **The next step as a problem (L1).** A group's level moves around the tariff: `θ_t = tariff + L_t`, with `L` stationary, mean zero and correlation a mixture of `ρ^h`, `0 ≤ ρ ≤ 1`. Yearly rates `X_t = θ_t + noise`, noise variance `σ²/w_t`, volumes within a factor `c`. Compare the best rule of the kind actuaries use, `z × (volume-weighted average of the last n years) + (1 − z) × tariff`, with the best linear rule on all `T` years, in mean squared error for next year's level.
 *Is the ratio bounded by a number that depends on `c` only, and what is it?* Guess: for one `ρ` and equal volumes at most `2/√3`, 15 %. Largest found: 1.13 there at 10 years; 1.24 with up to three `ρ`; 1.18 with one `ρ` and `c = 3` (S264, random search, so lower bounds). The reviewer's search went to 1.25, 1.20, and 1.38 with both; one `ρ` with equal volumes stayed under `2/√3` up to 60 years.
-*First* the gate: Johnston et al. (1999) and Foster & Nelson (1996) in full. *Against it:* the bound is for the best `n` and `z`, which need the drift, and 3 to 10 years hardly show a drift; so it may say "a plain average can be good enough" without telling which.
+*First* the gate: Johnston et al. (1999, *Some properties*) and Foster & Nelson (1996) in full. *Compare with* a mix of a short and a long average (§8). *Against it:* the bound is for the best `n` and `z`, which need the drift, and 3 to 10 years hardly show a drift; so it may say "a plain average can be good enough" without telling which.
 
 ## 7. Still unread, most wanted first
 
-1. Grimmett & Ridenhour (1996), *The Effect of a Variable Data Point on Hypothesis Tests for Means*, Am. Stat., doi 10.1080/00031305.1996.10474362: closest to candidate 5.
-2. Johnston, Boylan, Meadows & Shale (1999), J. Oper. Res. Soc. 50, doi 10.1057/palgrave.jors.2600823: closest to candidate 7 and L1.
-3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64: L1.
+1. ~~Grimmett & Ridenhour (1996)~~: read 2026-12-29, §8.
+2. Johnston, Boylan, Meadows & Shale (1999), *Some properties of a simple moving average when applied to forecasting a time series*, J. Oper. Res. Soc. 50, 1267–1271, doi 10.1057/palgrave.jors.2600823 (OpenAlex lists an open Warwick copy, doi 10.82444/warw.33526858): closest to candidate 7 and L1.
+3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64, also NBER Technical Working Paper 163: L1.
 4. Bühlmann (1976), *Minimax credibility*, Scand. Actuar. J., doi 10.1080/03461238.1976.10405603: root of candidate 3.
 5. Rosenlund (2010), *Dispersion Estimates for Poisson and Tweedie Models*, ASTIN Bulletin 40, doi 10.2143/AST.40.1.2049229: candidate 10.
 
 Open but on hosts this environment refuses: Pitselis (2024, mdpi.com), Atkins (2024, forum.casact.org), Ju, Miyagawa & Sakai (kuwpaper.ku.edu), Forkman & Piepho (2013, pub.epsilon.slu.se), the GIRO report *Winner's Curse* (2009, actuaries.org.uk).
+
+## 8. After reading three PDFs (2026-12-29, post hoc)
+
+The owner attached three; sources in `studies/literature.md` §10fa. One is the paper asked for, two are other papers by the same authors.
+
+**Candidate 5 is now closed on the literature side too.** Grimmett & Ridenhour have the mechanism (one extreme value makes the F statistic smaller) and the limit: with equal volumes `z = 1 − 1/F`, and their Theorem 2 gives `F → 1`. So §4, point 4, is known for equal volumes, and points 1 to 3 are a few lines of algebra from their formula for `F` (my judgment; they do not discuss a rate).
+By the scale of §2 that is N = 2, so 5 would be dropped, and 7 would be the one the rule picks (18, N = 3). Nothing changes in the verdict of §4: true, and too small to matter.
+
+**Candidate 7 stays open; its closest paper is still unread.** What the sister paper adds, for a level that follows a random walk, equal volumes, long history:
+- *Known:* a mix of a short and a long average is 9 to 14 % better than the best single one, and an equal mix needs no knowledge of the drift within a reasonable range.
+- *Computed* (scratch, their formulas against the best linear rule, error for the level now): best single average 1.19, 1.18, 1.17, 1.16 times the best rule at best lengths 3, 5, 10, 40; best mix of two 1.06, 1.06, 1.05, 1.05.
+- *What it means for L1:* the argument against L1 was that 3 to 10 years do not show the drift, so the best length is unknown. A mix may answer that. Sharper question, not searched: *how much worse than the best rule can one fixed mix of a short and a long average, blended with the tariff, be over all drifts in the class and volumes within a factor `c`?*

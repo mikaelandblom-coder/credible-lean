@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-839 papers: 217 full text, 455 abstract only, 124 not read, 43 not stated; 164 in references.tex.
+840 papers: 219 full text, 453 abstract only, 125 not read, 43 not stated; 164 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -318,7 +318,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Green & Strawderman | 1991 |  | §10fa | abstract only | no |
 | Greenshtein, Mantzura & Ritov | 2019 | Nonparametric empirical Bayes improvement of shrinkage estimators with applications to time series | §10ct, §10dm | abstract only | no |
 | Griffin & Krutchkoff | 1971 | Optimal linear estimators: an empirical Bayes version with application to the binomial distribution | §10do | abstract only | no |
-| Grimmett & Ridenhour | 1996 | The Effect of a Variable Data Point on Hypothesis Tests for Means | §10fa | abstract only | no |
+| Grimmett and Ridenhour | 1996 | The Effect of a Variable Data Point on Hypothesis Tests for Means | §10fa | full text | no |
 | Grubbs | 1948 | Rao, C.R. (1970) | §10dk | abstract only | no |
 | Gruber | 1990 | Regression Estimators: A Comparative Study | §10cv | full text | no |
 | Gupta & Kabe | 1997 | Some results for a superiority problem in misspecified restricted linear models | §10dt | not read | no |
@@ -403,7 +403,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jing, Li, Pan & Zhou | 2016 | On SURE-Type Double Shrinkage Estimation | §10dg, §10dl | abstract only | no |
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
-| Johnston, Boylan, Meadows & Shale | 1999 |  | §10fa | abstract only | no |
+| Johnston, Boylan, Shale and Meadows | 1999 | A robust forecasting system, based on the combination of two simple moving averages | §10fa | full text | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
 | Jones & Copas | 1987 | Empirical assessment of the applicability of shrinkage predictors in regression when past and future data differ | §10dk, §10dm | abstract only | no |
 | Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct, §10ec | abstract only | no |
@@ -574,6 +574,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nahi & Weiss | 1978 | Bounding filter: a simple solution to lack of exact a priori statistics | §10cs | abstract only | no |
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
 | Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r, §10cu, §10dx | full text | yes |
+| Nelson and Foster | 1992 | Asymptotic filtering theory for univariate ARCH models | §10fa | not read | no |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Neuhaus | 1988 | Risk invariant linear estimation | §10cz, §10da, §10fa | full text | no |
 | Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da | full text | yes |
