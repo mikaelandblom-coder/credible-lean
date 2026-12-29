@@ -12,7 +12,7 @@ Every named fit takes this and returns at least `{ rates, z, mu }` (`z` is null 
 portfolio level; one with a single year gets the others' pooled noise variance.
 
 **Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `BSy/1` (see below), `thesis/1` (the thesis's full
-covariance table), `corrBS/1`, `/2`, `/3`, `/4` and `BLUP/1`, `/2`, `/3`, `/4`; the app shows `corrBS/3` and `BLUP/3`. What the numbers mean:
+covariance table), `corrBS/1` to `/5` and `BLUP/1` to `/5`; the app shows `corrBS/3` and `BLUP/3`. What the numbers mean:
 the comment above `FITS` in `app/engine.js`.
 
 ### `BSy/1`: Bühlmann–Straub with a year-centred noise variance (opt-in, `E.fitBSYear`)

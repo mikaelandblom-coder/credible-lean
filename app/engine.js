@@ -1858,7 +1858,7 @@
     // the pooled σ̂²: regions weighted by their degrees of freedom Tⱼ − 1, as BS (the plain mean for equal histories)
     let pooled = sum(own.map((x, j) => (nj[j] > 1 ? (nj[j] - 1) * x : 0))) / (sum(nj) - J), betweenRaw, kappa = null;
     if (ownW) betweenRaw = J2 > 1 ? sum(of2(own).map((x) => (x - pooled) ** 2)) / (J2 - 1) - sum(of2(W)) / J2 : 0;
-    else if (opts && (opts.vcW === 'within' || opts.vcW === 'volumes')) {   // corrBS/4 and its volumes-only variant (S268), not the default
+    else if (opts && PULL_RULES.includes(opts.vcW)) {   // corrBS/4, corrBS/5 and their variants (S268, S270), not the default
       const g = pullSteady(data, own, pooled, nj, var2, opts.vcW);
       betweenRaw = g.betweenRaw; kappa = g.kappa;
       for (let j = 0; j < J; j++) W[j] = g.W[j];
@@ -2003,6 +2003,8 @@
     return { A, C, e1, det: (1 + A) * e2 - e1 * C };
   }
 
+  const PULL_RULES = ['within', 'volumes', 'within-true', 'within-skew'];
+
   /**
    * The spread β² of the regions' variances and the kurtosis κ̄ for ζⱼ, without the default's fault with equal volumes (S267, S268): there the
    * regression on the columns 1 + Aⱼ and Cⱼ has two parallel columns, and round-off or tiny volume differences decide. Here all is computed in
@@ -2011,11 +2013,15 @@
    *              β² = the rest of the excess spread, one equation. Regions are weighed by the variance of Nⱼ under normal noise and equal volumes.
    *   'volumes'  the default's regression, with β̂² multiplied by M²/(M² + V): V = 2/(its information after κ̄), the variance of β̂²; M the
    *              excess spread if all of it were true. Volumes that do not tell give V → ∞, so β² = 0 (all kurtosis: the pooled variance).
+   * Two more rules (S270) are 'within' when a region has 4 observed years and otherwise go the other way when the volumes do not tell:
+   *   'within-true'  f·β̂² + (1 − f)M with the same f = M²/(M² + V): what the volumes do not explain is called true spread (κ̄ = 0).
+   *   'within-skew'  the same with M less the kurtosis that the skewness implies, κ ≥ κ₃²/σ² (thirdSquared; Cauchy–Schwarz for compound Poisson
+   *                  claims, an assumption on the claims; needs 3 observed years, with 2 it is 'within-true').
    */
   function pullSteady(data, own, c, nj, var2, rule) {
     const J = own.length, AC = data.w.map(vcKappaCoef), zero = { betweenRaw: 0, kappa: 0, W: AC.map((x) => x.A * c * c) };
     if (!(c > 0) || var2.length < 2) return zero;
-    const cbar = sum(var2.map((j) => AC[j].C)) / var2.length, y = own.map((x) => x / c), four = rule === 'within' ? var2.filter((j) => nj[j] >= 4) : [];
+    const cbar = sum(var2.map((j) => AC[j].C)) / var2.length, y = own.map((x) => x / c), four = rule !== 'volumes' ? var2.filter((j) => nj[j] >= 4) : [];
     let kw = null;
     if (four.length) {
       let num = 0, den = 0;
@@ -2034,6 +2040,7 @@
       }
       kw = Math.max(num / den, 0);
     }
+    const rest = kw === null && (rule === 'within-true' || rule === 'within-skew'), kS = rest && rule === 'within-skew' ? Math.max(thirdSquared(data, c), 0) * cbar : 0;
     let b = 0, k = kw === null ? 0 : kw, raw = 0;
     for (let it = 0; it < 200; it++) {
       let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
@@ -2043,7 +2050,11 @@
       }
       let nb, nk;
       if (kw !== null) { nk = kw; raw = (t1 - s12 * kw) / s11; nb = Math.max(raw, 0); }
-      else {
+      else if (rest) {
+        const info = Math.max(s11 - s12 * s12 / s22, 0), top = (t1 - s12 * kS) / s11, M = Math.max(top, 0);
+        const free = info > 0 ? Math.max((t1 - s12 * t2 / s22) / info, 0) : 0, f = M > 0 ? M * M * info / (M * M * info + 2) : 0;
+        raw = M > 0 ? M - f * (M - Math.min(free, M)) : top; nb = Math.max(raw, 0); nk = Math.max((t2 - s12 * nb) / s22, 0);
+      } else {
         const info = Math.max(s11 - s12 * s12 / s22, 0), M = Math.max(t1 / s11, 0);
         // β̂² of the regression with κ ≥ 0, β² ≥ 0: between 0 and M; without information any value in between fits as well, and f = 0
         const free = info > 0 ? (t1 - s12 * t2 / s22) / info : 0, f = M > 0 ? M * M * info / (M * M * info + 2) : 0;
@@ -2054,6 +2065,26 @@
       if (done) break;
     }
     return { betweenRaw: raw * c * c, kappa: k * c * c / cbar, W: AC.map((x) => (x.A * (1 + b) + x.C / cbar * k) * c * c) };
+  }
+
+  /**
+   * κ₃² per σ⁶ (cells with third cumulant κ₃/w²), from products of different regions only, so it is unbiased for one κ₃ and may be negative.
+   * Nⱼ = Σₜ wₜ²(Xₜ − X̄)³ has mean gⱼκ₃, gⱼ = Σₜₛ wₜ²(δₜₛ − wₛ/w*)³/wₛ²; regions are weighed by the variance of Nⱼ under normal noise and n equal
+   * volumes. Regions with 2 observed years say nothing (gⱼ = 0 at equal volumes) and are left out; fewer than two others: 0. c = σ̂².
+   */
+  function thirdSquared(data, c) {
+    let s = 0, ss = 0, d = 0, dd = 0;
+    for (let j = 0; j < data.w.length; j++) {
+      const at = data.w[j].map((v, t) => t).filter((t) => data.w[j][t] > 0), n = at.length;
+      if (n < 3) continue;
+      const w = at.map((t) => data.w[j][t]), x = at.map((t) => data.X[j][t]), W = sum(w), m = sum(x.map((v, t) => w[t] * v)) / W;
+      let N = 0, g = 0;
+      for (let t = 0; t < n; t++) { N += w[t] ** 2 * ((x[t] - m) / Math.sqrt(c)) ** 3; for (let r = 0; r < n; r++) g += (w[t] / w[r]) ** 2 * ((t === r ? 1 : 0) - w[r] / W) ** 3; }
+      const g0 = (n - 1) * (n - 2) / n, V = g0 * g0 * (W / n) * 6 * n / ((n - 1) * (n - 2)), a = g * N / V, h = g * g / V;
+      s += a; ss += a * a; d += h; dd += h * h;
+    }
+    const den = d * d - dd;
+    return den > 1e-12 * d * d ? (s * s - ss) / den : 0;
   }
 
   /** vcEstimate for a refit without some years: a region left with no observed year is out of it and gets the pooled σ̂². */
@@ -2628,10 +2659,11 @@
    *   corrBS/2, BLUP/2  Wⱼ from the volumes, τ̂² by eq. (39): until 2026-12-13 (S167)
    *   corrBS/3, BLUP/3  Wⱼ from the volumes, τ̂² by one-step MINQUE
    *   corrBS/4, BLUP/4  as /3, with Wⱼ and β² from pullSteady ('within'): the same with equal volumes, in any unit and order (S268); not on the page
+   *   corrBS/5, BLUP/5  as /4 when a region has 4 observed years; with fewer, the excess spread that the volumes do not explain is called true (S270); not on the page
    *   thesis/1          the thesis's full K̂ with its damping (fitCorr)
    *   BSy/1             BS/1 with the noise variance left after cohort and year effects (fitBSYear, Finding 143); opt-in, not on the page
    */
-  const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' }, 4: { vcW: 'within', tau: 'minque' } };
+  const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' }, 4: { vcW: 'within', tau: 'minque' }, 5: { vcW: 'within-true', tau: 'minque' } };
   const FITS = { 'own/1': fitOwn, 'pool/1': fitPool, 'BS/1': fitBS, 'BSy/1': fitBSYear, 'thesis/1': (d) => fitCorr(d) };
   for (const v in FIT_OPTS) { FITS[`corrBS/${v}`] = (d) => fitVC(d, FIT_OPTS[v]); FITS[`BLUP/${v}`] = (d) => fitBLUP(d, FIT_OPTS[v]); }
   for (const id in FITS) { const f = FITS[id]; FITS[id] = (d) => onObserved(d, f); }
@@ -3606,7 +3638,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, projectPSDNoise, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, totalSpread, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, withinCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, totalSpread, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, withinCoef, thirdSquared, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,

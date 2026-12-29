@@ -316,3 +316,27 @@ test('withinCoef: N/det is unbiased for κ with unequal volumes (exact on a two-
   }
   assert.ok(Math.abs(mean - k) < 1e-9, `${mean}`);
 });
+
+test('corrBS/5 (S270): corrBS/4 from 4 years on; steady with 2 and 3 years; equal volumes with 3 years call the whole excess spread true', () => {
+  const r = E.rng(23), top = (a) => Math.max(...a.map(Math.abs));
+  const make = (T, vol) => { const X = Array.from({ length: 40 }, () => { const l = 10 + r.unit(4), s = r() < 0.5 ? 1 : 3; return Array.from({ length: T }, () => l + s * r.unit(1)); }); return { X, w: X.map((x) => { const v = vol(); return x.map(() => v); }) }; };
+  for (const T of [4, 7]) { const d = make(T, () => 1 + r()); assert.deepEqual(E.FITS['corrBS/5'](d).rates, E.FITS['corrBS/4'](d).rates); }
+  for (const vcW of ['within-true', 'within-skew']) for (const T of [2, 3]) for (let k = 0; k < 15; k++) {
+    const { X, w } = make(T, () => 1), z = (d) => E.vcEstimate(d, { vcW, tau: 'minque' }).zeta, a = z({ X, w });
+    const same = (b, tol, back) => assert.ok(top(a.map((x, j) => x - (back ? b[39 - j] : b[j]))) < tol);
+    same(z({ X: X.map((x) => x.map((y) => 1e6 * y)), w: w.map((x) => x.map((v) => 7 * v)) }), 1e-7); same(z({ X: X.slice().reverse(), w }), 1e-7, true);
+    same(z({ X, w: w.map((x) => { const e = 1 + 1e-7 * r(); return x.map(() => e); }) }), 1e-4);
+  }
+  const d = make(3, () => 2), v = E.vcEstimate(d, { vcW: 'within-true', tau: 'minque' }), c = v.pooled, M = (v.own.reduce((s, x) => s + (x - c) ** 2, 0) / 40 - c * c) / 2;   // A = 1 at three equal volumes
+  assert.ok(M > 0 && Math.abs(v.betweenRaw / M - 1) < 1e-9 && v.kappa < 1e-9 * c * c);
+});
+
+test('thirdSquared: products of two regions are unbiased for κ₃² with unequal volumes (exact on a two-point noise law)', () => {
+  // cells with variance s/w and third cumulant k/w²: two regions of 3 cells, all 2⁶ outcomes summed; other levels in the two regions
+  const w = [[1, 2, 5], [3, 1, 1.5]], s = 1, k = 1.7;
+  const cell = w.flat().map((v) => { const sk = k / Math.sqrt(v), p = (1 - sk / Math.sqrt(sk * sk + 4)) / 2, sd = Math.sqrt(s / v); return [[sd * Math.sqrt((1 - p) / p), p], [-sd * Math.sqrt(p / (1 - p)), 1 - p]]; });
+  let mean = 0;
+  for (let i = 0; i < 64; i++) { const pick = cell.map((c, t) => c[(i >> t) & 1]), P = pick.reduce((a, c) => a * c[1], 1), x = pick.map((c) => c[0]); mean += P * E.thirdSquared({ X: [x.slice(0, 3), x.slice(3).map((y) => y + 4)], w }, 1); }
+  assert.ok(Math.abs(mean - k * k) < 1e-9, `${mean}`);
+  assert.equal(E.thirdSquared({ X: [[1, 2], [3, 5]], w: [[1, 1], [1, 1]] }, 1), 0);
+});

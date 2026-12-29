@@ -23,7 +23,7 @@ const DATA = {
 };
 
 L.study({ S: 'reference', seed: [1, 2, 3, SMALL, 4, 22] }, () => {
-  // the page's corrBS and BLUP are corrBS/3 and BLUP/3 (corrBS/4, S268, is not on the page)
+  // the page's corrBS and BLUP are corrBS/3 and BLUP/3 (corrBS/4, S268, and corrBS/5, S270, are not on the page)
   for (const [name, d] of Object.entries(DATA)) for (const [id, top] of [['vc', 'corrBS/3'], ['blup', 'BLUP/3']]) {
     if (E.fitWith(id, d).rates.some((x, j) => !Object.is(x, L.fit(top)(d).rates[j]))) throw new Error(`the page's "${id}" is no longer ${top} (${name})`);
   }
