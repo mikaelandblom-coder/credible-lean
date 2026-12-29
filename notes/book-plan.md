@@ -146,3 +146,10 @@ Later the same day ("Sounds great"): the route in section 2, error terms and pre
   - **The credibility factor needs the variance minus the covariance.** A shared error that changes from year to year is part of what one measures as noise; leave it in and the factor is too low.
   - The best rule can put a negative weight on a correlated neighbour although the correlation is only one third (example with seven cohorts).
   - Reading status slipped in the first draft: three sources were called read that the log does not show as read. Check every "read" against `studies/literature.md`.
+- 2026-12-29, chapter 4 (bar points 1 and 2 met: no gap in a proof in either round; 186 of 189 numbers on the first reading, 3 only after a guess about which rule was meant, now spelled out and recomputed again):
+  - **The wrong-table bound needs only free mixing,** no matrices, no unbiasedness: ten lines from the price theorem. Known in kriging (Stein, Cleveland) and for one risk (Mahler).
+  - **The quoted precision is the weak spot, not the rate.** In the portfolio with the shock the classical rates lose at most 3.4 %, but the error that the classical formula quotes for itself is too small by a factor of up to 2.
+  - **A factor belongs to its collective figure.** With the volume-weighted average the factor must be computed again; in the example keeping the old one costs more than the simpler average does. The first draft gave the reason backwards.
+  - "A wrong table costs little" holds for slightly wrong tables only. At correlation 0.8 the rate is 1.74 times as bad and the quoted error 1.41 times too small.
+  - Two credits were missing although we had read the papers (Mahler 1986, Neuhaus 1996). Search `studies/literature.md` by *result*, not by author, before writing the credit section.
+  - A new number script silently overwrote four numbers of chapter 2; the build now stops on a name used twice.
