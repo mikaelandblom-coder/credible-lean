@@ -1,0 +1,64 @@
+\chapter{Notation}\label{app:notation}
+
+Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a volume-weighted mean.
+A letter has one meaning throughout; letters reserved for later parts are listed so that they are not reused.
+
+\begin{center}\small
+\begin{tabular}{@{}l p{7.6cm} p{3.6cm}@{}}
+\toprule
+Symbol & Meaning & Bühlmann and Gisler (2005)\\
+\midrule
+$j\le J$; $t\le T$ & cohort (a rate to set); year & $i$, contract; $j$, year\\
+$Y_{jt}$, $w_{jt}$ & observed cost per unit of volume; volume & $X_{ij}$, $w_{ij}$\\
+$w_\dotj$, $w_\dotall$ & total volume of cohort $j$; of all cohorts & $w_{i\bullet}$, $w_{\bullet\bullet}$\\
+$\Yb_j$ & cohort mean $\sum_t w_{jt}Y_{jt}/w_\dotj$ & $X_i$\\
+$\mu$; $\mu_j=\mu+a_j$ & overall level; true level of cohort $j$ & $\mu_0$; $\mu(\Theta_i)$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Error terms, all with mean zero}}\\
+$a_j$ & level of cohort $j$, variance $\tau^2$ & $\mu(\Theta_i)-\mu_0$\\
+$e_{jt}$ & noise, variance $\sigma^2/w_{jt}$ & $\sigma^2/w_{ij}$\\
+$\lambda_j s_t$ & year shock $s_t$, variance $\omega^2$, with loading $\lambda_j$ & \\
+$\kappa=\sigma^2/\tau^2$ & the volume at which own data get half the weight & $\kappa$\\
+$v_j$; $c_{ij}$ & variance of the error $\Yb_j-\mu_j$; covariance of the errors of $\Yb_i$ and $\Yb_j$, $i\neq j$ & $\sigma^2/w_{i\bullet}$; $0$\\
+$\rho_{ij}$ & correlation belonging to $c_{ij}$ & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Any data and any target}}\\
+$y$, $m$ & vector of data; target & \\
+$X$, $\beta$, $x_0$ & $\E y=X\beta$, $\E m=x_0\T\beta$, with $\beta$ unknown & \\
+$K$, $\ell$, $v$ & $\Cov(y)$, $\Cov(y,m)$, $\Var(m)$ & \\
+$\Kb$ & $K$ when the data are the cohort means & \\
+$d$, $P=d\T y$ & weights; premium & \\
+$h$, $H=h\T y$ & weights and value of a contrast, a rule with mean zero for every $\beta$ & \\
+$P^*$, $d^*$ & best premium of a class; its weights & \\
+$\cP$, $\cU$ & a class of premiums; the unbiased linear premiums & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Rules}}\\
+$b_j$; $\hat\mu$ & portfolio weights, sum one; collective estimate $\sum_jb_j\Yb_j$ & $\alpha_i/\alpha_\bullet$\\
+$z_j$ & credibility factor in $z_j\Yb_j+(1-z_j)\hat\mu$ & $\alpha_i$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Reserved for Parts II and III}}\\
+$g_k$, $\gamma^2$ & level shared within group $k$ and its variance & \\
+$r_{jt}$, $\delta^2$ & drift and the variance of its yearly step & \\
+$\phi$; $\psi$ & dispersion in a variance function; share of the level variance that is common to a group & \\
+$\kappa_3,\kappa_4$ & not used: cumulants are written $\operatorname{cum}_3$, $\operatorname{cum}_4$ & \\
+hat & on a parameter: estimated from data & \\
+$\hat P$ & a premium computed with estimated parameters & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Inside a proof, letters such as $f$, $q$, $u$ and $\eta$ may be local; they are then introduced where they are used. $\lambda$ without an index is the
+Lagrange multiplier of Chapter~\ref{ch:best}; $\lambda_j$ with a cohort index is a loading.
+
+\chapter{The simulated portfolio}\label{app:data}
+
+The file \texttt{data/portfolio.csv} has one row for each of ten cohorts and six years. An observation is a claims cost per policy-year in euros; volumes are in thousands of policy-years.
+The columns are \texttt{cohort}, \texttt{year}, \texttt{volume}, \texttt{loading} ($\lambda_j$), \texttt{mean} ($\mu$), \texttt{level} ($a_j$), \texttt{noise} ($e_{jt}$) and
+\texttt{shock} ($\lambda_js_t$, already multiplied by the loading). An observation is the mean plus the columns that a chapter uses, for example
+\[
+  Y_{jt}=\texttt{mean}+\texttt{level}+\texttt{noise}.
+\]
+The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$ and $\omega^2=400$, so $\kappa=10$. All terms are independent draws from centred gamma distributions and are skewed to the right.
+The full design, with laws, seed and reasons, is in \texttt{data/DESIGN.md}, written before the portfolio was drawn. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
+
+All numbers in the text are computed without intermediate rounding from the values in the file and are then rounded for print.

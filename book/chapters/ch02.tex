@@ -1,0 +1,365 @@
+\chapter{Error terms and the best rule}\label{ch:best}
+
+\chapterbox{means, variances and covariances; matrices for the general recipe only.}
+{the data are named in each section. In the example they are first three cohort means (covariance matrix $\Kb$), later twelve single observations ($K$).}
+{\input{chapters/status02}}
+
+\section{The question}
+
+We have some data and want one number, the true cost level of one cohort. Many premiums can be computed from the same data: the cohort's own average, the average of the whole portfolio, or
+something between the two. Which one is best, and how much worse are the others?
+
+\section{The answer in words}
+
+Write down how the data differ from the truth, as a sum of error terms, and say how large the terms are and which of them move together. That list decides everything in this chapter.
+
+\begin{itemize}
+  \item \textbf{How to recognise the best premium.} Take the premiums that we allow, for instance all weighted averages of the data. One of them is best exactly when \emph{its error is uncorrelated with every
+    difference between two allowed premiums}. If it were correlated with such a difference, mixing in a little of that difference would remove some of the error.
+  \item \textbf{What another premium costs.} When the allowed premiums are all unbiased, the mean squared error of any one of them is that of the best plus \emph{the variance of the difference between the two premiums}.
+\end{itemize}
+The second statement turns the comparison of rules into a comparison of premiums. If two rules nearly always give nearly the same premium, and one of them is best, then the other is nearly best. We call the extra error the \emph{price} of the simpler rule.
+
+\section{An example by hand}\label{sec:best:example}
+
+\paragraph{The data.} We use the corner of the simulated portfolio (Appendix~\ref{app:data}): cohorts 1 to 3 in years 1 to 4, with the level and noise columns,
+\[
+  Y_{jt}=\mu+a_j+e_{jt},\qquad \Var(a_j)=\tau^2=900,\qquad \Var(e_{jt})=\frac{\sigma^2}{w_{jt}}=\frac{9000}{w_{jt}},
+\]
+and all error terms uncorrelated with each other. The overall level $\mu$ is unknown. Table~\ref{tab:best:data} shows the observations.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}c rrrr r r@{}}
+\toprule
+& \multicolumn{4}{c}{$Y_{jt}$ (volume $w_{jt}$)} & volume & mean \\
+Cohort & Year 1 & Year 2 & Year 3 & Year 4 & $w_\dotj$ & $\Yb_j$\\
+\midrule
+1 & \N{y11} (\N{w11}) & \N{y12} (\N{w12}) & \N{y13} (\N{w13}) & \N{y14} (\N{w14}) & 40 & \N{ybar1}\\
+2 & \N{y21} (\N{w21}) & \N{y22} (\N{w22}) & \N{y23} (\N{w23}) & \N{y24} (\N{w24}) & 10 & \N{ybar2}\\
+3 & \N{y31} (\N{w31}) & \N{y32} (\N{w32}) & \N{y33} (\N{w33}) & \N{y34} (\N{w34}) & 2.5 & \N{ybar3}\\
+\bottomrule
+\end{tabular}
+\caption{The corner of the portfolio. Costs in euros per policy-year, volumes in thousands of policy-years, means weighted by volume.}\label{tab:best:data}
+\end{table}
+
+We want the level $\mu_2=\mu+a_2$ of cohort~2, and we allow every weighted average $P=d_1\Yb_1+d_2\Yb_2+d_3\Yb_3$ with $d_1+d_2+d_3=1$. The weights may be negative. (Section~\ref{sec:best:check} shows that nothing is lost by
+starting from the three means instead of the twelve observations.)
+
+\paragraph{The covariances.} The noise in $\Yb_j$ has variance $\sigma^2/w_\dotj$, because the mean is weighted by volume. So
+\begin{align*}
+  \Var(\Yb_1)&=900+\tfrac{9000}{40}=1125, & \Var(\Yb_2)&=900+\tfrac{9000}{10}=1800, & \Var(\Yb_3)&=900+\tfrac{9000}{2.5}=4500,
+\end{align*}
+the three means are uncorrelated with each other, and the target $\mu_2$ has covariance 900 with $\Yb_2$ and 0 with the other two.
+
+\paragraph{The best weights.} The error of $P$ is $P-\mu_2$. Its covariances with the three means are
+\[
+  1125\,d_1,\qquad 1800\,d_2-900,\qquad 4500\,d_3 .
+\]
+Two allowed premiums differ by a combination of the means with weights that sum to zero, that is, by a combination of the differences $\Yb_1-\Yb_2$ and $\Yb_3-\Yb_2$. The error is uncorrelated with these exactly when
+the three covariances are equal. Call the common value $\lambda$:
+\[
+  d_1=\frac{\lambda}{1125},\qquad d_2=\frac{\lambda+900}{1800}=\frac12+\frac{\lambda}{1800},\qquad d_3=\frac{\lambda}{4500}.
+\]
+The weights sum to one, so $\lambda\left(\tfrac1{1125}+\tfrac1{1800}+\tfrac1{4500}\right)=\tfrac12$. The bracket is $\tfrac1{600}$, so $\lambda=300$ and
+\[
+  d^*=\left(\tfrac{4}{15},\ \tfrac{2}{3},\ \tfrac{1}{15}\right),\qquad
+  P^*=\tfrac4{15}\cdot\N{ybar1}+\tfrac23\cdot\N{ybar2}+\tfrac1{15}\cdot\N{ybar3}=\N{best}.
+\]
+Its mean squared error is $1125\cdot\tfrac{16}{225}+1800\cdot\tfrac49+4500\cdot\tfrac1{225}-2\cdot900\cdot\tfrac23+900=600$.
+
+\paragraph{The price of other rules.} Table~\ref{tab:best:price} compares three simpler rules with the best one. The price is the variance of the difference between the two premiums. For the cohort's own mean the difference
+$P-P^*$ has weights $\left(-\tfrac4{15},\tfrac13,-\tfrac1{15}\right)$ and variance
+\[
+  1125\cdot\tfrac{16}{225}+1800\cdot\tfrac19+4500\cdot\tfrac1{225}=80+200+20=300 .
+\]
+The mean squared error should then be $600+300=900$. It is: the own mean misses $\mu_2$ only by its noise, whose variance is $9000/10=900$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l ccc rrr@{}}
+\toprule
+Rule & $d_1$ & $d_2$ & $d_3$ & premium & MSE & price\\
+\midrule
+Best & 0.267 & 0.667 & 0.067 & \N{best} & 600.0 & 0.0\\
+Own mean only & \N{own.d1} & \N{own.d2} & \N{own.d3} & \N{own.prem} & \N{own.mse} & \N{own.price}\\
+Plain average of the three & \N{avg.d1} & \N{avg.d2} & \N{avg.d3} & \N{avg.prem} & \N{avg.mse} & \N{avg.price}\\
+Average weighted by volume & \N{vol.d1} & \N{vol.d2} & \N{vol.d3} & \N{vol.prem} & \N{vol.mse} & \N{vol.price}\\
+\bottomrule
+\end{tabular}
+\caption{Four premiums for cohort 2. In every row the MSE equals 600 plus the price.}\label{tab:best:price}
+\end{table}
+
+\paragraph{What one draw can tell.} In a simulation we can look up the truth: $\mu_2=\N{true2}$. In this draw the own mean, \N{own.prem}, is closer to it than the best premium, \N{best}. That does not contradict the table. The mean squared error is an average over
+all the portfolios that could have been drawn, and the best rule is best in that sense only. No single portfolio can confirm it or refute it.
+
+\paragraph{The total as a fourth figure.} Suppose that the data also contain the average of all three cohorts weighted by volume, $\Yb_{\mathrm{tot}}=\N{total}$, as when a market statistic is published next to its parts.
+It is a combination of the other three, so the $4\times4$ covariance matrix of the data cannot be inverted. Nothing goes wrong. The rules
+\[
+  \tfrac4{15}\Yb_1+\tfrac23\Yb_2+\tfrac1{15}\Yb_3
+  \qquad\text{and}\qquad
+  0\cdot\Yb_1+0.60\,\Yb_2+0.05\,\Yb_3+0.35\,\Yb_{\mathrm{tot}}
+\]
+have different weights and always give the same premium. The best premium is unique; its weights need not be. In particular, an actuary who knows the total does not need cohort~1's own figure.
+
+\section{How to do it}\label{sec:best:how}
+
+\begin{enumerate}
+  \item \textbf{List the error terms.} For every reason why an observation differs from the overall mean, write one term with mean zero. Say which observations share it and how large its variance is.
+  \item \textbf{Build the covariances.} If the terms are uncorrelated with each other, their covariance tables add. Let $K$ hold the covariances of the data $y=(y_1,\dots,y_n)$ and $\ell$ those between the data and the target.
+    \begin{center}\small
+    \begin{tabular}{@{}l l l@{}}
+    \toprule
+    Term & Shared by & Adds to $\Cov(Y_{is},Y_{jt})$\\
+    \midrule
+    level $a_j$ & all years of one cohort & $\tau^2$ if $i=j$\\
+    noise $e_{jt}$ & one observation & $\sigma^2/w_{jt}$ if $i=j$ and $s=t$\\
+    year shock $\lambda_js_t$ & all cohorts in one year & $\lambda_i\lambda_j\omega^2$ if $s=t$\\
+    \bottomrule
+    \end{tabular}
+    \end{center}
+    When the target is the level of cohort $j$, $\ell$ is $\tau^2$ for the observations of cohort $j$ and 0 for the others.
+  \item \textbf{Solve one linear system.} With one unknown mean, find weights $d$ and one number $\lambda$ such that
+    \[
+      Kd-\lambda\one=\ell,\qquad \one\T d=1 .
+    \]
+    The first equation says that all observations have the same covariance $\lambda$ with the error, as in the example. If $K$ is singular the system may have many solutions. Take any of them; the premium is the same.
+  \item \textbf{Read off the error.} The best premium is $P^*=d\T y$ and its mean squared error is $\Var(m)-\ell\T d+\lambda$. In the example this is $900-600+300=600$.
+  \item \textbf{Price a simpler rule.} For weights $d'$ that also sum to one, the extra error is $(d'-d)\T K(d'-d)$. If it is small, use the simpler rule.
+\end{enumerate}
+
+\paragraph{A new term changes the list, not the method.} Add the \texttt{shock} column to the twelve observations of the corner. The shock has $\omega^2=400$ and loadings $1$, $0.5$ and $1.5$ for cohorts 1 to 3. The third row of the table in step~2 is then added to $K$, and the same
+system is solved with twelve observations. Cohort~2's twelve weights are given in Table~\ref{tab:best:shock}. The mean squared error rises from 600 to \N{sh.mse}, and the premium, computed from the observations with the shock, is \N{sh.prem}.
+Keeping the old weights, which know nothing about the shock, gives \N{sh.oldprem} and an error of \N{sh.old}. The price of leaving out the shock is thus \N{sh.price}, about 0.2\,\% of the best error: in this small example the shock matters for how
+uncertain the premium is, and hardly at all for the premium itself. That is not general. Chapter~4 shows cases where the price is large.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}c rrrr r@{}}
+\toprule
+Cohort & Year 1 & Year 2 & Year 3 & Year 4 & sum\\
+\midrule
+1 & \N{s11} & \N{s12} & \N{s13} & \N{s14} & \N{ssum1}\\
+2 & \N{s21} & \N{s22} & \N{s23} & \N{s24} & \N{ssum2}\\
+3 & \N{s31} & \N{s32} & \N{s33} & \N{s34} & \N{ssum3}\\
+\bottomrule
+\end{tabular}
+\caption{The best weights for cohort 2 when the data contain a year shock.}\label{tab:best:shock}
+\end{table}
+
+\paragraph{Before you trust the answer.}
+\begin{itemize}
+  \item The variances are taken as known here. In practice they are estimated, and that has a price of its own (Part~III).
+  \item ``Best'' means smallest mean squared error. If a premium that is too low hurts more than one that is too high, the best rule is another one.
+  \item The covariances must not depend on the unknown mean. If the noise variance grows with the claims level, as for claim counts, see Section~\ref{sec:best:open}.
+\end{itemize}
+
+\section{Theorems and proofs}\label{sec:best:theory}
+
+\subsection{Error terms}
+
+\begin{definition}\label{def:model}
+The \emph{data} are random variables $y=(y_1,\dots,y_n)\T$ and the \emph{target} is a random variable $m$, all with finite variance. Their means are $\E y=X\beta$ and $\E m=x_0\T\beta$, where the $n\times q$ matrix $X$ and the vector $x_0$ are known and $\beta\in\R^q$ is unknown and may be any vector.
+Each of them is its mean plus a sum of \emph{error terms},
+\[
+  y=X\beta+u^{(1)}+\dots+u^{(p)},\qquad m=x_0\T\beta+u^{(1)}_0+\dots+u^{(p)}_0 ,
+\]
+where every term has mean zero and finite variance. We write $K=\Cov(y)$, $\ell=\Cov(y,m)$ and $v=\Var(m)$, and assume that they do not depend on $\beta$.
+\end{definition}
+
+No distribution is assumed. One unknown overall mean is the case $q=1$, $X=\one$, $x_0=1$. A target that does not contain a term has $u_0^{(k)}=0$: the level of a cohort contains $a_j$ and not the noise.
+
+\begin{proposition}[Covariances add]\label{prop:add}
+If different error terms are uncorrelated, that is, every element of $(u^{(k)},u^{(k)}_0)$ is uncorrelated with every element of $(u^{(l)},u^{(l)}_0)$ for $k\ne l$, then $K$, $\ell$ and $v$ are the sums over $k$ of $\Cov(u^{(k)})$, $\Cov(u^{(k)},u^{(k)}_0)$ and $\Var(u^{(k)}_0)$.
+\end{proposition}
+\SP
+\begin{proof}
+Covariance is linear in each argument. Expand each covariance over the terms; the products of different terms have covariance zero.
+\end{proof}
+
+The terms need to be uncorrelated, not independent. In textbooks a cohort has a random risk parameter $\Theta$, the observation has mean $\mu(\Theta)$ given $\Theta$, and its variance given $\Theta$ may depend on $\Theta$ too. Put $a=\mu(\Theta)-\E\mu(\Theta)$ and $e=Y-\mu(\Theta)$. Then
+$\E(e\mid\Theta)=0$, so $\Cov(a,e)=\E\bigl(a\,\E(e\mid\Theta)\bigr)=0$, although $a$ and $e$ are in general dependent. The textbook model is therefore covered.
+
+\subsection{The best premium in a class}
+
+\begin{definition}\label{def:class}
+A \emph{premium} is a random variable $P$ with finite variance that can be computed from the data. Its mean squared error is $\MSE(P)=\E(P-m)^2$. A set $\cP$ of premiums is \emph{closed under mixing} if $P+t(Q-P)\in\cP$ for all $P,Q\in\cP$ and all real $t$.
+A premium $P^*\in\cP$ is \emph{best in $\cP$} if $\MSE(P^*)\le\MSE(P)$ for all $P\in\cP$.
+\end{definition}
+
+The number $t$ may be negative or larger than one. Examples are all weighted averages of the data; all rules $c+d\T y$ with a constant $c$; and all functions of the data with finite variance. Weighted averages with weights that must be
+non-negative are \emph{not} closed under mixing in this sense.
+
+\begin{theorem}[The best premium and the price of another]\label{thm:price}
+Let $\cP$ be closed under mixing and let $P^*\in\cP$. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+  \item $P^*$ is best in $\cP$.
+  \item $\E\bigl[(P^*-m)(P-P^*)\bigr]=0$ for every $P\in\cP$.
+\end{enumerate}
+If they hold, then for every $P\in\cP$
+\begin{equation}\label{eq:price}
+  \MSE(P)=\MSE(P^*)+\E(P-P^*)^2 ,
+\end{equation}
+and every premium that is best in $\cP$ equals $P^*$ with probability one. If moreover all premiums in $\cP$ have the same mean, then (ii) says that $\Cov(P^*-m,\,P-P^*)=0$, and
+\begin{equation}\label{eq:pricevar}
+  \MSE(P)=\MSE(P^*)+\Var(P-P^*).
+\end{equation}
+\end{theorem}
+\SP
+\begin{proof}
+Let $P\in\cP$ and write $D=P-P^*$ and $C=\E[(P^*-m)D]$. All these expectations exist because the variables have finite second moments. For every real $t$ the premium $P^*+tD$ is in $\cP$, and
+\begin{equation}\label{eq:parabola}
+  \MSE(P^*+tD)=\E\bigl((P^*-m)+tD\bigr)^2=\MSE(P^*)+2tC+t^2\,\E D^2 .
+\end{equation}
+
+\emph{(ii) implies (i), and \eqref{eq:price}.} If $C=0$, put $t=1$ in \eqref{eq:parabola}. This gives \eqref{eq:price}, and since $\E D^2\ge0$, $P^*$ is best.
+
+\emph{(i) implies (ii).} If $P^*$ is best, the right side of \eqref{eq:parabola} is at least $\MSE(P^*)$ for every $t$, so $2tC+t^2\E D^2\ge0$ for every $t$. For $t>0$ divide by $t$ and let $t\to0$: $C\ge0$. For $t<0$ the same gives $C\le0$. So $C=0$.
+
+\emph{Uniqueness.} If $P$ is best too, then $\MSE(P)=\MSE(P^*)$ and \eqref{eq:price} gives $\E(P-P^*)^2=0$, so $P=P^*$ with probability one.
+
+\emph{Equal means.} Then $\E D=0$, so $C=\Cov(P^*-m,D)$ and $\E D^2=\Var(D)$.
+\end{proof}
+
+The theorem does not say that a best premium exists. For the classes used in this book it does; Theorem~\ref{thm:linear} shows it for linear rules. The expectations are taken for one value of $\beta$. In general the best premium of a class could change with
+$\beta$, and would then be of no use, since $\beta$ is unknown. For unbiased linear rules it does not change, as we show next.
+
+\subsection{Unbiased linear premiums}
+
+Let $\cU$ be the set of linear premiums $d\T y$ that are unbiased whatever $\beta$ is: $\E(d\T y)=\E m$ for all $\beta\in\R^q$. A \emph{contrast} is a linear combination $h\T y$ with $X\T h=0$.
+With one unknown mean, $\cU$ consists of the weighted averages, and contrasts have weights that sum to zero.
+
+\begin{theorem}[The best unbiased linear premium]\label{thm:linear}
+In the setting of Definition~\ref{def:model}, with $K$ possibly singular:
+\begin{enumerate}[label=(\alph*)]
+  \item $d\T y\in\cU$ if and only if $X\T d=x_0$. The class $\cU$ is closed under mixing, and the difference of two of its members is a contrast. A contrast has mean zero for every $\beta$.
+  \item Let $X\T d^*=x_0$. Then $d^{*\mathsf T}y$ is best in $\cU$ if and only if there is a vector $\lambda\in\R^q$ with
+    \begin{equation}\label{eq:normal}
+      Kd^*-X\lambda=\ell .
+    \end{equation}
+    The condition does not contain $\beta$, so the same weights are best for every $\beta$.
+  \item If $\cU$ is not empty, it has a best premium. The premium is unique with probability one. Its weights are unique if and only if $h=0$ is the only vector with $X\T h=0$ and $Kh=0$.
+  \item For the best weights $d^*$ and any $d$ with $X\T d=x_0$,
+    \begin{align}
+      \MSE(d\T y)&=\MSE(d^{*\mathsf T}y)+(d-d^*)\T K(d-d^*),\label{eq:pricequad}\\
+      \MSE(d^{*\mathsf T}y)&=v-\ell\T d^*+x_0\T\lambda .\label{eq:msebest}
+    \end{align}
+\end{enumerate}
+\end{theorem}
+\status{proved below; for invertible $K$ and $X$ of full column rank the statement is also checked in Lean. For singular $K$ on paper only.}
+\begin{proof}
+\emph{(a)} $\E(d\T y)-\E m=(X\T d-x_0)\T\beta$, which is zero for all $\beta$ exactly when $X\T d=x_0$. If $X\T d=X\T d'=x_0$, then $X\T(d+t(d'-d))=x_0$ and $X\T(d'-d)=0$. A contrast has mean $h\T X\beta=(X\T h)\T\beta=0$.
+
+\emph{(b)} All members of $\cU$ have the same mean, so Theorem~\ref{thm:price} applies in its last form: $d^{*\mathsf T}y$ is best if and only if $\Cov(d^{*\mathsf T}y-m,\,(d-d^*)\T y)=0$ for every $d$ with $X\T d=x_0$. The vectors $d-d^*$ run through all $h$ with $X\T h=0$, and
+\begin{equation}\label{eq:covcontrast}
+  \Cov(d^{*\mathsf T}y-m,\,h\T y)=h\T(Kd^*-\ell).
+\end{equation}
+So the condition is that $Kd^*-\ell$ is orthogonal to every $h$ with $X\T h=0$. The vectors orthogonal to all those $h$ are the vectors of the form $X\lambda$ (the null space of $X\T$ is the orthogonal complement of the column space of $X$). This is \eqref{eq:normal}.
+
+\emph{(c)} Take $d_0$ with $X\T d_0=x_0$, and let the columns of $H$ span the null space of $X\T$. (If that space is $\{0\}$, $d_0$ is the only choice and is best.) We look for best weights of the form $d_0+Hc$. By \eqref{eq:covcontrast} they are best exactly when
+\[
+  H\T KH\,c=H\T(\ell-Kd_0).
+\]
+The matrix $H\T KH$ is symmetric, so this has a solution if the right side is orthogonal to every $f$ with $H\T KHf=0$. For such an $f$ put $h=Hf$. Then $\Var(h\T y)=f\T H\T KHf=0$, so $h\T y$ is constant with probability one and has covariance zero with every variable. Hence
+\[
+  f\T H\T(\ell-Kd_0)=\Cov(h\T y,\,m-d_0\T y)=0 .
+\]
+So a solution exists. Uniqueness of the premium is part of Theorem~\ref{thm:price}. As for the weights: if $d^*$ and $d^*+h$ are both best, then $X\T h=0$, and by uniqueness of the premium $\Var(h\T y)=0$. Then $h\T y$ has covariance zero with every $y_i$, so $Kh=0$.
+Conversely, if $X\T h=0$ and $Kh=0$, then $d^*+h$ satisfies \eqref{eq:normal} with the same $\lambda$ and is best.
+
+\emph{(d)} The first formula is \eqref{eq:pricevar} with $\Var((d-d^*)\T y)=(d-d^*)\T K(d-d^*)$. For the second, an unbiased rule has $\MSE(d\T y)=\Var(d\T y-m)=d\T Kd-2d\T\ell+v$. Put $d=d^*$ and use $Kd^*=\ell+X\lambda$ and $X\T d^*=x_0$: $d^{*\mathsf T}Kd^*=d^{*\mathsf T}\ell+x_0\T\lambda$.
+\end{proof}
+
+Equations \eqref{eq:normal} and $X\T d^*=x_0$ together are one linear system,
+\begin{equation}\label{eq:bordered}
+  \begin{pmatrix}K&-X\\X\T&0\end{pmatrix}\begin{pmatrix}d\\\lambda\end{pmatrix}=\begin{pmatrix}\ell\\x_0\end{pmatrix}.
+\end{equation}
+By (b) and (c) it has a solution whenever $\cU$ is not empty, and every solution gives the best premium.
+
+\begin{remark}[Where a singular $K$ can go wrong]\label{rem:compatible}
+The proof of (c) uses that $K$, $\ell$ and $v$ are the moments of actual random variables. If they are only numbers that somebody has written down, say estimates made separately, the conclusion can fail when $K$ is singular. Take $K=0$, $\ell=(1,0)\T$ and one unknown mean. Then $d\T Kd-2d\T\ell+v=v-2d_1$, which has no
+minimum over $d_1+d_2=1$, and \eqref{eq:bordered} has no solution. No random variables have these moments, because data without variance cannot covary with anything. When $K$ is invertible, \eqref{eq:bordered} has a solution for every $\ell$ if $\cU$ is not empty, so the error would go unnoticed.
+\end{remark}
+
+\begin{corollary}[A formula]\label{cor:formula}
+If $K$ is invertible and the columns of $X$ are linearly independent, the best weights are
+\[
+  d^*=K^{-1}(\ell+X\lambda),\qquad \lambda=(X\T K^{-1}X)^{-1}(x_0-X\T K^{-1}\ell),
+\]
+and $\MSE(d^{*\mathsf T}y)=v-\ell\T K^{-1}\ell+(x_0-X\T K^{-1}\ell)\T(X\T K^{-1}X)^{-1}(x_0-X\T K^{-1}\ell)$.
+With $\hat\beta=(X\T K^{-1}X)^{-1}X\T K^{-1}y$, the premium is $P^*=x_0\T\hat\beta+\ell\T K^{-1}(y-X\hat\beta)$.
+\end{corollary}
+\SL
+\begin{proof}
+A covariance matrix that is invertible is positive definite, and so is its inverse. So $X\T K^{-1}X$ is positive definite too, hence invertible, when the columns of $X$ are linearly independent. Solve \eqref{eq:normal} for $d^*$, insert in $X\T d^*=x_0$ and solve for $\lambda$. For the error write $r=x_0-X\T K^{-1}\ell$, so $\lambda=(X\T K^{-1}X)^{-1}r$. In \eqref{eq:msebest},
+$\ell\T d^*=\ell\T K^{-1}\ell+(X\T K^{-1}\ell)\T\lambda$, and so $v-\ell\T d^*+x_0\T\lambda=v-\ell\T K^{-1}\ell+r\T\lambda$. For the premium,
+$d^{*\mathsf T}y=\ell\T K^{-1}y+\lambda\T X\T K^{-1}y$ and $\lambda\T X\T K^{-1}y=r\T\hat\beta$, which together are $\ell\T K^{-1}y+x_0\T\hat\beta-\ell\T K^{-1}X\hat\beta$.
+\end{proof}
+
+\subsection{Other targets}
+
+\begin{proposition}[Several targets, and next year's outcome]\label{prop:targets}
+Consider unbiased linear premiums.
+\begin{enumerate}[label=(\alph*)]
+  \item If $P_1^*,\dots,P_r^*$ are best for the targets $m_1,\dots,m_r$ from the same data, then $\sum_k g_kP_k^*$ is best for $\sum_kg_km_k$, for any numbers $g_k$.
+  \item Let $e$ have mean zero, finite variance and covariance zero with every $y_i$ and with $m$. Then the best premium for $m$ is also best for $m+e$, and every premium in $\cU$ has its mean squared error raised by $\Var(e)$.
+\end{enumerate}
+\end{proposition}
+\status{proved below; (a) is also checked in Lean for invertible $K$ and $X$ of full column rank, (b) is on paper only.}
+\begin{proof}
+\emph{(a)} Let $d_k$, $\lambda_k$, $\ell_k$ and $x_{0k}$ belong to target $k$. The target $\sum_kg_km_k$ has covariance $\sum_kg_k\ell_k$ with the data and mean $(\sum_kg_kx_{0k})\T\beta$. By linearity $d=\sum_kg_kd_k$ and $\lambda=\sum_kg_k\lambda_k$ satisfy \eqref{eq:bordered} for it.
+
+\emph{(b)} For $P\in\cU$, $P-m$ has mean zero and is uncorrelated with $e$, so $\E(P-m-e)^2=\MSE(P)+\Var(e)$. The added constant is the same for all rules.
+\end{proof}
+
+By (b) the premium for a cohort's true level is also the best forecast of its cost next year, if next year's noise is uncorrelated with the past. By (a) the best premium for a portfolio is the sum of the best premiums for its parts, weighted by their volumes. The \emph{errors} do not add in that way,
+since they are correlated (Chapter~4).
+
+\subsection{Checking a rule instead of deriving it}\label{sec:best:check}
+
+Condition \eqref{eq:normal} is also a quick test of a rule that somebody proposes: with one unknown mean, compute the covariance of its error with each observation and see whether they are all equal. We use it to show that the cohort means of the example lose nothing.
+
+\begin{proposition}[Volume-weighted means are enough]\label{prop:means}
+Let $Y_{jt}=\mu+a_j+e_{jt}$ with one unknown mean $\mu$. Let the noise terms be uncorrelated with each other and with all levels, with $\Var(e_{jt})=\sigma^2/w_{jt}$ and $w_{jt}>0$, and let the levels $a_1,\dots,a_J$ have any covariances. Let the target be a linear combination of $\mu_1,\dots,\mu_J$, with $\mu_j=\mu+a_j$. Then the best unbiased linear premium computed from the cohort means $\Yb_1,\dots,\Yb_J$
+is best among all unbiased linear premiums computed from the single observations.
+\end{proposition}
+\status{proved below; the case of uncorrelated levels with one cohort's level as target is also checked in Lean.}
+\begin{proof}
+Let $P=\sum_id_i\Yb_i$ be best among the rules based on the means, and $m$ the target. By Theorem~\ref{thm:linear}(b), applied to the data $\Yb_1,\dots,\Yb_J$, $\Cov(P-m,\Yb_j)$ has the same value $\lambda$ for every $j$. Now
+\[
+  \Yb_j=\mu+a_j+\sum_t\frac{w_{jt}}{w_\dotj}e_{jt},\qquad
+  \Cov(\Yb_j,e_{jt})=\frac{w_{jt}}{w_\dotj}\cdot\frac{\sigma^2}{w_{jt}}=\frac{\sigma^2}{w_\dotj},
+\]
+which does not depend on $t$. The other means and the target are uncorrelated with $e_{jt}$. So $\Cov(P-m,Y_{jt})=\Cov(P-m,a_j)+d_j\sigma^2/w_\dotj$ is the same for all $t$. It is therefore equal to its average over $t$ with weights $w_{jt}/w_\dotj$, which is $\Cov(P-m,\Yb_j)=\lambda$. All single observations have covariance $\lambda$ with the error, and
+$P$ is best by Theorem~\ref{thm:linear}(b).
+\end{proof}
+
+The proposition fails when the noise is correlated in ways that the volumes do not reflect. With the year shock of Section~\ref{sec:best:how} the twelve observations must be used, or something lost.
+
+\section{What is open}\label{sec:best:open}
+
+\begin{question}[Variances that depend on the unknown mean]\label{q:variance}
+Theorem~\ref{thm:linear} needs covariances that do not depend on $\beta$. For claim counts the noise variance is roughly proportional to the mean, so the assumption fails.
+
+\emph{What is known.} For each single value of $\beta$ everything in this chapter holds, but the best weights change with $\beta$. Suppose that $\tau^2=900$ and that the noise variance is $45\mu/w_{jt}$. At $\mu=200$ this is the example of Section~\ref{sec:best:example}, and cohort~2's own mean gets weight $0.667$. At
+$\mu=100$ it gets \N{d100}. No weights are best for both values. Using the weights for 200 when the mean is 100 costs \N{d100.priceb} on a best error of \N{d100.mse}; the weights for 100 when the mean is 200 cost \N{d100.price} on 600.
+
+\emph{What would settle it.} A bound on the price over a plausible range of $\mu$, or a rule with weights computed from an estimated mean together with a bound on its error. The second is no longer linear and belongs to Part~III.
+\end{question}
+
+\begin{question}[Weights with a restriction]\label{q:convex}
+Non-negative weights are not closed under mixing, so the price formula does not hold for them as an equality. An inequality does: in a convex class the extra error is \emph{at least} $\E(P-P^*)^2$ (Chapter~4). How much is lost by requiring non-negative weights in portfolios of realistic size and correlation is not known to us.
+\end{question}
+
+\section{Sources and credit}\label{sec:best:sources}
+
+Nothing in this chapter is claimed as new. ``Read'' below says what we have seen ourselves.
+
+\begin{itemize}
+  \item \emph{The test (Theorem~\ref{thm:price}).} This is the projection theorem for a space of random variables with finite variance. In statistics, the statement that an unbiased estimator has minimum variance exactly when it is uncorrelated with every unbiased estimator of zero is attributed to Lehmann and Scheffé (1950) and to Rao (1952);
+    we know both only from later works and have not traced which came first. In credibility theory the geometric view is due to De~Vylder (1976, abstract read). Zehnwirth (1985, Sections 1 to 3 read) states the projection theorem with the necessary and sufficient condition, takes it from Luenberger (1969), and calls these results well known to credibility theorists.
+  \item \emph{The price as a variance of a difference.} De~Vylder and Ballegeer (1979, Section~1 read) prove the special case in which $\cP$ is the class of sums $f(X_1)+\dots+f(X_t)$ with one function $f$ for all years: the extra error appears in their proof as the square of the difference. Hausman (1978, read about, not read) uses the same fact about an efficient estimator and its difference from another one to build
+    a test. Who first stated it for predictors was not traced.
+  \item \emph{The best unbiased linear premium} is the best linear unbiased predictor of Henderson (1963, not read) and Goldberger (1962, abstract read). The condition \eqref{eq:normal} for estimating a mean, with a singular covariance matrix, is in Zyskind (1967, abstract read): $w\T y$ is best for its expectation exactly when $Vw$ is in the column space of $X$. For predictors with singular covariance matrices the literature is large; Haslett, Isotalo, Markiewicz and Puntanen have
+    worked on it, and we have read only summaries. Harville (1981, abstract read) considers estimators whose coefficients may depend on the part of the data that has no variance.
+  \item \emph{Credibility without distributions.} Bühlmann (1967, read) shows that the best linear approximation to the Bayes premium $\E(\mu(\Theta)\mid\text{data})$ is also the best linear estimate of $\mu(\Theta)$, and that only first and second moments are needed. He credits earlier work by Bailey and by Franckx.
+  \item \emph{Volume-weighted means are enough (Proposition~\ref{prop:means}).} Classical in the model of Bühlmann and Straub (1970, not read; as presented by Bühlmann and Gisler 2005). The version with correlated levels was not traced.
+  \item \emph{The remark on incompatible moments (Remark~\ref{rem:compatible})} was not traced.
+\end{itemize}

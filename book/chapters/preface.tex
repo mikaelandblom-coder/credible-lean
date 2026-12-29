@@ -1,0 +1,32 @@
+\chapter{Preface}
+
+\paragraph{What this book does.}
+A pricing actuary has several rates to set and too little data for each. Credibility theory says how far to trust each rate's own experience and how much to
+borrow from the rest. This book derives that theory from two things: a list of \emph{error terms} that says how the data differ from the truth, and
+one identity that says what any premium loses against the best one. Known rules, simplified rules and rules with estimated parameters are all compared through that identity.
+Most of the results are known, some of them for a long time. What the book tries to add is one language, complete proofs and honest limits.
+
+\paragraph{How to read a chapter.}
+Every chapter goes in the same order: the question, the answer in words, a small example that can be done by hand, how to do it, the theorems with proofs, what is open, and sources.
+A reader who only wants to use the result can stop before the theorems. The box at the top says which chapters are needed first.
+
+\paragraph{What the word ``proved'' means here.}
+Each result carries its status.
+\begin{itemize}
+  \item \emph{Proved below; statement also checked in Lean}: a complete proof is printed, and the statement has also been proved in the proof assistant Lean, which checks every step mechanically.
+    Lean checks its own proof, not the printed one.
+  \item \emph{Proved below, on paper only}: a complete proof is printed, and no machine has checked it.
+  \item \emph{From a source}: cited, not proved here.
+  \item \emph{Open}: not known to us. Each open question says what is known and what would settle it.
+\end{itemize}
+Nothing needed to check a proof or a number stands only in Lean or in a program. A list that links result numbers to Lean statements is kept with the
+book's source files.
+
+\paragraph{One data set.}
+The examples use one simulated portfolio, published as a plain table together with the script that made it and a description that was written before it was drawn (Appendix~\ref{app:data}).
+Because it is simulated, the truth is known and every estimate can be compared with it. It is a single draw. It illustrates, and it never shows that one method is better than another: only a proof
+or an exact calculation does that here.
+
+\paragraph{Who wrote and checked it.}
+The text, proofs and scripts were written by Claude, an AI system made by Anthropic, following a plan agreed with the author. Proofs and numbers were then checked by separate AI reviewers that
+had not taken part in the writing. \emph{No human has yet read this version in full.} Each chapter's box says what has been checked.

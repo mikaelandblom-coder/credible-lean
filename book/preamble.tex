@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper,oneside]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+
+% numbers written by the scripts in numbers/
+\makeatletter
+\newcommand{\defnum}[2]{\expandafter\gdef\csname num@#1\endcsname{#2}}
+\newcommand{\N}[1]{\ifcsname num@#1\endcsname\csname num@#1\endcsname\else
+  \PackageError{book}{unknown number #1}{}\fi}
+\makeatother
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\MSE}{MSE}
+\DeclareMathOperator{\col}{col}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Yb}{\bar Y}
+\newcommand{\Kb}{\bar K}
+\newcommand{\dotj}{{j\bullet}}
+\newcommand{\dotall}{{\bullet\bullet}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Open question}
+
+% status of a result: see the preface
+\newcommand{\status}[1]{\par\smallskip\noindent{\small\textit{Status: #1}}\par\smallskip}
+\newcommand{\SL}{\status{proved below; statement also checked in Lean.}}
+\newcommand{\SP}{\status{proved below, on paper only.}}
+% opening box of a chapter
+\newcommand{\chapterbox}[3]{\begin{center}\fbox{\begin{minipage}{0.93\textwidth}\small
+  \textbf{Needs:} #1\par\smallskip\textbf{Data and $K$:} #2\par\smallskip\textbf{Status:} #3\end{minipage}}\end{center}}
