@@ -23,7 +23,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 
 ## Decided
 - 2026-12-29 (owner): **Article 1, version 2, is to be ready soon after the literature behind its novelty claims has been reviewed.** Asked whether to cancel version 1 at SSRN; Claude advised keeping it (cancelling is harder to undo) and the owner did not ask to cancel.
-  The literature for article 1 is done the same day (`studies/literature.md` §10fd). Left: `sceptic`, the score, the owner's read. A new intro paper once there is a book: raised by the owner, not decided.
+  The literature for article 1 is done the same day (`studies/literature.md` §10fd). The `sceptic` round and the score (18, N 2, exempt) too. Left: the owner's read, and SSRN's approval of version 1. A new intro paper once there is a book: raised by the owner, not decided.
 - 2026-12-29 (owner): **Article 1, version 2, need not pass the score gate:** it corrects a posted article. The score is still taken and recorded.
 - 2026-12-29 (owner): **Explore the new math for article 2:** skewed claims with noise variances estimated from the same claims (extends Theorem 5.2, Finding 207). In a new Opus chat, prior art first.
 - 2026-12-29 (owner): **Article 1, version 2, is what we work on for now**, maybe as an introduction to the framework. (Said with "as it seems to survive"; its novelty claims did not, §10fb: the reason that holds is that the posted version claims too much and that an introduction does not need novelty.)

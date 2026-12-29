@@ -66,10 +66,13 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] Results that had no register row (2026-12-29, `studies/literature.md` §10fd): the own-data weight is known in meta-analysis for independent estimates (Röver and Friede 2021), its bound a short step (N91); the balancing volumes are two lines (N92);
   the best balanced correction was in credibility before small areas (Neuhaus 1995, 1996). Draft: abstract, introduction, table, Sections 5 and 7, changes list, references. The other results are not claimed as new.
 - [x] **The literature for article 1 is done**, with one gap: Neuhaus (1995) is closed and not read; his 1996 paper, read in full, restates its result. It does not hold version 2 up.
-- [ ] After this every contribution of article 1 that was checked is a short step from a named source, or in print. Its score of 21 (N 4) predates that: score the draft again before version 2 is posted.
+- [x] After this every contribution of article 1 that was checked is a short step from a named source, or in print. Its score of 21 (N 4) predates that. Scored again 2026-12-29: 18 with N 2 (`SERIES.md`), below the gate on N; version 2 is exempt (below).
 - [x] As an introduction to the framework (owner's idea, 2026-12-29: "maybe it could serve as an intro article"): paragraph "What this article is for", one sentence in the abstract, and Table `tab:models` (five models as `K = L + N`, and what applies to each). No new result.
 - [x] Version 2 need not pass the score gate (owner, 2026-12-29): it corrects a posted article that claims too much. The score is still taken and recorded.
-- [ ] One `sceptic` round on the text changed since 2026-12-27 (the credits, the framing, Table `tab:models`), then the owner's read.
+- [x] One `sceptic` round on the text changed since 2026-12-27 (2026-12-29): no false theorem, no wrong number; 12 points on the text, all applied, its counterexamples recomputed. The main one: four corrected statements of version 1 were missing from the changes list
+  (Remark 2.4 on unequal volumes; "settles for every K"; exposures for all independent cohorts; the shift "not under correlation"). The text it led to has not been through another round.
+- [ ] The owner's read.
+- [ ] (at upload) `concordance.md`: name version 2, and drop or mark the rows "equal covariances need nearly equal volumes" and "the plug-in BLUP can lose to the plug-in blend": version 2 no longer says either. Version line and header comments of the article.
 
 ## How (when SSRN has approved version 1)
 
