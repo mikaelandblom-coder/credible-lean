@@ -25,6 +25,8 @@ for x in (.25, 1, 4, 16):
 # square-root rule, full at 8 kappa: largest loss over a fine grid of volumes
 g = 10 ** np.linspace(-6, 4, 200001); lo = (np.minimum(1, (g / 8) ** .5) - g / (1 + g)) ** 2 * (1 + g) ** 2 / g
 assert abs(lo.max() - 1 / 8) < 1e-3
+x = 15 - 224 ** .5  # where sqrt(x / 8) = 2 x / (1 + x)
+assert abs((x / 8) ** .5 - 2 * x / (1 + x)) < 1e-9 and 29 < 1 / x < 31
 for c in (2, 4): o(f"kmax{c}", 100 * (c - 1) ** 2 / (4 * c), 2)
 o("lim", (2 * 900 + 900) ** .5, 1)
 o("limW", (2 * 900 + 9000 / 40) ** .5, 1)
