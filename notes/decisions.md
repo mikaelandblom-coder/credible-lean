@@ -31,6 +31,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   *Code:* a library for others is a long-term goal, Python rather than JS or R, for ease of use, speed and code that is easy to write and read. The JS library stays what the repo runs on (2026-12-26).
   *Not decided:* the pilot chapter and its bar, what happens to articles 2 and 3, where the book is posted.
   *Later the same day:* a plan is drafted at the owner's request, `notes/book-plan.md`. The owner adds: we are ourselves a very important user (a bigger version of what the articles taught us); stating what is open is fine; a long-run project.
+  *Then:* no page or word limits; one simulated data set through all chapters, so that an outside reviewer can check, changed as the book needs it. Design proposed by Claude: plan, section 4.
 - 2026-12-29 (owner): **Article 1, version 2, is to be ready soon after the literature behind its novelty claims has been reviewed.** Asked whether to cancel version 1 at SSRN; Claude advised keeping it (cancelling is harder to undo) and the owner did not ask to cancel.
   The literature for article 1 is done the same day (`studies/literature.md` §10fd). The `sceptic` round and the score (18, N 2, exempt) too. Left: the owner's read, and SSRN's approval of version 1. A new intro paper once there is a book: raised by the owner, not decided.
 - 2026-12-29 (owner): **Article 1, version 2, need not pass the score gate:** it corrects a posted article. The score is still taken and recorded.

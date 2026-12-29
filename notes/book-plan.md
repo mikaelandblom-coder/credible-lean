@@ -1,4 +1,4 @@
-# Plan for the book (draft 1, 2026-12-29)
+# Plan for the book (draft 2, 2026-12-29)
 
 *Status:* draft for discussion. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
@@ -38,11 +38,23 @@ Start from the paper's table (`paper/paper.tex`, "Notation"). To fix before the 
 Lean names stay as they are; an appendix translates between Lean, the book and Bühlmann and Gisler. The Python library follows the book.
 
 ## 4. A chapter
-In this order, so that an actuary can stop halfway: (1) the question; (2) the answer in words; (3) a small example by hand; (4) how to do it, one page at
-most; (5) theorems with proofs, long ones at the end of the chapter; (6) **what is open**; (7) sources and credit.
+In this order, so that an actuary can stop halfway: (1) the question; (2) the answer in words; (3) a small example by hand; (4) how to do it;
+(5) theorems with proofs, long ones at the end of the chapter; (6) **what is open**; (7) sources and credit.
 
-One small invented portfolio runs through the book, with a public data set where a chapter needs real data (US crop insurance for correlation).
-Limit: 15 pages. A chapter that needs more is split or cut. Each lists the chapters it needs, so a reviewer can take one alone.
+No page or word limits (owner). The test is whether a paragraph helps the reader understand, use or check something; if not, it goes.
+Each chapter lists the chapters it needs, so a reviewer can take one alone.
+
+### One data set through the whole book (owner's idea)
+A simulated portfolio, published with its script, used in every chapter. The truth is known, so a reader can check every number and see how far each estimate is off.
+- **Built like the model.** Each error term is its own column: cohort level, noise, common shock, group level, drift. An observation is the mean plus the
+  columns a chapter uses. Chapter 3 needs level and noise; chapter 6 adds the shock. So no chapter has to handle every feature at once, and what a new term changes can be seen directly.
+- **Views, not copies.** Months add up to years. A corner of three cohorts and four years is small enough for the examples by hand.
+- **Grown with the book.** It starts with what the pilot needs. Each term has its own random stream, so a new column leaves the old ones unchanged.
+- **What does not fit the sum:** single large claims, claims development and a multiplicative tariff. These need extra tables for the same cohorts, consistent with their true levels where possible; designed with chapters 8, 9 and 14.
+- **Noise is skewed, not normal,** so that the examples do not suggest an assumption the theory does not make.
+- **Rules.** Design and seed are written down before any result is seen. We change the data set when a chapter needs a feature, never because a result looks bad; each change gets a
+  version and a line in the log. The numbers in the text come from a script, so a change updates them all.
+- **Limits.** It is one draw: a method may win or lose on it by luck, so it illustrates and never ranks methods. It also cannot show that the model fits reality; that is what the real portfolios in chapter 15 are for.
 
 ## 5. Chapters (rough)
 | Part | Chapters | Main sources (blueprint chapter) |
@@ -77,7 +89,7 @@ Contents: the error-term model, why `K` is a real covariance, the best rule, the
 
 **Bar, set before writing:**
 1. Every printed proof is complete: after one round of fixes a fresh `sceptic` finds no missing step or condition.
-2. It is at most 6,000 words of source. The sections it draws on, "The model" and "Beyond the blend" in the paper and "Setting" and "Beyond the blend" in the handbook, hold about 9,500.
+2. A reader with only the chapter and the data set can recompute every number in the example: a fresh agent does so, given nothing else.
 3. Writing it teaches us something: at least one gap, missing condition or new question that matters, named in the log.
 
 If 1 or 2 fails, change the template before the next chapter. If only 3 fails, that is one chapter on well-trodden ground: judge the point again after chapter 3.
