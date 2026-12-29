@@ -22,6 +22,13 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-29 (owner): **The book is reopened for planning**, high level first. Reason: the articles turned out not to be very novel. What the owner said:
+  professional tone; need not follow the 2023 thesis; unify the theory under one error-term notation, and keep expanding it; known results are welcome; self-contained, with at most a short part on the repo;
+  neat proofs that are easy to follow; results grouped in chapters so that reviewers can take one part; no statement on simulation alone, simulations only illustrate; useful to a practitioner, without too much text.
+  *Reader:* mainly a pricing actuary, but the proofs are there, so that a mathematically trained reader can trust the theorems. *Replaces* the paper and the handbook, in the long run.
+  *No reading constraint:* work does not wait for the owner's reading (Claude had proposed that it should; the owner: the articles taught us a lot without it).
+  *Code:* a library for others is a long-term goal, Python rather than JS or R, for ease of use, speed and code that is easy to write and read. The JS library stays what the repo runs on (2026-12-26).
+  *Not decided:* the pilot chapter and its bar, what happens to articles 2 and 3, where the book is posted.
 - 2026-12-29 (owner): **Article 1, version 2, is to be ready soon after the literature behind its novelty claims has been reviewed.** Asked whether to cancel version 1 at SSRN; Claude advised keeping it (cancelling is harder to undo) and the owner did not ask to cancel.
   The literature for article 1 is done the same day (`studies/literature.md` §10fd). The `sceptic` round and the score (18, N 2, exempt) too. Left: the owner's read, and SSRN's approval of version 1. A new intro paper once there is a book: raised by the owner, not decided.
 - 2026-12-29 (owner): **Article 1, version 2, need not pass the score gate:** it corrects a posted article. The score is still taken and recorded.
