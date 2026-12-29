@@ -1,0 +1,50 @@
+A. The limit of many cohorts
+T=5 normal, true variances equal: Z 0.00, own average off by +0.001 sd of a mean, MINQUE off by -0.000, b/a 1.00 | border z: one 0.00, default 0.00, default_kept 0.00, eq39_kept 0.00
+T=5 normal, true variances 0.5 or 1.5: Z 0.29, own average off by +0.001 sd of a mean, MINQUE off by -0.019, b/a 0.98 | border z: one 0.00, default 0.02, default_kept 0.02, eq39_kept 0.00
+T=5 gamma skewness 1.0, true variances equal: Z 0.25, own average off by -0.090 sd of a mean, MINQUE off by -0.012, b/a 1.01 | border z: one 0.00, default 0.08, default_kept 0.01, eq39_kept 0.00
+T=5 gamma skewness 1.0, true variances 0.5 or 1.5: Z 0.40, own average off by -0.123 sd of a mean, MINQUE off by -0.029, b/a 1.01 | border z: one 0.00, default 0.11, default_kept 0.03, eq39_kept 0.00
+T=5 gamma skewness 2.8, true variances equal: Z 0.55, own average off by -0.347 sd of a mean, MINQUE off by -0.158, b/a 1.15 | border z: one 0.00, default 0.24, default_kept 0.13, eq39_kept 0.00
+T=5 gamma skewness 2.8, true variances 0.5 or 1.5: Z 0.58, own average off by -0.330 sd of a mean, MINQUE off by -0.131, b/a 1.14 | border z: one 0.00, default 0.23, default_kept 0.11, eq39_kept 0.00
+T=10 normal, true variances equal: Z 0.00, own average off by +0.001 sd of a mean, MINQUE off by +0.001, b/a 1.00 | border z: one 0.00, default 0.00, default_kept 0.00, eq39_kept 0.00
+T=10 normal, true variances 0.5 or 1.5: Z 0.47, own average off by -0.001 sd of a mean, MINQUE off by -0.037, b/a 0.96 | border z: one 0.00, default 0.03, default_kept 0.03, eq39_kept 0.00
+T=10 gamma skewness 1.0, true variances equal: Z 0.33, own average off by -0.090 sd of a mean, MINQUE off by +0.003, b/a 1.03 | border z: one 0.00, default 0.08, default_kept 0.00, eq39_kept 0.00
+T=10 gamma skewness 1.0, true variances 0.5 or 1.5: Z 0.56, own average off by -0.129 sd of a mean, MINQUE off by -0.014, b/a 1.03 | border z: one 0.00, default 0.10, default_kept 0.01, eq39_kept 0.00
+T=10 gamma skewness 2.8, true variances equal: Z 0.69, own average off by -0.403 sd of a mean, MINQUE off by +0.005, b/a 1.67 | border z: one 0.00, default 0.24, default_kept 0.00, eq39_kept 0.00
+T=10 gamma skewness 2.8, true variances 0.5 or 1.5: Z 0.73, own average off by -0.368 sd of a mean, MINQUE off by +0.023, b/a 1.62 | border z: one 0.00, default 0.22, default_kept 0.02, eq39_kept 0.00
+B. price/gain at h = 1 (average 1; one common variance, known pattern: limit 0.76)
+T=5 normal, true variances equal, J=  100: z 0.15 | one 0.54 (0.01) default 0.55 (0.01) default_kept 0.55 (0.01) eq39 0.55 (0.01) eq39_kept 0.55 (0.01)
+T=5 normal, true variances equal, J= 1000: z 0.05 | one 0.66 (0.01) default 0.67 (0.01) default_kept 0.67 (0.01) eq39 0.66 (0.01) eq39_kept 0.66 (0.01)
+T=5 normal, true variances equal, J=10000: z 0.02 | one 0.73 (0.02) default 0.73 (0.02) default_kept 0.73 (0.02) eq39 0.73 (0.02) eq39_kept 0.73 (0.02)
+T=5 normal, true variances 0.5 or 1.5, J=  100: z 0.17 | one 0.66 (0.01) default 0.58 (0.00) default_kept 0.59 (0.00) eq39 0.60 (0.01) eq39_kept 0.62 (0.01)
+T=5 normal, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.78 (0.01) default 0.65 (0.01) default_kept 0.66 (0.01) eq39 0.72 (0.01) eq39_kept 0.73 (0.01)
+T=5 normal, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.79 (0.02) default 0.76 (0.01) default_kept 0.77 (0.01) eq39 0.73 (0.02) eq39_kept 0.74 (0.02)
+T=5 gamma skewness 1.0, true variances equal, J=  100: z 0.15 | one 0.54 (0.01) default 0.66 (0.01) default_kept 0.46 (0.01) eq39 0.69 (0.01) eq39_kept 0.50 (0.01)
+T=5 gamma skewness 1.0, true variances equal, J= 1000: z 0.05 | one 0.67 (0.01) default 3.31 (0.03) default_kept 0.54 (0.01) eq39 3.35 (0.03) eq39_kept 0.63 (0.01)
+T=5 gamma skewness 1.0, true variances equal, J=10000: z 0.02 | one 0.76 (0.02) default 31.78 (0.17) default_kept 0.61 (0.01) eq39 31.39 (0.17) eq39_kept 0.72 (0.02)
+T=5 gamma skewness 1.0, true variances 0.5 or 1.5, J=  100: z 0.17 | one 0.65 (0.01) default 0.71 (0.01) default_kept 0.49 (0.00) eq39 0.76 (0.01) eq39_kept 0.55 (0.00)
+T=5 gamma skewness 1.0, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.78 (0.01) default 3.80 (0.02) default_kept 0.60 (0.01) eq39 3.76 (0.02) eq39_kept 0.68 (0.01)
+T=5 gamma skewness 1.0, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.83 (0.02) default 34.75 (0.13) default_kept 0.88 (0.01) eq39 33.71 (0.13) eq39_kept 0.75 (0.02)
+T=5 gamma skewness 2.8, true variances equal, J=  100: z 0.15 | one 0.54 (0.01) default 3.75 (0.02) default_kept 0.32 (0.01) eq39 2.83 (0.01) eq39_kept -0.01 (0.01)
+T=5 gamma skewness 2.8, true variances equal, J= 1000: z 0.05 | one 0.69 (0.01) default 46.56 (0.10) default_kept 1.00 (0.00) eq39 41.48 (0.10) eq39_kept -0.01 (0.01)
+T=5 gamma skewness 2.8, true variances equal, J=10000: z 0.02 | one 0.74 (0.03) default 475.33 (0.64) default_kept 1.00 (0.00) eq39 460.25 (0.69) eq39_kept -0.01 (0.02)
+T=5 gamma skewness 2.8, true variances 0.5 or 1.5, J=  100: z 0.17 | one 0.63 (0.01) default 2.27 (0.01) default_kept 0.32 (0.00) eq39 1.83 (0.01) eq39_kept 0.17 (0.00)
+T=5 gamma skewness 2.8, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.75 (0.01) default 25.51 (0.06) default_kept 1.00 (0.00) eq39 22.49 (0.06) eq39_kept 0.23 (0.01)
+T=5 gamma skewness 2.8, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.79 (0.02) default 246.21 (0.59) default_kept 1.00 (0.00) eq39 238.05 (0.58) eq39_kept 0.27 (0.01)
+T=10 normal, true variances equal, J=  100: z 0.15 | one 0.54 (0.01) default 0.54 (0.01) default_kept 0.54 (0.01) eq39 0.54 (0.01) eq39_kept 0.54 (0.01)
+T=10 normal, true variances equal, J= 1000: z 0.05 | one 0.68 (0.01) default 0.68 (0.01) default_kept 0.68 (0.01) eq39 0.68 (0.01) eq39_kept 0.68 (0.01)
+T=10 normal, true variances equal, J=10000: z 0.01 | one 0.72 (0.02) default 0.72 (0.02) default_kept 0.72 (0.02) eq39 0.72 (0.02) eq39_kept 0.72 (0.02)
+T=10 normal, true variances 0.5 or 1.5, J=  100: z 0.16 | one 0.65 (0.01) default 0.49 (0.00) default_kept 0.51 (0.00) eq39 0.55 (0.01) eq39_kept 0.57 (0.01)
+T=10 normal, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.79 (0.01) default 0.61 (0.00) default_kept 0.64 (0.00) eq39 0.67 (0.01) eq39_kept 0.70 (0.01)
+T=10 normal, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.79 (0.01) default 0.92 (0.00) default_kept 0.96 (0.00) eq39 0.67 (0.02) eq39_kept 0.70 (0.01)
+T=10 gamma skewness 1.0, true variances equal, J=  100: z 0.15 | one 0.55 (0.01) default 0.73 (0.01) default_kept 0.50 (0.01) eq39 0.76 (0.01) eq39_kept 0.53 (0.01)
+T=10 gamma skewness 1.0, true variances equal, J= 1000: z 0.05 | one 0.69 (0.01) default 3.93 (0.03) default_kept 0.68 (0.01) eq39 3.96 (0.03) eq39_kept 0.68 (0.01)
+T=10 gamma skewness 1.0, true variances equal, J=10000: z 0.01 | one 0.71 (0.02) default 36.32 (0.19) default_kept 0.91 (0.03) eq39 36.43 (0.19) eq39_kept 0.71 (0.02)
+T=10 gamma skewness 1.0, true variances 0.5 or 1.5, J=  100: z 0.16 | one 0.65 (0.01) default 0.74 (0.01) default_kept 0.47 (0.00) eq39 0.81 (0.01) eq39_kept 0.54 (0.00)
+T=10 gamma skewness 1.0, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.79 (0.01) default 4.52 (0.02) default_kept 0.56 (0.01) eq39 4.58 (0.02) eq39_kept 0.70 (0.01)
+T=10 gamma skewness 1.0, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.78 (0.02) default 43.50 (0.16) default_kept 0.69 (0.01) eq39 42.66 (0.16) eq39_kept 0.71 (0.02)
+T=10 gamma skewness 2.8, true variances equal, J=  100: z 0.15 | one 0.53 (0.01) default 4.28 (0.02) default_kept -0.01 (0.00) eq39 4.40 (0.02) eq39_kept 0.21 (0.01)
+T=10 gamma skewness 2.8, true variances equal, J= 1000: z 0.05 | one 0.70 (0.01) default 62.40 (0.12) default_kept -0.01 (0.01) eq39 62.46 (0.13) eq39_kept 0.45 (0.01)
+T=10 gamma skewness 2.8, true variances equal, J=10000: z 0.01 | one 0.74 (0.02) default 692.06 (0.83) default_kept 0.07 (0.02) eq39 695.30 (0.91) eq39_kept 0.59 (0.03)
+T=10 gamma skewness 2.8, true variances 0.5 or 1.5, J=  100: z 0.16 | one 0.64 (0.01) default 2.44 (0.01) default_kept 0.18 (0.00) eq39 2.65 (0.01) eq39_kept 0.36 (0.00)
+T=10 gamma skewness 2.8, true variances 0.5 or 1.5, J= 1000: z 0.05 | one 0.79 (0.01) default 30.18 (0.07) default_kept 0.36 (0.01) eq39 31.39 (0.07) eq39_kept 0.60 (0.01)
+T=10 gamma skewness 2.8, true variances 0.5 or 1.5, J=10000: z 0.02 | one 0.81 (0.02) default 322.05 (0.71) default_kept 2.17 (0.04) eq39 335.55 (0.77) eq39_kept 0.73 (0.03)
