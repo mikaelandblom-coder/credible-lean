@@ -114,6 +114,14 @@ Contents: steps 1 and 2 of section 2, the matrix form for computing, one example
 2. A reader with only the chapter and the data set can recompute every number in the example: a fresh agent does so, given nothing else.
 3. Writing it teaches us something: at least one gap, missing condition or new question that matters, named in the log.
 
+**Outcome, 2026-12-29.**
+1. *Proofs: met at the second attempt.* First sceptic: no wrong theorem and no fatal gap, but the chapter failed as written (conditions missing in a remark and in the prose, three status lines that claimed too much for Lean).
+   After one round of fixes a fresh sceptic found no missing step or false statement in the proofs, but one proposition did not name its setting; read strictly that is a missing condition, so the point was **not** counted as met.
+   Fixed, and a third, fresh sceptic found the list of gaps in numbered statements and proofs empty. *Changed in the template:* every numbered result names its setting; a status line says exactly which part Lean has; "best" always says in which class.
+2. *Numbers: met.* A fresh agent with only the chapter's pages and the data recomputed 131 of 131. It had to guess in 8 places (which columns are added, whether the shock is already multiplied by its loading, ...); those are now spelled out.
+   Two numbers were added after that run (649.40 and 648.96); the agent had computed both on its own.
+3. *Learning: met.* See the learning log: the core theorem needs neither linearity nor unbiasedness but does need free mixing; separately estimated covariances can be incompatible; best weights depend on the unknown mean when the variance does.
+
 If 1 or 2 fails, change the template before the next chapter. If only 3 fails, that is one chapter on well-trodden ground: judge the point again after chapter 3.
 
 ## 9. Decisions
@@ -124,3 +132,10 @@ Later the same day ("Sounds great"): the route in section 2, error terms and pre
 
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
+- 2026-12-29, chapter 2 (pilot):
+  - **More general than planned.** The test and the price formula hold in every class of premiums closed under mixing (`P + t(Q − P)` for all real `t`): unbiased linear, linear with a known mean, all functions of the data, blends. Neither linearity nor
+    unbiasedness is used. So one theorem gives the Bayes premium, credibility and every step of the staircase, as nested classes.
+  - **A missing condition: free mixing.** With non-negative weights the class is only convex, and the price formula becomes an inequality (the extra error is at least the mean squared difference). Plan and earlier notes did not say so.
+  - **A trap with singular `K`.** `K`, `ℓ` and `v` must be moments of the same variables. Written down or estimated separately they can be incompatible, and then no best rule exists (`K = 0`, `ℓ = (1, 0)`). With an invertible `K` the mistake does not show.
+  - **Best weights depend on the unknown mean** when the noise variance does, as for claim counts. An open question in the chapter; it matters in practice.
+  - On the example the own mean is closer to the truth than the best premium: a useful reminder of what one draw shows.

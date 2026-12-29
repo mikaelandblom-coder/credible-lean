@@ -1,6 +1,6 @@
 \chapter{Error terms and the best rule}\label{ch:best}
 
-\chapterbox{means, variances and covariances; matrices for the general recipe only.}
+\chapterbox{means, variances and covariances; matrices for the general recipe and the theorems; conditional expectation in one paragraph on textbook models.}
 {the data are named in each section. In the example they are first three cohort means (covariance matrix $\Kb$), later twelve single observations ($K$).}
 {\input{chapters/status02}}
 
@@ -11,7 +11,7 @@ something between the two. Which one is best, and how much worse are the others?
 
 \section{The answer in words}
 
-Write down how the data differ from the truth, as a sum of error terms, and say how large the terms are and which of them move together. That list decides everything in this chapter.
+Write down how the data differ from the truth, as a sum of error terms, and say how large the terms are and which of them move together. That list decides which weighted average of the data is best and what every other one costs.
 
 \begin{itemize}
   \item \textbf{How to recognise the best premium.} Take the premiums that we allow: unbiased ones that may be mixed freely, for instance all weighted averages of the data, negative weights included. One of them is best exactly when \emph{its error is uncorrelated with every
@@ -117,11 +117,11 @@ have different weights and always give the same premium. The best premium is uni
     \end{tabular}
     \end{center}
     When the target is the level of cohort $j$, $\ell$ is $\tau^2$ for the observations of cohort $j$ and 0 for the others.
-  \item \textbf{Solve one linear system.} With one unknown mean, find weights $d$ and one number $\lambda$ such that
+  \item \textbf{Solve one linear system.} With one unknown mean, which is also the mean of the target, find weights $d$ and one number $\lambda$ such that
     \[
       Kd-\lambda\one=\ell,\qquad \one\T d=1 .
     \]
-    The first equation says that all observations have the same covariance $\lambda$ with the error, as in the example. If $K$ is singular the system may have many solutions. Take any of them; the premium is the same.
+    The first equation says that all observations have the same covariance $\lambda$ with the error, as in the example. If $K$ is singular the system may have many solutions. Take any of them; the premium is the same. If it has none, $K$ and $\ell$ do not fit together (Remark~\ref{rem:compatible}).
   \item \textbf{Read off the error.} The best premium is $P^*=d\T y$ and its mean squared error is $\Var(m)-\ell\T d+\lambda$. In the example this is $900-600+300=600$.
   \item \textbf{Price a simpler rule.} For weights $d'$ that also sum to one, the extra error is $(d'-d)\T K(d'-d)$. If it is small, use the simpler rule.
 \end{enumerate}
@@ -310,7 +310,7 @@ Consider unbiased linear premiums.
 \emph{(b)} For $P\in\cU$, $P-m$ has mean zero and is uncorrelated with $e$, so $\E(P-m-e)^2=\MSE(P)+\Var(e)$. The added constant is the same for all rules.
 \end{proof}
 
-By (b) the premium for a cohort's true level is also the best forecast of its cost next year, if the level is the same next year and next year's noise is uncorrelated with the past data and with the level. By (a) the best premium for a portfolio is the sum of the best premiums for its parts, weighted by their volumes. The mean squared errors do not add in that way:
+By (b) the premium for a cohort's true level is also the best forecast of its cost next year, if the level is the same next year and the other error terms of that year (its noise, and its shock if there is one) are uncorrelated with the past data and with the level. By (a) the best premium for a portfolio is the sum of the best premiums for its parts, weighted by their volumes. The mean squared errors do not add in that way:
 the volumes enter squared, and the errors of different premiums are in general correlated (Chapter~4).
 
 \subsection{Checking a rule instead of deriving it}\label{sec:best:check}
