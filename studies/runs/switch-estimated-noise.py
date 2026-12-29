@@ -27,9 +27,12 @@ WHAT COUNTS AGAINST. 1: at J = 10000 a price further from its limit than at J = 
  below both average and test, or at h = .25 test not below fit. 2: normal, T = 5 or 9, J = 10000: own factors at or below 1; or gamma with own average not
  growing with J. 3: ratio of the repaired fit not moving to its limit; pooled not above 1 for noisier large cohorts at J = 10000.
  4: no expectation of size; reported as it is.
-Everything run is printed. Seeds: 266 + part. Replications: R(J) below, fixed. numpy only.
+Everything run is printed. Seeds: (266, part, configuration). Replications: R(J) below, fixed. numpy only.
+CHANGED BEFORE ANY RESULT WAS SEEN: configurations run in parallel, each with its own seed (the first start, one core, was stopped unread).
 """
-import sys
+import os, sys
+os.environ["OMP_NUM_THREADS"] = "1"
+from multiprocessing import Pool
 import numpy as np
 from math import erf, exp, pi, sqrt
 C = 1.645; SK = 2.8
@@ -99,44 +102,50 @@ def ratio(o, i, k):                                                        # mea
 N = lambda J: 50 if QUICK else R[J]
 JS = (30, 100) if QUICK else (30, 100, 1000, 10000)
 even = lambda T: np.full((1, T), 1/T)
-def part1():
-    r = np.random.default_rng(267); print("PART 1 common scale; unit s^2 S2, S2 = sum (w/sigma^2)^2")
+def part1(r, J, name, sp, sh, h):
+    w = np.exp(np.linspace(0, np.log(sp), J)); ru = ('fit', 'avg', 'testR', 'testN')
+    m, e, sd, s, o = sim(r, w, sh, np.ones(J), SK, SK, h, N(J), rules=ru); u = s*s*(w*w).sum(); q, qe = ratio(o, 0, 1)
+    d = o[:, 2]-o[:, 0]
+    return " ".join(f"{k} {a/u:.3f} ({b/u:.3f})" for k, a, b in zip(ru, m, e)) + f" | fit/avg {q:.2f} ({qe:.2f}) | testR-fit {d.mean()/u:+.3f} ({d.std()/sqrt(len(d))/u:.3f}) | sd check {sd:.2f}"
+def part2(r, J, sk, T, h):
+    ru = ('fit', 'ownfac', 'own', 'ownkeep', 'owntest', 'avg')
+    m, e, sd, s, o = sim(r, np.ones(J), even(T), np.ones(J), sk, sk, h, N(J), rules=ru)
+    return " ".join("%s %.2f (%.2f)" % ((k,)+ratio(o, i, 5)) for i, k in enumerate(ru[:5])) + f" | sd check {sd:.2f}"
+def part3(r, J, name):
+    w = np.exp(np.linspace(0, np.log(10), J)); i = np.arange(J); h = 1.; res = []
+    s2 = {"u": np.where(i % 2, .5, 1.5), "s": np.where(i < J//2, 1.5, .5), "l": np.where(i < J//2, .5, 1.5)}[name[0]]
+    rr = (w*w*s2).sum()/(s2.mean()*(w*w).sum())
+    for own in (False, True):
+        m, e, sd, s, o = sim(r, w, even(5), s2, SK, SK, h, N(J), own_tau=own, rules=('fit', 'testR', 'avg'))
+        res.append("%s: fit %.2f (%.2f)" % (("pooled", "own noise taken off")[own], *ratio(o, 0, 2)) + " test %.2f (%.2f)" % ratio(o, 1, 2) + f" sd check {sd:.2f}")
+    return f"r={rr:.2f}, LIMIT repaired {(rr*m2(h)-2*h*m1(h)+h*h)/h/h:.2f} | " + " | ".join(res)
+def part4(r, J, k):
+    w = np.r_[np.full(J//2, .1), np.ones(J-J//2)]
+    m, e, sd, s, o = sim(r, w, even(5), np.ones(J), np.r_[np.full(J//2, k), np.zeros(J-J//2)], 0., 1., N(J)*(1 if QUICK else 5), target=True)
+    return "%.2f (%.2f)" % ratio(o, 0, 1) + f" | sd check {sd:.2f}"
+def job(a):
+    p, i, args = a; return (part1, part2, part3, part4)[p-1](np.random.default_rng([266, p, i]), *args)
+def plan():
+    """(headline, part, args) in print order"""
+    out = [("PART 1 common scale; unit s^2 S2, S2 = sum (w/sigma^2)^2", 0, None)]
     for name, sp, sh in (("equal", 1, even(5)), ("1:10", 10, even(5)), ("1:10, uneven years", 10, np.array([[.4, .3, .15, .1, .05]]))):
         for h in (.25, .5, .84, 1., 1.5):
-            print(f"volumes {name}, h={h}: LIMIT fit {rho(h):.2f} avg {h*h:.2f} test {rhoc(h):.2f}")
-            for J in JS:
-                w = np.exp(np.linspace(0, np.log(sp), J)); ru = ('fit', 'avg', 'testR', 'testN')
-                m, e, sd, s, o = sim(r, w, sh, np.ones(J), SK, SK, h, N(J), rules=ru); u = s*s*(w*w).sum(); q, qe = ratio(o, 0, 1)
-                d = o[:, 2]-o[:, 0]
-                print(f"  J={J:5d} " + " ".join(f"{k} {a/u:.3f} ({b/u:.3f})" for k, a, b in zip(ru, m, e)) + f" | fit/avg {q:.2f} ({qe:.2f}) | testR-fit {d.mean()/u:+.3f} ({d.std()/sqrt(len(d))/u:.3f}) | sd check {sd:.2f}", flush=True)
-def part2():
-    r = np.random.default_rng(268); print("PART 2 own variance per cohort, equal volumes; price/gain")
-    ru = ('fit', 'ownfac', 'own', 'ownkeep', 'owntest', 'avg')
+            out.append((f"volumes {name}, h={h}: LIMIT fit {rho(h):.2f} avg {h*h:.2f} test {rhoc(h):.2f}", 0, None))
+            out += [(f"  J={J:5d} ", 1, (J, name, sp, sh, h)) for J in JS]
+    out.append(("PART 2 own variance per cohort, equal volumes; price/gain", 0, None))
     for sk in (0, SK):
         for T in (5, 9, 20):
-            d = T-1
+            d = T-1; a, b = d/(d-2), (d*d/((d-2)*(d-4)) if d > 4 else float('inf'))
             for h in (1., 2.):
-                a, b = d/(d-2), (d*d/((d-2)*(d-4)) if d > 4 else float('inf'))
-                print(f"{'normal' if sk == 0 else 'gamma'} T={T} h={h}: LIMIT fit {rho(h)/h/h:.2f}, ownfac (normal) {(b*m2(h)-2*a*h*m1(h)+h*h)/h/h:.2f}")
-                for J in JS[1:]:
-                    m, e, sd, s, o = sim(r, np.ones(J), even(T), np.ones(J), sk, sk, h, N(J), rules=ru)
-                    print(f"  J={J:5d} " + " ".join("%s %.2f (%.2f)" % ((k,)+ratio(o, i, 5)) for i, k in enumerate(ru[:5])) + f" | sd check {sd:.2f}", flush=True)
-def part3():
-    r = np.random.default_rng(269); print("PART 3 unequal true scales; price/gain at h = 1")
-    for name in ("unrelated to volume", "small cohorts noisier", "large cohorts noisier"):
-        for J in JS[1:]:
-            w = np.exp(np.linspace(0, np.log(10), J)); i = np.arange(J)
-            s2 = {"u": np.where(i % 2, .5, 1.5), "s": np.where(i < J//2, 1.5, .5), "l": np.where(i < J//2, .5, 1.5)}[name[0]]
-            rr = (w*w*s2).sum()/(s2.mean()*(w*w).sum()); h = 1.; res = []
-            for own in (False, True):
-                m, e, sd, s, o = sim(r, w, even(5), s2, SK, SK, h, N(J), own_tau=own, rules=('fit', 'testR', 'avg'))
-                res.append("%s: fit %.2f (%.2f)" % (("pooled", "own noise taken off")[own], *ratio(o, 0, 2)) + " test %.2f (%.2f)" % ratio(o, 1, 2) + f" sd check {sd:.2f}")
-            print(f"{name}, J={J:5d}, r={rr:.2f}, LIMIT repaired {(rr*m2(h)-2*h*m1(h)+h*h)/h/h:.2f} | " + " | ".join(res), flush=True)
-def part4():
-    r = np.random.default_rng(270); print("PART 4 one cohort of volume 0, S263's world, scale estimated; price/gain at h = 1")
-    for lab, k in (("gamma in the noisy half", SK*sqrt(5)), ("normal", 0.)):
-        for J in ((100,) if QUICK else (100, 1000, 3000)):
-            w = np.r_[np.full(J//2, .1), np.ones(J-J//2)]
-            m, e, sd, s, o = sim(r, w, even(5), np.ones(J), np.r_[np.full(J//2, k), np.zeros(J-J//2)], 0., 1., N(J)*(1 if QUICK else 5), target=True)
-            print(f"{lab}, J={J:5d}: " + "%.2f (%.2f)" % ratio(o, 0, 1) + f" | sd check {sd:.2f}", flush=True)
-for p in (part1, part2, part3, part4): p()
+                out.append((f"{'normal' if sk == 0 else 'gamma'} T={T} h={h}: LIMIT fit {rho(h)/h/h:.2f}, ownfac (normal) {(b*m2(h)-2*a*h*m1(h)+h*h)/h/h:.2f}", 0, None))
+                out += [(f"  J={J:5d} ", 2, (J, sk, T, h)) for J in JS[1:]]
+    out.append(("PART 3 unequal true scales; price/gain at h = 1", 0, None))
+    out += [(f"{n}, J={J:5d}, ", 3, (J, n)) for n in ("unrelated to volume", "small cohorts noisier", "large cohorts noisier") for J in JS[1:]]
+    out.append(("PART 4 one cohort of volume 0, S263's world, scale estimated; price/gain at h = 1", 0, None))
+    out += [(f"{l}, J={J:5d}: ", 4, (J, k)) for l, k in (("gamma in the noisy half", SK*sqrt(5)), ("normal", 0.)) for J in ((100,) if QUICK else (100, 1000, 3000))]
+    return out
+if __name__ == '__main__':
+    pl = plan(); jobs = [(p, i, a) for i, (_, p, a) in enumerate(pl) if p]
+    jobs.sort(key=lambda j: -j[2][0])                                      # the longest first
+    with Pool(4) as pool: res = dict(zip((j[1] for j in jobs), pool.map(job, jobs, chunksize=1)))
+    for i, (head, p, _) in enumerate(pl): print(head + (res[i] if p else ""))
