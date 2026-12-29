@@ -64,7 +64,7 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] Common shift against the blend's price, and the per-pair count (2026-12-29, second review, `studies/literature.md` §10fb): short steps from Bell, Datta and Ghosh (2013) and from Poon and Lu (2015); version 1 presents both as its own. Draft: abstract sentence, table (Cai and Zhang 2016 added), changes list, references.
 - [ ] After this every contribution of article 1 that was checked is a short step from a named source. Its score of 21 (N 4) predates that: score the draft again before version 2 is posted.
 - [x] As an introduction to the framework (owner's idea, 2026-12-29: "maybe it could serve as an intro article"): paragraph "What this article is for", one sentence in the abstract, and Table `tab:models` (five models as `K = L + N`, and what applies to each). No new result.
-- [ ] Owner to decide: does version 2 have to pass the score gate? Claude's view: no. It is a correction of a posted article that claims too much, so it should go out whatever it scores; the score is still taken and recorded.
+- [x] Version 2 need not pass the score gate (owner, 2026-12-29): it corrects a posted article that claims too much. The score is still taken and recorded.
 - [ ] One `sceptic` round on the text changed since 2026-12-27 (the credits, the framing, Table `tab:models`), then the owner's read.
 
 ## How (when SSRN has approved version 1)
