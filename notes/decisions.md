@@ -6,7 +6,6 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-28, at commit 4eb4eab (articles only: status, and which key results have no article).
 
 ## Open: waiting for the owner
-- 2026-12-29: **How the book builds the theory** (`notes/book-plan.md`, section 2): from error terms and covariances between premiums, with the blend as a result instead of the starting point?
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
   Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
@@ -22,6 +21,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-29 (owner, "Sounds great"): **The book builds the theory from error terms and covariances between premiums**, with the blend as a result (`notes/book-plan.md`, section 2). The pilot runs unattended overnight, with an ambitious scope.
 - 2026-12-29 (owner, "Your 3 decisions make sense"): **The book:** `Y_jt` for observations; chapter 2 as pilot, with its bar; articles 2 and 3 become chapter material, and routine catch-ups of the paper and handbook stop (errors are still corrected).
   Also: no Lean appendix, the Lean list stays outside the book and is referred to; the theory may be rebuilt from scratch; a new release before anything is removed from the repo, and a larger clean-up once the book has matured.
 - 2026-12-29 (owner): **The book is reopened for planning**, high level first. Reason: the articles turned out not to be very novel. What the owner said:

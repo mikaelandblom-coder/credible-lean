@@ -120,7 +120,7 @@ If 1 or 2 fails, change the template before the next chapter. If only 3 fails, t
 Owner, 2026-12-29: `Y_jt` for observations, `μ` only for true levels; the pilot and its bar; articles 2 and 3 become chapter material (article 2, what fitting costs: chapters 12 and 13; article 3, cohort means and
 immature years: chapters 4 and 9); routine catch-ups of the paper and handbook stop, errors are still corrected; article 1, version 2, is finished as planned.
 
-*Open:* the route in section 2.
+Later the same day ("Sounds great"): the route in section 2, error terms and premium differences, with the blend as a result. The pilot starts in a new chat, which may go on with the rest of Part I if the pilot meets its bar.
 
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
