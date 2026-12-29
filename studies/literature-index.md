@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-844 papers: 219 full text, 457 abstract only, 125 not read, 43 not stated; 164 in references.tex.
+844 papers: 221 full text, 455 abstract only, 125 not read, 43 not stated; 164 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Boucher & Denuit | 2008 | Credibility premiums for the zero-inflated Poisson model and new hunger for bonus interpretation | §10aq | abstract only | no |
 | Boucher & Coulibaly | 2025 | Comparison of offset and ratio weighted regressions in Tweedie models with application to mid-term cancellations | §10dc | abstract only | no |
 | Boulesteix, Binder & Abrahamowicz | 2018 | On the necessity and design of studies comparing statistical methods | §10cl | abstract only | no |
-| Boylan & Johnston | 2003 | Optimality and robustness of combinations of moving averages | §10fa | abstract only | no |
+| Boylan and Johnston | 2003 | Optimality and robustness of combinations of moving averages | §10fa | full text | no |
 | Bradley, Cressie & Shi | 2011 | Selection of rank and basis functions in the spatial random effects model | §10br | abstract only | yes |
 | Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
 | Brandwein & Strawderman | 1989 | James-Stein estimation | §10ds | not read | no |
@@ -751,9 +751,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sugasawa, Tamae & Kubokawa | 2017 | Bayesian Estimators for Small Area Models Shrinking Both Means and Variances | §10an, §10az, §10by, §10do, §10ex | abstract only | yes |
 | Sugasawa | 2020 | Robust Empirical Bayes Small Area Estimation with Density Power Divergence | §10fa | full text | no |
 | Sun & Stephens | 2018 | Solving the empirical Bayes normal means problem with correlated noise | §10ed | abstract only | no |
-| Sundt | 1981 | Recursive credibility estimation | §10c, §10h | not read | no |
+| Sundt | 1981 | Recursive credibility estimation | §10c, §10h, §10fa | not read | no |
 | Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee, §10fa | full text | yes |
-| Sundt | 1988 | Credibility estimators with geometric weights | §10fa | abstract only | no |
+| Sundt | 1988 | Credibility estimators with geometric weights | §10fa | full text | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
 | Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |

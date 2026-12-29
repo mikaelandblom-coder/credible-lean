@@ -1,7 +1,7 @@
 # The next main research goal: candidates, bar, and what survived
 
 **Where I am** (2026-12-29, night run finished): **no candidate survives as a main goal.** By the rule as written, candidate 5 (can a bigger claim lower the premium?) was the one to take on; its statement is true and proved by hand, but it changes nothing an actuary would do (§4).
-Candidate 7 (how many years) is the best lead: its constant is known (Johnston et al. 1999, read 2026-12-29), what is left is narrower (§9) and waits for Boylan & Johnston (2003) and Sundt (1988). Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
+Candidate 7 (how many years) is the best lead: its constant is known (Johnston et al. 1999, read 2026-12-29), and the two closest papers, read the same day, ask the sharper question too (§10). What is left is a constant; proposed to the owner: park it. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
 
 Asked for by the owner: find the next main goal and take the best candidate as far as it honestly goes in one night. "None survives" is a full result.
 The owner decides whether it becomes the main goal; nothing here is decided.
@@ -155,7 +155,7 @@ None is new; each is a short step from the source in §3. *By hand* = the argume
 ## 7. Still unread, most wanted first
 
 1. ~~Grimmett & Ridenhour (1996)~~: read 2026-12-29, §8.
-2. ~~Johnston, Boylan, Meadows & Shale (1999)~~: read 2026-12-29, §9. **Now first:** Boylan & Johnston (2003), JORS 54(1), 109–115, doi 10.1057/palgrave.jors.2601472; Sundt (1988), IME 7(2), 113–122, doi 10.1016/0167-6687(88)90104-7.
+2. ~~Johnston, Boylan, Meadows & Shale (1999)~~: read 2026-12-29, §9. Boylan & Johnston (2003) and Sundt (1988): read 2026-12-29, §10.
 3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64, also NBER Technical Working Paper 163 (nber.org refuses automated downloads: ask the owner): L1.
 4. Bühlmann (1976), *Minimax credibility*, Scand. Actuar. J., doi 10.1080/03461238.1976.10405603: root of candidate 3.
 5. Rosenlund (2010), *Dispersion Estimates for Poisson and Tweedie Models*, ASTIN Bulletin 40, doi 10.2143/AST.40.1.2049229: candidate 10.
@@ -198,3 +198,21 @@ By the scale of §2 that is N = 2, so 5 would be dropped, and 7 would be the one
 - *Not covered:* unequal volumes, several `ρ` at once, `z` estimated.
 
 **What is left of the lead.** If one year's credibility is between 5 and 50 %, weights that fall by about 14 % a year may never be more than about 20 % from the best rule, without knowing the drift. That is a number from a grid, not a statement for every portfolio. *As a problem:* find the smallest worst ratio over all drifts in the class of L1, as a function of the range of one-year credibility, the number of years and `c`. *First* read the two papers.
+
+## 10. How many years: the two closest papers read (2026-12-29, post hoc)
+
+Sources in `studies/literature.md` §10fa. The gate's step 3 is now done for candidate 7.
+
+| Part of L1 | In print? |
+|---|---|
+| Best plain average against the best rule, random walk | Known, with the constant `2/√3` (Johnston et al. 1999) |
+| Mix of two averages, best lengths and weights | Known (Boylan & Johnston 2003) |
+| Drift guessed wrong | Tabulated for a random walk (Boylan & Johnston); for `ρ^h` with a tariff, one numerical example (Sundt 1988) |
+| "Older years count a fixed share less" as a practical rule in insurance | Known (Sundt 1988, after Gerber & Jones) |
+| **Worst case over all drifts, as a bound; several `ρ`; unequal volumes** | **Not found** in what was read |
+
+**Score.** N stays 3 (the question is in print, the bound is not), so by §2 the candidate still stands at 18. But two lines of §2 count against it: it changes little an actuary would do, since the rule is Sundt's and works in his example; and the worst case speaks at drifts and noise levels that the data cannot show.
+*Computed* (scratch; 10 equal years, one-year credibility 5 to 50 %, all `ρ`): Sundt's one-parameter rule, where `c` also sets the tariff's weight, is at worst 85 % above the best rule even with the best `c` (0.90). The 18 % of §9 needs the tariff's weight to be right as well, so it is the credibility factor, not the pattern of the years, that carries the risk; and the price of an estimated factor is our parked thread (roadmap 2m to 2p).
+
+**Proposal to the owner: park.** What is left is a sharp constant for a known rule. *Keep for practice, credited to Sundt (1988):* if levels may drift, let older years count a fixed share less (10 to 15 % a year on our grid) instead of choosing a number of years, and set the credibility factor separately.
+**Return when** the constant is needed, or real data with 10 or more years per cohort can show whether the falling weights help.

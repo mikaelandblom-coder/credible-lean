@@ -6,6 +6,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-28, at commit 4eb4eab (articles only: status, and which key results have no article).
 
 ## Open: waiting for the owner
+- 2026-12-29: **Next main goal: none survived the night run** (`notes/next-goal.md`). Two questions: drop "can a bigger claim lower the premium?" (Claude: yes, too small to matter), and park "how many years" after five papers read (Claude: yes, what is left is a constant for a known rule, §10).
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
   Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
