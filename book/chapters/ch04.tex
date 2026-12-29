@@ -145,7 +145,7 @@ In the setting of Definition~\ref{def:model} suppose that $\beta$ is known, and 
 \SP
 \begin{proof}
 $K$ is symmetric, so $Kd=\ell$ has a solution if $\ell$ is orthogonal to every $f$ with $Kf=0$. For such an $f$, $\Var(f\T y)=f\T Kf=0$, so $f\T\ell=\Cov(f\T y,m)=0$. The class is closed under mixing. Let $P^*$ be the stated premium. Its error has mean zero. The difference $P-P^*$ for $P\in\cP$ is a constant plus some $h\T y$, so
-$\E[(P^*-m)(P-P^*)]=\Cov(P^*-m,h\T y)=h\T(Kd-\ell)=0$, and $P^*$ is best by Theorem~\ref{thm:price}. Finally $\MSE(P^*)=d\T Kd-2d\T\ell+v=v-\ell\T d$.
+$\E[(P^*-m)(P-P^*)]=\Cov(P^*-m,h\T y)=h\T(Kd-\ell)=0$, and $P^*$ is best by Theorem~\ref{thm:price}. Finally $\MSE(P^*)=d\T Kd-2d\T\ell+\Var(m)=\Var(m)-\ell\T d$.
 \end{proof}
 
 The unbiased linear premiums form a class inside this one. So the price of not knowing $\beta$ is the mean square of the difference between the two best premiums. In the setting of Theorem~\ref{thm:bs} they are $z_j\Yb_j+(1-z_j)\mu$ and $z_j\Yb_j+(1-z_j)\hat\mu$, and the price is $(1-z_j)^2\tau^2/z_\bullet$, the second term of \eqref{eq:bsmse}.
@@ -230,7 +230,7 @@ In the setting of Definition~\ref{def:means} let all $v_j>0$.
   \[
     \frac{(2+(J-2)r)^2}{4(1-r)(1+(J-1)r)} .
   \]
-  \item \emph{A wrong $\kappa$.} Let the errors be uncorrelated. The rule of Theorem~\ref{thm:bs}, computed with $f\,v_j$ in the place of $v_j$ for all $j$, where $f>0$, has at most $(1+f)^2/(4f)$ times the mean squared error of the best one. In the classical model this is the use of $f\kappa$ instead of $\kappa$.
+  \item \emph{A wrong $\kappa$.} Let the errors be uncorrelated. The rule of Theorem~\ref{thm:bs}, computed with $f\,v_j$ in the place of $v_j$ for all $j$, where $f>0$, has at most $(1+f)^2/(4f)$ times the mean squared error of the best one. In the classical model this is the use of $f\kappa$ instead of $\kappa$. For one cohort with known $\mu$ this is Proposition~\ref{prop:kappa}.
   \item \emph{Wrong variances.} Let the true correlations of the errors be used, and let the true variances be $\tau^2=h_0\tilde\tau^2$ and $v_j=h_j\tilde v_j$, where $\tilde\tau^2>0$ and $\tilde v_j>0$ are the assumed ones and all $h_0,h_1,\dots,h_J$ lie between $a>0$ and $A$. Suppose that the errors are uncorrelated or that $h_1=\dots=h_J$. Then the rule from the assumed values has at most $(a+A)^2/(4aA)$ times the mean squared error of the best one.
 \end{enumerate}
 \end{corollary}

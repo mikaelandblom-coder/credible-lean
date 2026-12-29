@@ -50,7 +50,7 @@ Cohort & volume & own mean & $z_j$ & $\hat\mu$ & premium & MSE & $\mu$ known & n
 \end{table}
 
 \paragraph{The total comes out right.} Multiply the premiums by the volumes 40, 10 and 2.5 and add: \N{tot}. The observed costs give the same: $40\cdot\N{y1}+10\cdot\N{y2}+2.5\cdot\N{y3}=\N{tot}$ (both computed before rounding; the rounded figures shown give 10264.8). Corollary~\ref{cor:balance} shows that this is no accident here. It is in general lost
-when the errors of different cohorts have unequal covariances, or when the weights of the total are not the volumes of the noise (Chapter~4).
+when the errors of different cohorts have unequal covariances, or when the weights of the total are not the volumes of the noise (Chapter~\ref{ch:stairs}).
 
 \paragraph{One error for everybody.} Suppose that all three means also contain one and the same error, say a fixed cost per policy that was booked wrongly for everybody, with variance 100. Every error variance grows by 100, and every pair of errors now has covariance 100. The weights should not change: moving all the data by the same amount
 moves every weighted average by that amount, whatever the weights. So the errors 204, 600 and 1104 become 304, 700 and 1204, and the best weights stay as they are.
@@ -76,7 +76,7 @@ $\Yb_1$ alone.
       z_j=\frac{\tau^2}{\tau^2+v_j-c},\qquad b_j=\frac{z_j}{z_1+\dots+z_J},\qquad \hat\mu=\sum_jb_j\Yb_j,\qquad P_j=z_j\Yb_j+(1-z_j)\hat\mu .
     \]
     With $c=0$ and $v_j=\sigma^2/w_\dotj$ the factor is $w_\dotj/(w_\dotj+\kappa)$ with $\kappa=\sigma^2/\tau^2$. The mean squared error is $c+\tau^2(1-z_j)+\tau^2(1-z_j)^2/(z_1+\dots+z_J)$.
-  \item \textbf{If the covariances differ,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~4.
+  \item \textbf{If the covariances differ,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~\ref{ch:stairs}.
 \end{enumerate}
 
 \paragraph{The year shock in the portfolio.} Add the \texttt{shock} column, which already holds $\lambda_js_t$, to the corner of the data (cohorts 1 to 3, years 1 to 4), with $\tau^2=900$ and $\sigma^2=9000$ as before. Shocks with variance $\Var(s_t)=\omega^2=400$, uncorrelated between years, with the noise and with the levels, give the errors of the means of cohorts $i$ and $j$ the covariance
@@ -123,7 +123,7 @@ There are $J\ge2$ cohorts with means
 The number $\mu$ is unknown. The levels $a_j$ and the errors $\varepsilon_j$ have mean zero and finite variance. The levels are uncorrelated with each other and with all errors, and $\Var(a_j)=\tau^2>0$. We write $v_j=\Var(\varepsilon_j)$ and $c_{ij}=\Cov(\varepsilon_i,\varepsilon_j)$ for $i\ne j$. The numbers $\tau^2$, $v_j$ and $c_{ij}$ do not depend on $\mu$.
 \end{definition}
 
-This is Definition~\ref{def:model} with $y=(\Yb_1,\dots,\Yb_J)\T$, $X=\one$ and, for the target $\mu_j$, $x_0=1$, $v=\tau^2$ and $\ell$ equal to $\tau^2$ in place $j$ and 0 elsewhere. The covariance matrix $\Kb$ has $\Kb_{jj}=\tau^2+v_j$ and $\Kb_{ij}=c_{ij}$. It is positive definite, because
+This is Definition~\ref{def:model} with $y=(\Yb_1,\dots,\Yb_J)\T$, $X=\one$ and, for the target $\mu_j$, $x_0=1$, $\Var(m)=\tau^2$ and $\ell$ equal to $\tau^2$ in place $j$ and 0 elsewhere. The covariance matrix $\Kb$ has $\Kb_{jj}=\tau^2+v_j$ and $\Kb_{ij}=c_{ij}$. It is positive definite, because
 $h\T\Kb h=\tau^2\sum_jh_j^2+\Var(\sum_jh_j\varepsilon_j)>0$ for $h\neq0$. So the best weights are unique (Theorem~\ref{thm:linear}(c)). In this chapter ``best'' means best among the unbiased linear premiums computed from the means. By Theorem~\ref{thm:linear}(b), used repeatedly:
 \begin{quote}
   \emph{Test.} Weights that sum to one are best for a target with mean $\mu$ if and only if the error of the premium has the same covariance with each of $\Yb_1,\dots,\Yb_J$.
@@ -148,7 +148,7 @@ In the setting of Definition~\ref{def:means} let $c_{ij}=0$ for all $i\neq j$, a
 \begin{proof}
 All weights below sum to one. Note that $\Var(\Yb_i)=\tau^2/z_i$ and that different means are uncorrelated.
 
-\emph{(a)} $\Cov(\hat\mu-\mu,\Yb_i)=\frac{z_i}{z_\bullet}\cdot\frac{\tau^2}{z_i}=\frac{\tau^2}{z_\bullet}$ for every $i$, so the test is passed. In \eqref{eq:msebest} we have $v=0$, $\ell=0$ and $\lambda=\tau^2/z_\bullet$.
+\emph{(a)} $\Cov(\hat\mu-\mu,\Yb_i)=\frac{z_i}{z_\bullet}\cdot\frac{\tau^2}{z_i}=\frac{\tau^2}{z_\bullet}$ for every $i$, so the test is passed. In \eqref{eq:msebest} we have $\Var(m)=0$, $\ell=0$ and $\lambda=\tau^2/z_\bullet$.
 
 \emph{(b)} Using (a), and $\Cov(\mu_j,\Yb_i)=\tau^2$ for $i=j$ and 0 otherwise,
 \[
@@ -312,7 +312,7 @@ A rate that goes down when another cohort's cost goes up is hard to explain to a
 
 \begin{question}[Which shared errors are equal?]
 Theorem~\ref{thm:equal} makes an error that is shared equally harmless for the weights. Whether the shared errors in real portfolios are close to equal, in covariance and not in correlation, is an empirical question. If a year shock is proportional to the cost level, as an error in a claims index is, its loadings are as
-unequal as the levels. Chapter~4 gives the price when they are not equal; Chapter~15 is to look at real data.
+unequal as the levels. Chapter~\ref{ch:stairs} gives the price when they are not equal; Chapter~15 is to look at real data.
 \end{question}
 
 \section{Sources and credit}
