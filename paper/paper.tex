@@ -4164,6 +4164,11 @@ tariff in each of the $T$ years and measure the coefficients' year-to-year
 spread $Q$ in their own metric; then
 $\gamma_Q = (1 - Q/((T-1)\chi^2))^+$, which is Bühlmann's $z = 1 - 1/F$
 with the coefficient vector as the level and the years as the observations.
+One part is still missing: an entity's own level is the same every year, so it
+does not show in $Q$, and $\gamma_Q$ takes it for an effect of the tariff. The
+factor is then somewhat too large (Petersen, 2009, warns of the same for standard errors). With equal volumes and known variances this
+costs at most $k/(4J)$ of the error for $J$ entities: little for a
+large portfolio, worth correcting with few entities per covariate (\finding{55}).
 
 On the property fund the per-year fits give $Q = 137$ on 44 degrees of
 freedom, where about 44 is expected without year shocks, almost all of it
@@ -4697,7 +4702,7 @@ was read in full or only from an abstract or summary.
   Tariff first, then experience, is one two-level BLUP; Copas' shrinkage is its moment estimator (\finding{55}) &
   Piepho, Williams and Ogutu (2013); Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
   The first is known in substance: Piepho et al.\ have two-stage fitting that gives the full model's BLUP. The others shrink the tariff, or regress with credibility weights. For cells that share year shocks
-  the factor is a short step from Copas: the noise part is read from the spread between independent years & Piepho et al.\ full (§10ei); Copas without the discussion (§10fc); others abstracts (§10ah, §10bi) \\
+  the factor is a short step from Copas: the noise part is read from the spread between independent years & Piepho et al.\ full (§10ei); Copas without the discussion, Petersen (2009, in draft) (§10fc); others abstracts (§10ah, §10bi) \\
 % novelty: N11 2026-12-28
   Closed-form price of the fitted matrix blend against split slices (\finding{63}) &
   Ito and Kubokawa (2021); Prasad and Rao (1990); Fay (1987); Benavent and Morales (2016) &

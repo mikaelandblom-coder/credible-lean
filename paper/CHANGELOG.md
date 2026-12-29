@@ -12,7 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-29
-- Credit: the per-pair count for cohorts with different histories is in print (Andronov 2022), not ours.
+
+- Credibility on top of a tariff GLM: **corrected**, the year-aware factor counts the entities' own levels as effects of the tariff and is somewhat too large; what that costs at most (Finding 55).- Credit: the per-pair count for cohorts with different histories is in print (Andronov 2022), not ours.
 
 ## 2026-12-28
 - New, §7 ("Beyond second moments"), moved from article 2: what the first-order price leaves out, and a table with an example of what a cut and damped fit costs under four laws.

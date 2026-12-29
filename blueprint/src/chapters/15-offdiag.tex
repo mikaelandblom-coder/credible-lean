@@ -360,7 +360,9 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   When a tariff cell shares year shocks, $\chi^2$ must be read against the year-to-year spread $Q$ of per-year
   fits (Theorem~\ref{thm:integral_yearChi2}); an entity-clustered sandwich sees no covariance between entities
   and misses it (Wisconsin data: $Q = 137$ on 44 degrees of freedom, sandwich $\hat\gamma = 0.86$ against a
-  held-out optimum near $0.3$).
+  held-out optimum near $0.3$). The signal in Theorem~\ref{thm:integral_yearChi2} contains the entity levels, which $G$ holds
+  together with the effects: for the ridge step their part $T\tau^2\operatorname{tr}(B\,LL^T)$ must be counted as noise too
+  (corrected 2026-12-29; by hand).
 \end{remark}
 
 \subsection*{Tariff and credibility fitted on the same data}

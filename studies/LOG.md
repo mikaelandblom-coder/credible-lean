@@ -1849,7 +1849,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     refitting on held-out years; the remaining gap to CV is within 1 SE. Caveat: Q over a block of type dummies
     depends on which type is the base (the intercept is outside the block); a sum-to-zero coding would remove that.
     For practice: before experience rating on top of a tariff, refit the tariff per year; if `Q` is well above
-    `(T − 1)k`, shrink its relativities by `γ_Q`.
+    `(T − 1)k`, shrink its relativities by `γ_Q`. *Correction 2026-12-29:* `γ_Q` counts the entities' own levels, which do not change between
+    years, as signal and is somewhat too large (Finding 55 (D)); the numbers here are as run, and with this fund's small levels should move little (not recomputed).
   *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; proved in `TariffBlend.lean`, handbook `res:tariffThenExperience`); the sizes are one data set.
 
 - S100. *[theory + numerical]* **The Fay–Herriot moment τ̂² in corrBS** (PLAN Pending "Gain against price", the last

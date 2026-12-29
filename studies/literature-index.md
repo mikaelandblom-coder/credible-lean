@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-863 papers: 237 full text, 454 abstract only, 127 not read, 45 not stated; 169 in references.tex.
+864 papers: 238 full text, 453 abstract only, 125 not read, 48 not stated; 169 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -248,7 +248,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Eubank | 1988 | Optimal grouping, spacing, stratification, and piecewise constant approximation | §10ew | abstract only | no |
 | Fabrizi, Salvati & Pratesi | 2012 | Constrained small area estimators based on M-quantile methods | §10di | abstract only | no |
 | Fakoor et al. | 2023 | Flexible Model Aggregation for Quantile Regression | §10fa | full text | no |
-| Fama & MacBeth | 1973 |  | §10fc | not read | no |
+| Fama & MacBeth | 1973 | Risk, Return, and Equilibrium: Empirical Tests | §10fc | not stated | no |
 | Fan, Fan & Lv | 2008 | High dimensional covariance matrix estimation using a factor model | §10ed | abstract only | no |
 | Fan, Liao & Shi | 2015 | Risks of large portfolios | §10ed | abstract only | no |
 | Fan, Wang & Zhu | 2021 | A shrinkage principle for heavy-tailed data: high-dimensional robust low-rank matrix recovery | §10dk | abstract only | no |
@@ -633,7 +633,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
 | Pesaran & Pick | 2011 | Forecast combination across estimation windows | §10fa | abstract only | no |
 | Pesaran & Smith | 2024 | Identifying and exploiting alpha in linear asset pricing models with strong, semi-strong, and latent factors | §10ed | abstract only | no |
-| Petersen | 2009 |  | §10fc | not read | no |
+| Petersen | 2009 | Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches | §10fc | not stated | no |
 | Petrucci, Pratesi & Salvati | 2005 | Geographic information in small area estimation: small area models and spatially correlated random area effects | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 | Robust small area estimation combining time series and cross-sectional data | §10d | not stated | no |
 | Pfeffermann & Barnard | 1991 | Some new estimators for small-area means with application to the assessment of farmland values | §4, §10ei | full text | yes |
@@ -732,7 +732,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Shi & Yang | 2018 | Pair Copula Constructions for Insurance Experience Rating | §10ag | not read | no |
 | Shiferaw & Galpin | 2016 | Area specific confidence intervals for a small area mean under the Fay-Herriot model | §10bt | abstract only | no |
 | Shinozaki & Chang | 1993 | Minimaxity of empirical Bayes estimators of the means of independent normal variables with unequal variances | §10dh, §10dx | full text | no |
-| Shinozaki & Chang | 1996 | Minimaxity of empirical Bayes estimators shrinking toward the grand mean when variances are unequal | §10dh, §10fc | abstract only | no |
+| Shinozaki & Chang | 1996 | Minimaxity of empirical Bayes estimators shrinking toward the grand mean when variances are unequal | §10dh | full text | no |
 | Shumway & Stoffer | 1982 | An approach to time series smoothing and forecasting using the EM algorithm | §10h | abstract only | no |
 | Shuster | 2010 | Empirical vs natural weighting in random effects meta-analysis | §10dz | abstract only | no |
 | Sidik & Jonkman | 2019 | A note on the empirical Bayes heterogeneity variance estimator in meta-analysis | §10dh | abstract only | no |
@@ -787,6 +787,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Taylor & Vu | 2021 | Auto-balanced common shock claim models | §10bn, §10dk | full text | no |
 | Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | abstract only | yes |
 | Theobald | 1974 | Generalizations of mean square error applied to ridge regression | §10cs, §10cv, §10cz, §10da | full text | yes |
+| Thompson | 2005 |  | §10fc | not stated | no |
 | Tiao & Ali | 1971 |  | §10fe | abstract only | no |
 | Tibshirani & Tibshirani | 2009 | A bias correction for the minimum error rate in cross-validation | §10x | not read | no |
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |
