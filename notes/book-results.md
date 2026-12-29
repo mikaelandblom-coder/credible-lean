@@ -19,6 +19,18 @@ confirm them when it takes up the second list. "Paper" means proved in the book,
 | (b) next year's outcome | none | all: paper |
 | Prop. `prop:means` | `blup_cells_eq_aggMat_mulVec_blupWeight` (`Core/CohortMeans.lean`): uncorrelated levels, same years for all, one cohort as target | unequal histories, correlated levels, general targets |
 
+### Chapter 3, Where the credibility factor comes from
+| Book result | Lean | Not covered by Lean |
+|---|---|---|
+| Thm `thm:bs`, Bühlmann and Straub | `Core.blupWeight_diag_eq_blendWeight`; error of the collective estimate: `invTotal_inv_of_equalCov` with `c = 0` | the mean squared error of the premium |
+| Cor. `cor:bscells`, from single observations | `blup_cells_eq_aggMat_mulVec_blupWeight` | cohorts with different years |
+| Cor. `cor:balance`, the total | `bs_balance` (`Core/Balance.lean`) | |
+| Prop. `prop:common`, a term of the same shape as the mean | `blup_add_of_mem_range`, `predMse_blup_add_of_mem_range` | a target that contains the term; singular `K` |
+| Thm `thm:equal`, equal covariances | `Core.b_eq_of_equalCov`, `Core.bestZ_of_equalCov`, `blendWeight_eq_blupWeight_of_equalCol` | that the factors never add up to zero (the book proves it); the mean squared error |
+| Thm `thm:blend`, when the best rule is a blend | `exists_blendWeight_eq_blupWeight_iff` (uniqueness of the factor not seen as a separate statement) | |
+| Prop. `prop:onecollective`, one collective estimate for everybody | none | all: paper |
+| Prop. `prop:own`, own weight above one | `Core.one_sub_ownWeight`, `Core.one_lt_ownWeight_iff` (`Core/OwnWeight.lean`) | |
+
 ## 2. What Lean should prove
 In order of use to the book. Each is a known fact or a short proof that the book prints; nothing here is claimed as new.
 
@@ -29,3 +41,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
 3. **Volume-weighted means lose nothing, general form** (backs `prop:means`): unequal histories, any covariances of the levels, any target that is a combination of the levels.
 4. **Any finite number of targets, and next year's outcome** (backs `prop:targets`).
 5. **The premium form of the best rule** (backs the last line of `cor:formula`).
+6. **When one collective estimate serves all cohorts** (backs `prop:onecollective`; found while writing, not in Lean in any form). With uncorrelated levels of variance `τ² > 0` and error covariance `V`: there are a weighted average `Q` and factors
+   `zⱼ ≠ 0` with `zⱼȲⱼ + (1 − zⱼ)Q` best for every `j`, iff there are `uⱼ ≠ −τ²`, `Aⱼ`, `fⱼ` with `Vᵢⱼ = Aⱼ − uⱼfᵢ` for `i ≠ j` and `Vⱼⱼ = uⱼ + Aⱼ − uⱼfⱼ`. Worked example: `τ² = 900`, `v = (1300, 1100, 900)`, covariances `300, 200, 100`, all factors `1/2`, `Q = (2, 3, 4)/9`
+   although the best estimate of the mean is `(5, 6, 7)/18`. No literature search has been made; do one before anything is called new.
+7. **The mean squared error of the Bühlmann–Straub premium** and of the premium under equal covariances (backs `eq:bsmse`, `thm:equal`): `c + τ²(1 − zⱼ) + τ²(1 − zⱼ)²/z•`, and `z• ≠ 0` under equal covariances.

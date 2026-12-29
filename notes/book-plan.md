@@ -139,3 +139,10 @@ Later the same day ("Sounds great"): the route in section 2, error terms and pre
   - **A trap with singular `K`.** `K`, `ℓ` and `v` must be moments of the same variables. Written down or estimated separately they can be incompatible, and then no best rule exists (`K = 0`, `ℓ = (1, 0)`). With an invertible `K` the mistake does not show.
   - **Best weights depend on the unknown mean** when the noise variance does, as for claim counts. An open question in the chapter; it matters in practice.
   - On the example the own mean is closer to the truth than the best premium: a useful reminder of what one draw shows.
+- 2026-12-29, chapter 3 (bar points 1 and 2 met; 115 of 115 numbers; the first sceptic found no gap in a proof but 15 false or loose sentences around them):
+  - **A claim in our own story was wrong.** "With unequal covariances no single collective estimate serves everybody" is false. There is a wider family in which one collective figure serves all cohorts, and it is *not* the best estimate of the overall level.
+    The chapter now has the exact condition (`prop:onecollective`, six lines, on paper only). The theorem "the best rule is a blend iff ..." stands: it defines a blend with the best estimate of the level.
+  - **"Small correlations cost little" is not a rule.** In the corner of the data ignoring the shock costs 0.6 %; with 100 cohorts and a correlation of 0.10 within half of them it costs about 30 %. The number of cohorts that share the error matters as much as the correlation.
+  - **The credibility factor needs the variance minus the covariance.** A shared error that changes from year to year is part of what one measures as noise; leave it in and the factor is too low.
+  - The best rule can put a negative weight on a correlated neighbour although the correlation is only one third (example with seven cohorts).
+  - Reading status slipped in the first draft: three sources were called read that the log does not show as read. Check every "read" against `studies/literature.md`.

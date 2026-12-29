@@ -76,4 +76,12 @@ u = [dict(cohort=j, year=t, volume=50.0 if (j, t) in ((1, 1), (2, 6)) else 1.0, 
 Ku = cell_cov(u, shock=True); lu = np.array([900.0 * (c["cohort"] == 1) for c in u]); Au = mean_matrix(u)
 o("cells", mse(best(Ku, lu)[0], Ku, lu), 0)
 Ku = Au @ Ku @ Au.T; o("means", mse(best(Ku, 900 * I2[0])[0], Ku, 900 * I2[0]), 0)
+# 100 cohorts, own noise 20000; 50 of them share an error with variance 555 * 4 = 2220
+lam = np.r_[np.zeros(50), np.full(50, 2.0)]
+Kh = np.diag(np.full(100, 900 + 20000.0)) + 555.0 * np.outer(lam, lam)
+Kn = np.diag(900 + 20000 + 555.0 * lam ** 2); I = np.eye(100)
+for k, j in (("low", 0), ("high", 99)):
+    d, _ = best(Kh, 900 * I[j]); d0, _ = best(Kn, 900 * I[j])
+    o(f"hund.{k}", mse(d, Kh, 900 * I[j]), 0); o(f"hund.{k}0", mse(d0, Kh, 900 * I[j]), 0)
+o("hund.r", 2220 / 22220, 2)
 o.save()
