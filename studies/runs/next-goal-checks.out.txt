@@ -1,0 +1,26 @@
+A  one cell grows: own rate falls somewhere
+     10 cohorts: 62 of 192 portfolios; medians: rate at the peak 1.27, lowest after it 1.21, the cell at the peak 6.1 times the average
+     30 cohorts: 145 of 200 portfolios; medians: rate at the peak 1.53, lowest after it 1.31, the cell at the peak 10.5 times the average
+    100 cohorts: 200 of 200 portfolios; medians: rate at the peak 2.23, lowest after it 1.67, the cell at the peak 20.9 times the average
+B  portfolios as drawn: some cell where more claims lower the own rate (150 portfolios per row)
+   5 claims a cell, size cv 1, cap inf: 10: 3/134, 30: 0/149, 100: 0/150
+   5 claims a cell, size cv 3, cap inf: 10: 5/100, 30: 14/129, 100: 9/141
+   5 claims a cell, size cv 3, cap 10: 10: 3/119, 30: 2/143, 100: 0/150
+   50 claims a cell, size cv 5, cap inf: 10: 3/134, 30: 5/150, 100: 4/150
+   50 claims a cell, size cv 5, cap 10: 10: 0/150, 30: 0/150, 100: 0/150
+C  merging equal levels by least squares: true error over stated (normal, sigma2 known)
+   5 merged into 2: 2.1 (0.04)
+   20 merged into 2: 7.1 (0.06)
+   20 merged into 5: 3.9 (0.03)
+   50 merged into 2: 16.6 (0.09)
+   50 merged into 5: 9.5 (0.05)
+D  best plain average and z against the best linear rule: largest ratio found (20,000 random worlds per number)
+   one drift, equal volumes: 3 years 1.10, 5 years 1.11, 10 years 1.13
+   up to three drifts, equal volumes: 3 years 1.11, 5 years 1.17, 10 years 1.24
+   one drift, volumes within a factor 3: 3 years 1.18, 5 years 1.18, 10 years 1.18
+E  overlapping years, z = 0.3: weight of the newest year, then older, %: [ 6.  10.2 13.1 15.2 16.6 11.6  8.2  5.7  4. ] sum 1.0
+F  z = N/(N + K): excess of the total, %, all levels equal / levels that vary with relative variance 1/K
+   n 20, K 20: 1.27 / 2.50   (probabilities sum to 1.000000, 1.000000)
+   n 20, K 100: 0.69 / 0.83   (probabilities sum to 1.000000, 1.000000)
+   n 100, K 100: 0.25 / 0.50   (probabilities sum to 1.000000, 1.000000)
+G  tower rule: mismatches in 20,000 cases: 0
