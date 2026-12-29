@@ -9,7 +9,7 @@ confirm them when it takes up the second list. "Paper" means proved in the book,
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
 | Thm `thm:one`, the best mixture | `errVar_eq`, `bestZ_unique` (`Core/Blend.lean`), for given variances and covariances | the volume form `σ²/(w + κ)` as a statement of its own |
-| Prop. `prop:safe`, factor two | `Core.forall_predMse_tariff_le_iff`, `Core.forall_predMse_blup_le_own_iff` (`Price/SafeFit.lean`), whole portfolios, "never worse" | strictly better; the conditions `z < 2z*`, `z > 2z* − 1` for one cohort |
+| Prop. `prop:safe`, factor two | `Core.forall_predMse_tariff_le_iff`, `Core.forall_predMse_blup_le_own_iff` (`Price/SafeFit.lean`), whole portfolios, "never worse"; for one cohort `errVar_le_zero_iff`, `errVar_le_one_iff`, `errVar_factorTwo` (`Core/Blend.lean`) | only that it is strictly better |
 | Prop. `prop:kappa`, a wrong `κ` | `oneCohortMse_sub`, `Core.predMse_blup_sub_le_best` (`Price/WrongK.lean`) | when equality holds |
 | Prop. `prop:sqrt`, full credibility at `8κ` | none | all: paper (known, Mahler 1986) |
 | Cor. `cor:geo`, geometric mean | none looked for beyond Finding 141 (c), by hand | all: paper |

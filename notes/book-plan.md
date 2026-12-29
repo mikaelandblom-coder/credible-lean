@@ -183,3 +183,10 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
   - "A wrong table costs little" holds for slightly wrong tables only. At correlation 0.8 the rate is 1.74 times as bad and the quoted error 1.41 times too small.
   - Two credits were missing although we had read the papers (Mahler 1986, Neuhaus 1996). Search `studies/literature.md` by *result*, not by author, before writing the credit section.
   - A new number script silently overwrote four numbers of chapter 2; the build now stops on a name used twice.
+- 2026-12-29, chapter 1 (bar point 2 met: 106 of 106 numbers. Point 1 met only at the **fourth** check, after three rounds of fixes; no theorem was false in any round):
+  - **What kept failing was conditions, not proofs.** Checks 2 and 3 found the link between variance and volume standing in the running text and not in the statement, and a corollary that did not say which premium it spoke of. The easiest chapter needed the most rounds: familiar
+    material invites sentences without their conditions. For the next chapters: put the whole setting in one definition, and have every result name it.
+  - **Full credibility can be rescued.** With the full-credibility volume at `8κ` the square-root rule loses at most 12.5 % against the best mixture, the same largest loss as `κ` wrong by a factor two. Found by our own algebra, then found in Mahler (1986), a paper we already cited: read a source's main text, not only the appendix we came for.
+  - **A cohort far from the tariff is worse off with credibility** as soon as its level differs by more than `√(2τ² + v)` (known, Hull and Kolesár 2026). "Best" is an average over cohorts, and the book now says so in its first chapter.
+  - Three "not traced" or "always" lines were wrong against our own log.
+- 2026-12-29, Part I read as a whole: the order holds. Changed: a road map in the preface, `v` had two meanings, chapter 4 now points back to chapter 1 for a wrong `κ`. Repetition is mild (the wrong `κ` in chapters 1 and 4, for one cohort and for a portfolio) and kept, because chapter 1 must stand alone.
