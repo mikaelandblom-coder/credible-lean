@@ -99,6 +99,7 @@ continue the numbering here; the full text and its trust label are below.
 | S249 | `runs/article1-v2.py` | Exact numbers for article 1, version 2: figure 1, the cost of cohort means with one cohort growing 20 % a year (0.16 / 0.91 / 6.94 % at `ρ` = 0.3 / 0.6 / 0.9), Bühlmann–Straub at the expected `τ̂²` (three cohorts: 1.59 against the bound 1.56), and the probability of a negative `τ̂²` |
 | S250 | `runs/noise-projection.js` | **Projecting a coverage table in units of the noise (Finding 200): slightly better in the slices fit on independent noise, much worse there on coupled draws, worse in the layers fit: no default changed** (protocol first; first run broken by a reporting bug, rerun unchanged; the slices switch the rule asked for was withdrawn, post hoc) |
 | S251 | `runs/article3-outside.py` | Reproduction of article 3's triangle figures from its text and the public CAS file: **all recompute after the description was completed** (four gaps); one figure was rounded wrong (27 % is 28 %); the later-years difference holds only at five unconverged rounds (−0.43; converged −0.41) |
+| S269 | `runs/lgpif-glm-levels.js` (+ `-posthoc.js`) | **S99 again with the entity levels taken out of the year-aware factor (Finding 55 (D); protocol first): the factors do not move.** The level variance is estimated at 0 in every fold, so γ_Q is unchanged (0.553, × split 98.9; γ CV 98.4, difference +0.48 ± 0.65); a check without that estimate raised γ (0.644). *Post hoc:* even at S148's τ̂² no factor falls by more than 0.03 |
 | S268 | `runs/steady-pull.js` | **A repair of `corrBS/3`'s pull with equal volumes (`corrBS/4`; protocol first): steady, but does not pass; no default changed.** Its weight no longer depends on units, order or tiny volume differences; accuracy fails the protocol, chiefly with 3 years of data; the pooled rule for volumes that do not tell is far worse |
 | S267 | `runs/switch-pulled-noise.py`, `.js` (+ four explorations) | **Own noise variances pulled to the pool, skewed claims (protocol first; Finding 208 (c)): the default `corrBS/3` loses to the average at small factors from about 100 cohorts, `BS/1` does not; with 30 cohorts or larger factors no failure.** Post hoc: rare losses can leave no border even when the total is kept; with equal or nearly equal volumes the pull's weight is not determined by the data |
 | S266 | `runs/switch-estimated-noise.py` | **Always fit or test first with estimated noise variances, skewed claims (protocol first; Finding 208 (a), (b)): one pooled scale behaves as known variances, border 0.84; one variance per cohort fails** (price/gain 13, 259, 3,475 at 100, 1,000, 10,000 cohorts); pooled scale fails if large cohorts are noisier per unit |
@@ -1851,7 +1852,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     depends on which type is the base (the intercept is outside the block); a sum-to-zero coding would remove that.
     For practice: before experience rating on top of a tariff, refit the tariff per year; if `Q` is well above
     `(T − 1)k`, shrink its relativities by `γ_Q`. *Correction 2026-12-29:* `γ_Q` counts the entities' own levels, which do not change between
-    years, as signal and is somewhat too large (Finding 55 (D)); the numbers here are as run, and with this fund's small levels should move little (not recomputed).
+    years, as signal and is somewhat too large (Finding 55 (D)); the numbers here are as run, and with this fund's small levels should move little (not recomputed). *Recomputed (S269):* the factors do not move.
   *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; proved in `TariffBlend.lean`, handbook `res:tariffThenExperience`); the sizes are one data set.
 
 - S100. *[theory + numerical]* **The Fay–Herriot moment τ̂² in corrBS** (PLAN Pending "Gain against price", the last
@@ -3812,3 +3813,26 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Hand formulas** (part H): exact slope for equal volumes, 0 mismatches in 14,642 tables; noise variance not computed from the claim, volume-weighted average, any volumes: 0 falls in 20,000; limit of `z` for one huge year, 0 mismatches in 5,000. With the noise variance taken from the other groups a rise of 1 % never occurred, any rise in at most 0.2 % (credibility-weighted average, outside the proof).
   *Post hoc* (`runs/claim-lowers-rate-any.py`, 16 of the worlds, 500 portfolios each), because a reviewer's scratch runs had 2 to 7 %: with **any** claim taken away, some rise in 0.2 to 8.6 % of portfolios, at least 1 % in at most 2.0 %, at least 5 % in at most 0.4 %. The reason I wrote in that script before running it (claims in a group's good years) is wrong: they are 0 to 11 % of the cases. The rest are claims other than the largest, in years above the group's own mean.
   *Tried:* sizes with cv 3 only, one spread of volumes and of levels, standard fit only. *General:* the exact condition is in the note; no Finding.
+
+- S269. *[protocol first; two checks post hoc]* **The year-aware factor on LGPIF with the entity levels taken out** (2026-12-29;
+    `runs/lgpif-glm-levels.js`, protocol 821f09a, bootstrap seed 20261130; S99's saved output untouched).
+  **The choice the finding left open.** Its formula and the Lean statement use one metric `V_t` (noise only) for `χ²` and `Q`.
+    S99 takes `χ²` in the pooled entity-clustered sandwich `V_p` and `Q` in each year's sandwich. Three terms were fixed before the
+    run: **A** (primary) `τ̂²·tr(V_p⁻¹LLᵀ)`, the metric of `χ²`; **B** the same year by year in `Q`'s metric; **C** no `τ̂²`, the
+    cross-year covariance of each entity's scores. `τ̂²`: Bühlmann–Straub on the total relativities, volume `w μ^{2−p}`.
+  **Result.** `τ̂² = 0` in all six fits (all years, five folds), so A = B = γ_Q: 0.553 on all years, 0.36–0.75 per fold; held
+    out unchanged (split 98.9, alone 100.2). Against γ CV (98.4 / 99.8): +0.48 ± 0.65 and +0.48 ± 0.68, by held-out year
+    −1.97, +0.15, +0.15, −1.03, +2.09: no difference seen. C is **negative** (−7.0 on all years, −8.3 to +0.1 per fold), so it
+    raised γ (0.644; folds 0.47–0.75), against the protocol's "the repair can only lower γ"; held out C − γ_Q = −0.02 ± 0.10
+    (split), C − CV +0.46 ± 0.70. The protocol's line against the repair (A worse than γ_Q by 2 SE) could not trigger.
+    Check before reading: the recomputed `χ²` matches S99's (asserted) and γ_Q's rows equal S99's (100.2, 98.9).
+  *Post hoc* (`runs/lgpif-glm-levels-posthoc.js`). The zero is a truncation: the one-layer estimate before it is −0.6 to −6.5
+    (3 exponents, 6 fits), noise of a heavy-tailed total and no sign that levels are absent. At S148's values (0.031 / 0.058 /
+    0.083) version A gives 0.544 / 0.537 / 0.531 on all years and lowers no fold by more than 0.030; lowering γ by 0.05 takes
+    `τ² ≥ 0.14` (0.19 on all years).
+  **S148's `λ̂` (0.03–0.08) is positive only through the projection** of the 3×3 layer matrix to positive semidefinite: before
+    it, `1ᵀΛ1` is the negative one-layer number. Read them as upper figures, not estimates; its conclusion (small `z`) stands.
+  **Limits.** Same data and folds as S97–S99 and S148, already seen; entity-clustered SE ignores shared year shocks; `Q` and `χ²`
+    stay in different metrics, so the theorem does not cover S99's γ_Q exactly; no per-block factor. Three terms and two post
+    hoc checks were run, nothing dropped.
+  *General:* none: one data set. Finding 55 (D) keeps its statement.

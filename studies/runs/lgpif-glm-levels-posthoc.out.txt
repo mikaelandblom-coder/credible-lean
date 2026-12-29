@@ -1,0 +1,29 @@
+S269 post hoc (1): the level variance of the relativities of the GLM as fitted
+  years 2006 2007 2008 2009 2010, e = 1.00: one layer, raw -3.98; three layers, projected 1ᵀΛ1 0.0313, eigenvalues before 0.0378 -0.0875 -2.66
+  years 2006 2007 2008 2009 2010, e = 0.26: one layer, raw -2.25; three layers, projected 1ᵀΛ1 0.0581, eigenvalues before 0.0661 -0.0562 -1.58
+  years 2006 2007 2008 2009 2010, e = 0.00: one layer, raw -1.72; three layers, projected 1ᵀΛ1 0.0825, eigenvalues before 0.0892 -0.0352 -1.25
+  years 2007 2008 2009 2010, e = 1.00: one layer, raw -6.49; three layers, projected 1ᵀΛ1 0.0163, eigenvalues before 0.0217 -0.106 -4.37
+  years 2007 2008 2009 2010, e = 0.28: one layer, raw -3.45; three layers, projected 1ᵀΛ1 0.0340, eigenvalues before 0.0399 -0.0546 -2.42
+  years 2007 2008 2009 2010, e = 0.00: one layer, raw -2.54; three layers, projected 1ᵀΛ1 0.0529, eigenvalues before 0.0559 -0.0271 -1.83
+  years 2006 2008 2009 2010, e = 1.00: one layer, raw -5.91; three layers, projected 1ᵀΛ1 0.0203, eigenvalues before 0.0253 -0.127 -3.92
+  years 2006 2008 2009 2010, e = 0.26: one layer, raw -3.15; three layers, projected 1ᵀΛ1 0.0443, eigenvalues before 0.0539 -0.0929 -2.16
+  years 2006 2008 2009 2010, e = 0.00: one layer, raw -2.36; three layers, projected 1ᵀΛ1 0.0730, eigenvalues before 0.0838 -0.0662 -1.66
+  years 2006 2007 2009 2010, e = 1.00: one layer, raw -1.24; three layers, projected 1ᵀΛ1 0.0223, eigenvalues before 0.0275 -0.102 -0.991
+  years 2006 2007 2009 2010, e = 0.26: one layer, raw -1.07; three layers, projected 1ᵀΛ1 0.0601, eigenvalues before 0.0647 -0.0661 -0.886
+  years 2006 2007 2009 2010, e = 0.00: one layer, raw -0.899; three layers, projected 1ᵀΛ1 0.102, eigenvalues before 0.0995 -0.0371 -0.804
+  years 2006 2007 2008 2010, e = 1.00: one layer, raw -4.62; three layers, projected 1ᵀΛ1 0.0249, eigenvalues before 0.0315 -0.107 -3.06
+  years 2006 2007 2008 2010, e = 0.26: one layer, raw -2.41; three layers, projected 1ᵀΛ1 0.0683, eigenvalues before 0.0754 -0.0643 -1.66
+  years 2006 2007 2008 2010, e = 0.00: one layer, raw -1.78; three layers, projected 1ᵀΛ1 0.120, eigenvalues before 0.122 -0.0346 -1.29
+  years 2006 2007 2008 2009, e = 1.00: one layer, raw -3.88; three layers, projected 1ᵀΛ1 0.0501, eigenvalues before 0.0653 -0.0552 -2.35
+  years 2006 2007 2008 2009, e = 0.30: one layer, raw -1.18; three layers, projected 1ᵀΛ1 0.0754, eigenvalues before 0.103 -0.0661 -0.787
+  years 2006 2007 2008 2009, e = 0.00: one layer, raw -0.648; three layers, projected 1ᵀΛ1 0.0950, eigenvalues before 0.133 -0.0485 -0.516
+
+S269 post hoc (2): version A at given τ̂²
+  years 2006 2007 2008 2009 2010: term per unit τ² 20.2; γ_Q 0.553; at τ² = 0.031 / 0.058 / 0.083: 0.544 / 0.537 / 0.531; τ² that lowers γ by 0.05: 0.189
+  years 2007 2008 2009 2010: term per unit τ² 14.7; γ_Q 0.463; at τ² = 0.031 / 0.058 / 0.083: 0.456 / 0.449 / 0.444; τ² that lowers γ by 0.05: 0.222
+  years 2006 2008 2009 2010: term per unit τ² 17.2; γ_Q 0.388; at τ² = 0.031 / 0.058 / 0.083: 0.380 / 0.373 / 0.367; τ² that lowers γ by 0.05: 0.191
+  years 2006 2007 2009 2010: term per unit τ² 18.2; γ_Q 0.499; at τ² = 0.031 / 0.058 / 0.083: 0.488 / 0.478 / 0.469; τ² that lowers γ by 0.05: 0.137
+  years 2006 2007 2008 2010: term per unit τ² 18.3; γ_Q 0.364; at τ² = 0.031 / 0.058 / 0.083: 0.355 / 0.347 / 0.339; τ² that lowers γ by 0.05: 0.170
+  years 2006 2007 2008 2009: term per unit τ² 10.8; γ_Q 0.748; at τ² = 0.031 / 0.058 / 0.083: 0.744 / 0.741 / 0.738; τ² that lowers γ by 0.05: 0.457
+
+Reference: S269, seed none (no random numbers), engine 52d3f8f

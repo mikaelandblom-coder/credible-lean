@@ -134,6 +134,7 @@
 {"out": null, "script": "lgpif-coverage-data.py", "runs": [[]], "S": [], "seed": "", "commit": "3665b39", "basis": "no saved output", "today": {"commit": "c752318", "result": "no-output", "detail": "runs; no saved output to compare with", "secs": 1}},
 {"out": "lgpif-coverage", "script": "lgpif-coverage.js", "runs": [[]], "S": ["S109", "S110"], "seed": "", "commit": "a65233d", "basis": "inferred", "sha": "30559d2cb00b", "today": {"commit": "4a6da76", "result": "identical", "secs": 212}},
 {"out": "lgpif-freqsev", "script": "lgpif-freqsev.js", "runs": [[]], "S": ["S123"], "seed": "", "commit": "abdf7cd", "basis": "inferred", "sha": "e85848c5538e", "today": {"commit": "fd43e48", "result": "identical", "secs": 4}},
+{"out": "lgpif-glm-levels-posthoc", "script": "lgpif-glm-levels-posthoc.js", "runs": [[]], "S": ["S269"], "seed": "none (no random numbers)", "commit": "52d3f8f", "basis": "saved", "sha": "c325eb571c4a"},
 {"out": "lgpif-glm-levels", "script": "lgpif-glm-levels.js", "runs": [[]], "S": ["S269"], "seed": "20261130", "commit": "821f09a", "basis": "saved", "sha": "c07e794fbe89"},
 {"out": "lgpif-glm-shrink", "script": "lgpif-glm-shrink.js", "runs": [[]], "S": ["S98"], "seed": "", "commit": "24b5fa9", "basis": "inferred", "sha": "e13ac5428890", "today": {"commit": "4a6da76", "result": "identical", "secs": 191}},
 {"out": "lgpif-glm-years", "script": "lgpif-glm-years.js", "runs": [[]], "S": ["S99"], "seed": "", "commit": "24b5fa9", "basis": "inferred", "sha": "7260706245e1", "today": {"commit": "4a6da76", "result": "identical", "secs": 161}},
