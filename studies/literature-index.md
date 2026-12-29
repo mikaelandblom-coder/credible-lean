@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-855 papers: 237 full text, 447 abstract only, 126 not read, 45 not stated; 169 in references.tex.
+863 papers: 237 full text, 454 abstract only, 127 not read, 45 not stated; 169 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -155,6 +155,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chételat & Wells | 2013 | Improved multivariate normal mean estimation with unknown covariance when p is greater than n | §10cp | abstract only | no |
 | Claeskens and Hjort | 2008 | Model Selection and Model Averaging | §10dw | not read | no |
 | Claeskens, Magnus, Vasnev & Wang | 2016 | The forecast combination puzzle: a simple theoretical explanation | §10cv | full text | no |
+| Claeskens, Cunen & Hjort | 2026 | , arXiv 2603.16896, on focused model selection. Searched for words only, not read: fixed wide model or local asymptotics, nothing found on predicting many group levels. | §10fe | not read | no |
 | Clark | 2011 | Credibility for a tower of excess layers | §10af, §10bh, §10cm | full text | no |
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
@@ -166,6 +167,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cossette & Luong | 2003 | Generalized least squares estimators for covariance parameters for credibility regression models with moving average errors | §8, §10ac | full text | yes |
 | Cox | 1957 |  | §10fa | not read | no |
 | Cox | 1961 |  | §10cz | full text | no |
+| Cox & Hall | 2002 |  | §10fe | abstract only | no |
 | Cressie | 1990 | The origins of kriging | §10a | not stated | no |
 | Cressie & Johannesson | 2008 | Fixed rank kriging for very large spatial data sets | §10br | abstract only | no |
 | Cui, Hwang, Qiu, Blades & Churchill | 2005 | Improved statistical tests for differential gene expression by shrinking variance components estimates | §10de | abstract only | no |
@@ -234,6 +236,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Eichenauer, Lehn & Rettig | 1988 |  | §10fa | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
 | Eklund, Kapetanios & Price | 2010 | Forecasting in the presence of recent structural change | §10fa | abstract only | no |
+| Ekvall | 2022 |  | §10fe | abstract only | no |
 | Ekvall and Bottai | 2025 | Uniform inference in linear mixed models | §10co, §10da | abstract only | no |
 | El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci, §10cj | abstract only | yes |
 | El-Bassiouni | 1993 | A mixed model for loss ratio analysis | §10bc | not read | no |
@@ -259,7 +262,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2, §10ew | abstract only | yes |
 | Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
-| Forkman & Piepho | 2013 |  | §10fa | abstract only | yes |
+| Forkman & Piepho | 2013 |  | §10fa, §10fe | abstract only | yes |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
 | Foster & Nelson | 1996 |  | §10fa | abstract only | no |
 | Foulley | 2015 | Mixed Model Methodology, Part I: Linear Mixed Models | §10eb | not stated | no |
@@ -328,6 +331,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gruber | 1990 | Regression Estimators: A Comparative Study | §10cv | full text | no |
 | Gupta & Kabe | 1997 | Some results for a superiority problem in misspecified restricted linear models | §10dt | not read | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | On the use of posterior regret Γ-minimax actions to obtain credibility premiums | §10bu | abstract only | no |
+| Güven | 2006 | The limiting distribution of the F-statistic from nonnormal universes | §10fe | abstract only | no |
 | Ha, Lee & Song | 2001 |  | §10eg | full text | no |
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Haeri, Soleimani and Jerath | 2022 | Optimal Moving Average Estimation of Noisy Random Walks using Allan Variance-informed Window Length | §10fa | full text | no |
@@ -734,6 +738,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sidik & Jonkman | 2019 | A note on the empirical Bayes heterogeneity variance estimator in meta-analysis | §10dh | abstract only | no |
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Singh | 2026 | The mean-median midpoint estimator: exact risk geometry, sharp class constants, and unexpected gains from equal weighting | §10dc, §10dd | abstract only | no |
+| Singhal & Sahai | 1992 |  | §10fe | abstract only | no |
 | Sivaganesan & Berger | 1993 | Robust Bayesian analysis of the binomial empirical Bayes problem | §10do | abstract only | no |
 | Smith & Winkler | 2006 |  | §10fa | abstract only | no |
 | Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
@@ -750,7 +755,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq, §10fd | full text | yes |
 | Stephenson, Frangella, Udell & Broderick | 2021 | Can we globally optimize cross-validation loss? Quasiconvexity in ridge regression | §10di | abstract only | no |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
-| Stigler | 1990 | The 1988 Neyman Memorial Lecture: A Galtonian Perspective on Shrinkage Estimators | §10fc | full text | no |
+| Stigler | 1990 | The 1988 Neyman Memorial Lecture: A Galtonian Perspective on Shrinkage Estimators | §10fc, §10fe | full text | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stoltenberg and Hjort | 2019 | Multivariate Estimation of Poisson Parameters | §10fa | full text | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
@@ -782,6 +787,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Taylor & Vu | 2021 | Auto-balanced common shock claim models | §10bn, §10dk | full text | no |
 | Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | abstract only | yes |
 | Theobald | 1974 | Generalizations of mean square error applied to ridge regression | §10cs, §10cv, §10cz, §10da | full text | yes |
+| Tiao & Ali | 1971 |  | §10fe | abstract only | no |
 | Tibshirani & Tibshirani | 2009 | A bias correction for the minimum error rate in cross-validation | §10x | not read | no |
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | Cross-validation: what does it estimate and how well does it do it? | §10x | not read | no |
@@ -791,6 +797,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
 | Trippe, Deshpande & Broderick | 2022 | Confidently comparing estimates with the c-value | §10dj, §10dk | abstract only | no |
 | Tsukuma & Kubokawa | 2007 | The Stein phenomenon in simultaneous estimation of normal precisions | §10dg | abstract only | no |
+| Ullah & Huang | 2006 |  | §10fe | abstract only | no |
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van der Vaart, Dudoit & van der Laan | 2006 | Oracle inequalities for multi-fold cross validation | §10cl | abstract only | no |
 | van Houwelingen & le Cessie | 1990 | Predictive value of statistical models | §10ah | not read | yes |
@@ -816,6 +823,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2, §10do, §10dv | full text | yes |
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg, §10ef, §10eh | full text | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
+| Wang | 2011 |  | §10fe | abstract only | no |
 | Wang & Liu | 2013 | The equalities of BLUPs for linear combinations under two general linear mixed models | §10cj | abstract only | no |
 | Wang, Pan, Tong & Zhu | 2015 | Shrinkage estimation of large dimensional precision matrix using random matrix theory | §10cq | abstract only | no |
 | Wang, Wen & Yang | 2020 | Quantile credibility models with common effects | §10ao | abstract only | no |

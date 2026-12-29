@@ -383,7 +383,8 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
-No open items.
+- [ ] **Fault in `corrBS/3` with equal volumes** (2026-12-29; S267, `notes/switch-estimated-noise.md` 5g; for the owner, changes a default). `vcEstimate` splits the spread of the own variances into true spread and kurtosis by the volumes. Exactly equal volumes: round-off decides, and rates change with the unit of the data. Nearly equal volumes: tiny volume differences decide. Needs a guard relative to the size of the determinant, and a rule for volumes that do not tell (all kurtosis, i.e. the pooled variance, is the cautious one). New fit name, protocol and rerun of the reference studies.
+- [ ] **Small factors, many cohorts, skewed claims** (2026-12-29; Finding 208 (c)). `corrBS/3` lost to the average at factors about 0.15 from 100 cohorts; `BS/1` did not. A line in `ENGINE.md`: use `E.keepTotal` or `BS/1` there. To test before any change of default: eq. (39) with the total kept, in the package.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

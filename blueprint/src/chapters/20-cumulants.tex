@@ -599,6 +599,12 @@ price needs their covariances.
   Proof: \texttt{notes/switch-skewed.md}; not in Lean.
 \end{remark}
 
+\begin{remark}[Finding 208: noise variances estimated from the same claims (by hand)]\label{rem:bsPrice_switchEstimated}
+  \uses{rem:bsPrice_switchSkewed}
+  Setting of Finding 207, $T$ years fixed. With one common noise scale and the pooled $\hat\sigma^2$ the same limits hold, with the border $h = 0.84$. With one estimated variance per cohort they fail: for normal data, equal volumes and at most nine years the portfolio average beats the fit at every fixed $h$ as the number of cohorts grows, and with skewed claims the fit's own average keeps a fixed error. Variances pulled towards the pool fail for skewed claims in the same way; keeping the total and taking $\hat\tau^2$ from (39) removes the fixed errors, but for some claims laws no border is left.
+  See \texttt{notes/switch-estimated-noise.md}; not in Lean.
+\end{remark}
+
 \begin{remark}[Finding 131: a whole estimated covariance table]\label{rem:bsPrice_worthTable}
   For normal data and an unstructured table $\hat\Sigma$ with $n\hat\Sigma \sim \mathrm{Wishart}(n, \Sigma)$ independent of the $J$ cohort means, the correction of the
   portfolio average per unit of $\tau^2$, computed with $\hat\Sigma$, has slope exactly $n/(n - J)$ on the correct one, for every $\Sigma \succ 0$ and cohort. For equal
