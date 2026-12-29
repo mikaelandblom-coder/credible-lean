@@ -57,7 +57,7 @@
 \begin{abstract}
 B\"uhlmann--Straub credibility blends a cohort's own experience with the portfolio's, and takes the cohorts as independent.
 But a storm or claims inflation hits many cohorts at once, and correlates the noise in their estimates, not their
-true risk levels. What is then the best blend? We use only first and second moments, with known covariances.
+true risk levels. What is then the best blend? We use only means and known covariances.
 
 The best factor has a closed form, and can rightly exceed one or be negative. With
 two cohorts it exceeds one when their noise covariance is larger than the first cohort's own noise variance, up to a
@@ -65,15 +65,14 @@ singularity past which it is negative. We propose to report also the total weigh
 portfolio estimate's weight on that cohort, at most one more.
 
 We give the exact price of the blend against the best linear unbiased predictor.
-Away from the singularity it is zero if and only if the cohort has the same covariance with every other cohort. In an example the most precise of three
-cohorts gets a third more mean squared error.
+Away from the singularity it is zero if and only if the cohort has the same covariance with every other cohort. In an example it adds a third to one cohort's mean squared error.
 
 Under correlation, the best blends may reproduce the portfolio's total claims for no measure of exposure.
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
-The model and the predictor are known.
+This is an introduction to one framework; its pieces are mostly known.
 % novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29
-The factor's range is a few lines from known work on combining two estimates, the price from the classical predictor, and the balance results from work on benchmarking. We give unbiased estimators, not
+So are the model and the predictor. The factor's range is a few lines from work on combining two estimates, the price from the predictor, the balance results from work on benchmarking. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
 
@@ -108,6 +107,12 @@ every card alike (Remark~\ref{rem:shock}).
 This raises four questions. What is the best factor, and what does a factor outside $[0, 1]$ mean? What does the blend form
 \eqref{eq:blend} cost, compared with a rate that may weigh all cohorts freely? Do the best blends still reproduce the
 portfolio's total claims, as they do for independent cohorts? And what does it cost to ignore the correlation?
+
+\paragraph{What this article is for.}
+It is meant as an introduction to a framework in which a model has to supply only two things: the covariance matrix $K$ of the cohort estimates, and
+their covariances with the true levels. The pieces are mostly known, but they stand in different fields: credibility, best linear prediction, the combination of
+estimates, and benchmarking in small-area estimation. We put them in one notation, prove what we use, and say for each
+result where it comes from (Table~\ref{tab:novelty}). Table~\ref{tab:models} lists models that fit.
 
 \paragraph{Words.}
 The \emph{error} of a rate is its mean squared error against the cohort's true level, and the \emph{cost}, \emph{loss} or
@@ -357,6 +362,23 @@ cohort estimates,
   non-diagonal, so $\cov(\hmu_i, \mu_j)$ is no longer $\tau^2\delta_{ij}$ and $\tau^2 e_j$ is replaced by $Le_j$
   in the factor and the BLUP (Proposition~\ref{prop:zL}).
 \end{remark}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+  \toprule
+  Model & Noise covariance $N_{ij}$, $i \ne j$, or level covariance $L$ & What applies here \\
+  \midrule
+  Independent cohorts (B\"uhlmann and Straub 1970) & $N_{ij} = 0$ & Sections~\ref{sec:factor}--\ref{sec:balance} \\
+  Fixed noise correlation (M2) & $N_{ij} = \rho_{ij}\sum_ta_{it}a_{jt}\sigma_{it}\sigma_{jt}$ & Sections~\ref{sec:factor}--\ref{sec:balance} \\
+  Common shock (Remark~\ref{rem:shock}) & $N_{ij} = C_{ij}\sum_ta_{it}a_{jt}$ & Sections~\ref{sec:factor}--\ref{sec:balance} \\
+  Cohorts observed in different periods & As above, with $a_{jt} = 0$ where cohort $j$ is not observed & Sections~\ref{sec:factor}--\ref{sec:balance} \\
+  Cohorts in groups with a shared level & $L_{ij} = \tau^2\delta_{ij} + \tau_G^2$ if $i$ and $j$ are in the same group, else $0$ & The factor, by Proposition~\ref{prop:zL} \\
+  \bottomrule
+\end{tabular}
+\caption{One framework, several models. Each gives a matrix $K = L + N$, with $L = \tau^2I$ except in the last row, where $\tau_G^2$ is the variance of the level that a group shares.}
+\label{tab:models}
+\end{table}
 
 \begin{remark}[Fixed correlation or common shock]\label{rem:shock}
   (M2) fixes the correlation of the noise, so with $\sigma_{jt}^2 = \sigma^2/w_{jt}$ the noise
@@ -1514,7 +1536,7 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
 \end{itemize}
 Version 1 also advised damping over nonnegative weights with only simulations behind the comparison (Section~\ref{sec:range}); that is now stated as open. It said of four data sets that correlation matters more for a total than for each rate, which had been
-measured on one of them; the sentence is removed. The abstract and the introduction are rewritten, and Figure~\ref{fig:main} is new.
+measured on one of them; the sentence is removed. The abstract and the introduction are rewritten, now as an introduction to the framework, and Figure~\ref{fig:main} and Table~\ref{tab:models} are new.
 
 % ===========================================================================
 \section*{Statement on the use of AI}
