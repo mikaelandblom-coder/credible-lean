@@ -290,3 +290,29 @@ test('opts.oneWeight (Finding 163, not a default): one weight in [0, 1] for all 
     }
   }
 });
+
+test('corrBS/4 (S268): the pull does not depend on units, order or tiny volume differences, equal volumes included', () => {
+  const r = E.rng(17), top = (a) => Math.max(...a.map(Math.abs)), OPT = (vcW) => ({ vcW, tau: 'minque' });
+  for (const vcW of ['within', 'volumes']) for (const T of [3, 5]) for (let k = 0; k < 15; k++) {
+    const X = Array.from({ length: 40 }, () => { const l = 10 + r.unit(4), s = r() < 0.5 ? 1 : 2; return Array.from({ length: T }, () => l + s * r.unit(1)); }), w = X.map((x) => x.map(() => 1));
+    const f = (d) => { const v = E.fitVC(d, OPT(vcW)), z = E.vcEstimate(d, OPT(vcW)).zeta; return { r: v.rates, z }; }, a = f({ X, w });
+    const same = (b, tol, back) => { assert.ok(top(a.z.map((z, j) => z - (back ? b.z[39 - j] : b.z[j]))) < tol); assert.ok(top(a.r.map((x, j) => x - (back ? b.r[39 - j] : b.r[j]))) < 10 * tol); };
+    const u = f({ X: X.map((x) => x.map((y) => 1e6 * y)), w: w.map((x) => x.map((v) => 7 * v)) }); u.r = u.r.map((x) => x / 1e6);
+    same(u, 1e-7); same(f({ X: X.slice().reverse(), w }), 1e-7, true);
+    same(f({ X, w: w.map((x) => { const e = 1 + 1e-7 * r(); return x.map(() => e); }) }), 1e-4);
+  }
+});
+
+test('withinCoef: N/det is unbiased for κ with unequal volumes (exact on a two-point noise law), det = 0 at three equal volumes', () => {
+  assert.ok(Math.abs(E.withinCoef([1, 1, 1]).det) < 1e-12);
+  // cells X = e/√w-scaled two-point draws with variance s/w and fourth cumulant k/w³: P(high) solves it per cell; all 2⁴ outcomes summed
+  const w = [1, 2, 5, 1.5], s = 1, k = 3, f = E.withinCoef(w), T = 4, W = 9.5;
+  const cell = w.map((v) => { const ex = k / v / (s * s), pq = 1 / (ex + 6), p = (1 - Math.sqrt(1 - 4 * pq)) / 2, sd = Math.sqrt(s / v); return [[sd * Math.sqrt((1 - p) / p), p], [-sd * Math.sqrt(p / (1 - p)), 1 - p]]; });
+  let mean = 0;
+  for (let i = 0; i < 16; i++) {
+    const pick = cell.map((c, t) => c[(i >> t) & 1]), P = pick.reduce((a, c) => a * c[1], 1), m = pick.reduce((a, c, t) => a + w[t] * c[0], 0) / W;
+    const u = pick.map((c, t) => w[t] * (c[0] - m) ** 2), own = u.reduce((a, b) => a + b) / (T - 1), R = u.reduce((a, x) => a + (x * T / (T - 1) - own) ** 2, 0) / (T * (T - 1));
+    mean += P * ((1 + f.A) * R - f.e1 * own * own) / f.det;
+  }
+  assert.ok(Math.abs(mean - k) < 1e-9, `${mean}`);
+});

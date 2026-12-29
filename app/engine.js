@@ -1858,7 +1858,11 @@
     // the pooled σ̂²: regions weighted by their degrees of freedom Tⱼ − 1, as BS (the plain mean for equal histories)
     let pooled = sum(own.map((x, j) => (nj[j] > 1 ? (nj[j] - 1) * x : 0))) / (sum(nj) - J), betweenRaw, kappa = null;
     if (ownW) betweenRaw = J2 > 1 ? sum(of2(own).map((x) => (x - pooled) ** 2)) / (J2 - 1) - sum(of2(W)) / J2 : 0;
-    else {
+    else if (opts && (opts.vcW === 'within' || opts.vcW === 'volumes')) {   // corrBS/4 and its volumes-only variant (S268), not the default
+      const g = pullSteady(data, own, pooled, nj, var2, opts.vcW);
+      betweenRaw = g.betweenRaw; kappa = g.kappa;
+      for (let j = 0; j < J; j++) W[j] = g.W[j];
+    } else {
       // Default (S89, S91 follow-up): Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄, the exact noise of σ̂ⱼ² for cells with
       // Var = σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), Aⱼ, Cⱼ from the volumes alone;
       // σ̄² = σ̂² (the plain mean, as BS: with β² = 0 corrBS is BS), then (β², κ̄) from E(σ̂ⱼ² − σ̄²)² =
@@ -1976,6 +1980,80 @@
     let A = 0, C = 0;
     for (let s = 0; s < n; s++) { C += G(s, s) ** 2 / w[s] ** 3; for (let r = 0; r < n; r++) A += 2 * G(s, r) ** 2 / (w[s] * w[r]); }
     return { A, C };
+  }
+
+  /**
+   * The coefficients that tell κ from σ⁴ inside one region (T ≥ 4 observed years; cells with variance σ²/w and fourth cumulant κ/w³, as
+   * kappaCoef). With uₜ = wₜ(Xₜ − X̄)²·T/(T − 1) and R = Σ(uₜ − σ̂²)²/(T(T − 1)): E R = e₁σ⁴ + e₂κ and E σ̂⁴ = (1 + A)σ⁴ + Cκ, so
+   * N = (1 + A)R − e₁σ̂⁴ has mean det·κ, det = (1 + A)e₂ − e₁C, whatever σ² is. At T = 3 and equal volumes det = 0 (R is then a multiple of σ̂⁴).
+   */
+  function withinCoef(wAll) {
+    const w = wAll.filter((v) => v > 0), T = w.length, ws = sum(w), D = (t, s) => (t === s ? 1 : 0) - w[s] / ws, { A, C } = kappaCoef(w);
+    const G = w.map((_, s) => w.map((__, r) => { let z = 0; for (let t = 0; t < T; t++) z += w[t] * D(t, s) * D(t, r); return z / (T - 1); }));
+    let e1 = 0, e2 = 0;
+    for (let t = 0; t < T; t++) {
+      let m1 = 0, q = 0;
+      for (let s = 0; s < T; s++) for (let r = 0; r < T; r++) {
+        const h = T / (T - 1) * w[t] * D(t, s) * D(t, r) - G[s][r];
+        q += h * h / (w[s] * w[r]); if (s === r) { m1 += h / w[s]; e2 += h * h / w[s] ** 3; }
+      }
+      e1 += m1 * m1 + 2 * q;
+    }
+    e1 /= T * (T - 1); e2 /= T * (T - 1);
+    return { A, C, e1, det: (1 + A) * e2 - e1 * C };
+  }
+
+  /**
+   * The spread β² of the regions' variances and the kurtosis κ̄ for ζⱼ, without the default's fault with equal volumes (S267, S268): there the
+   * regression on the columns 1 + Aⱼ and Cⱼ has two parallel columns, and round-off or tiny volume differences decide. Here all is computed in
+   * units of σ̂² and of the mean Cⱼ, so the units of the data drop out, and both rules are continuous in the volumes, equal ones included.
+   *   'within'   κ̄ from the yearly terms inside each region (withinCoef; needs a region with 4 observed years, else 'volumes'), cut at 0; then
+   *              β² = the rest of the excess spread, one equation. Regions are weighed by the variance of Nⱼ under normal noise and equal volumes.
+   *   'volumes'  the default's regression, with β̂² multiplied by M²/(M² + V): V = 2/(its information after κ̄), the variance of β̂²; M the
+   *              excess spread if all of it were true. Volumes that do not tell give V → ∞, so β² = 0 (all kurtosis: the pooled variance).
+   */
+  function pullSteady(data, own, c, nj, var2, rule) {
+    const J = own.length, AC = data.w.map(vcKappaCoef), zero = { betweenRaw: 0, kappa: 0, W: AC.map((x) => x.A * c * c) };
+    if (!(c > 0) || var2.length < 2) return zero;
+    const cbar = sum(var2.map((j) => AC[j].C)) / var2.length, y = own.map((x) => x / c), four = rule === 'within' ? var2.filter((j) => nj[j] >= 4) : [];
+    let kw = null;
+    if (four.length) {
+      let num = 0, den = 0;
+      const even = new Map();   // equal volumes, by the number of years
+      for (const j of four) {
+        const n = nj[j], f = withinCoef(data.w[j]), u = [];
+        if (!even.has(n)) even.set(n, withinCoef(new Array(n).fill(1)));
+        const q = even.get(n);
+        let mean = 0; const ws = sum(data.w[j]);
+        for (let t = 0; t < data.w[j].length; t++) mean += data.w[j][t] * data.X[j][t] / ws;
+        for (let t = 0; t < data.w[j].length; t++) if (data.w[j][t] > 0) u.push(data.w[j][t] * (data.X[j][t] - mean) ** 2 * n / ((n - 1) * c));
+        const R = sum(u.map((x) => (x - y[j]) ** 2)) / (n * (n - 1)), N = (1 + f.A) * R - f.e1 * y[j] * y[j];
+        // Var N at normal noise and n equal volumes (k-statistics): (det/C)²·24(n + 1)/(n(n − 1)(n − 2)(n − 3))
+        const h = f.det * cbar / ((q.det / q.C) ** 2 * 24 * (n + 1) / (n * (n - 1) * (n - 2) * (n - 3)));
+        num += h * N; den += h * f.det / cbar;
+      }
+      kw = Math.max(num / den, 0);
+    }
+    let b = 0, k = kw === null ? 0 : kw, raw = 0;
+    for (let it = 0; it < 200; it++) {
+      let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
+      for (const j of var2) {
+        const A = AC[j].A, x1 = 1 + A, x2 = AC[j].C / cbar, w2 = 1 / (b + A * (1 + b) + x2 * k) ** 2, d = (y[j] - 1) ** 2 - A;
+        s11 += w2 * x1 * x1; s12 += w2 * x1 * x2; s22 += w2 * x2 * x2; t1 += w2 * x1 * d; t2 += w2 * x2 * d;
+      }
+      let nb, nk;
+      if (kw !== null) { nk = kw; raw = (t1 - s12 * kw) / s11; nb = Math.max(raw, 0); }
+      else {
+        const info = Math.max(s11 - s12 * s12 / s22, 0), M = Math.max(t1 / s11, 0);
+        // β̂² of the regression with κ ≥ 0, β² ≥ 0: between 0 and M; without information any value in between fits as well, and f = 0
+        const free = info > 0 ? (t1 - s12 * t2 / s22) / info : 0, f = M > 0 ? M * M * info / (M * M * info + 2) : 0;
+        raw = M > 0 ? f * Math.min(free, M) : t1 / s11; nb = Math.max(raw, 0); nk = Math.max((t2 - s12 * nb) / s22, 0);
+      }
+      const done = Math.abs(nb - b) <= 1e-13 * (1 + nb) && Math.abs(nk - k) <= 1e-13 * (1 + nk);
+      b = nb; k = nk;
+      if (done) break;
+    }
+    return { betweenRaw: raw * c * c, kappa: k * c * c / cbar, W: AC.map((x) => (x.A * (1 + b) + x.C / cbar * k) * c * c) };
   }
 
   /** vcEstimate for a refit without some years: a region left with no observed year is out of it and gets the pooled σ̂². */
@@ -2545,14 +2623,15 @@
   /**
    * Fits by a fixed name, for studies: a name always means the same estimator. When a default changes, the new one gets
    * the next number and the old entry stays, so an old call keeps its numbers (guard: studies/runs/reference.js in CI).
-   * Regions without an observed year: onObserved. The page uses MODELS, whose `vc` and `blup` are the highest numbers here.
+   * Regions without an observed year: onObserved. The page uses MODELS, whose `vc` and `blup` are corrBS/3 and BLUP/3.
    *   corrBS/1, BLUP/1  Wⱼ from the yearly terms, τ̂² by eq. (39): fitVC's default until 2026-11-29 (S92; for complete histories, the only ones it took then)
    *   corrBS/2, BLUP/2  Wⱼ from the volumes, τ̂² by eq. (39): until 2026-12-13 (S167)
    *   corrBS/3, BLUP/3  Wⱼ from the volumes, τ̂² by one-step MINQUE
+   *   corrBS/4, BLUP/4  as /3, with Wⱼ and β² from pullSteady ('within'): the same with equal volumes, in any unit and order (S268); not on the page
    *   thesis/1          the thesis's full K̂ with its damping (fitCorr)
    *   BSy/1             BS/1 with the noise variance left after cohort and year effects (fitBSYear, Finding 143); opt-in, not on the page
    */
-  const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' } };
+  const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' }, 4: { vcW: 'within', tau: 'minque' } };
   const FITS = { 'own/1': fitOwn, 'pool/1': fitPool, 'BS/1': fitBS, 'BSy/1': fitBSYear, 'thesis/1': (d) => fitCorr(d) };
   for (const v in FIT_OPTS) { FITS[`corrBS/${v}`] = (d) => fitVC(d, FIT_OPTS[v]); FITS[`BLUP/${v}`] = (d) => fitBLUP(d, FIT_OPTS[v]); }
   for (const id in FITS) { const f = FITS[id]; FITS[id] = (d) => onObserved(d, f); }
@@ -3527,7 +3606,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, projectPSDNoise, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, totalSpread, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitBSYear, twoWayResidual, kRange, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, totalSpread, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, withinCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
