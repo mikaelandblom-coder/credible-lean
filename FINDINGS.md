@@ -533,6 +533,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the BLUP (two cohorts, equal covariances; Finding 18), and also where `κⱼ` happens to be equal without that. Example [numerical]: four cohorts, `τ² = 1`, noise variances 1, correlation 0.5 between cohorts 1 and 2,
    −0.3 between 3 and 4, 0.1 otherwise, `u = (2, 2, 1, 1)`, best `z`: every `κⱼ` is 0.0925, the shift is best, and the blend's weights differ from the BLUP's by up to 0.09.
    The proved statement (constant `κⱼ`) and article 1 are right as they stand.
+   *Credit:* short step (Bell, Datta & Ghosh (2013), Theorem 2, and Neuhaus (1996), ASTIN Bulletin: the best estimator that keeps a total, from the best predictor; `studies/literature.md` §10fb, §10fd; register N5, N92).
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -573,7 +574,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `J ≥ 3` needs all other weights zero. `cⱼ` differs from `zⱼ` in meaning:
    at `ρ = 0` in the example `z₁ = 0.5`, `c₁ = 0.947`. Restrict the blend,
    not `z`, if anything.
-   *Credit:* short step for the factor outside `[0, 1]` (Boor (1992), `studies/literature.md` §10ej); continuity and the bounded own-data weight were not looked for on their own.
+   *Credit:* short step for the factor outside `[0, 1]` (Boor (1992), `studies/literature.md` §10ej); known for the own-data weight itself with independent errors (Röver & Friede (2021), §10fd); its bound with correlation is a short step (three lines, register N91).
 
 18. **The blend against the best linear unbiased predictor (new;
    `Core.blupWeight_optimal`, `Core.errVar_eq_blupWeight_add`,

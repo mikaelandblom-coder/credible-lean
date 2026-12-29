@@ -61,7 +61,7 @@ true risk levels. What is then the best blend? We use only means and known covar
 
 The best factor can rightly exceed one or be negative. With
 two cohorts it exceeds one when their noise covariance is larger than the first cohort's own noise variance, up to a
-singularity past which it is negative. We propose to report also the total weight of the cohort's own estimate: at least the
+singularity past which it is negative. We report also, as meta-analysis does, the total weight of the cohort's own estimate: at least the
 portfolio estimate's weight on that cohort, at most one more.
 
 We give the exact price of the blend against the best linear unbiased predictor.
@@ -71,7 +71,7 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 This is an introduction to one framework; its pieces are mostly known.
-% novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29
+% novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29b; novelty: N91 2026-12-29
 The factor's range is a few lines from work on combining two estimates, the price from the known predictor, the balance results from benchmarking. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
@@ -136,8 +136,8 @@ All are exact for a known $K$ and need no distribution.
     variance, below a singularity whose location we give. Past the singularity it is negative
     (Theorem~\ref{thm:two}). Figure~\ref{fig:main}(a) shows an example. The factor behaves badly because the portfolio
     figure contains the cohort itself. The \emph{own-data weight} $c_j = b_j + z_j(1 - b_j)$, the total weight of $\hmu_j$ in
-    the rate, stays near the weight $b_j$ that the portfolio estimate gives the cohort: $b_j \le c_j \le b_j + 1$ for any number of cohorts (Theorem~\ref{thm:c}). We propose to report it next to the
-    factor. Clipping a factor to $[0, 1]$ cannot raise the error if the best factor lies there; otherwise it can
+    the rate, stays near the weight $b_j$ that the portfolio estimate gives the cohort: $b_j \le c_j \le b_j + 1$ for any number of cohorts (Theorem~\ref{thm:c}). Meta-analysis already reports this weight for independent
+    estimates (R\"over and Friede 2021). We propose to report it next to the factor. Clipping a factor to $[0, 1]$ cannot raise the error if the best factor lies there; otherwise it can
     (Proposition~\ref{prop:clip}).
   \item \emph{The price of the blend form.} The best linear unbiased predictor (BLUP; Goldberger 1962) gives every cohort a
     weight of its own. We give the blend's extra error exactly (Theorem~\ref{thm:price}). Away from the singularity it is
@@ -201,7 +201,7 @@ uncorrelated across periods. They derive the best linear predictor of a cohort's
 and unbiased estimators of the noise covariances, and they remark that the best premium need not have the blend form. We ask instead what happens
 when the rate keeps that form: its factor, its price and its balance. The excess error of any unbiased rule as a quadratic form in $K$ is
 in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, when it is zero follows in two lines from the predictor, and we add its size in examples.
-Matching rates to a total is called benchmarking in small-area estimation (Wang, Fuller and Qu 2008); adding one amount to all of them is one way to do it, and the base there is the BLUP. Ours is the blend, which under correlation is in general not the BLUP. Table~\ref{tab:novelty} sums this up.
+Matching rates to a total is called balancing in credibility, where Neuhaus (1995, 1996) gives the best linear credibility estimator under linear constraints, and benchmarking in small-area estimation (Wang, Fuller and Qu 2008). Adding one amount to all rates is one way to do it, and the base in these works is the best predictor. Ours is the blend, which under correlation is in general not the BLUP. Table~\ref{tab:novelty} sums this up.
 
 Dependence in credibility has mostly been modelled through effects shared by all risks in every period, or through
 correlation of one risk's claims over time (Huang and Wu 2015 survey both strands). Outside credibility the same noise
@@ -221,11 +221,15 @@ particular covariance (Frees, Young and Luo 1999).
   B\"uhlmann and Straub (1970); B\"uhlmann and Gisler (2005) &
   Independent cohorts; factor in $(0, 1)$; balance for the exposures &
   The factor for any $K \succ 0$, with B\"uhlmann--Straub as diagonal $K$;
-  balance as $u_j \propto b_j/(1 - z_j)$, which explains the exposures \\
+  balance as $u_j \propto b_j/(1 - z_j)$, which explains the exposures; two lines from the definition \\
+% novelty: N91 2026-12-29; novelty: N92 2026-12-29
+  R\"over and Friede (2021) &
+  Meta-analysis, independent estimates: the own-data weight, by the same formula; it is never below the weight in the pooled mean without between-study variance &
+  Correlated estimates: the bounds $b_j \le c_j \le b_j + 1$ and the behaviour at the singularity; a few lines \\
   Poon and Lu (2015); Poon (2013) &
   Noise correlated within a period; the BLUP; pair estimators of the noise
   covariances; the remark that the best premium need not have the blend form &
-  The blend's factor under this noise, its range (see Boor) and the own-data weight; the
+  The blend's factor under this noise and its range (see Boor); the own-data weight (see R\"over and Friede); the
   exact price of the blend form; balance; their estimators with the sums over the shared periods only (see Andronov) \\
 % novelty: N6 2026-12-29b
   Andronov (2022) &
@@ -238,9 +242,9 @@ particular covariance (Frees, Young and Luo 1999).
   The BLUP under any covariance; the excess of any unbiased rule as a
   quadratic form in $K$ &
   The blend located in that identity, and when its price is zero (a few lines); its size in examples \\
-  Wang, Fuller and Qu (2008); Datta et al.\ (2011); Bell, Datta and Ghosh (2013) &
-  Benchmarking by a common shift, optimal when the base predictor is the
-  BLUP (Bell et al.: for any covariance matrices) or a posterior mean &
+  Neuhaus (1995, 1996); Wang, Fuller and Qu (2008); Datta et al.\ (2011); Bell, Datta and Ghosh (2013) &
+  The best estimator that keeps given totals: the best predictor plus a correction that depends only on the loss weights and the totals, a common shift
+  when both are the volumes (Neuhaus: credibility and Bayes estimators, any known moments; Bell et al.: the BLUP, for any covariance matrices) &
   For the blend, which under correlation is in general not the BLUP: the shift's loss is
   at most the blend's price (a few lines from Bell et al.) \\
   \bottomrule
@@ -930,6 +934,8 @@ the weight on the cohort's own estimate is $b_j + z_j(1 - b_j)$.
   $c_j - b_j = (1 - b_j)^2\tau^2/g_j$ as $b \to e_j$ can depend on the direction of approach.
 \end{definition}
 
+For independent estimates this is the weight that meta-analysis quotes for a study in its own shrinkage estimate (R\"over and Friede 2021).
+
 Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ (at $b = e_j$ by the convention) and bounded.
 
 \begin{theorem}[The own-data weight is bounded]\label{thm:c}
@@ -1255,8 +1261,8 @@ loss weights $\varphi_j > 0$ the loss of the correction is
   because $\varphi_j(\psi_j + \gamma_j^*V) = \lambda u_j$.
 \end{proof}
 
-This is the form of the benchmarked predictors of small-area estimation (Wang, Fuller and Qu 2008):
-the base rate plus a multiple of the discrepancy. The simplest balanced correction adds the same amount
+This is the form of the balanced credibility estimator (Neuhaus 1995, 1996) and of the benchmarked predictors of small-area estimation (Wang, Fuller and Qu 2008):
+the base rate plus a multiple of the discrepancy. There the base is the best predictor and the multiple depends only on the loss weights and the totals; here the base is the blend, and $\psi$ enters. The simplest balanced correction adds the same amount
 to every rate, the \emph{common shift} $\gamma_j = 1/U$ with $U = \sum_iu_i$.
 
 \begin{corollary}[The common shift]\label{cor:shift}
@@ -1534,6 +1540,8 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
   \item Version 1 presented the condition for the price of the blend form to be zero as not in earlier work. It follows in two lines from the best linear unbiased predictor.
   \item Version 1 presented two more results as not in earlier work: that the common shift loses at most the price of the blend form, and the per-pair count for cohorts observed over different periods. The first takes a few lines from Bell, Datta and Ghosh (2013),
     the second is in print: after scaling the data by the root of the volume, it is the divisor of Andronov (2022). It is also a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
+  \item Version 1 presented the own-data weight as its own. For independent estimates it is used in meta-analysis (R\"over and Friede 2021); what is added is the bound under correlation, a few lines. Version 1 also credited balanced correction only to small-area estimation;
+    Neuhaus (1995, 1996) had it in credibility earlier.
   \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
@@ -1594,8 +1602,11 @@ Issues of the repository named on the title page.
 \bib{Harville, D. A. (1976). Extension of the Gauss--Markov theorem to include the estimation of random effects. \emph{Ann.\ Stat.} 4(2), 384--395.}
 \bib{Huang, W. and Wu, X. (2015). Credibility models with dependence structure over risks and time horizon. \emph{J. Ind.\ Manag.\ Optim.} 11(2), 365--380.}
 \bib{Kackar, R. N. and Harville, D. A. (1984). Approximations for standard errors of estimators of fixed and random effects in mixed linear models. \emph{J. Am.\ Stat.\ Assoc.} 79(388), 853--862.}
+\bib{Neuhaus, W. (1995). Balanced credibility estimation. \emph{Appl.\ Stoch.\ Models Data Anal.} 11(3), 217--230.}
+\bib{Neuhaus, W. (1996). Optimal estimation under linear constraints. \emph{ASTIN Bull.} 26(2), 233--245.}
 \bib{Poon, J. (2013). Spatial cross-sectional credibility models with general dependence structure among risks. MSc project, Simon Fraser University.}
 \bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
+\bib{R\"over, C. and Friede, T. (2021). Bounds for the weight of external data in shrinkage estimation. \emph{Biom.\ J.} 63(5), 1131--1143.}
 \bib{Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.} Springer.}
 \bib{The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381.}
 \bib{Wang, J., Fuller, W. A. and Qu, Y. (2008). Small area estimation under a restriction. \emph{Survey Methodology} 34(1), 29--36.}

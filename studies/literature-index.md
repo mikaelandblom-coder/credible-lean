@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-853 papers: 236 full text, 447 abstract only, 127 not read, 43 not stated; 166 in references.tex.
+855 papers: 237 full text, 447 abstract only, 126 not read, 45 not stated; 169 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -61,7 +61,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 | Examining Sensitivity of Small Area Inferences to Uncertainty About Sampling Error Variances | §10by, §10cz, §10da | full text | yes |
-| Bell, Datta and Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh, §10ei, §10fb | full text | yes |
+| Bell, Datta and Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh, §10ei, §10fb, §10fd | full text | yes |
 | Bellec & Yang | 2019 | The cost-free nature of optimally tuning Tikhonov regularizers and other ordered smoothers | §10de, §10di | abstract only | no |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
 | Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. Credits: Finding 173 (closest). - | §10dj | abstract only | no |
@@ -585,7 +585,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Neuhaus | 1988 | Risk invariant linear estimation | §10cz, §10da, §10fa | full text | no |
 | Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da | full text | yes |
-| Neuhaus | 1996 | Balanced credibility estimation | §10dk | not read | no |
+| Neuhaus | 1995 |  | §10fd | not stated | yes |
+| Neuhaus | 1996 | Balanced credibility estimation | §10dk, §10fd | full text | yes |
 | Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch | abstract only | no |
 | Neuhaus | 2023 | Consistent development patterns | §10ch | full text | no |
 | Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | yes |
@@ -683,6 +684,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Rosset & Tibshirani | 2017 | From Fixed-X to Random-X Regression: Bias-Variance Decompositions, Covariance Penalties, and Prediction Error Estimation | §10be | abstract only | no |
 | Rosset & Tibshirani | 2018 | Excess optimism: how biased is the apparent error of an estimator tuned by SURE? | §10di, §10dk | abstract only | no |
 | Röhr | 2016 | Chain ladder and error propagation | §10ay, §10ba | abstract only | no |
+| Röver & Friede | 2021 | Bounds for the weight of external data in shrinkage estimation | §10fd | not stated | yes |
 | Sacks | 1963 | Generalized Bayes solutions in estimation problems | §10dw | not read | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
 | Sadoun et al. | 2017 | On Bayesian Premium Estimators for Gamma Lindley Model under Squared Error Loss Function and Linex Loss Function | §10bu | abstract only | no |
@@ -745,7 +747,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5, §10di | not read | yes |
 | Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
-| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq | full text | yes |
+| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq, §10fd | full text | yes |
 | Stephenson, Frangella, Udell & Broderick | 2021 | Can we globally optimize cross-validation loss? Quasiconvexity in ridge regression | §10di | abstract only | no |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
 | Stigler | 1990 | The 1988 Neyman Memorial Lecture: A Galtonian Perspective on Shrinkage Estimators | §10fc | full text | no |
