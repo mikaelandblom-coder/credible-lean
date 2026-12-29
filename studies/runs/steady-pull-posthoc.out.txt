@@ -1,0 +1,6 @@
+seed 99001: largest change of the mean weight 0.092, above 0.1 in 0 of 100, median 0.011
+seed 99002: largest change of the mean weight 0.138, above 0.1 in 2 of 100, median 0.000
+seed 99003: largest change of the mean weight 0.116, above 0.1 in 1 of 100, median 0.007
+seed 99004: largest change of the mean weight 0.097, above 0.1 in 0 of 100, median 0.002
+seed 99005: largest change of the mean weight 0.081, above 0.1 in 0 of 100, median 0.004
+Reference: S270, seed 99001 and 99002 and 99003 and 99004 and 99005, engine 10417f7
