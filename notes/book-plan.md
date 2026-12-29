@@ -1,6 +1,6 @@
-# Plan for the book (draft 3, 2026-12-29)
+# Plan for the book (draft 4, 2026-12-29)
 
-*Status:* draft for discussion. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
+*Status:* Part I (chapters 1 to 4) is written and checked by AI; Parts II to IV are not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
 
 ## 1. What it is for
@@ -23,7 +23,7 @@ The owner: we have full flexibility now, so rethink how the theory is built. Thr
 Cohort level, noise, common shock, group level, drift: each is one more term. When the terms are uncorrelated with each other their covariances add,
 `K = θ₁V₁ + θ₂V₂ + …`. A new model is a new list of terms, and the same list says what has to be estimated.
 
-**Step 2. The best rule.** Let `m` be the target and `P` any unbiased linear premium. `P*` is best exactly when its error is uncorrelated with every difference `P − P*`: otherwise a
+**Step 2. The best rule.** (*Revised after the pilot:* `P` runs over any class closed under free mixing, `P + t(Q − P)` for all real `t`; unbiased linear premiums are one such class. The price is then `E(P − P*)²`, a variance when the means agree.) Let `m` be the target and `P` any unbiased linear premium. `P*` is best exactly when its error is uncorrelated with every difference `P − P*`: otherwise a
 little of that difference would improve it. Expanding the square then gives, at once,
 
 > `MSE(P) = MSE(P*) + Var(P − P*)`.
@@ -47,6 +47,7 @@ simulated setting with skewed data it cancelled most of the middle term (−0.03
 step 4 (`Core.Target.integral_sq_plugIn`; normal case `plugIn_mse_of_normal`). Not found in Lean, a task for a later chat: step 2 as covariances of premiums, with `K` singular.
 
 ## 3. Notation: settle first
+*Settled 2026-12-29* in the book's Appendix A (`book/chapters/notation.tex`): `Y_jt`, `μ` for true levels only, `v_j` and `c_ij` for the errors of the means, `K` single observations, `K̄` cohort means, `κ = σ²/τ²`, `φ` dispersion, `ψ` share within a group. The list below is the original one.
 Start from the paper's table (`paper/paper.tex`, "Notation"). To fix before the pilot:
 1. **Observed and true look alike:** `μ_jt` is observed, `μ_j` is true. Proposal: `Y_jt` for observations, `μ` only for true levels.
 2. **Letters used twice:** `φ` (share within a group; dispersion) and `κ` (`σ²/τ²`; cumulants). One meaning each.
@@ -129,6 +130,35 @@ Owner, 2026-12-29: `Y_jt` for observations, `μ` only for true levels; the pilot
 immature years: chapters 4 and 9); routine catch-ups of the paper and handbook stop, errors are still corrected; article 1, version 2, is finished as planned.
 
 Later the same day ("Sounds great"): the route in section 2, error terms and premium differences, with the blend as a result. The pilot starts in a new chat, which may go on with the rest of Part I if the pilot meets its bar.
+
+## 10. After Part I (2026-12-29)
+**Files.** `book/`: `book.tex`, `preamble.tex`, `chapters/`, `numbers/chNN.py` (every printed number; `make check` compares), `data/` (design, script, table). `make` builds `book.pdf`, which is not committed.
+Results against Lean, and what Lean should prove: `notes/book-results.md`.
+
+**The core stands on two facts:** the test and the price, for any class closed under mixing. Chapters 2 to 4 use nothing else that is general. Three steps from §2 are in the book; the fourth (fitted rules) opens Part III.
+
+**What Part II needs from the foundation**
+- Cohorts with different years, and drift: Definition `def:means` has no years. The data must be single observations, and Proposition `prop:means` (nothing is lost by taking means) stops holding with drift and shocks. Decide per chapter whether `K` or `K̄` is used.
+- Correlated or grouped levels: the target covariance `ℓ` is no longer `τ²` in one place. `thm:linear` covers it; the formulas of chapter 3 do not.
+- Reserving and a tariff as mean: several unknown parameters, `Xβ`. Chapter 2 has it; chapters 3 and 4 have one mean only.
+- New columns in the data set: group level, drift, months. Each with its own random stream, design written first.
+
+**What Part III needs**
+- The three-term identity for fitted rules, with its proof and the condition under which the last term is zero.
+- An estimated table must be a possible covariance matrix, target included (Finding 210).
+- A stated precision that survives a wrong table. In Part I the rate is robust and its quoted error is not (off by a factor of up to 2 in our own portfolio).
+- Noise variance that grows with the claims level: best weights then depend on the unknown mean (open question in chapter 2). For claim counts this is the normal case, so it should not wait until chapter 8.
+
+**Flaws of this plan that now show**
+- Chapter 4 carries three subjects: the staircase, wrong tables, the total. If it grows, wrong tables should become a chapter of their own; they are what a practitioner fears most.
+- The noise variance `σ²/w` is assumed in every example, and Part II has no chapter on it. Proposal: the first section of chapter 5, or a short chapter before it.
+- The bar tests proofs and numbers, not whether an actuary understands the text. No human has read a chapter. The first such reading will probably change more than another round of `sceptic`.
+- "Every number recomputed by a fresh agent" catches arithmetic and unclear definitions, but not a badly chosen example. The sentence "small correlations cost little" passed it; the `sceptic` found it.
+
+**Proposals for the owner (steering files, not touched)**
+- CI: a step in the `docs` job of `.github/workflows/blueprint.yml`, after the handbook: `make -C book check && make -C book`, copy `book.pdf` to the site, and a `/latest/?book` link when the book may be shown. `make check` needs Python with numpy. Check `.github/texlive-packages.txt` against `book/preamble.tex`.
+- `CLAUDE.md`, "Words" and the table in the `documents` skill: add **book** (`book/`, plan `notes/book-plan.md`), and that the routine catch-ups of paper and handbook have stopped.
+- Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; De Vylder (1976); Bühlmann and Straub (1970) in translation; Wen, Wu and Zhou (2009); Bates and Granger (1969); Whitney (1918) and Mowbray (1914) for chapter 1.
 
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.

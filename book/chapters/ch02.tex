@@ -275,7 +275,7 @@ Equations \eqref{eq:normal} and $X\T d^*=x_0$ together are one linear system,
 By (b) and (c) it has a solution whenever $\cU$ is not empty, and every solution gives the best premium.
 
 \begin{remark}[Where a singular $K$ can go wrong]\label{rem:compatible}
-The proof of (c) uses that $K$, $\ell$ and $\Var(m)$ are the moments of actual random variables. If they are only numbers that somebody has written down, say estimates made separately, the conclusion can fail when $K$ is singular. Take $K=0$, $\ell=(1,0)\T$ and one unknown mean. Then $d\T Kd-2d\T\ell+v=\Var(m)-2d_1$, which has no
+The proof of (c) uses that $K$, $\ell$ and $\Var(m)$ are the moments of actual random variables. If they are only numbers that somebody has written down, say estimates made separately, the conclusion can fail when $K$ is singular. Take $K=0$, $\ell=(1,0)\T$ and one unknown mean. Then $d\T Kd-2d\T\ell+\Var(m)=\Var(m)-2d_1$, which has no
 minimum over $d_1+d_2=1$, and \eqref{eq:bordered} has no solution. No random variables have these moments, because data without variance cannot covary with anything. When $K$ is positive definite, \eqref{eq:bordered} has a solution for every $\ell$ if $\cU$ is not empty, so the same mistake could go unnoticed. A table that is not a covariance matrix at all is worse still: the system may then have a solution that is not a minimum.
 \end{remark}
 

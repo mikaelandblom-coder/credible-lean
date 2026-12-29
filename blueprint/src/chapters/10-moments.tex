@@ -2233,6 +2233,18 @@ lost by not using the best of them all?
   diagonal and $\tau^2 = z(K_{jj} - c)$; $z = 0$ would need $\tau^2 = 0$.
 \end{proof}
 
+\begin{remark}[Finding 209: one collective figure for every cohort (by hand)]\label{rem:Core_oneCollective}
+  \uses{cor:Core_blend_blup_equalCol}
+  The corollary is about blends with the best estimate of the mean. With another average $Q$ in its place, one $Q$ and factors $z_j \ne 0$ give the best rule for every
+  cohort iff there are $u_j \ne -\tau^2$, $A_j$, $f_j$ with $c_{ij} = A_j - u_j f_i$ for $i \ne j$ and $v_j = u_j + A_j - u_j f_j$, where $v_j$ and $c_{ij}$ are the
+  variances and covariances of the errors; then $z_j = \tau^2/(\tau^2 + u_j)$. Proof: the book, chapter 3; not in Lean.
+\end{remark}
+
+\begin{remark}[Finding 210: covariances that do not fit together (by hand)]\label{rem:Core_incompatible}
+  For positive definite $K$ the best rule exists whatever $\ell$ is. For singular $K$ it exists when $K$, $\ell$ and the variance of the target are moments of the same
+  random variables, and need not otherwise: $K = 0$, $\ell = (1, 0)$, one unknown mean. Proof: the book, chapter 2; not in Lean.
+\end{remark}
+
 \begin{proposition}[The price is positive when $b = e_j$]\label{prop:Core_price_pos_single}
   \lean{Credibility.Core.blendWeight_ne_blupWeight_of_glsWeight_eq_single}
   \leanok
