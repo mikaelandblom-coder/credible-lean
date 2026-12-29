@@ -1,0 +1,17 @@
+corrBS/3 volume spread 0 median 3.1e-1 max 1.3e+0
+BS/1 volume spread 0 median 9.9e-15 max 9.6e-14
+corrBS/3 volume spread 0.000001 median 7.1e-15 max 2.1e-14
+BS/1 volume spread 0.000001 median 5.0e-15 max 2.0e-14
+corrBS/3 volume spread 0.001 median 9.5e-15 max 4.5e-14
+BS/1 volume spread 0.001 median 4.9e-15 max 5.3e-14
+corrBS/3 volume spread 0.02 median 7.1e-15 max 2.4e-14
+BS/1 volume spread 0.02 median 6.4e-15 max 3.8e-14
+corrBS/3 volume spread 1 median 7.0e-15 max 2.9e-14
+BS/1 volume spread 1 median 5.8e-15 max 2.5e-14
+corrBS/3 volume spread 9 median 7.9e-15 max 8.0e-14
+BS/1 volume spread 9 median 6.9e-15 max 1.4e-14
+log-volume range 0.000001 : two random volume draws, mean weight differs by >0.1 in 50 of 100
+log-volume range 0.02 : two random volume draws, mean weight differs by >0.1 in 53 of 100
+log-volume range 0.2 : two random volume draws, mean weight differs by >0.1 in 41 of 100
+log-volume range 1 : two random volume draws, mean weight differs by >0.1 in 16 of 100
+log-volume range 2.3 : two random volume draws, mean weight differs by >0.1 in 2 of 100
