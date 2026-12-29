@@ -56,4 +56,6 @@ o("sh.lam", ls[0], 1); o("sh.mse", mse(ds, Ks, lc), 1); o("sh.old", mse(dc, Ks, 
 o("sh.price", (dc - ds) @ Ks @ (dc - ds), 1)
 o("sh.prem", ds @ ys); o("sh.oldprem", dc @ ys)
 assert np.isclose(mse(dc, Ks, lc), mse(ds, Ks, lc) + (dc - ds) @ Ks @ (dc - ds))
+Km = A @ Ks @ A.T; dm, _ = best(Km, ell)
+o("sh.means", mse(dm, Km, ell), 2); o("sh.mse2", mse(ds, Ks, lc), 2)
 o.save()

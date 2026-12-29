@@ -604,7 +604,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    a question for the app (PLAN, Pending). All statements are
    distribution-free, in true MSE.
    *Corrected 2026-12-28:* "new" in the heading is too strong. The price identity is classical, and "the blend is the BLUP iff the cohort covaries equally with all others" is two lines from the BLUP: set `d* = K⁻¹τ²eⱼ + (1 − τ²1ᵀK⁻¹eⱼ)b` equal to the blend's weights and multiply by `K`.
-   *Credit:* short step (Goldberger (1962); Wen and Wu (2011), Lemma 2.1: the best unbiased predictor for any covariance matrix; Isotalo and Puntanen (2006): when two statistics keep it; `studies/literature.md` §10el); short step (the common shift loses at most the blend's price, used with Finding 16: three lines from Bell, Datta & Ghosh (2013), Theorem 2; register N5, "not found" until 2026-12-29, §10fb).
+   *Credit:* short step (Goldberger (1962); Wen and Wu (2011), Lemma 2.1: the best unbiased predictor for any covariance matrix; Isotalo and Puntanen (2006): when two statistics keep it; in credibility the same square for other classes: Zehnwirth (1985), De Vylder & Ballegeer (1979); `studies/literature.md` §10el, §10ff); short step (the common shift loses at most the blend's price, used with Finding 16: three lines from Bell, Datta & Ghosh (2013), Theorem 2; register N5, "not found" until 2026-12-29, §10fb).
 
 19. **What ignoring correlation can cost (new; `Core.linMse_blupWeight_working_le`,
    `Core.linMse_ignoreCorr_le`, `Core.linMse_ignoreCorr_le_of_offDiag`,

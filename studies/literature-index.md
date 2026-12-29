@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-864 papers: 238 full text, 453 abstract only, 125 not read, 48 not stated; 170 in references.tex.
+873 papers: 239 full text, 455 abstract only, 125 not read, 54 not stated; 171 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -113,7 +113,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Butar & Lahiri | 2003 | On measures of uncertainty of empirical Bayes small-area estimators | §4 | abstract only | no |
 | Böhning, Malzahn & Dietz | 2002 | Some general points in estimating heterogeneity variance with the DerSimonian–Laird estimator | §10ec | abstract only | no |
 | Böhnstedt, Putter, Ouellette, Claeskens & Gampe | 2019 | Shifting attention to old age: Detecting mortality deceleration using focused model selection | §10dw | not read | no |
-| Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, Bibliography | not read | yes |
+| Bühlmann | 1967 | Experience rating and credibility | §10ff | full text | yes |
+| Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, §10ff, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
 | Bühlmann | 1976 | Minimax credibility | §10fa | abstract only | no |
 | Bühlmann | 1985 |  | §10cw | full text | no |
@@ -191,6 +192,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | de Frutos | 1999 |  | §10fa | abstract only | no |
 | De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
 | de Jong and Ferris | 2006 | Adverse Selection Spirals | §10fa | full text | no |
+| De Vylder | 1976 | Geometrical credibility | §10ff | abstract only | no |
+| De Vylder & Ballegeer | 1979 | A numerical illustration of optimal semilinear credibility | §10ff | not stated | no |
 | De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
 | De Vylder | 1982 | Estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
@@ -356,6 +359,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Haslett & Puntanen | 2011 | On the equality of the BLUPs under two linear mixed models | §10df | abstract only | no |
 | Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
 | Haslett, Isotalo & Markiewicz | 2025 | How data or error covariance can change and still retain BLUEs … | §10cj | abstract only | no |
+| Hausman | 1978 | Specification tests in econometrics | §10ff | not stated | no |
 | Hayes and Hill | 1981 | Modification of estimates of parameters in the construction of genetic selection indices ('Bending') | §10dy | full text | no |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
 | Henderson | 1953 | Estimation of variance and covariance components | §10h | full text | no |
@@ -425,9 +429,10 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Julier & Uhlmann | 1997 | A non-divergent estimation algorithm in the presence of unknown correlations | §10cs | abstract only | no |
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | On the eigenvalues of certain Hermitian forms | §6 | not stated | no |
-| Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4 | abstract only | yes |
+| Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4, §10ff | abstract only | yes |
 | Kackar and Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee, §10fb | full text | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
+| Kagan & Malinovsky | 2015 | On the structure of UMVUEs | §10ff | not stated | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
 | Kan and Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed, §10er | full text | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
@@ -499,6 +504,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp | abstract only | no |
 | Lee, Kim & So | 2026 | Counting models with excessive zeros ensuring stochastic monotonicity | §10aq | abstract only | no |
 | Leeb & Pötscher | 2006 | Performance limits for estimators of the risk or distribution of shrinkage-type estimators, and some general lower risk-bound results | §10dj | abstract only | no |
+| Lehmann and Scheffé | 1950 |  | §10ff | not stated | no |
 | Li | 1986 | Asymptotic optimality of C_L and generalized cross-validation in ridge regression with application to spline smoothing | §10de | not read | no |
 | Li | 2018 | Closed-form solutions for worst-case law invariant risk measures with application to robust portfolio optimization | §10fa | full text | no |
 | Li, Wu & Diaz | 2025 | Asymptotically efficient data-adaptive penalized shrinkage estimation with application to causal inference | §10dk | abstract only | no |
@@ -660,6 +666,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pustejovsky & Tipton | 2022 | Meta-analysis with robust variance estimation: expanding the range of working models | §10ev | not stated | yes |
 | Raknerud | 2002 | Identification, estimation and testing in panel data models with attrition: the role of the missing at random assumption | §10f | not stated | no |
 | Ranney | 2023 | A Practical Model for Bayesian Trend Credibility | §10cm | abstract only | no |
+| Rao | 1952 |  | §10ff | not stated | no |
 | Rao | 1967 |  | §10cj, §10ed | abstract only | no |
 | Rao | 1971 | Estimation of variance and covariance components: MINQUE theory | §10h, §10t | full text | yes |
 | Rao | 1975 |  | §10en | full text | no |
@@ -681,6 +688,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Robbins | 1956 | An empirical Bayes approach to statistics | §10ar | abstract only | no |
 | Robert | 1988 | An Explicit Formula for the Risk of the Positive-Part James-Stein Estimator | §10ds, §10ee | full text | no |
 | Robert & Saleh | 1991 | Point Estimation and Confidence Set Estimation in a Parallelism Model: an Empirical Bayes Approach | §10cm | abstract only | no |
+| Robinson | 1991 |  | §10ff | not stated | no |
 | Romano & Wolf | 2000 | Finite sample nonparametric inference and large sample efficiency | §10dj | abstract only | no |
 | Romary & Desassis | 2018 | Combining covariance tapering and lasso driven low rank decomposition for the kriging of large spatial datasets | §10br | abstract only | no |
 | Rong & Liu | 2010 | On misspecification of the dispersion matrix in mixed linear models | §10df | abstract only | no |
@@ -863,7 +871,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Yuan, Jiang & Tian | 2023 | A study of the equivalence of inference results in the contexts of true and misspecified multivariate general linear models | §10dg | abstract only | no |
 | Zammit-Mangion & Cressie | 2021 | FRK: an R package for spatial and spatio-temporal prediction with large datasets | §10br | abstract only | no |
 | Zech | 2016 |  | §10fa | full text | no |
-| Zehnwirth | 1985 | Linear filtering and recursive credibility estimation | §10, §10c, §10h | full text | no |
+| Zehnwirth | 1985 | Linear filtering and recursive credibility estimation | §10, §10c, §10h, §10ff | full text | no |
 | Zellner | 1962 | An efficient method of estimating seemingly unrelated regressions and tests for aggregation bias | §9, §10h2 | not read | yes |
 | Zellner | 1963 |  | §10ed | abstract only | no |
 | Zellner | 1986 | Bayesian Estimation and Prediction Using Asymmetric Loss Functions | §10ah, §10bt | abstract only | yes |
@@ -880,3 +888,4 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zhao & Poudyal | 2026 | Robust quadratic credibility | §10l | abstract only | no |
 | Zhu & Timmermann | 2020 | Can two forecasts have the same conditional expected accuracy | §10cl | abstract only | yes |
 | Zimmerman & Cressie | 1992 | Mean squared prediction error in the spatial linear model with estimated covariance parameters | §10dc, §10dd | full text | yes |
+| Zyskind | 1967 | On canonical forms, non-negative covariance matrices and best and simple least squares linear estimators in linear models | §10ff | abstract only | no |
