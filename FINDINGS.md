@@ -1343,7 +1343,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    restrictions of the matrix blend, which is never worse; his negative or inverted split credibilities are
    the optimal *diagonal* `Z` for the total, a further restriction. Layers are taken as given here; where to
    cut them is a separate question (PLAN).
-   *Credit:* short step (Bühlmann and Gisler (2005), ch. 7: the matrix blend is the best of its class, and both others are in it; no order between two restrictions, as in Bühlmann (1974) for counts and totals); closest work logged: Clark (2011), Robbin (2013).
+   *Credit:* short step (Bühlmann and Gisler (2005), ch. 7: the matrix blend is the best of its class, and both others are in it; no order between two restrictions, as in Bühlmann (1974) for counts and totals; the first half for thresholds instead of layers already in Jewell (1974, *The Credible Distribution*)); closest work logged: Clark (2011), Robbin (2013).
 
 53. **Claim-size bands of one cell are uncorrelated iff the claim count is equidispersed; layer slices
    never are (new; proved: `LayerMoments.covariance_csum`, `covariance_csum_disjoint`, `bestZ_bands_of_equidispersed`).** Owner's question
@@ -2689,6 +2689,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    uniform penalty; a uniform selection-adjusted risk is open. Not covered: cuts into more than two groups (the floor
    holds, since a finer partition gains more; the null mean is larger), and noise variances estimated from the data.
    Literature: `studies/literature.md` §10bp.
+   *Credit:* not assessed. Closest work logged: Hofmeyr (2020) (the search cost of k-means as excess degrees of freedom, any number of groups), Akgün and Okui (2026) (tests after grouping on the same data).
 
 100. **Soft membership against a data-chosen hard cut: neither wins in every world (numerical, S156; large-`n`
    formula derived under normal levels and noise, no Lean yet).** Review lead L1, step 2 after Finding 99. `n` cohorts,
@@ -2723,6 +2724,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    null value `2/π`, a held-out year, Finding 60) and a within-group variance corrected for the cut (the `1 − 2/π`
    factor at normal levels). Candidate Lean target (normal-noise file): the per-cohort identity
    `E(s√(2/π)·sign u − μ)² = Zσ² + s²[(Z − 2/π)² + 2/π − 4/π²]` for the cut at the true mean (no sample median).
+   *Credit:* not assessed. Closest work logged: Srinath and Venkataramanan (2018) (shrinking towards groups found in the same data, known variance, many units).
 
 101. **Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within
    0.01–0.04 noise units of the oracle on average, and a selection-adjusted hierarchical blend needs no choice at all
@@ -2792,6 +2794,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the most of the group offset. So for real portfolios the hierD rule needs per-cohort within credibility, and even
    then a data-chosen cut costs up to `0.27σ²` per cohort at normal levels. Not in Lean (normal levels, large `n`).
    S155–S157 first used a random generator with period ≈ 10⁴ (S163 side result); rerun 2026-12-13 with mulberry32, numbers above are the rerun's (changes of a few hundredths, same conclusions).
+   *Credit:* not assessed. Closest work logged: Hofmeyr (2020) (degrees of freedom for k-means).
 
 
 102. **The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights
