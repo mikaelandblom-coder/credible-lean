@@ -18,10 +18,13 @@ def mse1(z, x):  # in units of the level variance; x = w / kappa
 
 for x in (.25, 1, 4, 16):
     b = 1 / (1 + x); k = f"{x:g}"
-    o(f"sq.{k}.z", x / (1 + x), 3); s = min(1, (x / 4) ** .5); o(f"sq.{k}.s", s, 3); o(f"sq.{k}.p", 100 * (mse1(s, x) / b - 1) + 1e-9, 1)
+    o(f"sq.{k}.z", x / (1 + x), 3); s = min(1, (x / 8) ** .5); o(f"sq.{k}.s", s, 3); o(f"sq.{k}.p", 100 * (mse1(s, x) / b - 1) + 1e-9, 1)
     for c in (.25, .5, 2, 4):
         z = x / (x + c); r = mse1(z, x) / b - 1; assert np.isclose(r, x * (c - 1) ** 2 / (x + c) ** 2)
         o(f"k{c:g}.{k}", 100 * r + 1e-9, 1)
+# square-root rule, full at 8 kappa: largest loss over a fine grid of volumes
+g = 10 ** np.linspace(-6, 4, 200001); lo = (np.minimum(1, (g / 8) ** .5) - g / (1 + g)) ** 2 * (1 + g) ** 2 / g
+assert abs(lo.max() - 1 / 8) < 1e-3
 for c in (2, 4): o(f"kmax{c}", 100 * (c - 1) ** 2 / (4 * c), 2)
 o("lim", (2 * 900 + 900) ** .5, 1)
 o("limW", (2 * 900 + 9000 / 40) ** .5, 1)
