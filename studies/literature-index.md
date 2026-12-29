@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-844 papers: 221 full text, 455 abstract only, 125 not read, 43 not stated; 164 in references.tex.
+844 papers: 223 full text, 453 abstract only, 125 not read, 43 not stated; 164 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -251,7 +251,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fay | 1987 | Application of multivariate regression to small domain estimation | §10bi | full text | yes |
 | Feldblum | 1998 | , discussion of Boor's | §10fa | full text | no |
 | Figueroa-López and Li | 2016 | Optimal Kernel Estimation of Spot Volatility of Stochastic Differential Equations | §10fa | full text | no |
-| Fisher, W. D. | 1953 | On a pooling problem from the statistical decision viewpoint | §10ew | abstract only | yes |
+| Fisher, W. D. | 1953 | On a pooling problem from the statistical decision viewpoint | §10ew | full text | yes |
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2, §10ew | abstract only | yes |
 | Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
@@ -264,7 +264,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1, §10ea | abstract only | yes |
 | Frees, Young and Luo | 1999 | A longitudinal data analysis interpretation of credibility models | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
-| Frees | 2003 | Multivariate credibility for aggregate loss models | §10ez | abstract only | yes |
+| Frees | 2003 | Multivariate credibility for aggregate loss models | §10ez | full text | yes |
 | Frees | 2004 | Longitudinal and Panel Data | §10f | not stated | no |
 | Frees, Lee & Yang | 2016 | Multivariate frequency-severity regression models in insurance | §10ag | not read | no |
 | Frees & Shi | 2026 | Spatially Dependent Risk Pools | §10cw | full text | no |

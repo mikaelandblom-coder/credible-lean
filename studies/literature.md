@@ -4527,6 +4527,12 @@ true values plus the number of groups, so the best groups are intervals of the t
 - *The blend with a common noise level:* not found, with the nearest work (Fisher 1953) unread.
 Own judgment of this chat, no second review.
 
+*Update 2026-12-29: the owner attached the PDF.*
+
+- **Fisher, W. D. (1953)**, read in full. `K` cells with unknown means `θᵢ`, one observation each with a known variance, a weight `πᵢ` per cell; group the cells and give each group one number, at loss `Σ πᵢ(tᵢ − θᵢ)²` plus a cost that grows with the number of groups. Under a flat prior the Bayes rule takes the partition that minimizes that cost plus the weighted within-group sum of squares of the **observations**, and uses the weighted group means (section 4 and appendix). The appendix also has the Bayes rule for any prior: the same grouping of the posterior means. Section 6 states, without proof, that with no restrictions a least-squares partition is contiguous in the sorted observations. **Not there:** grouping by the true values with the noise of the group mean counted, a group mean shrunk towards a known level, or the statement that the blend's best groups are intervals. *For us: compare* (14): cite for the least-squares criterion and for contiguity. Credits: Finding 14 (closest).
+
+**Verdict now:** pooling = weighted k-means stays a short step; the blend with a common noise level is **not found**, closest paper read in full.
+
 ### 10ex. Check of the old claims, N9: the sign of the noise-kurtosis cross term with estimated noise variances (2026-12-28; second ten; environment *Default*)
 
 **The claim without our words.** In a nested error (one-way random effects) model without normality, the predictor uses variance components estimated from the same unit-level data. The cross product of the known-parameter prediction error and the effect of estimating them
@@ -4563,12 +4569,18 @@ Also read in part: Hewitt (1970), *Credibility for severity*, PCAS 57, 148--171 
 example and merit rating): one credibility weight for the pure premium whose constant includes the severity variance, no
 comparison with a product of two. Goulet, Forgues and Lu (2006, §7) compare four formulas with frequency and severity by
 simulation; no open copy found today, only the abstract seen. **Not to be had:** Frees (2003), *Multivariate credibility
-for aggregate loss models*, N. Amer. Actuar. J. 7(1), 13--37.
+for aggregate loss models*, N. Amer. Actuar. J. 7(1), 13--37. *Read since, below.*
 
 Verdict: **unclear, for an Opus chat.** With a conjugate prior for the claim size too, the product of the two posterior
 means is the Bayes premium, so the ranking is immediate. Ours asks only two moments of the claim size, a projection of a
 few lines from the same facts. Whether that makes the ranking a short step is a judgment not made here. The bound outside
 the conjugate case (Finding 73) was not found.
+
+*Update 2026-12-29: the owner attached the PDF.*
+
+- **Frees (2003)**, read in full. Claim numbers and claim totals, several lines, moments only; frequency and severity levels independent of each other. Proposition 1 is the best linear predictor of next year's expected total from the mean claim number and the mean total (Frees credits Bühlmann 1974, not read by us, with essentially the same result); Proposition 2 is its form for several correlated lines. A remark after Proposition 1 notes that Bühlmann's rule on totals alone therefore has a larger mean squared error. **Not there:** the product of a frequency rule and a severity rule, its comparison with totals, or a bound on the loss. *For us: compare* (70 to 73): "counts together with totals beat totals alone" is in print for linear rules; say so wherever 72 is presented. Credits: Finding 72 (closest), Finding 73 (closest).
+
+**Verdict now:** still **unclear, for an Opus chat**, on the conjugacy question only. Frees does not imply the claim.
 
 ## 10fa. Next main goal: prior art for twelve candidates (2026-12-28/29)
 

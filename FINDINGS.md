@@ -465,7 +465,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `-f_n S² + z_n²V` with `f_n > 0`). Details: `notes/kmeans-bridge.md`.
    *Correction 2026-12-28:* this entry said "new" for both halves. Pooling as weighted k-means is a short step.
    <!-- novelty: N7 2026-12-28 -->
-   *Credit:* short step (pooling half: the risk of a projection estimator, intervals by Fisher (1958)); not found (the blend, register N7); closest work logged: W. D. Fisher (1953, abstract only), Eubank (1988), van Rijn, Weber & Merz (2026); `studies/literature.md` §10ew.
+   *Credit:* short step (pooling half: the risk of a projection estimator, intervals by Fisher (1958)); not found (the blend, register N7); closest work logged: W. D. Fisher (1953), Eubank (1988), van Rijn, Weber & Merz (2026); `studies/literature.md` §10ew.
 15. **The best balanced blend: closed form, but a poor way to balance (new;
    `Core.bestBalanced_optimal`, `bestBalanced_cost`,
    `Estimates.bestBalanced_mse_optimal`).** Keep the GLS weights `b` and ask
@@ -1837,7 +1837,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    With 10 years it is ahead: 0.72 against 0.86 (J 200), 0.82 against 0.90 at J 1000 (Δ −0.084 ± 0.022). With the true
    rates in h it beats the product at every size, so the gap is the noise of the counts target. For practice: the
    product on typical portfolios; the closed-form span only with thousands of cohort-years of policy-level counts.
-   *Credit:* not found (register N12); closest work logged: Boucher & Denuit (2008), Oh et al. (2020).
+   *Credit:* not found (register N12); closest work logged: Boucher & Denuit (2008), Oh et al. (2020), Frees (2003).
    Short step for the conjugacy it uses: Diaconis & Ylvisaker (1979).
    *Note 2026-12-28:* with a conjugate prior for the severity too, split is the Bayes premium and the ranking is
    immediate; what the statement adds is that two moments of the severity suffice. Whether that is a short step is

@@ -4647,8 +4647,8 @@ cluster credibility estimates with plain $k$-means to form risk groups, and
 % novelty: N7 2026-12-28
 set aside exposure-weighted $k$-means on the raw rates. That exposure-weighted
 pooling is exactly weighted $k$-means is a short step: it is the split of a group mean's error into bias and
-variance, and W. D. Fisher (1953), known to us by its abstract, already goes from a loss for estimates to a
-least-squares grouping. \emph{New here, as far as we have found:} the interval result
+variance, and W. D. Fisher (1953) already goes from a loss for estimates to a
+weighted least-squares grouping of the observations and states that such groups are intervals. \emph{New here, as far as we have found:} the interval result
 for the blend with a common noise level (\finding{14}).
 
 \paragraph{Novelty, claim by claim.}
@@ -4673,9 +4673,9 @@ was read in full or only from an abstract or summary.
   Poon (2013), Poon and Lu (2015) & Both assume all risks share the same periods & full \\
 % novelty: N7 2026-12-28
   Intervals for the blend with a common noise level (\finding{14}) &
-  W. D. Fisher (1953); van Rijn, Weber and Merz (2026) & Fisher's grouping ends in a least-squares criterion, not
-  known to us to be a shrunk group mean; van Rijn et al.\ cluster credibility estimates with plain $k$-means &
-  Fisher abstract only; van Rijn et al.\ full \\
+  W. D. Fisher (1953); van Rijn, Weber and Merz (2026) & Fisher groups the raw observations by weighted least squares, with a cost per group and a flat prior, and has no
+  shrunk group mean; van Rijn et al.\ cluster credibility estimates with plain $k$-means &
+  Both full \\
 % novelty: N8 2026-12-25
   Skewed claims can make fits with a variance per region under-price; Bühlmann--Straub, which balances in every data set, has no portfolio bias (\finding{35}); with claim counts and sizes that do not depend on the level, even years and known $\tau^2$, under-pricing is proved (\finding{198}) &
   Wang (2000), thesis, ch.~5; Wang and Fuller (2003); Hamman et al.\ (2018); Doncaster and Spake (2018) &
@@ -4704,11 +4704,11 @@ was read in full or only from an abstract or summary.
 % novelty: N12 2026-12-28
   Split frequency $\times$ severity never loses to the totals under conjugate frequency, and loses by at most a
   product of two misses otherwise (\finding{71}--\finding{73}) &
-  Diaconis and Ylvisaker (1979); Consonni and Veronese (1992); Johnson (1957); Hudson (1978); Oh et al.\ (2020) &
+  Diaconis and Ylvisaker (1979); Consonni and Veronese (1992); Johnson (1957); Hudson (1978); Oh et al.\ (2020); Frees (2003) &
   With a conjugate prior for the claim size too, the split premium is the Bayes premium and the ranking is immediate;
   we ask only two moments of the claim size, and have not decided whether that is more than a short step. Oh et al.\
-  compare counts alone with totals alone. The bound outside the conjugate class was not found. Frees (2003) not read
-  & Oh et al.\ in part, others abstracts (§10aq--§10as, §10ez) \\
+  compare counts alone with totals alone. The bound outside the conjugate class was not found. Frees (2003) has the best linear rule from counts and totals together, which beats totals alone, but not the product
+  & Frees in full, Oh et al.\ in part, others abstracts (§10aq--§10as, §10ez) \\
 % novelty: N13 2026-12-27; novelty: N76 2026-12-27
   Estimating the Bornhuetter--Ferguson against chain-ladder weight $Z^*$ from one triangle: which moment systems are nonsingular
   (\finding{76}--\finding{80}) &

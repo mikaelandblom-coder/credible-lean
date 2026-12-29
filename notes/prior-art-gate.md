@@ -56,11 +56,14 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 |---|---|---|
 | N84 | article 2 | **Stands (not found):** nothing nearer than Withers and Nadarajah (2011), read in full, §10eu |
 | N2 | paper | **Fell: short step** (model in print in meta-analysis; estimators one line from Poon's pair estimators), §10ev |
-| N7 | paper | **Stands in part; closest paper not to be had:** pooling = k-means is a short step; the blend half not found, Fisher (1953) unread, §10ew |
+| N7 | paper | **Stands in part:** pooling = k-means is a short step; the blend not found, W. D. Fisher (1953) read in full, §10ew |
 | N9 | paper | **Fell in part: short step** (38: the term is in Sugasawa and Kubokawa 2017, eq. (3.7), as a special case); 39 and 40 not found, now N85, §10ex |
 | N11 | paper | **Fell: short step** (the closed form under normal noise is Ito and Kubokawa 2021, Theorem 2; §10ey) |
-| N12 | paper | **Unclear, for Opus**; closest paper not to be had (Frees 2003). With conjugate severity the ranking is Bayes optimality; ours uses two severity moments. Bound of Finding 73 not found (§10ez) |
+| N12 | paper | **Unclear, for Opus** (conjugacy); Frees (2003) read in full, does not imply it. Bound of Finding 73 not found, §10ez |
 | N13 | paper | |
 | N14 | paper | |
 | N15 | paper | |
 | N83 | paper | |
+
+**Where the second ten stands (2026-12-29):** six checked (N84, N2, N7, N9, N11, N12), four not yet (N13, N14, N15, N83). N2, N11 and one of N9's three findings fell; N84 stands; N7 stands for the blend (its pooling half is a short step);
+N12 is unclear, for an Opus chat. W. D. Fisher (1953) and Frees (2003), from the owner, were read in full; no paper is waited for. The verdicts are each one chat's own judgment, with no second review.
