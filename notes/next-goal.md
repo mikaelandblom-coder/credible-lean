@@ -1,6 +1,7 @@
 # The next main research goal: candidates, bar, and what survived
 
-**Where I am** (2026-12-29, night run): stages 3 and 4 done. **None of the twelve passes the bar, so the run stopped before the mathematics (§3–4).** What is left of use is in §5, the leads and the next step in §6, unread papers in §7. Sections 1 and 2 are as they were committed before any search (a36b937).
+**Where I am** (2026-12-29, night run finished): **no candidate survives as a main goal.** By the rule as written, candidate 5 (can a bigger claim lower the premium?) was the one to take on; its statement is true and proved by hand, but it changes nothing an actuary would do (§4).
+Candidate 7 (how many years) is the best lead: it waits for two papers and is stated as a problem in §6. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
 
 Asked for by the owner: find the next main goal and take the best candidate as far as it honestly goes in one night. "None survives" is a full result.
 The owner decides whether it becomes the main goal; nothing here is decided.
@@ -74,7 +75,7 @@ Two rounds of mathematics and attack without a usable statement: stop.
 
 *The scores are one chat's judgment, made in one sitting, and by the one who also proposed the candidates.* Anything added later is marked post hoc.
 
-*Everything below was written after the search.*
+*Everything below was written after the search.* **Corrected 2026-12-29:** the first version (92a8355) said that all twelve were known or a short step. A reviewer (agent `sceptic`) showed that this does not follow from §2 for candidates 1, 5 and 7, and found errors in §5. The corrections are marked where they stand.
 
 ## 3. Prior art and the scores after it
 
@@ -82,59 +83,73 @@ Six subagents searched, two candidates each, told to find what kills them; at le
 
 | # | N before → after | Sum | Why it falls, with the source | *Against* line of §1 |
 |---|---|---|---|---|
-| 1 Few groups | 2 → 2 | 15 | Short step from Chen, Lahiri & Rao (2025), eq. (6): subtract the average's error. Findings 127–129, 164/186 and 174 hold the rest | met |
+| 1 Few groups | 2 → 3 | 16 | Below 18 also with 3. Chen, Lahiri & Rao (2025), eq. (6), is for many groups and known noise variances; Findings 127–129, 164/186 and 174 answer much of the rest. *Corrected: first called a short step from eq. (6); for few groups it is not* | met in the main |
 | 2 Chosen groups | 2 → 3 → 2 | 16 → 15 | 3 after the search, 2 after the full reading: the search cost is excess degrees of freedom (Hofmeyr 2020, eq. (6); used in Finding 101); overconfidence measured by Akgün & Okui (2026) for large panels | met in the main |
 | 3 Market rate | 2 → 2 | 19 | Range known: Bühlmann (1976, seen through Dykstra 1990), Eldar & Merhav (2004), Giacomini et al. (2026) Thm 4.1. No range: a cap of 2.25 times the own error in Oberst et al. (2023), Thm 2. The part that is not short, a gain with unknown noise variance, is our own Findings 183, 188, 190 | met |
 | 4 Layers | 3 → 2 | 18 | Question in Jewell (1974, pp. 259–260), who could not prove that his blend falls; the answer is a few lines (§5) and the repair is a standard projection | met in the main |
-| 5 Bigger claim, lower premium | 3 → 2 | 20 | A few lines of analysis-of-variance algebra: one huge value drives between over within to 1, so `z` to 0. **Closest paper unread** (Grimmett & Ridenhour 1996, abstract only) | met: see below |
+| **5 Bigger claim, lower premium** | 3 → 3, **closest unread** | **21** | **Not dropped, chosen: §4.** The algebra is short, but no source that I have read makes it so. Grimmett & Ridenhour (1996, abstract only) may. *Corrected: first scored 2; the reviewer thinks 3 or 4* | met, by S265 |
 | 6 One claim, everybody else | 2 → 2 | 18 | Künsch (1992) and Gisler & Reinhard (1993) say it in their introductions; the size is one line | met |
-| 7 How many years | 2 → 2 | 17 | Constant `2/√3` for a random walk: divide the two constants in Figueroa-López & Li (2016); the question on data: Mahler (1990) | met: only for equal volumes |
+| 7 How many years | 2 → 3, **closest unread** | 18 | Reaches the bar, but not within one point of 5, so not taken along; lead L1 in §6. Known: the constant `2/√3` for a random walk (divide the two constants in Figueroa-López & Li 2016) and the question on data (Mahler 1990). Not found: a bound over unknown drifts, few years, unequal volumes. *Corrected: first scored 2* | met for the simple constant |
 | 8 Overlapping years | 3 → 2 | 17 | Question posed by Boor (2015); answer by unrolling as Feldblum (1998) and Mahler's (1990) quadratic error | met |
 | 9 Customers choose | 2 → 1 | 17 | The bound is Mallows & Richter (1969), eq. (1.2), as quoted by Giannakopoulos et al. (2022) | met |
 | 10 Noise from single claims | 3 → 2 | 18 | Textbook variance of a sample variance minus `κ₄/T` (Bohm & Zech 2013 for the claims side) | met |
 | 11 Actual or expected claims | 2 → 1 | 16 | Venter (1986) has question and sign; the size is a short step | met |
-| 12 One client or two | 3 → 2 | 17 | Rules proof against splitting: Ju, Miyagawa & Sakai (2007, abstract), Schlegel & Mamageishvili (2026); with fixed `k` one line | met |
+| 12 One client or two | 3 → 2 | 17 | Rules proof against splitting: Ju, Miyagawa & Sakai (2007, abstract), Schlegel & Mamageishvili (2026); with fixed `k` one line. Both sources are weak: an abstract, and a theorem within its own class of rules | met |
 
 **How firm this is.**
-- Several candidates fit two lines of the scale at once: the question is in print without our answer (3), and the answer is a short step (2). I took the lower one every time, because the task says to drop a short step. §2 did not say this beforehand. **With N = 3 every candidate except 1 and 2 would reach 18,** so N alone decided the outcome, and it hangs on this reading.
-- "Short step" is one chat's judgment; no second person has made it.
-- For 5, which had the highest sum, the closest paper is unread. But its own *Against* line is met whatever that paper says (S264, exploration): with 10, 30 and 100 groups the year in question is 6, 10 and 21 times the average when the rate turns, and in simulated portfolios as drawn some claim lowers its own group's rate in at most about 11 % without a cap on large claims and 2.5 % with one.
+- **A post hoc reading decides 3, 4, 6, 8, 10 and 12.** They fit two lines of the scale: the question is in print without our answer (3), and the answer is a short step from a named source (2). I took the lower line, because the task says to drop a short step; §2 did not say so beforehand. With 3 they would have 18 to 20. None would pass 5, but 3 (20) would then be within one point and be taken along; its hard part is already our Findings 183, 188 and 190.
+- "Short step" is one chat's judgment, reviewed once by one agent, which objected to it for 1, 5 and 7 (corrected above) and partly for 12, and raised nothing against the others.
 - Full readings for 3 and 4 were done although both were already dropped, as a check of the dropping. They did not raise either.
 
-## 4. Outcome by the rule
+## 4. Outcome by the rule: candidate 5, one round
 
-Candidate 2 alone went to step 3 with N = 3, and came back with 2; at 3 it would still have had 16, below 18. **No candidate reaches 18 with N ≥ 3. Stages 5 and 6 (mathematics and attack on a chosen candidate) were not run.** No Finding is logged and nothing here is claimed as new.
+**Chosen:** 5, with 21. Its closest paper is unread, so what follows is exploration by the gate: no Lean, no claim that it is new.
+
+**What was asked.** All variances come from the same claims. When does a group's own rate fall because its claims went up?
+
+**Proved by hand** (checked on random tables, S265 part H; no Lean). Notation: `J` groups, `n` years, `p` the group's share of all volume, `a` the year's share of the group's volume, `D` the group's mean minus the volume-weighted average, `z` its credibility.
+1. *Only the noise variance can do it.* If the noise variance is not computed from the claim that grows (it comes from elsewhere, from the other groups, or from claims capped below it), the own rate never falls, for any volumes. The rate is `average + zD`. The average grows by `ap` per unit, `D` by `a(1 − p)`, and `τ̂²` by an amount proportional to `D`, so `z` moves in the direction of `D` and `z'D ≥ 0`; where `τ̂²` is cut at zero the rate is the average. So the slope is at least `ap`.
+   *Condition:* the group is blended with the volume-weighted average. With the credibility-weighted one small falls are possible (6 of 40,000 random tables, scratch).
+2. *Exactly when, equal volumes.* Let `u` be the group's deviation `D` in standard errors of its mean and `v` the year's deviation from the group's own mean in standard deviations of one year. The rate falls with a little more claims **iff** `2(1 − z)·[√n·uv/(J(n − 1)) − (1 − z)u²/(J − 1)] > z + (1 − z)/J`.
+3. *A simple check that follows* (maximize over `u`): it cannot happen unless `|v| > (n − 1)·J·√(2(z + (1 − z)/J)/(n(J − 1)))`. With 30 groups, 5 years and `z = 0.5` that year must lie 10 standard deviations out; with `z = 0.1`, 5; with 10 groups, 3 years and `z = 0.1`, 2.4.
+4. *One huge year:* with equal volumes `z` goes to 0. With unequal volumes it can stay above 0 (the limit is in the script). *Corrected: §3 first said that it always goes to 0.*
+
+**Attack: does it matter?** (S265, protocol committed first.) In 54 worlds with skewed claims, 10 to 100 groups, 3 to 10 years and unequal volumes, taking away a group's largest claim raised its rate by 5 % or more in at most 0.2 % of portfolios; the border set beforehand was 5 %. With any single claim taken away (post hoc): at most 0.4 % of portfolios; a rise of any size, however small, in up to 9 % of portfolios.
+
+**Verdict:** true, and proved, but it meets §2's "it changes nothing an actuary would do" and "it speaks only at sizes nobody has". Reported as the result, as §2 says. No second round, since no condition would make it matter more. What is worth keeping is one sentence: *a rate that falls when claims rise is a sign that credibility is very low or one year is extreme, and a noise variance from capped claims or from the other groups avoids it.*
+
+No Finding is logged and nothing here is claimed as new.
 
 **Guesses in §1 that were wrong or too strong.**
 - 7, "a fixed percentage, small": true for a random walk and equal volumes only. With other drifts or unequal volumes it is larger, and with cyclical drifts ratios of 70 to 1,000 turned up (subagent, computed).
-- 12, "the largest effect is 17 %": only for two equal parts with the same experience. Putting the bad experience in one small part gains nearly the whole adjustment.
+- 12, "the largest effect is 17 % of the deviation": only for two equal parts with the same experience. Putting the bad experience in one small part gains nearly the whole adjustment, or more if the rest is better than the tariff.
 
 The guesses for 4 (falling weights go wrong when own claims are far below the curve), 5 (the ratio goes to a constant), 9 and 10 were right.
 
-**In all:** nine subagents (six searching, three reading); one simulation script (S264, seven parts, no protocol); scratch runs by the subagents and by me that are not saved. No claims data were used.
+**In all:** ten subagents (six searching, three reading, one reviewing); S264 (seven parts, no protocol), S265 (protocol, plus one post hoc run); scratch runs by the subagents and by me that are not saved. No claims data were used. The repairs after the review and §4 have not been reviewed again.
 
 ## 5. What is left of use: short answers to everyday questions
 
 None is new; each is a short step from the source in §3. *By hand* = the argument is given here and was checked by me. *Computed* = S264 unless said otherwise. *Subagent* = reported to me and not rechecked.
 
 1. **Towers.** With market curve `m` given, layer `k` priced as `z_k e_k + (1 − z_k) m_k` falls with height for every falling own curve `e ≥ 0` **iff** both `z_k` and `(1 − z_k) m_k` fall with `k`. *By hand:* if both fall, so does each term; conversely take `e = 0`, then `e` flat and very large. Total price the same however the cover is cut, for all `e` and `m`: only with the same `z` in every layer (compare two layers with the two merged). A tower that rises somewhere can be repaired by projecting on falling curves, weighted by layer width: closer to the true tower in width-weighted squared error, and same total. A single layer can get worse (*subagent*).
-2. **Merging groups that look alike.** The true error around the chosen groups' own means is at most `n/K` times the stated one (`n` groups merged into `K`, errors weighted by volume, "stated" as if the groups had been given in advance; any volumes, law and merging rule). *By hand:* it is the squared length of a projection of the noise, so at most that of the noise itself. *Computed,* equal levels, normal noise: 20 into 5, 3.9 times; 20 into 2, 7.1; 50 into 5, 9.5.
+2. **Merging groups that look alike.** The true error around the chosen groups' own means is at most `n/K` times the stated one (`n` groups merged into `K`, errors weighted by volume, "stated" as if the groups had been given in advance; any volumes, law and merging rule, **if** the noise variance per unit of volume is known and the same for all and noise is uncorrelated between groups; *the condition was missing at first*). *By hand:* it is the squared length of a projection of the noise, so at most that of the noise itself. *Computed,* equal levels, normal noise: 20 into 5, 3.9 times; 20 into 2, 7.1; 50 into 5, 9.5.
 3. **A five-year average blended with the current rate,** each year, `z = 0.3`: the newest year gets 6 % of the weight, the fifth newest 17 %. *By hand and computed.* The newest year counts least of the five.
-4. **Weight from actual instead of expected claims,** `N/(N + K)`: the total comes out too high, by about `z(1 − z)/n` if all levels are equal and about `1/(n + K)` if they vary as `K` says (`n` expected claims per group). *By hand to first order; computed exactly:* 0.25 to 2.5 % for `n` and `K` from 20 to 100.
+4. **Weight from actual instead of expected claims,** `N/(N + K)`: the total comes out too high, by about `z(1 − z)/n` if all levels are equal and about `1/(n + K)` if they vary as `K` says (`n` expected claims per group). *By hand to first order; computed exactly* for (`n`, `K`) = (20, 20), (20, 100), (100, 100): 0.25 to 2.5 %. *Corrected: this was given as a range for all `n` and `K` from 20 to 100.*
 5. **Noise variance from single claims** (`Σ claim²` per year) instead of the spread of `T` yearly totals: with Poisson counts and equal years its variance is smaller by exactly `2σ⁴/(T − 1)`, for every claim size law with a fourth moment. *By hand.* A year effect makes it too low. It does not remove the under-pricing of Finding 35: both estimates have the same covariance with the mean, `κ₃/T`.
-6. **Splitting a client** into `n` equal parts with the same experience gains at most `(√n − 1)/(√n + 1)` of the adjustment, 17 % for two. *By hand* (fixed `k`; the maximum is at volume `√n·k`).
+6. **Splitting a client** into `n` equal parts with the same experience gains at most `(√n − 1)/(√n + 1)` of the group's *deviation* from the tariff, 17 % for two (at volume `√n·k`). As a share of the *adjustment* it is `k(n − 1)/(V + nk)`: for two parts 33 % at volume `V = k`, up to 50 % for small ones. *By hand* (fixed `k`). *Corrected: this said "of the adjustment" for the first formula.*
 7. **Winning what we price too low.** With a rate right on average, the expected shortfall on the clients won is at most `RMSE·√((1 − a)/a)`, `a` the share won. *By hand, from Mallows & Richter.*
 
 ## 6. Leads and the next step (post hoc, none has passed the gate)
 
-- **L1, how many years, blended.** Stated as a problem below.
+- **L1, how many years, blended** (candidate 7). Stated as a problem below.
 - **L2.** Accuracy of one single layer after a tower has been made to fall, three or more correlated layers.
 - **L3.** Least worst regret against a market rate that is off by at most `±B`, noise variance unknown, kurtosis bounded. Near Findings 174, 188, 190, 205.
 - **L4.** The best single `z` that makes splitting and cutting irrelevant, and what it costs against `z` by size.
 - **L5, conjecture.** Normal noise, known variance, `n` groups merged by least squares: total loss at least `σ²` times the expected number of groups. A subagent proved two groups and found no counterexample for three to six; false without normality.
 
 **The next step as a problem (L1).** A group's level moves around the tariff: `θ_t = tariff + L_t`, with `L` stationary, mean zero and correlation a mixture of `ρ^h`, `0 ≤ ρ ≤ 1`. Yearly rates `X_t = θ_t + noise`, noise variance `σ²/w_t`, volumes within a factor `c`. Compare the best rule of the kind actuaries use, `z × (volume-weighted average of the last n years) + (1 − z) × tariff`, with the best linear rule on all `T` years, in mean squared error for next year's level.
-*Is the ratio bounded by a number that depends on `c` only, and what is it?* Guess: for one `ρ` and equal volumes at most `2/√3`, 15 %. Largest found: 1.13 there at 10 years; 1.24 with up to three `ρ`; 1.18 with one `ρ` and `c = 3` (S264, random search, so lower bounds).
+*Is the ratio bounded by a number that depends on `c` only, and what is it?* Guess: for one `ρ` and equal volumes at most `2/√3`, 15 %. Largest found: 1.13 there at 10 years; 1.24 with up to three `ρ`; 1.18 with one `ρ` and `c = 3` (S264, random search, so lower bounds). The reviewer's search went to 1.25, 1.20, and 1.38 with both; one `ρ` with equal volumes stayed under `2/√3` up to 60 years.
 *First* the gate: Johnston et al. (1999) and Foster & Nelson (1996) in full. *Against it:* the bound is for the best `n` and `z`, which need the drift, and 3 to 10 years hardly show a drift; so it may say "a plain average can be good enough" without telling which.
 
 ## 7. Still unread, most wanted first

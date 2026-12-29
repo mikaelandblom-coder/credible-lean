@@ -20,7 +20,7 @@ Measure, set before the first use: of the first ten claims that pass, **at most 
 |---|---|---|---|---|---|
 | – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28 |
 
-Screened and dropped before any proof, so no row: the twelve candidates for a next main goal (2026-12-28/29; steps 1 and 2 for all, step 3 for three; `notes/next-goal.md`, `studies/literature.md` §10fa).
+No row: the twelve candidates for a next main goal (2026-12-28/29; steps 1 and 2 for all, a full reading for three; `notes/next-goal.md`, `studies/literature.md` §10fa). None is claimed as new. One (a bigger claim that lowers a rate) was worked out by hand as exploration with its closest paper unread, Grimmett & Ridenhour (1996), and dropped because it does not matter in practice (S265).
 
 ## Check of the old claims
 Protocol, written 2026-12-28 before any of these ten was looked at for this purpose. For each: gate steps 1 to 3 on the claim as its N-row states it. A claim has **fallen** if its status must change to `known` or `short step`,
