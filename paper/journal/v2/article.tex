@@ -59,7 +59,7 @@ B\"uhlmann--Straub credibility blends a cohort's own experience with the portfol
 But a storm or claims inflation hits many cohorts at once, and correlates the noise in their estimates, not their
 true risk levels. What is then the best blend? We use only means and known covariances.
 
-The best factor has a closed form, and can rightly exceed one or be negative. With
+The best factor can rightly exceed one or be negative. With
 two cohorts it exceeds one when their noise covariance is larger than the first cohort's own noise variance, up to a
 singularity past which it is negative. We propose to report also the total weight of the cohort's own estimate: at least the
 portfolio estimate's weight on that cohort, at most one more.
@@ -72,7 +72,7 @@ Adding one amount to every rate restores the total; we bound its extra volume-we
 
 This is an introduction to one framework; its pieces are mostly known.
 % novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29
-So are the model and the predictor. The factor's range is a few lines from work on combining two estimates, the price from the predictor, the balance results from work on benchmarking. We give unbiased estimators, not
+The factor's range is a few lines from work on combining two estimates, the price from the known predictor, the balance results from benchmarking. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
 
