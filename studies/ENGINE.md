@@ -12,7 +12,7 @@ Every named fit takes this and returns at least `{ rates, z, mu }` (`z` is null 
 portfolio level; one with a single year gets the others' pooled noise variance.
 
 **Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `BSy/1` (see below), `thesis/1` (the thesis's full
-covariance table), `corrBS/1`, `/2`, `/3` and `BLUP/1`, `/2`, `/3`; the highest number is the app's fit today. What the numbers mean:
+covariance table), `corrBS/1`, `/2`, `/3`, `/4` and `BLUP/1`, `/2`, `/3`, `/4`; the app shows `corrBS/3` and `BLUP/3`. What the numbers mean:
 the comment above `FITS` in `app/engine.js`.
 
 ### `BSy/1`: Bühlmann–Straub with a year-centred noise variance (opt-in, `E.fitBSYear`)
@@ -327,7 +327,7 @@ engine. The manifest says per output whether its commit is **verified** (rerun, 
 
 CI runs `python3 scripts/studies.py ci`: the rows marked `"ci": true` must print their saved numbers on the
 current engine. `reference.js` prints every named fit on eight small data sets, to 10 digits (6 where ρ̂ is capped and `K̂` nearly singular), and checks that the page's corrBS and BLUP are the
-highest-numbered names. If it fails, a name
+names `corrBS/3` and `BLUP/3`. If it fails, a name
 changed its meaning: undo it, or give the new behaviour a new name. A new name makes the output longer:
 save it under a new `--as` name, mark that row `ci` and unmark the old one. Never edit a saved output.
 Not guarded: changes that touch none of the eight data sets, worlds' options and fits outside `FITS` (the app's tests cover part of them).
