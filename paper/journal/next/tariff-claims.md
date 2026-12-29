@@ -74,7 +74,8 @@ With several rows per entity the loop still solves one likelihood, `Σⱼ [Σₜ
 - *True:* for `1 < p ≤ 2` the loop's tariff is too low (some cell; every class with one parameter per class), for any claims law, if the loop has a limit. With one `τ²`, the right `κ` and few entities without claims it is one factor, `1 − (p − 1)τ²` to first order, for every cell of any tariff. One class, one size: at most `τ²((1 − z)^(1−p) − 1)/z` too low, sharp for `p = 2`. The extra error has an exact formula and an upper bound.
 - *True, but in print:* the refit in the weights `w(1 − z)` has the right limit for any tariff, `κ`, `p` and `τ²` by class. It is the optimal estimating function of Ma & Jørgensen (2007). The loop itself is repaired by multiplying its GLM weights by `Û^(p−1)`.
 - *False in general:* "one factor, whatever the class". With `τ²` unequal between classes, one `κ` for unequal `τ²`, or a wrong `p`, the relativities are wrong as well, a cell can be too high, and scaling the tariff before the credibility step does not repair it.
-<!-- novelty: N82 2026-12-28 -->
+<!-- novelty: N82 2026-12-29; novelty: N88 2026-12-29 -->
+- *Corrected 2026-12-29 (`studies/literature.md` §10fc):* direction and first-order factor are a short step from Ma & Jørgensen (2007), read in full; only the sharp one-class bound is "not found". The N score above was given before that.
 - *No lower bound for the loss* from `z` and `τ²` alone: it depends on the skewness.
 - *Finite samples, all estimated (simulation):* the refit beats the loop, also with prices scaled, at 50 entities per cell, but not the loop with the *tariff* scaled (no difference, one `τ²` and right `p`); at 3 per cell no gain is seen, and in one of four worlds it is worse.
 - *The step to `κ` re-estimated* holds with one common factor: `z` ends right, the level wrong.

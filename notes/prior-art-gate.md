@@ -20,7 +20,7 @@ Measure, set before the first use: of the first ten claims that pass, **at most 
 
 | # | Date | Claim (Finding, N-row) | Fields searched | Closest, read in full | Outcome since |
 |---|---|---|---|---|---|
-| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28. Second review 2026-12-29: one reviewer calls the limit a short step; kept as not found, weakly (§10fb). Not counted against the measure, but close |
+| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28. Second review 2026-12-29: one reviewer calls the limit a short step; kept as not found, weakly (§10fb). **Later the same day split:** the limit is a short step from Stigler (1990), a paper this gate had listed and not read; the uniform statement stands (§10fc). **Counts as the one allowed miss** |
 
 No row: the twelve candidates for a next main goal (2026-12-28/29; steps 1 and 2 for all, a full reading for three; `notes/next-goal.md`, `studies/literature.md` §10fa). None is claimed as new. One (a bigger claim that lowers a rate) was worked out by hand as exploration with its closest paper unread, Grimmett & Ridenhour (1996), and dropped because it does not matter in practice (S265).
 
@@ -56,7 +56,7 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 
 | Claim | Where | Result |
 |---|---|---|
-| N84 | article 2 | **Stands (not found):** nothing nearer than Withers and Nadarajah (2011), read in full, §10eu |
+| N84 | article 2 | Stood in this check (§10eu); **split 2026-12-29:** the limit a short step from Stigler (1990), the uniform statement not found, §10fc |
 | N2 | paper | **Fell: short step** (model in print in meta-analysis; estimators one line from Poon's pair estimators), §10ev |
 | N7 | paper | **Stands in part:** pooling = k-means is a short step; the blend not found, W. D. Fisher (1953) read in full, §10ew |
 | N9 | paper | **Fell in part: short step** (38: the term is in Sugasawa and Kubokawa 2017, eq. (3.7), as a special case); 39 and 40 not found, now N85, §10ex |
@@ -65,9 +65,9 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 | N13 | paper | |
 | N14 | paper | |
 | N15 | paper | |
-| N83 | paper | |
+| N83 | paper | **Fell: short step** from Copas (1983), §10fc |
 
-**Where the second ten stands (2026-12-29):** six checked (N84, N2, N7, N9, N11, N12), four not yet (N13, N14, N15, N83). N2, N11 and one of N9's three findings fell; N84 stands; N7 stands for the blend (its pooling half is a short step);
+**Where the second ten stands (2026-12-29):** seven checked (N84, N2, N7, N9, N11, N12, N83), three not yet (N13, N14, N15). *(N83 fell and N84 was split later the same day, §10fc.)* N2, N11 and one of N9's three findings fell; N84 stands; N7 stands for the blend (its pooling half is a short step);
 N12 is unclear, for an Opus chat. W. D. Fisher (1953) and Frees (2003), from the owner, were read in full; no paper is waited for. The verdicts are each one chat's own judgment, with no second review.
 
 ## Second review of the claims in articles 1 to 3 (2026-12-29)
