@@ -6,6 +6,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-28, at commit 4eb4eab (articles only: status, and which key results have no article).
 
 ## Open: waiting for the owner
+- 2026-12-29: **The book plan** (`notes/book-plan.md`, section 9): `Y_jt` for observations; the pilot (chapter 2) and its bar; articles 2 and 3 as chapter material, and no more routine catch-ups of the paper and handbook.
 - 2026-12-29: **Articles 2 and 3:** go on, or keep as chapters? Assessment in `paper/journal/SERIES.md`, "What could lift them?". Article 2 waits for the exploration decided below.
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
@@ -29,6 +30,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   *No reading constraint:* work does not wait for the owner's reading (Claude had proposed that it should; the owner: the articles taught us a lot without it).
   *Code:* a library for others is a long-term goal, Python rather than JS or R, for ease of use, speed and code that is easy to write and read. The JS library stays what the repo runs on (2026-12-26).
   *Not decided:* the pilot chapter and its bar, what happens to articles 2 and 3, where the book is posted.
+  *Later the same day:* a plan is drafted at the owner's request, `notes/book-plan.md`. The owner adds: we are ourselves a very important user (a bigger version of what the articles taught us); stating what is open is fine; a long-run project.
 - 2026-12-29 (owner): **Article 1, version 2, is to be ready soon after the literature behind its novelty claims has been reviewed.** Asked whether to cancel version 1 at SSRN; Claude advised keeping it (cancelling is harder to undo) and the owner did not ask to cancel.
   The literature for article 1 is done the same day (`studies/literature.md` §10fd). The `sceptic` round and the score (18, N 2, exempt) too. Left: the owner's read, and SSRN's approval of version 1. A new intro paper once there is a book: raised by the owner, not decided.
 - 2026-12-29 (owner): **Article 1, version 2, need not pass the score gate:** it corrects a posted article. The score is still taken and recorded.
