@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-864 papers: 238 full text, 453 abstract only, 125 not read, 48 not stated; 169 in references.tex.
+864 papers: 238 full text, 453 abstract only, 125 not read, 48 not stated; 170 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -633,7 +633,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
 | Pesaran & Pick | 2011 | Forecast combination across estimation windows | §10fa | abstract only | no |
 | Pesaran & Smith | 2024 | Identifying and exploiting alpha in linear asset pricing models with strong, semi-strong, and latent factors | §10ed | abstract only | no |
-| Petersen | 2009 | Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches | §10fc | not stated | no |
+| Petersen | 2009 | Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches | §10fc | not stated | yes |
 | Petrucci, Pratesi & Salvati | 2005 | Geographic information in small area estimation: small area models and spatially correlated random area effects | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 | Robust small area estimation combining time series and cross-sectional data | §10d | not stated | no |
 | Pfeffermann & Barnard | 1991 | Some new estimators for small-area means with application to the assessment of farmland values | §4, §10ei | full text | yes |
