@@ -147,7 +147,7 @@ Cohort & Year 1 & Year 2 & Year 3 & Year 4 & sum\\
 \paragraph{Before you trust the answer.}
 \begin{itemize}
   \item The variances are taken as known here. In practice they are estimated, and that has a price of its own (Part~III).
-  \item ``Best'' means smallest mean squared error. If a premium that is too low hurts more than one that is too high, the best rule is another one.
+  \item ``Best'' means smallest mean squared error \emph{among the unbiased linear premiums}. Somebody who knows the overall mean, or the distributions, can do better (Chapter~4). If a premium that is too low hurts more than one that is too high, the best rule is in general another one.
   \item The covariances must not depend on the unknown mean. If the noise variance grows with the claims level, as for claim counts, see Section~\ref{sec:best:open}.
 \end{itemize}
 
@@ -176,7 +176,7 @@ Covariance is linear in each argument. Expand each covariance over the terms; th
 
 The terms need to be uncorrelated, not independent. In textbooks a cohort has a random risk parameter $\Theta$, the observation has mean $\mu(\Theta)$ given $\Theta$, and its variance given $\Theta$ may depend on $\Theta$ too. Put $a=\mu(\Theta)-\E\mu(\Theta)$ and $e=Y-\mu(\Theta)$. Then
 $\E(e\mid\Theta)=0$, so $\Cov(a,e)=\E\bigl(a\,\E(e\mid\Theta)\bigr)=0$, although $a$ and $e$ are in general dependent. The textbook model, in which the cohorts are independent and the years of one cohort are independent given $\Theta$, therefore has uncorrelated error terms:
-the noise of two years satisfies $\E(ee')=\E\bigl(\E(e\mid\Theta)\E(e'\mid\Theta)\bigr)=0$. The noise variance to use is the average $\E\Var(Y\mid\Theta)$. What Definition~\ref{def:model} asks beyond that is that this average does not depend on the unknown mean; Section~\ref{sec:best:open} returns to it.
+the noise of two years satisfies $\E(ee')=\E\bigl(\E(e\mid\Theta)\E(e'\mid\Theta)\bigr)=0$. The noise variance to use is the average $\E\Var(Y\mid\Theta)$. What Definition~\ref{def:model} asks beyond that is that the variances are finite and that neither this average nor the level variance $\Var\mu(\Theta)$ depends on the unknown mean; Section~\ref{sec:best:open} returns to it.
 
 \subsection{The best premium in a class}
 
@@ -220,12 +220,12 @@ Let $P\in\cP$ and write $D=P-P^*$ and $C=\E[(P^*-m)D]$. All these expectations e
 \end{proof}
 
 The theorem does not say that a best premium exists. Theorem~\ref{thm:linear} shows that it does for unbiased linear rules, whenever there are any. The expectations are taken for one value of $\beta$. In general the best premium of a class could change with
-$\beta$, and would then be of no use, since $\beta$ is unknown. For unbiased linear rules it does not change, as we show next.
+$\beta$, and could then not be used directly, since $\beta$ is unknown. For unbiased linear rules it does not change, as we show next.
 
 \subsection{Unbiased linear premiums}
 
 Let $\cU$ be the set of linear premiums $d\T y$ that are unbiased whatever $\beta$ is: $\E(d\T y)=\E m$ for all $\beta\in\R^q$. A \emph{contrast} is a linear combination $h\T y$ with $X\T h=0$.
-With one unknown mean, $\cU$ consists of the weighted averages, and contrasts have weights that sum to zero.
+With one unknown mean $\mu$ and a target whose mean is $\mu$, $\cU$ consists of the weighted averages; contrasts have weights that sum to zero.
 
 \begin{theorem}[The best unbiased linear premium]\label{thm:linear}
 In the setting of Definition~\ref{def:model}, with $K$ possibly singular:
@@ -244,7 +244,7 @@ In the setting of Definition~\ref{def:model}, with $K$ possibly singular:
     \end{align}
 \end{enumerate}
 \end{theorem}
-\status{proved below. For invertible $K$ and $X$ of full column rank, Lean has the condition in (a), condition \eqref{eq:normal}, that the best weights exist and are unique, and \eqref{eq:pricequad}. The rest, and everything for singular $K$, on paper only.}
+\status{proved below. Also checked in Lean: the condition in (a) for every $X$; that \eqref{eq:normal} implies \eqref{eq:pricequad}, for every symmetric $K$, and hence the ``if'' part of (b); and, for invertible $K$ and $X$ of full column rank, that the best weights exist, are unique and satisfy \eqref{eq:normal}. The rest is on paper only, among it existence, uniqueness and ``only if'' for singular $K$.}
 \begin{proof}
 \emph{(a)} $\E(d\T y)-\E m=(X\T d-x_0)\T\beta$, which is zero for all $\beta$ exactly when $X\T d=x_0$. If $X\T d=X\T d'=x_0$, then $X\T(d+t(d'-d))=x_0$ and $X\T(d'-d)=0$. A contrast has mean $h\T X\beta=(X\T h)\T\beta=0$.
 
@@ -310,15 +310,15 @@ Consider unbiased linear premiums.
 \emph{(b)} For $P\in\cU$, $P-m$ has mean zero and is uncorrelated with $e$, so $\E(P-m-e)^2=\MSE(P)+\Var(e)$. The added constant is the same for all rules.
 \end{proof}
 
-By (b) the premium for a cohort's true level is also the best forecast of its cost next year, if next year's noise is uncorrelated with the past. By (a) the best premium for a portfolio is the sum of the best premiums for its parts, weighted by their volumes. The mean squared errors do not add in that way:
+By (b) the premium for a cohort's true level is also the best forecast of its cost next year, if the level is the same next year and next year's noise is uncorrelated with the past data and with the level. By (a) the best premium for a portfolio is the sum of the best premiums for its parts, weighted by their volumes. The mean squared errors do not add in that way:
 the volumes enter squared, and the errors of different premiums are in general correlated (Chapter~4).
 
 \subsection{Checking a rule instead of deriving it}\label{sec:best:check}
 
-Condition \eqref{eq:normal} is also a quick test of a rule that somebody proposes: with one unknown mean, check that the weights sum to one, compute the covariance of the error with each observation, and see whether these are all equal. We use it to show that the cohort means of the example lose nothing.
+Condition \eqref{eq:normal} is also a quick test of a rule that somebody proposes: with one unknown mean, and a target with that mean, check that the weights sum to one, compute the covariance of the error with each observation, and see whether these are all equal. We use it to show that the cohort means of the example lose nothing.
 
 \begin{proposition}[Volume-weighted means are enough]\label{prop:means}
-Let $Y_{jt}=\mu+a_j+e_{jt}$ with one unknown mean $\mu$. Let the noise terms be uncorrelated with each other and with all levels, with $\Var(e_{jt})=\sigma^2/w_{jt}$ and $w_{jt}>0$, and let the levels $a_1,\dots,a_J$ have any covariances. Let the target be a linear combination of $\mu_1,\dots,\mu_J$, with $\mu_j=\mu+a_j$. Then the best unbiased linear premium computed from the cohort means $\Yb_1,\dots,\Yb_J$
+In the setting of Definition~\ref{def:model}, let $Y_{jt}=\mu+a_j+e_{jt}$ with one unknown mean $\mu$ and error terms $a_j$ and $e_{jt}$, and at least one observation of every cohort. Let the noise terms be uncorrelated with each other and with all levels, with $\Var(e_{jt})=\sigma^2/w_{jt}$ and $w_{jt}>0$, and let the levels $a_1,\dots,a_J$ have any covariances. Let the target be a linear combination of $\mu_1,\dots,\mu_J$, with $\mu_j=\mu+a_j$. Then the best unbiased linear premium computed from the cohort means $\Yb_1,\dots,\Yb_J$
 is best among all unbiased linear premiums computed from the single observations.
 \end{proposition}
 \status{proved below; also checked in Lean for uncorrelated levels, one cohort's level as target, and cohorts observed in the same years, with positive variances.}
@@ -339,14 +339,14 @@ The proposition can fail when the noise is correlated between observations. With
 \begin{question}[Variances that depend on the unknown mean]\label{q:variance}
 Theorem~\ref{thm:linear} needs covariances that do not depend on $\beta$. For claim counts the noise variance is roughly proportional to the mean, so the assumption fails.
 
-\emph{What is known.} For each single value of $\beta$ everything in this chapter holds, but the best weights change with $\beta$. Suppose that $\tau^2=900$ whatever $\mu$ is, and that the noise variance is $45\mu/w_{jt}$. At $\mu=200$ this is the example of Section~\ref{sec:best:example}, and cohort~2's own mean gets weight $0.667$. At
+\emph{What is known.} For each single value of $\beta$ the theorems hold with the covariances that belong to it, but the best weights now change with $\beta$. Suppose that $\tau^2=900$ whatever $\mu$ is, and that the noise variance is $45\mu/w_{jt}$. At $\mu=200$ this is the example of Section~\ref{sec:best:example}, and cohort~2's own mean gets weight $0.667$. At
 $\mu=100$ it gets \N{d100}. No weights are best for both values. Using the weights for 200 when the mean is 100 costs \N{d100.priceb} on a best error of \N{d100.mse}; the weights for 100 when the mean is 200 cost \N{d100.price} on 600.
 
 \emph{What would settle it.} A bound on the price over a plausible range of $\mu$, or a rule with weights computed from an estimated mean together with a bound on its error. The second is no longer linear and belongs to Part~III.
 \end{question}
 
 \begin{question}[Weights with a restriction]\label{q:convex}
-Non-negative weights are not closed under mixing, so the price formula does not hold for them as an equality. An inequality does: in a convex class the extra error is \emph{at least} $\E(P-P^*)^2$ (Chapter~4). How much is lost by requiring non-negative weights in portfolios of realistic size and correlation is not known to us.
+Non-negative weights are not closed under mixing, so the price formula does not hold for them as an equality. An inequality does. If $P^*$ is best in a convex class, \eqref{eq:parabola} can be used for $0<t\le1$ only; the argument of the theorem then gives $C\ge0$ instead of $C=0$, and with $t=1$ the extra error is \emph{at least} $\E(P-P^*)^2$. How much is lost by requiring non-negative weights in portfolios of realistic size and correlation is not known to us.
 \end{question}
 
 \section{Sources and credit}\label{sec:best:sources}
