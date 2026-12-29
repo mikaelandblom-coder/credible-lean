@@ -11,7 +11,7 @@
 
 % numbers written by the scripts in numbers/
 \makeatletter
-\newcommand{\defnum}[2]{\expandafter\gdef\csname num@#1\endcsname{#2}}
+\newcommand{\defnum}[2]{\ifcsname num@#1\endcsname\PackageError{book}{number #1 defined twice}{}\fi\expandafter\gdef\csname num@#1\endcsname{#2}}
 \newcommand{\N}[1]{\ifcsname num@#1\endcsname\csname num@#1\endcsname\else
   \PackageError{book}{unknown number #1}{}\fi}
 \makeatother
