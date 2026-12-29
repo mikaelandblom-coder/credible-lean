@@ -1,7 +1,7 @@
 # The next main research goal: candidates, bar, and what survived
 
 **Where I am** (2026-12-29, night run finished): **no candidate survives as a main goal.** By the rule as written, candidate 5 (can a bigger claim lower the premium?) was the one to take on; its statement is true and proved by hand, but it changes nothing an actuary would do (§4).
-Candidate 7 (how many years) is the best lead: its constant is known (Johnston et al. 1999, read 2026-12-29), and the two closest papers, read the same day, ask the sharper question too (§10). What is left is a constant; proposed to the owner: park it. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
+Candidate 7 (how many years) is the best lead: its constant is known (Johnston et al. 1999, read 2026-12-29), and the two closest papers, read the same day, ask the sharper question too (§10). What is left is a constant; **parked by the owner 2026-12-29**, and candidate 5 dropped. Short useful answers in §5, unread papers in §7. Sections 1 and 2 are as committed before any search (a36b937).
 
 Asked for by the owner: find the next main goal and take the best candidate as far as it honestly goes in one night. "None survives" is a full result.
 The owner decides whether it becomes the main goal; nothing here is decided.
@@ -214,5 +214,5 @@ Sources in `studies/literature.md` §10fa. The gate's step 3 is now done for can
 **Score.** N stays 3 (the question is in print, the bound is not), so by §2 the candidate still stands at 18. But two lines of §2 count against it: it changes little an actuary would do, since the rule is Sundt's and works in his example; and the worst case speaks at drifts and noise levels that the data cannot show.
 *Computed* (scratch; 10 equal years, one-year credibility 5 to 50 %, all `ρ`): Sundt's one-parameter rule, where `c` also sets the tariff's weight, is at worst 85 % above the best rule even with the best `c` (0.90). The 18 % of §9 needs the tariff's weight to be right as well, so it is the credibility factor, not the pattern of the years, that carries the risk; and the price of an estimated factor is our parked thread (roadmap 2m to 2p).
 
-**Proposal to the owner: park.** What is left is a sharp constant for a known rule. *Keep for practice, credited to Sundt (1988):* if levels may drift, let older years count a fixed share less (10 to 15 % a year on our grid) instead of choosing a number of years, and set the credibility factor separately.
+**Parked (owner, 2026-12-29).** What is left is a sharp constant for a known rule. *Keep for practice, credited to Sundt (1988):* if levels may drift, let older years count a fixed share less (10 to 15 % a year on our grid) instead of choosing a number of years, and set the credibility factor separately.
 **Return when** the constant is needed, or real data with 10 or more years per cohort can show whether the falling weights help.

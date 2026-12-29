@@ -6,7 +6,6 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-28, at commit 4eb4eab (articles only: status, and which key results have no article).
 
 ## Open: waiting for the owner
-- 2026-12-29: **Next main goal: none survived the night run** (`notes/next-goal.md`). Two questions: drop "can a bigger claim lower the premium?" (Claude: yes, too small to matter), and park "how many years" after five papers read (Claude: yes, what is left is a constant for a known rule, §10).
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
   Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
@@ -22,6 +21,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-29 (owner, "Yes to both"): **"How many years" is parked and "can a bigger claim lower the premium?" is dropped** (`notes/next-goal.md`, §§4, 8, 10). Agreed with Claude's reasons: the first is Sundt's (1988) rule and what is left is a constant; the second is true but too small to matter. Return to the first with real data of 10 or more years per cohort. The night run of 2026-12-28 ends without a new main goal.
 - 2026-12-28 (owner): article 2 stays one article; its Section 7 moves to the main paper (done).
 - 2026-12-28 (owner): the skewed-claims theorem goes into article 2 (done: Theorem 5.2, Finding 207).
 - 2026-12-28: **Article 4 closed; its content goes to the paper (§8).** Owner: paper, unless a synthesis points to new results not generally known; it does not, except the comparison with a variance *fitted* from few levels, which is open and not started. Nothing moves to article 2, whose length is at risk (F 3). Article 2's question on skewed claims: go.
