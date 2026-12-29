@@ -1,0 +1,44 @@
+0 3 border z: own factors, volume average 0.272 | own average 0.272
+0 5 border z: own factors, volume average 0.153 | own average 0.153
+0 9 border z: own factors, volume average 0.002 | own average 0.003
+0 10 border z: own factors, volume average 0.0 | own average 0.001
+0 20 border z: own factors, volume average 0.0 | own average 0.0
+2.8 3 border z: own factors, volume average 0.272 | own average 0.301
+2.8 5 border z: own factors, volume average 0.272 | own average 0.316
+2.8 9 border z: own factors, volume average 0.256 | own average 0.319
+2.8 10 border z: own factors, volume average 0.251 | own average 0.317
+2.8 20 border z: own factors, volume average 0.195 | own average 0.297
+B
+T=5 sk=0 differ=False: Z 0.00 beta/alpha 1.00 limit h=1 kept eq39 0.76
+T=5 sk=0 differ=True: Z 0.29 beta/alpha 0.98 limit h=1 kept eq39 0.78
+T=5 sk=1.0 differ=False: Z 0.25 beta/alpha 0.99 limit h=1 kept eq39 0.72
+T=5 sk=1.0 differ=True: Z 0.40 beta/alpha 0.96 limit h=1 kept eq39 0.74
+T=5 sk=2.8 differ=False: Z 0.55 beta/alpha 0.75 limit h=1 kept eq39 -0.00
+T=5 sk=2.8 differ=True: Z 0.58 beta/alpha 0.77 limit h=1 kept eq39 0.25
+T=10 sk=0 differ=False: Z 0.00 beta/alpha 1.00 limit h=1 kept eq39 0.76
+T=10 sk=0 differ=True: Z 0.47 beta/alpha 0.96 limit h=1 kept eq39 0.73
+T=10 sk=1.0 differ=False: Z 0.33 beta/alpha 1.00 limit h=1 kept eq39 0.76
+T=10 sk=1.0 differ=True: Z 0.56 beta/alpha 0.98 limit h=1 kept eq39 0.75
+T=10 sk=2.8 differ=False: Z 0.69 beta/alpha 1.01 limit h=1 kept eq39 0.68
+T=10 sk=2.8 differ=True: Z 0.73 beta/alpha 1.05 limit h=1 kept eq39 0.82
+normal claims, true variances lognormal (log sd), or a few very noisy cohorts
+T=2 log sd 0.3: Z 0.04 beta/alpha 1.00 limit h=1 kept eq39 0.78
+T=2 log sd 0.6: Z 0.13 beta/alpha 1.00 limit h=1 kept eq39 0.82
+T=2 log sd 1.0: Z 0.24 beta/alpha 0.94 limit h=1 kept eq39 0.86
+T=2 log sd 1.5: Z 0.31 beta/alpha 0.79 limit h=1 kept eq39 0.92
+T=2 .02/1.98: Z 0.20 beta/alpha 0.89 limit h=1 kept eq39 0.98
+T=3 log sd 0.3: Z 0.08 beta/alpha 1.00 limit h=1 kept eq39 0.77
+T=3 log sd 0.6: Z 0.23 beta/alpha 0.99 limit h=1 kept eq39 0.81
+T=3 log sd 1.0: Z 0.39 beta/alpha 0.90 limit h=1 kept eq39 0.81
+T=3 log sd 1.5: Z 0.48 beta/alpha 0.69 limit h=1 kept eq39 0.87
+T=3 .02/1.98: Z 0.33 beta/alpha 0.78 limit h=1 kept eq39 0.97
+T=5 log sd 0.3: Z 0.15 beta/alpha 1.00 limit h=1 kept eq39 0.77
+T=5 log sd 0.6: Z 0.38 beta/alpha 0.98 limit h=1 kept eq39 0.78
+T=5 log sd 1.0: Z 0.56 beta/alpha 0.86 limit h=1 kept eq39 0.74
+T=5 log sd 1.5: Z 0.64 beta/alpha 0.61 limit h=1 kept eq39 0.82
+T=5 .02/1.98: Z 0.50 beta/alpha 0.59 limit h=1 kept eq39 0.94
+T=10 log sd 0.3: Z 0.28 beta/alpha 1.00 limit h=1 kept eq39 0.77
+T=10 log sd 0.6: Z 0.58 beta/alpha 0.96 limit h=1 kept eq39 0.75
+T=10 log sd 1.0: Z 0.74 beta/alpha 0.82 limit h=1 kept eq39 0.66
+T=10 log sd 1.5: Z 0.80 beta/alpha 0.58 limit h=1 kept eq39 0.74
+T=10 .02/1.98: Z 0.69 beta/alpha 0.34 limit h=1 kept eq39 0.89

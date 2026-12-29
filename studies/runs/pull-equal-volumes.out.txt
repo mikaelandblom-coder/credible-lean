@@ -1,0 +1,3 @@
+weight on the own variance changes by more than 0.01 in 173 of 200 portfolios; largest: 0.00, 0.63, 0.00 (as given, x 3, reversed)
+weight, quartiles over portfolios: 0.00, 0.26, 0.49
+corrBS/3 rates, other units against as given: root mean square change over the spread of the rates, median 0.311, 90 % 1.270, largest 8586633905763.319 (60 portfolios)
