@@ -155,8 +155,8 @@ None is new; each is a short step from the source in §3. *By hand* = the argume
 ## 7. Still unread, most wanted first
 
 1. ~~Grimmett & Ridenhour (1996)~~: read 2026-12-29, §8.
-2. Johnston, Boylan, Meadows & Shale (1999), *Some properties of a simple moving average when applied to forecasting a time series*, J. Oper. Res. Soc. 50, 1267–1271, doi 10.1057/palgrave.jors.2600823 (OpenAlex lists an open Warwick copy, doi 10.82444/warw.33526858): closest to candidate 7 and L1.
-3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64, also NBER Technical Working Paper 163: L1.
+2. Johnston, Boylan, Meadows & Shale (1999), *Some properties of a simple moving average when applied to forecasting a time series*, J. Oper. Res. Soc. 50, 1267–1271, doi 10.1057/palgrave.jors.2600823 (open copy at Warwick, doi 10.82444/warw.33526858, but the site refuses automated downloads: ask the owner): closest to candidate 7 and L1.
+3. Foster & Nelson (1996), *Continuous Record Asymptotics for Rolling Sample Variance Estimators*, Econometrica 64, also NBER Technical Working Paper 163 (nber.org refuses automated downloads: ask the owner): L1.
 4. Bühlmann (1976), *Minimax credibility*, Scand. Actuar. J., doi 10.1080/03461238.1976.10405603: root of candidate 3.
 5. Rosenlund (2010), *Dispersion Estimates for Poisson and Tweedie Models*, ASTIN Bulletin 40, doi 10.2143/AST.40.1.2049229: candidate 10.
 
