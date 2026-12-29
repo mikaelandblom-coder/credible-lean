@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-849 papers: 226 full text, 454 abstract only, 126 not read, 43 not stated; 166 in references.tex.
+849 papers: 228 full text, 452 abstract only, 126 not read, 43 not stated; 166 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -372,7 +372,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hjort | 1994 | The exact amount of t-ness that the normal model can tolerate | §10dw, §10en | full text | yes |
 | Hofmeyr | 2020 | Degrees of freedom and model selection for k-means clustering | §10fa | full text | no |
 | Holst & Jørgensen | 2010 | Efficient and Robust Estimation for a Class of Generalized Linear Longitudinal Mixed Models | §10eg | not stated | no |
-| Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
+| Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | not read | no |
 | Hong and Martin | 2022 | Imprecise credibility theory | §10fa | full text | no |
 | Hong | 2025 |  | §10ed | abstract only | no |
 | Hong & Reed | 2026 | Is UWLS Really Better for Medical Research? | §10dz | abstract only | no |
@@ -682,7 +682,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sacks | 1963 | Generalized Bayes solutions in estimation problems | §10dw | not read | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
 | Sadoun et al. | 2017 | On Bayesian Premium Estimators for Gamma Lindley Model under Squared Error Loss Function and Linex Loss Function | §10bu | abstract only | no |
-| Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek, §10eu | abstract only | no |
+| Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek, §10eu, §10fb | full text | no |
 | Salkin & Lin | 1979 |  | §10fa | abstract only | no |
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
 | Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | not read | no |
@@ -744,7 +744,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq | full text | yes |
 | Stephenson, Frangella, Udell & Broderick | 2021 | Can we globally optimize cross-validation loss? Quasiconvexity in ridge regression | §10di | abstract only | no |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
-| Stigler | 1990 |  | §10fb | not read | no |
+| Stigler | 1990 |  | §10fb | full text | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stoltenberg and Hjort | 2019 | Multivariate Estimation of Poisson Parameters | §10fa | full text | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
