@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-844 papers: 223 full text, 453 abstract only, 125 not read, 43 not stated; 164 in references.tex.
+849 papers: 223 full text, 455 abstract only, 128 not read, 43 not stated; 165 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -31,6 +31,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ando | 2023 | High-dimensional covariance matrix estimation: shrinkage toward a diagonal target | §10cq | abstract only | no |
 | Andrews | 1993 | Exactly median-unbiased estimation of first order autoregressive/unit root models | §10h | abstract only | no |
 | Andrews | 2005 |  | §10ed | abstract only | no |
+| Andronov | 2022 | Simple unbiased estimators for seemingly unrelated regressions with incomplete data | §10fb | not read | no |
 | Angelica, Nurrohmah & Fithriani | 2021 | Bühlmann credibility model with correlated risk parameters | §10ao | abstract only | no |
 | Antonio & Beirlant | 2006 | Actuarial statistics with generalized linear mixed models | §8 | full text | no |
 | Arafa, Metiri, Saadoun & Remita | 2024 | On quantile credibility estimators under an equal correlation structure over risks | §10ap | abstract only | no |
@@ -60,7 +61,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 | Examining Sensitivity of Small Area Inferences to Uncertainty About Sampling Error Variances | §10by, §10cz, §10da | full text | yes |
-| Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh, §10ei | full text | yes |
+| Bell, Datta and Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak, §10eh, §10ei, §10fb | full text | yes |
 | Bellec & Yang | 2019 | The cost-free nature of optimally tuning Tikhonov regularizers and other ordered smoothers | §10de, §10di | abstract only | no |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
 | Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. Credits: Finding 173 (closest). - | §10dj | abstract only | no |
@@ -124,6 +125,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be, §10ci | full text | yes |
 | Cai & Ma | 2013 | Optimal hypothesis testing for high dimensional covariance matrices | §10ed | abstract only | no |
 | Cai, Wen, Wu & Zhou | 2015 |  | §10fa | abstract only | yes |
+| Cai & Zhang | 2016 | Minimax rate-optimal estimation of high-dimensional covariance matrices with incomplete data | §10fb | abstract only | yes |
 | Campo & Antonio | 2022 | Insurance pricing with hierarchically structured data: an illustration with a workers' compensation insurance portfolio | §10cu, §10ee | full text | no |
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
 | Candel | 2004 | Performance of empirical Bayes estimators of random coefficients in multilevel analysis: some results for the random intercept-only model | §10eh, §10en | full text | no |
@@ -157,7 +159,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
 | Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
-| Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef | full text | no |
+| Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef, §10fb | full text | no |
 | Cockroft | 2004 | Bayesian credibility for excess of loss reinsurance rating | §10af | not stated | no |
 | Consonni & Veronese | 1992 | , JASA 87: a conjugate prior on the | §10aq, §10bi | abstract only | yes |
 | Copas | 1983 | Regression, prediction and shrinkage | §10ah, §10bi | abstract only | yes |
@@ -167,6 +169,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cressie | 1990 | The origins of kriging | §10a | not stated | no |
 | Cressie & Johannesson | 2008 | Fixed rank kriging for very large spatial data sets | §10br | abstract only | no |
 | Cui, Hwang, Qiu, Blades & Churchill | 2005 | Improved statistical tests for differential gene expression by shrinking variance components estimates | §10de | abstract only | no |
+| Cunen, Walløe and Hjort | 2020 | Focused model selection for linear mixed models | §10fb | not read | no |
 | Curse | 2009 |  | §10fa | not read | no |
 | Côté-Genest-Abdallah | 2016 | Rank-based methods for modeling dependence between loss triangles | §10au | abstract only | no |
 | Dai, Rigollet & Zhang | 2012 | Deviation optimal learning using greedy Q-aggregation | §10cl | abstract only | no |
@@ -416,7 +419,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | On the eigenvalues of certain Hermitian forms | §6 | not stated | no |
 | Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4 | abstract only | yes |
-| Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee | full text | yes |
+| Kackar and Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee, §10fb | full text | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
 | Kan and Zhou | 2007 | Optimal portfolio choice with parameter uncertainty | §10ea, §10ed, §10er | full text | no |
@@ -628,6 +631,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pfeffermann & Tiller | 2006 | Small-area estimation with state-space models subject to benchmark constraints | §10d | not stated | no |
 | Pfeffermann | 2013 | New important developments in small area estimation | §10q2 | abstract only | yes |
 | Phipson, Lee, Majewski, Alexander & Smyth | 2016 | Robust hyperparameter estimation protects against hypervariable genes and improves power to detect differential expression | §10de | not stated | no |
+| Piepho, Möhring, Schulz-Streeck & Ogutu | 2012 | A stage-wise approach for the analysis of multi-environment trials | §10fb | abstract only | no |
 | Piepho, Williams & Ogutu | 2013 | A two-stage approach to recovery of inter-block information and shrinkage of block effect estimates | §10eh, §10ei | full text | yes |
 | Pinquet, Guillén & Bolancé | 2001 | Allowance for the age of claims in bonus-malus systems | §10c, §10h, §10bs | full text | no |
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
@@ -705,7 +709,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sen | 2012 | On the Interrelation Between the Sample Mean and the Sample Variance | §10dv | not read | no |
 | Senneret, Malevergne & Abry | 2016 | Covariance versus precision matrix estimation for efficient asset allocation | §10br | abstract only | no |
 | Seshadri | 1963 | Constructing uniformly better estimators | §10cv | full text | no |
-| Shah | 1964 | Use of inter-block information to obtain uniformly better estimators | §10cv | full text | yes |
+| Shah | 1964 | Use of inter-block information to obtain uniformly better estimators | §10cv, §10fb | full text | yes |
 | Shah, Lisawadi & Ahmed | 2017 | Merging data from multiple sources: pretest and shrinkage perspectives | §10eu | abstract only | no |
 | Shanken | 1992 |  | §10ed | not read | no |
 | Shao | 1993 | Linear model selection by cross-validation | §10ah | not read | no |
@@ -740,6 +744,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs, §10eq | full text | yes |
 | Stephenson, Frangella, Udell & Broderick | 2021 | Can we globally optimize cross-validation loss? Quasiconvexity in ridge regression | §10di | abstract only | no |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
+| Stigler | 1990 |  | §10fb | not read | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stoltenberg and Hjort | 2019 | Multivariate Estimation of Poisson Parameters | §10fa | full text | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |

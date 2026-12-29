@@ -57,8 +57,8 @@ If the cohorts do not differ, always fitting has an error $69\%$ above the avera
 
 We advise to always fit, unless outside knowledge says cohorts hardly differ. For skewed claims, many independent cohorts and known noise variances the same limits hold for the errors summed by volume, but not always for a single cohort.
 The number $0.84$ is known from model selection, the advice from small-area simulations.
-% novelty: N24 2026-12-26
-That it serves all cohorts we have not found in print. Proofs are by hand, some in Lean~4, with an AI assistant.
+% novelty: N24 2026-12-29
+That it serves all cohorts in the limit is a short step from known results; we have not found a proof that holds uniformly. Proofs are by hand, some in Lean~4, with an AI assistant.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -165,11 +165,11 @@ For independent normal means with \emph{unequal} variances and a known mean, Efr
 Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term for independent areas with known sampling variances and a moment estimate of $\tau^2$.
 \paragraph{What is new, as far as we have found.}
 \begin{enumerate}
-  % novelty: N24 2026-12-26
-  \item \emph{From one parameter to a portfolio.} Under the two named conditions and for normal data, the border $0.84$ holds for the fitted rate of every cohort that fitting moves, for all volumes and noise correlations (Theorem~\ref{thm:limit}). No cut-off is better than always fitting for all $h$, and each helps only below half of its own value (Theorem~\ref{thm:switch}). We have not found either in print.
-  % novelty: N84 2026-12-28
-  \item \emph{Skewed claims.} For many independent cohorts the same limits hold without normal data for the errors summed by volume, whatever decides between fitting and the average (Theorem~\ref{thm:skewed}). We have not found this in print. The closest work, Withers and Nadarajah (2011), gives the loss of shrinkage estimates for many non-normal means, up to an error that is larger than the differences compared here, and has no test.
-  % novelty: N23 2026-12-28
+  % novelty: N24 2026-12-29; novelty: N86 2026-12-29
+  \item \emph{From one parameter to a portfolio.} Under the two named conditions and for normal data, the border $0.84$ holds for the fitted rate of every cohort that fitting moves, for all volumes and noise correlations (Theorem~\ref{thm:limit}). No cut-off is better than always fitting for all $h$, and each helps only below half of its own value (Theorem~\ref{thm:switch}). Neither is stated in the work we have read, but both are short steps from it: to first order the price is a cohort's own factor times the mean squared error of the variance estimate (Kackar and Harville 1984; Das, Jiang and Rao 2004), the factor cancels against the gain, and what is left is Hjort's problem. What we add is the proof, uniform over portfolios, noise covariances and cohorts, with one condition, that no cohort dominates; that we have not found in print.
+  % novelty: N84 2026-12-29
+  \item \emph{Skewed claims.} For many independent cohorts the same limits hold without normal data for the errors summed by volume, whatever decides between fitting and the average (Theorem~\ref{thm:skewed}). We have not found this in print; the idea of the proof is elementary, least squares and the Cauchy--Schwarz inequality, and the work is in the error terms. The closest work, Withers and Nadarajah (2011), gives the loss of shrinkage estimates for many non-normal means, up to an error that is larger than the differences compared here, and has no test.
+  % novelty: N23 2026-12-29
   \item \emph{Unequal volumes.} For normal data and a known noise pattern, the price over the gain of each cohort has an exact formula for every number of cohorts (Theorem~\ref{thm:unequal}). It is a short step from Efron and Morris (1973): their lemma holds for each uncorrelated contrast between the cohorts, and we add up the contrasts for one cohort, with an estimated mean, correlated noise and the average as yardstick.
 \end{enumerate}
 
@@ -581,7 +581,7 @@ With unequal volumes there is no single $z$, but the comparison is still exact w
 \]
 The $\eta_i$ are uncorrelated contrasts, and $z_i$ is the credibility factor of the $i$th. For independent cohorts there is one $z_i$ between each two neighbours in the ordered list of the cohorts' own factors.
 
-% novelty: N23 2026-12-28
+% novelty: N23 2026-12-29
 \begin{theorem}[Any volumes, known noise pattern]\label{thm:unequal}
   Let levels and noise be normal, $J \ge 2$, $\tau^2 > 0$ and $\Sigma = \sigma^2D$ positive definite with $D$ known. Let $\hat\tau^2 \ge 0$ and $\hat\sigma^2 > 0$ be functions of the squares $\eta_1^2, \dots, \eta_{J-1}^2$ and of variables that are independent of the cohort means and the levels together. Then for every cohort $j$ that the fit moves ($v_j > 0$)
   \begin{equation}\label{eq:unequal}
@@ -603,7 +603,7 @@ The $\eta_i$ are uncorrelated contrasts, and $z_i$ is the credibility factor of 
 
 The theorem covers the classical estimator, with $Q = P/\tr P$, and the one with $Q = P^2/\tr P^2$, both truncated at zero, and maximum likelihood and restricted maximum likelihood with an independent sum of squares for $\sigma^2$: all read the means only through the squares $\eta_i^2$. It does not cover other weights, robust estimators, or a correlation fitted from the same data. What $\hat\sigma^2$ uses besides the squares $\eta_i^2$ must be independent of the means and the levels together, as the residual sum of squares is under the conditions in Section~\ref{sec:many}.
 
-% novelty: N23 2026-12-28
+% novelty: N23 2026-12-29
 Each expectation has the contrast's part in its own fit in one place: $\mathrm E[\zeta_i^2g(\zeta_i^2)] = \mathrm E[g(\chi^2_3)]$, a chi-square variable with three degrees of freedom in place of one. This is Lemma~2 of Efron and Morris (1973), for one mean at a time and with own experience as yardstick; here it is used for each contrast. For independent cohorts with equal volumes and one $\sigma^2$ all $z_i$ are equal, and \eqref{eq:unequal} follows from the errors in Peixoto and Harville (1986) by one subtraction; they do not state the comparison with the average. The coordinates $\eta_i$ are those of Reich and Hodges (2008), and the step without cross term is that of Kackar and Harville (1984). What we add to these is the sum over the contrasts for one cohort, in which the cross terms vanish, and the comparison with the average.
 The same proof gives the comparison with the cohort's own mean, with $1 - (1-\hat z_i)/(1-z_i)$ in the square and the weights $m_{ij}(1-z_i)^2/z_i^2$.
 

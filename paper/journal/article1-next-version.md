@@ -61,6 +61,8 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] The factor and its range (2026-12-28, check of old claims, `studies/literature.md` §10ej): a short step from Boor (1992), *Credibility based on accuracy*. Version 1 presents them as its own (abstract, introduction, table of
   contributions). Draft: Boor cited in the abstract's sentence, the table, the remark after the factor theorem (`rem:zreg`), changes list and references.
 - [x] When the price of the blend is zero (2026-12-28, `studies/literature.md` §10el): two lines from the BLUP, so a short step; version 1 presents it as its own. Draft: abstract sentence, related-work text, table and changes list.
+- [x] Common shift against the blend's price, and the per-pair count (2026-12-29, second review, `studies/literature.md` §10fb): short steps from Bell, Datta and Ghosh (2013) and from Poon and Lu (2015); version 1 presents both as its own. Draft: abstract sentence, table (Cai and Zhang 2016 added), changes list, references.
+- [ ] After this every contribution of article 1 that was checked is a short step from a named source. Its score of 21 (N 4) predates that: score the draft again before version 2 is posted.
 
 ## How (when SSRN has approved version 1)
 

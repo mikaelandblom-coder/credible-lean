@@ -72,8 +72,8 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error.
 
 The model and the predictor are known.
-% novelty: N1 2026-12-28; novelty: N3 2026-12-28; novelty: N5 2026-12-28
-The factor's range is a few lines from known work on combining two estimates; the price follows from the classical predictor; the balance results we have not found in print. We give unbiased estimators, not
+% novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29
+The factor's range is a few lines from known work on combining two estimates, the price from the classical predictor, and the balance results from work on benchmarking. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
 
@@ -221,7 +221,11 @@ particular covariance (Frees, Young and Luo 1999).
   Noise correlated within a period; the BLUP; pair estimators of the noise
   covariances; the remark that the best premium need not have the blend form &
   The blend's factor under this noise, its range (see Boor) and the own-data weight; the
-  exact price of the blend form; balance; estimators for unequal histories \\
+  exact price of the blend form; balance; their estimators with the sums over the shared periods only (a few lines) \\
+% novelty: N6 2026-12-29
+  Cai and Zhang (2016) &
+  Covariances from incomplete data, equal volumes: each mean over all of its own observations, products over the shared ones, and the factor of the bias &
+  The divisor with volumes \\
   Goldberger (1962); Harville (1976) &
   The BLUP under any covariance; the excess of any unbiased rule as a
   quadratic form in $K$ &
@@ -230,7 +234,7 @@ particular covariance (Frees, Young and Luo 1999).
   Benchmarking by a common shift, optimal when the base predictor is the
   BLUP (Bell et al.: for any covariance matrices) or a posterior mean &
   For the blend, which under correlation is in general not the BLUP: the shift's loss is
-  at most the blend's price \\
+  at most the blend's price (a few lines from Bell et al.) \\
   \bottomrule
 \end{tabular}
 \caption{The contributions against the closest prior work.}
@@ -1503,6 +1507,8 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
     are equal needs $b \ne e_j$. The theorems said so.
   \item Version 1 presented the factor and its range as not in earlier work. Both are a few lines from the best weight between two estimates with correlated errors (Boor 1992), now cited.
   \item Version 1 presented the condition for the price of the blend form to be zero as not in earlier work. It follows in two lines from the best linear unbiased predictor.
+  \item Version 1 presented two more results as not in earlier work: that the common shift loses at most the price of the blend form, and the per-pair count for cohorts observed over different periods. The first takes a few lines from Bell, Datta and Ghosh (2013),
+    the second a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
   \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
@@ -1554,6 +1560,7 @@ Issues of the repository named on the title page.
 \bib{B\"uhlmann, H. (1967). Experience rating and credibility. \emph{ASTIN Bull.} 4(3), 199--207.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
+\bib{Cai, T. T. and Zhang, A. (2016). Minimax rate-optimal estimation of high-dimensional covariance matrices with incomplete data. \emph{J. Multivariate Anal.} 150, 55--74.}
 \bib{Datta, G. S., Ghosh, M., Steorts, R. and Maples, J. (2011). Bayesian benchmarking with applications to small area estimation. \emph{Test} 20(3), 574--588.}
 \bib{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer.}
 \bib{Frees, E. W., Young, V. R. and Luo, Y. (1999). A longitudinal data analysis interpretation of credibility models. \emph{Insur.\ Math.\ Econ.} 24, 229--247.}

@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-29 (draft): **Credit corrected** after a second review: Table 1 no longer lists the quadratic form, the criterion for a family of targets or the double shrinkage as added; Proposition 5.1 is said to take a few lines from Isotalo and Puntanen (2006); Piepho et al. (2012) and Su, Stein and Robertson (2023) are cited, both read in abstract only. No theorem changed.
 - 2026-12-28 (draft): Cochran (1954) read in full and cited after Proposition 5.5: he does not state the condition for `w` against `w p`, but it is one line from his variances. No theorem changed.
 - 2026-12-28 (draft): Isotalo and Puntanen (2006) read in full. **Novelty corrected:** Theorem 3.1(iv) *is* their criterion for a vector of targets, rewritten (it said "may be no more than"). No theorem changed.
 - 2026-12-27 (draft, later the same day): **added** Proposition 5.5, volume `w` against `w p` for a company's mean, with its proof, two examples for the

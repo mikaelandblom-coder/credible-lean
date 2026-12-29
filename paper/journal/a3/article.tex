@@ -132,8 +132,9 @@ such rule on all the data, with the true second moments in both. A $20\%$ higher
 Table~\ref{tab:novelty} compares the results with the closest work we know of. The advice to enter young years as chain-ladder ultimates,
 weighted by premium times the developed share and not as Bornhuetter--Ferguson ultimates, is Korn's (2015). That a year's reported claims
 can be reduced to one number without loss is classical when accident years are independent (Hesselager and Witting 1988), also jointly for
-several correlated portfolios (Happ, Maier and Merz 2014). What we add is the same reduction for any covariance of the rows,
-so also for a cohort level that persists over the years, and the exact cost of doing otherwise.
+several correlated portfolios (Happ, Maier and Merz 2014). In field trials, analysing a first stage's means with their full covariance matrix
+is known to reproduce the one-stage analysis (Piepho et al.\ 2012). What we add is the same reduction for development rows with any covariance,
+so also for a cohort level that persists over the years; it takes a few lines from linear prediction sufficiency (Isotalo and Puntanen 2006). We also give the exact cost of doing otherwise.
 The price of a compression is the best linear unbiased predictor's orthogonality identity (Goldberger 1962) applied to cells;
 when a compression is free is a question of linear sufficiency (Baksalary and Kala 1981; Isotalo and Puntanen 2006). We add its readings on
 cohorts and periods and on development rows.
@@ -145,26 +146,28 @@ cohorts and periods and on development rows.
   Work & What it has & What is added here \\
   \midrule
   Goldberger (1962); Baksalary and Kala (1981); Isotalo and Puntanen (2006) &
-  The BLUP under any covariance; when a linear transformation of the data keeps it (linear sufficiency) &
-  The excess error of every rule on a compression as one quadratic form; the criterion for a family of targets, read on cohorts and periods (both noise models) and on development rows \\
+  The BLUP under any covariance; the excess error of any unbiased rule as one quadratic form; when a linear transformation of the data keeps the BLUP for a vector of targets (linear sufficiency) &
+  Their identity and criterion read on cohorts and periods (both noise models) and on development rows \\
   Hesselager and Witting (1988); Happ, Maier and Merz (2014); Neuhaus (2019, 2026) &
   Credibility reserving with claims weighted by the developed share; a year's reported claims reduce to one linearly sufficient statistic, or to one vector for several correlated portfolios, with independent accident years &
   The reduction for any covariance of the rows, accident years included, with unknown mean, for any target that depends on the row only; the price of dropping young years or entering them as mature \\
+  Piepho et al.\ (2012) &
+  In field trials: a second stage on the first stage's means, with their full covariance matrix, gives the one-stage analysis &
+  The reading on development rows, with the conditions on the pattern and the cells \\
   Korn (2015) &
   The pricing advice: chain-ladder ultimates, an incomplete year weighted by premium times the observed share, not Bornhuetter--Ferguson ultimates &
   That this loses nothing against all the cells, under stated conditions \\
-  Garrick, Taylor and Fernando (2009) &
-  In animal breeding: a shrunk estimate used as data has errors negatively correlated with the true value; divide by the shrinkage factor first &
-  The same for a Bornhuetter--Ferguson ultimate, with the gap in the weight written out; a few lines \\
+  Su, Stein and Robertson (2023); Garrick, Taylor and Fernando (2009) &
+  In experience rating: credibility on reported plus expected unreported losses multiplies the weight by the reported share. In animal breeding: a shrunk estimate used as data has errors negatively correlated with the true value; divide by the shrinkage factor first &
+  For a Bornhuetter--Ferguson ultimate, the size and sign of the gap in the weight; a few lines \\
   Mack (2000); H\"urlimann (2009) &
   Credible reserve: a blend of chain ladder and Bornhuetter--Ferguson, independent prior &
-  The same form with the credibility estimate as prior, correlated with the year's level; the double shrinkage of a
-  Bornhuetter--Ferguson ultimate used as data \\
+  The same form with the credibility estimate as prior, correlated with the year's level \\
   \bottomrule
 \end{tabular}
-\caption{The results against the closest prior work. Goldberger, Baksalary and Kala, and Neuhaus (2019) have been read here in abstract only, and Hesselager and Witting, Happ, Maier and Merz, Korn and Garrick, Taylor and Fernando in part. H\"urlimann has been read as a preprint.}
-% novelty: N71 2026-12-26
-% novelty: N72 2026-12-28
+\caption{The results against the closest prior work. Goldberger, Baksalary and Kala, Neuhaus (2019), Piepho et al.\ and Su, Stein and Robertson have been read here in abstract only, and Hesselager and Witting, Happ, Maier and Merz, Korn and Garrick, Taylor and Fernando in part. H\"urlimann has been read as a preprint.}
+% novelty: N71 2026-12-29
+% novelty: N72 2026-12-29
 \label{tab:novelty}
 \end{table}
 
@@ -719,6 +722,7 @@ The remedy is part (iii): subtract the offset, divide by $p$, and treat the chai
 The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assumes that the error of an
 observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
 Korn (2015) already advises against Bornhuetter--Ferguson results in a credibility step for pricing, and notes that they understate the variance between years; the proposition gives the size and the sign of the error in the weight.
+In experience rating, Su, Stein and Robertson (2023) note the same product of credibility and reported share.
 The proposition is about a second use of the ultimate, as data for a credibility step, and not about Bornhuetter--Ferguson as a
 reserve, which it leaves as it is. The step in the other direction, moving the Bornhuetter--Ferguson prior towards the data
 (Benktander's method, Benktander 1976; Mack 2000), is the subject of the next corollary. Benktander's factor on the chain-ladder rate is $p$, and
@@ -833,6 +837,7 @@ $\sum v_t\hat U_t/\sum v_t$ with weights $v$ then has error variance $A\,H(v)+\v
   H(v)=\frac{\sum_tv_t^2}{(\sum_tv_t)^2},\qquad J(v)=\frac{\sum_tv_t^2/(w_tp_t)}{(\sum_tv_t)^2}.
 \]
 
+% novelty: N87 2026-12-29
 \begin{proposition}[Volume $w$ against $w\,p$ for a company's mean]\label{prop:volume}
   \begin{enumerate}
     \item[(i)] Weights $w$ give the smaller error variance exactly when $\varphi\,\bigl(J(w)-J(wp)\bigr)<A\,\bigl(H(wp)-H(w)\bigr)$.
@@ -1104,6 +1109,8 @@ under $K_x+DGD^\top$, of the weights computed with $K_x$, over that of the weigh
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \bib{Neuhaus, W. (2019). One-year estimation uncertainty in some claim development models. \emph{Scand.\ Actuar.\ J.} 2019(7), 621--635, doi:10.1080/03461238.2019.1586757.}
 \bib{Neuhaus, W. (2026). The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving. \emph{Scand.\ Actuar.\ J.} 2026(4), 392--411.}
+\bib{Piepho, H.-P., M\"ohring, J., Schulz-Streeck, T. and Ogutu, J. O. (2012). A stage-wise approach for the analysis of multi-environment trials. \emph{Biom.\ J.} 54(6), 844--860.}
+\bib{Su, Y., Stein, B. H. and Robertson, J. P. (2023). D-ratios and credibility in experience rating. \emph{Variance} 16(1).}
 \bib{Taylor, G. (2003). Chain ladder bias. \emph{ASTIN Bull.} 33(2), 313--330.}
 \bib{Wen, L., Wu, X. and Zhou, X. (2009). The credibility premiums for models with dependence induced by common effects. \emph{Insur.\ Math.\ Econ.} 44(1), 19--25.}
 \bib{Yeo, K. L. and Valdez, E. A. (2006). Claim dependence with common effects in credibility models. \emph{Insur.\ Math.\ Econ.} 38(3), 609--629, doi:10.1016/j.insmatheco.2005.12.006.}

@@ -1893,9 +1893,9 @@ fitting and the average, always fitting has the larger loss when the cohorts har
 portfolios of six, ten and thirty cohorts with five periods its largest relative loss is $69$, $79$ and $96\%$,
 against $30$, $34$ and $41\%$ for the test at 5\%. The number $0.84$, and the comparison of always fitting with a
 test in the limit problem with one unknown, are Hjort's (1994); we have
-% novelty: N24 2026-12-26
+% novelty: N24 2026-12-29; novelty: N86 2026-12-29
  not found it stated that the same number
-decides for every cohort, volume and correlation. This is by hand and numerical, not in Lean; with skewed \emph{and}
+decides for every cohort, volume and correlation, but in the limit that is a short step from his problem and the usual first-order price of fitting; what is ours is a proof that is uniform over portfolios. This is by hand and numerical, not in Lean; with skewed \emph{and}
 correlated claims it need not hold for every cohort (\finding{129}). It is also a limit for many cohorts.
 For few, the balanced case with five years was computed directly: always fitting loses to a 5\% test only for $z$ below
 $0.22$ with six cohorts and $0.12$ with thirty, and above that the test's error is up to 27\% and 14\% larger (\study{206}). The advice is not new: Molina, Rao and Datta (2015) reach it by simulation,
@@ -2134,7 +2134,7 @@ years, fitting costs $12\%$ of the gain with $20$ equal cohorts, about as much a
 with six. Small factors are harder: at $z = 0.2$ it takes $146$ such cohorts to bring the loss against the average down to $25\%$ (computed exactly, \study{224}). What the
 data can tell about $k$ grows with the sum of the \emph{squared} factors, not with the number of cohorts: a hundred cohorts with $z = 0.1$ are worth
 about one with $z$ near one. For equal volumes this is in Peixoto and Harville (1986);
-% novelty: N23 2026-12-28
+% novelty: N23 2026-12-29
 for unequal ones it is a short step from a lemma of Efron and Morris (1973), used for each difference between cohorts.
 
 Claims are not normal, and then the formula is no ceiling. With one region's volume concentrated in one
@@ -4561,7 +4561,7 @@ Poon (2013). Hierarchical credibility with common effects is in Ebrahimzadeh et 
 Credibility estimators are best
 linear unbiased predictors, and Goldberger (1962) gives the general form:
 the GLS mean plus a correction from the covariances with the target. It is
-% novelty: N3 2026-12-28
+% novelty: N3 2026-12-29
 the benchmark for the blend in Section~\ref{sec:blup}. The exact price of the blend form is an instance of the
 quadratic form for the excess error of any unbiased rule, and the condition under which it is zero follows in two
 lines from the predictor (\finding{18}). How much a wrong working covariance costs a GLS estimate is
@@ -4597,12 +4597,12 @@ Bell, Datta and Ghosh 2013, for any covariance matrices), and in Bayesian form
 for the posterior mean of any model (Datta et al.\ 2011), because then the
 base error is uncorrelated with the discrepancy. \emph{Used:} the
 decomposition of the fitted error, the jackknife, and the common shift as
-% novelty: N5 2026-12-28; novelty: N6 2026-12-23
-the way to balance. \emph{New here:} when the blend is the BLUP, so that
+% novelty: N5 2026-12-29; novelty: N6 2026-12-29
+the way to balance. \emph{Short steps from known work:} when the blend is the BLUP, so that
 their result applies (independent cohorts, two cohorts, equal covariances;
 \finding{18}), and that otherwise the shift loses at most the blend's own
-price against the BLUP (\finding{16}); the
-per-pair count for cohorts with different histories (\finding{9}).
+price against the BLUP (\finding{16}), a few lines from Bell, Datta and Ghosh; the
+per-pair count for cohorts with different histories (\finding{9}), a few lines from Poon and Lu (2015).
 
 \paragraph{Minimum-variance portfolios.}
 
@@ -4661,16 +4661,16 @@ was read in full or only from an abstract or summary.
   \toprule
   New here & Closest prior work & What differs & Read \\
   \midrule
-% novelty: N5 2026-12-28
-  For the blend, the shift is best iff the blend's error has the same covariance with the imbalance for every
+% novelty: N5 2026-12-29
+  \emph{Not new, a short step (until 2026-12-29 listed as new):} for the blend, the shift is best iff the blend's error has the same covariance with the imbalance for every
   cohort; otherwise it loses at most the blend's own price
   (\finding{16}, \finding{18}) &
   Bell, Datta and Ghosh (2013), Wang, Fuller and Qu (2008); Datta et al.\ (2011), via Pfeffermann (2013)
   and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP (any covariance matrices) or
-  posterior mean; here the blend, which in general is not & full; Datta et al.\ by the two surveys \\
-% novelty: N6 2026-12-23
-  Per-pair count for unequal histories (\finding{9}) &
-  Poon (2013), Poon and Lu (2015) & Both assume all risks share the same periods & full \\
+  posterior mean; here the blend, which in general is not. The bound is three lines from theirs & full; Datta et al.\ by the two surveys \\
+% novelty: N6 2026-12-29
+  \emph{Not new, a short step (until 2026-12-29 listed as new):} per-pair count for unequal histories (\finding{9}) &
+  Poon (2013), Poon and Lu (2015); Cai and Zhang (2016) & Poon and Lu: all risks share the same periods; the same proof over the shared periods gives the count. Cai and Zhang: any missing pattern with equal volumes, the factor inside a proof & full; Cai and Zhang in part (§10fb) \\
 % novelty: N7 2026-12-28
   Intervals for the blend with a common noise level (\finding{14}) &
   W. D. Fisher (1953); van Rijn, Weber and Merz (2026) & Fisher groups the raw observations by weighted least squares, with a cost per group and a flat prior, and has no

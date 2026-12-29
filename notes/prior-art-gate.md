@@ -18,7 +18,7 @@ Measure, set before the first use: of the first ten claims that pass, **at most 
 
 | # | Date | Claim (Finding, N-row) | Fields searched | Closest, read in full | Outcome since |
 |---|---|---|---|---|---|
-| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28 |
+| – | 2026-12-28 | Skewed claims, many independent cohorts: summed by volume, always fitting against testing first as for normal data (Finding 207, N84) | small areas, meta-analysis, preliminary tests and shrinkage, empirical Bayes, credibility | Withers & Nadarajah (2011, J. Stat. Comput. Simul.); also their sister paper, Chen, Lahiri & Rao (2025), Datta, Hall & Mandal (2011) | Passed 2026-12-28. Second review 2026-12-29: one reviewer calls the limit a short step; kept as not found, weakly (§10fb). Not counted against the measure, but close |
 
 No row: the twelve candidates for a next main goal (2026-12-28/29; steps 1 and 2 for all, a full reading for three; `notes/next-goal.md`, `studies/literature.md` §10fa). None is claimed as new. One (a bigger claim that lowers a rate) was worked out by hand as exploration with its closest paper unread, Grimmett & Ridenhour (1996), and dropped because it does not matter in practice (S265).
 
@@ -34,10 +34,10 @@ Not part of the count: N5 (stands in part) and N10 (fell to a short step), both 
 |---|---|---|
 | N1 | article 1 | **Fell: short step** from Boor (1992), §10ej |
 | N3 | article 1 | **Fell: short step** from the BLUP formula, §10el |
-| N6 | article 1 | **Unclear, for Opus** (short step from Poon and Lu?); Schmidt (1977) read in full, does not have it, §10em |
-| N24 | article 2 | **Stands (not found):** Candel (2004) read in full, its yardstick is the own mean, §10en; 0.8399 stays Hjort's |
+| N6 | article 1 | **Fell 2026-12-29: short step** from Poon and Lu (2015), §10fb (was "unclear, for Opus", §10em) |
+| N24 | article 2 | **Fell 2026-12-29 in the second review: short step** in the limit (Kackar and Harville, Hjort), §10fb; the uniform theorem is N86, not found. *First verdict:* **Stands (not found):** Candel (2004) read in full, its yardstick is the own mean, §10en; 0.8399 stays Hjort's |
 | N72 | article 3 | **Fell: short step** (double shrinkage and deregression, Garrick et al. 2009), §10eo |
-| N74 | article 3 | **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
+| N74 | article 3 | **Split 2026-12-29 in the second review:** whole rate not found, weak; worst case and low guess a short step from Cochran (1954), now N87, §10fb. *First verdict:* **Stands (not found):** Dickens (1990) read in full, does not imply it, §10ep |
 | N4 | to build on | **Fell: short step** from Stein (1999) on contrasts, §10eq |
 | N20 | to build on | **Stands (not found):** Kan and Zhou (2007) read in full, DeMiguel et al. (2009) in part; neither implies it, §10er |
 | N66 | to build on | **Stands (not found):** Strand (1974) read in full, fixed coefficients only, §10es |
@@ -67,3 +67,11 @@ that a `novelty:` tag puts in the paper or an article (handbook included) and th
 
 **Where the second ten stands (2026-12-29):** six checked (N84, N2, N7, N9, N11, N12), four not yet (N13, N14, N15, N83). N2, N11 and one of N9's three findings fell; N84 stands; N7 stands for the blend (its pooling half is a short step);
 N12 is unclear, for an Opus chat. W. D. Fisher (1953) and Frees (2003), from the owner, were read in full; no paper is waited for. The verdicts are each one chat's own judgment, with no second review.
+
+## Second review of the claims in articles 1 to 3 (2026-12-29)
+Asked for in the task of 2026-12-29: settle N6 and try to overturn eleven verdicts, in both directions. Four `sceptic` agents, given the claim and the places of the evidence only; derivations and reading in `studies/literature.md` §10fb.
+
+**Result.** The six "short step" verdicts (N1, N3, N23, N27, N71, N72) all stand; three rows had lost a condition (N3, N23, N71). Of the four "not found", N5 and N24 fell, N74 was split, and N84 stays, weakly. N6 fell. Nothing moved the other way.
+**The first ten, counted again:** six fell (N1, N3, N6, N24, N72, N4); N74 and N78 stand in part; N20 and N66 stand and have had no second review. N5, outside the count, fell too.
+
+**Why the first round missed them, and one proposed fix (owner decides).** N5, N6 and N24 were checked by asking whether a paper *states* the claim; none does. The question that broke them was the other one: starting from the closest paper's theorem **or its proof**, how many lines is it? For N5 and N24 the papers needed had been read in full before the verdict. Proposed step 3b of the gate: before "not found", write the shortest derivation from the closest paper and count its lines. Measure: of the next ten "not found" that had step 3b, at most one falls in a second review.
