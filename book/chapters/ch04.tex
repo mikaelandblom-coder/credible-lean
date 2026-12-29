@@ -12,9 +12,9 @@ add up to the total?
 \section{The answer in words}
 
 \begin{itemize}
-  \item \textbf{Simplifications form a staircase, and the prices of the steps add.} Every simplification restricts the premiums that we allow. If the classes are nested, the error of the simplest rule is the error of the best one plus one price for each step, and each price is the mean square of the difference between two premiums.
-  \item \textbf{One can see which step matters.} In the simulated portfolio, replacing the best rule by the classical one costs at most 3.4\,\%. Not using credibility at all costs much more.
-  \item \textbf{A wrong table of covariances costs little in the rate and more in the stated precision.} If the true mean squared errors are between $a$ and $A$ times the ones we believe in, the rule from the wrong table is at most $(a+A)^2/(4aA)$ times as bad as the best one. Getting $\kappa$ wrong by a factor of two costs at most 12.5\,\%.
+  \item \textbf{Simplifications form a staircase, and the prices of the steps add.} Every simplification restricts the premiums that we allow. If the classes are nested, each closed under mixing, and we take the best premium in each, the error of the simplest rule is the error of the best one plus one price for each step, and each price is the mean square of the difference between two premiums.
+  \item \textbf{One can see which step matters.} In the simulated portfolio, replacing the best rule by the classical one costs at most 3.4\,\%. Using a cohort's own mean only costs from \N{w.own.lo}\,\% for the largest cohort to \N{w.own.hi}\,\% for the smallest.
+  \item \textbf{A slightly wrong table of covariances costs little in the rate and more in the stated precision.} If the true mean squared error of every allowed premium is between $a$ and $A$ times the one we believe in, the rule from the wrong table is at most $(a+A)^2/(4aA)$ times as bad as the best one. When the errors of the cohorts are uncorrelated, getting $\kappa$ wrong by a factor of two costs at most 12.5\,\%. A table that is badly wrong, for instance one that leaves out strong correlations, can cost much more.
     The error that we would \emph{quote} can be off by the full factor.
   \item \textbf{The best total is the total of the best rates.} It need not equal the observed total. Forcing it to be equal, with the same amount added to every rate, costs every rate the same amount of mean squared error, and that amount is known in advance.
 \end{itemize}
@@ -26,14 +26,14 @@ We go back to the rate for cohort 2 in the corner of the portfolio, without the 
 \begin{enumerate}
   \item \emph{The overall level $\mu=200$ is known.} Any rule $c+d_1\Yb_1+d_2\Yb_2+d_3\Yb_3$ is allowed. The best one is $0.5\,\Yb_2+0.5\cdot200=\N{P.known}$, with mean squared error 450 (Section~\ref{sec:factor:example}).
   \item \emph{$\mu$ is unknown.} Weighted averages of the three means. The best one is \N{best}, with 600. The step costs 150.
-  \item \emph{The collective figure is fixed as the average weighted by volume,} $M=(40\,\Yb_1+10\,\Yb_2+2.5\,\Yb_3)/52.5=\N{st.vol}$, as in many companies. Allowed is $z\Yb_2+(1-z)M$ with any $z$. The error of $M$ contains $\tfrac{10}{52.5}$ of the error of $\Yb_2$. The difference $\Yb_2-M$ has weights $\left(-\tfrac{16}{21},\tfrac{17}{21},-\tfrac1{21}\right)$ and variance
+  \item \emph{The collective figure is fixed as the average weighted by volume,} $M=(40\,\Yb_1+10\,\Yb_2+2.5\,\Yb_3)/52.5=\N{st.vol}$, a simple choice that needs no variances. Allowed is $z\Yb_2+(1-z)M$ with any $z$. The error of $M$ contains $\tfrac{10}{52.5}$ of the error of $\Yb_2$. The difference $\Yb_2-M$ has weights $\left(-\tfrac{16}{21},\tfrac{17}{21},-\tfrac1{21}\right)$ and variance
   \[
     1125\cdot\tfrac{256}{441}+1800\cdot\tfrac{289}{441}+4500\cdot\tfrac1{441}=\N{V},
   \]
   and its covariance with the error of $\Yb_2$ is $900-900\cdot\tfrac{10}{52.5}=\N{num}$. As in the two-cohort example of Section~\ref{sec:factor:example}, the best weight on $M$ is the ratio $1-z=\N{num}/\N{V}$, so $z=\N{z}$. The premium is \N{P.line}, with mean squared error $900-\N{num}^2/\N{V}=\N{line}$. The step costs \N{line.price}.
   \item \emph{The factor is fixed too,} at $z=0.5$, which would be right for the better collective estimate $\hat\mu$. The premium is \N{P.half}. The step costs $(\N{z}-0.5)^2\cdot\N{V}=\N{half.price}$ and the mean squared error is \N{half}.
 \end{enumerate}
-Table~\ref{tab:stairs:hand} adds them up. The figures teach something that is easily missed: a factor belongs to its collective figure. With the volume-weighted average the factor $0.5$ is too low, because $M$ already contains part of the cohort's own mean, and mostly that of one large cohort. Most of the avoidable error comes from keeping the old factor, not from the simpler average.
+Table~\ref{tab:stairs:hand} adds them up. The figures teach something that is easily missed: a factor belongs to its collective figure. With the volume-weighted average the factor $0.5$ is too low, because $M$ contains less of cohort~2's own mean than $\hat\mu$ does (19\,\% against 33\,\%), and the rest of it is mostly one large cohort. More weight must therefore go to the own mean directly. Most of the avoidable error comes from keeping the old factor, not from the simpler average.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l rrr@{}}
@@ -49,21 +49,21 @@ own mean only, $z=1$ & \N{P.own} & 900.0 & \N{st.own.price} (from the third row)
 $M$ only, $z=0$ & \N{P.avg} & \N{st.avg.mse} & \N{st.avg.price} (from the third row)\\
 \bottomrule
 \end{tabular}
-\caption{The staircase for cohort 2. The last two rows are other choices of $z$ in the class of the third row.}\label{tab:stairs:hand}
+\caption{The staircase for cohort 2. The last two rows are other choices of $z$ in the class of the third row. All figures are computed before rounding.}\label{tab:stairs:hand}
 \end{table}
 
 \section{How to do it}
 
 \begin{enumerate}
   \item \textbf{Write down the best rule} as in Chapter~\ref{ch:best}, with the covariances you believe in. It is the yardstick even if you never use it.
-  \item \textbf{Write your rule as a chain of restrictions,} each class inside the one before: all weights; a given collective figure and any factor; a given factor.
-  \item \textbf{Compute the price of each step.} For weights $d$ and $d'$ on the data it is $(d-d')\T K(d-d')$. For a collective figure $Q=\sum_iq_i\Yb_i$, $\sum_iq_i=1$, the best factor for cohort $j$ and the price of another one are
+  \item \textbf{Write your rule as a chain of restrictions,} each class inside the one before: all weights that sum to one; a given collective figure and any factor; a given factor.
+  \item \textbf{Compute the price of each step.} If $d$ holds the weights of the best premium in a class of unbiased linear premiums, and $d'$ those of another member of the class, the price of $d'$ is $(d-d')\T K(d-d')$. For a collective figure $Q=\sum_iq_i\Yb_i$, $\sum_iq_i=1$, the best factor for cohort $j$ and the price of another one are
     \begin{equation}\label{eq:retune}
       1-z^*=\frac{v_j-q_jv_j-\sum_{i\ne j}q_ic_{ij}}{\Var(\Yb_j-Q)},\qquad\text{price}=(z-z^*)^2\,\Var(\Yb_j-Q).
     \end{equation}
     If you change the collective figure, compute the factor again.
   \item \textbf{Ask how wrong the covariances could be.} Say that the level variance is between $a$ and $A$ times what you assumed, and that the error variances are too: each by its own factor if the errors are uncorrelated, or all by one factor if they are correlated and the correlations are right (Corollary~\ref{cor:wrong}(c)). Table~\ref{tab:stairs:bound} gives what this can cost at most.
-  \item \textbf{Compare totals last.} Add the best rates, weighted by volume. If the total has to be another number $T$, spread the difference evenly: add $(T-\sum_jw_\dotj P_j)/w_\dotall$ to every rate.
+  \item \textbf{Compare totals last.} Add the best rates, weighted by volume. If the total has to be the observed one, or another unbiased linear figure $S$, spread the difference evenly: add $(S-\sum_jw_\dotj P_j)/w_\dotall$ to every rate. The same shift reaches a fixed budget, but then Theorem~\ref{thm:total} does not give its price: that depends on how far the budget is from the unknown mean.
 \end{enumerate}
 
 \begin{table}[ht]\centering\small
@@ -76,11 +76,11 @@ at most & \N{kap1.5} & \N{kap2} & \N{kap3} & \N{kap5} && $J=2$ cohorts & \N{eq2.
 &&&&&& $J=100$ & \N{eq100.1} & \N{eq100.3} & \N{eq100.5}\\
 \bottomrule
 \end{tabular}
-\caption{Upper bounds for the mean squared error of a rule computed from a wrong table, divided by that of the best rule. Left: $(a+A)^2/(4aA)$, which depends only on $A/a$. Right: the errors of the cohort means all have correlation $r$ with each other, and the rule ignores it but has the right variances. The bounds hold in the worst case.}\label{tab:stairs:bound}
+\caption{Upper bounds for the mean squared error of a rule computed from a wrong table, divided by that of the best rule. Left: $(a+A)^2/(4aA)$, which depends only on $A/a$. Right: the errors of the cohort means all have correlation $r$ with each other, and the rule ignores it but has the right variances. They are bounds: the actual loss is usually smaller.}\label{tab:stairs:bound}
 \end{table}
 
 \paragraph{The whole portfolio.} Table~\ref{tab:stairs:all} uses the design of all ten cohorts and six years with the year shock, that is, the volumes and loadings and the true variances $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$. No observed cost enters. The classical rule has $\kappa=10$, $z_j=w_\dotj/(w_\dotj+10)$ and the collective weights $b_j=z_j/z_\bullet$; it ignores the shock.
-Each column allows less than the one before it: all 60 observations; the ten cohort means; the collective figure $\sum_jb_j\Yb_j$ with the best factor; the classical factor. For the last two columns the factor is 1 and 0.
+Each column allows less than the one before it: all 60 observations; the ten cohort means; the collective figure $\sum_jb_j\Yb_j$ with the best factor; the classical factor. For the last two columns the factor is 1 and 0. The errors are computed with the true covariances, shock included, in every column.
 
 \begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}r rrr rrrr r rr@{}}
@@ -104,18 +104,18 @@ $j$ & $w_\dotj$ & $\lambda_j$ & $z_j$ & single obs. & means & given $b$ & classi
 \caption{The staircase for every cohort, exact from the design. The loss compares the classical rule with the best rule from the single observations. All figures are computed before rounding.}\label{tab:stairs:all}
 \end{table}
 
-The upper steps are low. The classical rule loses between 0.4 and 3.4\,\% against the best rule, although it ignores a shock that hits all cohorts. The large cohorts lose most in relative terms: their noise is small, so the shock is a large part of what remains. Leaving credibility out altogether costs far more: for cohort~3, the own mean has almost three times the error.
+The upper steps are low. The classical rule loses between 0.4 and 3.4\,\% against the best rule, although it ignores a shock that hits all cohorts. Large cohorts whose loading is not low lose most in relative terms: their noise is small, so the shock is a large part of what remains. Leaving credibility out costs more. Against the best rule from the single observations, the own mean loses between \N{w.own.lo}\,\% (cohort~4) and \N{w.own.hi}\,\% (cohort~3), and the collective figure alone between \N{w.col.lo} and \N{w.col.hi}\,\%.
 This is one design. With other covariances the upper steps can be high, as the next paragraph shows.
 
 \paragraph{When the upper steps are high.} Take three cohorts with $\tau^2=1$, error variances $0.25$, $1$ and $4$, and correlation $0.8$ between all errors. The best rule from the means has mean squared errors \N{st1.best}, \N{st2.best} and \N{st3.best}. The best blend, with the best estimate of $\mu$ and the best factor, has \N{st1.blend}, \N{st2.blend} and \N{st3.blend}. The rule of Bühlmann and Straub with the right variances, but without the correlation, has \N{st1.bs}, \N{st2.bs} and \N{st3.bs}.
-So the form alone can cost a third, and ignoring the correlation more than that. The bound of Table~\ref{tab:stairs:bound} allows a factor of \N{stbound} here.
+For cohort~1 the form alone costs a third of the best error, and ignoring the correlation as well makes the error 1.7 times the best one. The formula behind Table~\ref{tab:stairs:bound} (Corollary~\ref{cor:wrong}(a) with $J=3$ and $r=0.8$) allows a factor of \N{stbound} here.
 
 \paragraph{The total.} In the corner with the shock, the best rates from the means are \N{T1}, \N{T2} and \N{T3} (Table~\ref{tab:factor:shock}). With the volumes 40, 10 and 2.5 they add up to \N{T.best}, while the observed cost is \N{T.obs}. The difference is \N{B}, or \N{shift} per unit of volume. If the rates must reproduce the observed cost, use \N{Ts1}, \N{Ts2} and \N{Ts3}.
-The mean squared error of each of the three rises by the same amount, \N{varshift}, for instance from \N{Tm1} for cohort~1. As an estimate of the true total $\sum_jw_\dotj\mu_j$ the sum of the best rates has root mean squared error \N{tot.sd} and the observed total \N{tot.sdobs}: here the observed total is nearly as good, so the correction is cheap.
+The mean squared error of each of the three rises by the same amount, \N{varshift}, for instance from \N{Tm1} for cohort~1. As an estimate of the true total $\sum_jw_\dotj\mu_j$, with the shock counted, the sum of the best rates has root mean squared error \N{tot.sd} and the observed total \N{tot.sdobs}: here the observed total is nearly as good, so the correction is cheap.
 
 \paragraph{Before you trust the answer.}
 \begin{itemize}
-  \item All prices are computed from covariances that are taken as known. When they are estimated, the best rule loses more than the simpler ones, because it uses more of them. A low upper step is then an argument for the simpler rule. Part~III returns to this.
+  \item All prices are computed from covariances that are taken as known. When they are estimated, the rule that uses more of them can lose more than the simpler ones. A low upper step is then an argument for the simpler rule. Part~III returns to this.
   \item The price formula needs classes that are closed under mixing. ``All factors between 0 and 1'' is not such a class. If the best factor lies outside, the best allowed one is the nearest end point, and its price from the best factor is given by \eqref{eq:retune}.
   \item The quoted precision is a separate matter. See Theorem~\ref{thm:wrong}(a).
 \end{itemize}
@@ -168,15 +168,15 @@ conditional mean is $\mu+a$, without any error. The price of linearity is 720. S
 \subsection{Below: one line of premiums}
 
 \begin{proposition}[The best factor]\label{prop:line}
-Let $A$ and $R$ be premiums with $\E(A-R)^2>0$, and let $\cP$ consist of all $zA+(1-z)R$, $z\in\R$. Then the best factor is
+Let $P_1$ and $P_2$ be premiums with $\E(P_1-P_2)^2>0$, and let $\cP$ consist of all $zP_1+(1-z)P_2$, $z\in\R$. Then the best factor is
 \[
-  z^*=\frac{\E\bigl[(m-R)(A-R)\bigr]}{\E(A-R)^2},
+  z^*=\frac{\E\bigl[(m-P_2)(P_1-P_2)\bigr]}{\E(P_1-P_2)^2},
 \]
-and the premium with factor $z$ has the mean squared error of the best one plus $(z-z^*)^2\,\E(A-R)^2$. In the setting of Definition~\ref{def:means}, with $A=\Yb_j$ and $R=Q=\sum_iq_i\Yb_i$, $\sum_iq_i=1$, $Q\neq\Yb_j$ and target $\mu_j$, this is \eqref{eq:retune}.
+and the premium with factor $z$ has the mean squared error of the best one plus $(z-z^*)^2\,\E(P_1-P_2)^2$. In the setting of Definition~\ref{def:means}, with $P_1=\Yb_j$ and $P_2=Q=\sum_iq_i\Yb_i$, $\sum_iq_i=1$, $Q\neq\Yb_j$ and target $\mu_j$, this is \eqref{eq:retune}.
 \end{proposition}
-\status{proved below; also checked in Lean for given means, variances and covariances of $A$, $R$ and $m$.}
+\status{proved below; also checked in Lean for given means, variances and covariances of $P_1$, $P_2$ and $m$.}
 \begin{proof}
-The class is closed under mixing. Two of its members differ by a multiple of $A-R$, so by Theorem~\ref{thm:price} the factor $z^*$ is best if and only if $\E[(R+z^*(A-R)-m)(A-R)]=0$, which is the formula. The price is $\E\bigl((z-z^*)(A-R)\bigr)^2$.
+The class is closed under mixing. Two of its members differ by a multiple of $P_1-P_2$, so by Theorem~\ref{thm:price} the factor $z^*$ is best if and only if $\E[(P_2+z^*(P_1-P_2)-m)(P_1-P_2)]=0$, which is the formula. The price is $\E\bigl((z-z^*)(P_1-P_2)\bigr)^2$.
 
 For the second part, $\Yb_j-Q$ has mean zero and weights that sum to zero, not all of them zero, so $\E(\Yb_j-Q)^2=\Var(\Yb_j-Q)>0$ because $\Kb$ is positive definite. Write the condition with the error $\Yb_j-(1-z^*)(\Yb_j-Q)-\mu_j=\varepsilon_j-(1-z^*)(\Yb_j-Q)$: it says $(1-z^*)\Var(\Yb_j-Q)=\Cov(\varepsilon_j,\Yb_j-Q)$.
 The levels are uncorrelated with $\varepsilon_j$, so the right side is $v_j-\Cov(\varepsilon_j,\sum_iq_i\varepsilon_i)=v_j-q_jv_j-\sum_{i\neq j}q_ic_{ij}$.
@@ -197,7 +197,7 @@ Let $P^*$ be best in $\cP$ under the true assumptions and $\tilde P$ under the b
   \item $\displaystyle\MSE(\tilde P)\le\frac{(a+A)^2}{4aA}\,\MSE(P^*)$.
 \end{enumerate}
 \end{theorem}
-\status{proved below; (b) is also checked in Lean for unbiased linear premiums and positive definite covariance matrices.}
+\status{proved below; (b) is also checked in Lean for unbiased linear premiums, positive definite covariance matrices and $X$ of full column rank.}
 \begin{proof}
 (a) is the assumption for $P=\tilde P$. For (b) let $D=\tilde P-P^*$, and for real $s$ and $t$ put
 \[
@@ -234,7 +234,7 @@ In the setting of Definition~\ref{def:means} let all $v_j>0$.
   \item \emph{Wrong variances.} Let the true correlations of the errors be used, and let the true variances be $\tau^2=h_0\tilde\tau^2$ and $v_j=h_j\tilde v_j$, where $\tilde\tau^2>0$ and $\tilde v_j>0$ are the assumed ones and all $h_0,h_1,\dots,h_J$ lie between $a>0$ and $A$. Suppose that the errors are uncorrelated or that $h_1=\dots=h_J$. Then the rule from the assumed values has at most $(a+A)^2/(4aA)$ times the mean squared error of the best one.
 \end{enumerate}
 \end{corollary}
-\status{proved below; (a) also checked in Lean, (b) and (c) on paper only.}
+\status{proved below; (a) and (b) also checked in Lean, (c) on paper only.}
 \begin{proof}
 For weights $d$ with $\sum_id_i=1$ and the target $\mu_j$,
 \[
@@ -248,26 +248,27 @@ Theorem~\ref{thm:wrong} applies with $a=\rho_-$ and $A=\rho_+$. With equal corre
 \emph{(c)} The first term is $h_0$ times the believed one. The second is $\sum_id_i^2h_i\tilde v_i$ if the errors are uncorrelated, and $h_1$ times the believed one if all $h_j$ are equal, because then all covariances of the errors are multiplied by $h_1$. In both cases it lies between $a$ and $A$ times the believed one.
 \end{proof}
 
-In the design of Table~\ref{tab:stairs:all} the correlation matrix of the errors of the ten means has eigenvalues between \N{ev0} and \N{ev1}. The bound in (a) is \N{evbound}. The largest true factor for the ten cohorts is \N{evworst}. The bound is a guarantee, not a forecast. The true error divided by the stated one lies between \N{st.lo} and \N{st.hi} for these cohorts.
+In the design of Table~\ref{tab:stairs:all} the correlation matrix of the errors of the ten means has eigenvalues between \N{ev0} and \N{ev1}. The bound in (a) is \N{evbound}. It concerns the rule that knows the right variances $v_j$, shock included, and leaves out only the covariances. Against the best rule from the means its largest factor over the ten cohorts is \N{evworst}, and its true error is between \N{st.lo} and \N{st.hi} times the stated one.
+The classical rule of the table leaves the shock out of the variances too. Its largest factor is only \N{clworst}, but the error that it states for itself, \eqref{eq:bsmse} with $\kappa=10$, is far off: the true one is between \N{cl.lo} and \N{cl.hi} times as large. The rates are nearly as good as they can be, and for the large cohorts their quoted precision is wrong by a factor of up to two.
 
 \subsection{The total}
 
-By Proposition~\ref{prop:targets}(a), the volume-weighted sum of the best premiums is the best premium for the volume-weighted sum of the levels. No separate calculation for the total can do better within the class. But the sum need not be equal to the observed total, or to a budget.
+By Proposition~\ref{prop:targets}(a), the volume-weighted sum of the best premiums is the best premium for the volume-weighted sum of the levels. No separate calculation for the total can do better within the class. But the sum need not be equal to the observed total.
 
 \begin{theorem}[Rates with a given total]\label{thm:total}
-In the setting of Definition~\ref{def:model} let $m_1,\dots,m_J$ be targets for the same data, let $P_j^*$ be the best unbiased linear premium for $m_j$, and let $g_1,\dots,g_J$ be positive numbers with sum $g_\bullet$. Let $T$ be an unbiased linear premium for $\sum_jg_jm_j$, and put $B=T-\sum_jg_jP_j^*$.
+In the setting of Definition~\ref{def:model} let $m_1,\dots,m_J$ be targets for the same data, let $P_j^*$ be the best unbiased linear premium for $m_j$, and let $g_1,\dots,g_J$ be positive numbers with sum $g_\bullet$. Let $S$ be an unbiased linear premium for $\sum_jg_jm_j$, and put $B=S-\sum_jg_jP_j^*$.
 \begin{enumerate}[label=(\alph*)]
-  \item The premiums $P_j^*+B/g_\bullet$ are unbiased and linear, and $\sum_jg_j(P_j^*+B/g_\bullet)=T$. The mean squared error of each of them is larger than that of $P_j^*$ by exactly $\Var(B)/g_\bullet^2$.
-  \item If $P_1,\dots,P_J$ are any unbiased linear premiums for $m_1,\dots,m_J$ with $\sum_jg_jP_j=T$, then
+  \item The premiums $P_j^*+B/g_\bullet$ are unbiased and linear, and $\sum_jg_j(P_j^*+B/g_\bullet)=S$. The mean squared error of each of them is larger than that of $P_j^*$ by exactly $\Var(B)/g_\bullet^2$.
+  \item If $P_1,\dots,P_J$ are any unbiased linear premiums for $m_1,\dots,m_J$ with $\sum_jg_jP_j=S$, then
   \[
     \sum_jg_j\MSE(P_j)\ge\sum_jg_j\MSE(P_j^*)+\frac{\Var(B)}{g_\bullet},
   \]
   with equality if and only if $P_j=P_j^*+B/g_\bullet$ with probability one for every $j$.
 \end{enumerate}
 \end{theorem}
-\status{proved below; the total cost of the common shift in (a) is also checked in Lean for the levels of the cohorts and positive definite $\Kb$, the rest on paper only.}
+\status{proved below; the total cost of the common shift in (a) is also checked in Lean for the levels of the cohorts, the observed volume-weighted total and positive definite $\Kb$, the rest on paper only.}
 \begin{proof}
-Both $T$ and $\sum_jg_jP^*_j$ are unbiased for the same target, so $B$ is a contrast: it is linear and has mean zero for every $\beta$. This gives the first sentence of (a), and the second is \eqref{eq:pricevar}, as the difference to $P_j^*$ is $B/g_\bullet$.
+Both $S$ and $\sum_jg_jP^*_j$ are unbiased for the same target, so $B$ is a contrast: it is linear and has mean zero for every $\beta$. This gives the first sentence of (a), and the second is \eqref{eq:pricevar}, as the difference to $P_j^*$ is $B/g_\bullet$.
 
 \emph{(b)} Let $D_j=P_j-P_j^*$. Then $\sum_jg_jD_j=B$, and all $D_j$ have mean zero. By \eqref{eq:pricevar} the left side is $\sum_jg_j\MSE(P_j^*)+\sum_jg_j\E D_j^2$. And
 \[
@@ -276,13 +277,14 @@ Both $T$ and $\sum_jg_jP^*_j$ are unbiased for the same target, so $B$ is a cont
 Take expectations. Equality holds if and only if $\E(D_j-B/g_\bullet)^2=0$ for every $j$.
 \end{proof}
 
-With $g_j=w_\dotj$ and the observed total $T=\sum_jw_\dotj\Yb_j$, the correction $B$ is zero in the classical model (Corollary~\ref{cor:balance}). When it is not zero, spreading it evenly is the cheapest way for the volume-weighted error, whatever the covariances are. The correction is not a sign of an error in the rates: the best rates have a total of their own,
+With $g_j=w_\dotj$ and the observed total $S=\sum_jw_\dotj\Yb_j$, the correction $B$ is zero in the classical model (Corollary~\ref{cor:balance}). When it is not zero, spreading it evenly is the cheapest way for the volume-weighted error, whatever the covariances are. The correction is not a sign of an error in the rates: the best rates have a total of their own,
 and it is better, as an estimate of the true total, than the observed one. The mean squared errors differ by exactly $\Var(B)$.
 
 \section{What is open}
 
 \begin{question}[How much can the blend cost?]\label{q:blend}
-\emph{What is known.} The price of a blend is zero for all cohorts in the setting of Theorem~\ref{thm:equal}, and in the example above it is a third for one of them. If the collective figure is that of Theorem~\ref{thm:bs}, there is a bound: the best factor on it is at least as good as the rule of that theorem, to which Corollary~\ref{cor:wrong}(a) applies. For blends with the best estimate of $\mu$ we have proved no bound.
+\emph{What is known.} The price of a blend is zero for all cohorts in the setting of Theorem~\ref{thm:equal}, and in the example above it is a third for one of them. If the collective figure is that of Theorem~\ref{thm:bs}, there is a bound: the best factor on it is at least as good as the rule of that theorem, to which Corollary~\ref{cor:wrong}(a) applies. For blends with the best estimate of $\mu$ we have only a rough bound: the best one has at most $(1+\rho_+)/\rho_-$ times the error of the best rule. To see this take the factor $z_j=\tau^2/(\tau^2+v_j)$. The error is $z_j\varepsilon_j-(1-z_j)a_j$ plus $(1-z_j)(\hat\mu-\mu)$. The first part has mean square $\tau^2(1-z_j)$.
+The second has at most $\rho_+(1-z_j)^2\tau^2/z_\bullet$, because $\hat\mu$ is at least as good as the collective estimate of Theorem~\ref{thm:bs}, whose error grows at most by the factor $\rho_+$. By $(x+y)^2\le(1+\rho_+)(x^2+y^2/\rho_+)$ the sum has at most $1+\rho_+$ times the mean squared error \eqref{eq:bsmse} that Theorem~\ref{thm:bs} states, and the best rule has at least $\rho_-$ times that.
 
 \emph{What would settle it.} The smallest constant that bounds the price of the best blend in terms of the eigenvalues of the correlation matrix, for either collective figure.
 \end{question}
@@ -299,9 +301,9 @@ With known covariances the top of the staircase is always best. With estimated o
 
 Nothing in this chapter is claimed as new.
 \begin{itemize}
-  \item \emph{The staircase} is the theorem of the three perpendiculars, applied repeatedly to spaces of random variables. The comparison of Bayes, linear and homogeneous linear premiums is standard in credibility theory (Bühlmann and Gisler 2005). For another chain of classes see De~Vylder and Ballegeer (1979, Section~1 read).
+  \item \emph{The staircase} is Pythagoras' theorem for successive projections in a space of random variables. Comparing the Bayes premium with linear premiums goes back to Bühlmann (1967, read). De~Vylder and Ballegeer (1979, Section~1 read) have the price for one restricted class. We have not traced the full chain.
   \item \emph{The best factor} for any two estimators: Boor (1992, read) for credibility.
   \item \emph{The wrong table.} Theorem~\ref{thm:wrong} for linear prediction with known means is Theorem~1 in Section~3.2 of Stein (1999, that section read), who credits Cleveland (1971, not read). The constant is that of Kantorovich's inequality, and the step with $x\pm y$ is a standard proof of Wielandt's inequality (not traced). That precision suffers more than the premium is a point that Stein makes.
-    The version for an unknown mean and the corollaries were worked out for this project; they are short steps from the known theorem.
-  \item \emph{The total.} Adjusting estimates to a given total is called benchmarking in small-area estimation. Bell, Datta and Ghosh (2013, read) treat it for general covariances. That a common shift is best for the volume-weighted error is close to their results.
+    Corollary~\ref{cor:wrong}(b) for one risk with known mean, and with it the figure 12.5\,\% for a factor of two, is due to Mahler (1986, read). The versions for a portfolio with unknown mean were worked out for this project; they are short steps from the known theorem.
+  \item \emph{The total.} Adjusting estimates to a given total is called benchmarking in small-area estimation. Bell, Datta and Ghosh (2013, read) find the best unbiased linear premiums that keep given totals, for any covariances. Theorem~\ref{thm:total}(b), for the observed total, is a case of their Theorem~2.
 \end{itemize}

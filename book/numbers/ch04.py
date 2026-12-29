@@ -32,14 +32,14 @@ al = cells(); Aa = mean_matrix(al); Kc = cell_cov(al, shock=True); Km = Aa @ Kc 
 Wa = np.array([sum(c["volume"] for c in al if c["cohort"] == j + 1) for j in range(J)])
 lam = [next(c["loading"] for c in al if c["cohort"] == j + 1) for j in range(J)]
 za = Wa / (Wa + 10); b = za / za.sum()
-o("zsum", za.sum(), 3)
+o("zsum", za.sum(), 3); BC = []
 for j in range(J):
     lc = np.array([900.0 * (c["cohort"] == j + 1) for c in al]); lm = 900 * I[j]
     a0 = mse(best(Kc, lc)[0], Kc, lc); a1 = mse(best(Km, lm)[0], Km, lm)
     zz, Vz = line(Km, lm, I[j], b); a2 = mse(zz * I[j] + (1 - zz) * b, Km, lm)
     a3 = mse(za[j] * I[j] + (1 - za[j]) * b, Km, lm)
     assert np.isclose(a3 - a2, (zz - za[j]) ** 2 * Vz) and a0 <= a1 + 1e-9 <= a2 + 2e-9 <= a3 + 3e-9
-    k = f"p{j+1}."
+    k = f"p{j+1}."; BC.append(a0)
     o(k + "w", f"{Wa[j]:g}"); o(k + "l", f"{lam[j]:g}"); o(k + "z", za[j], 2); o(k + "zz", zz, 2)
     for n, x in (("c", a0), ("m", a1), ("b", a2), ("f", a3), ("o", mse(I[j], Km, lm)), ("a", mse(b, Km, lm))): o(k + n, x, 1)
     o(k + "loss", 100 * (a3 / a0 - 1), 1)
@@ -50,6 +50,13 @@ for j in range(J):
     r = mse(zr[j] * I[j] + (1 - zr[j]) * br, Km, 900 * I[j]) / mse(best(Km, 900 * I[j])[0], Km, 900 * I[j]); worst = max(worst, r)
 o("evworst", worst, 3)
 rat = [mse(zr[j] * I[j] + (1 - zr[j]) * br, Km, 900 * I[j]) / (900 * (1 - zr[j]) * (1 + (1 - zr[j]) / zr.sum())) for j in range(J)]
+cl = [mse(za[j] * I[j] + (1 - za[j]) * b, Km, 900 * I[j]) for j in range(J)]
+bm = [mse(best(Km, 900 * I[j])[0], Km, 900 * I[j]) for j in range(J)]
+o("clworst", max(x / y for x, y in zip(cl, bm)), 3)
+sr = [cl[j] / (900 * (1 - za[j]) * (1 + (1 - za[j]) / za.sum())) for j in range(J)]
+o("cl.lo", min(sr), 2); o("cl.hi", max(sr), 2)
+own = [mse(I[j], Km, 900 * I[j]) / BC[j] for j in range(J)]; col = [mse(b, Km, 900 * I[j]) / BC[j] for j in range(J)]
+for n, x in (("own.lo", min(own)), ("own.hi", max(own)), ("col.lo", min(col)), ("col.hi", max(col))): o("w." + n, 100 * (x - 1), 0)
 o("st.lo", min(rat), 3); o("st.hi", max(rat), 3)
 
 # Strong equal correlation
@@ -59,6 +66,7 @@ for j in range(3):
     b0 = mse(best(Kr, I3[j])[0], Kr, I3[j], 1); zz, _ = line(Kr, I3[j], I3[j], mu)
     o(f"st{j+1}.best", b0, 3); o(f"st{j+1}.blend", mse(zz * I3[j] + (1 - zz) * mu, Kr, I3[j], 1), 3)
     o(f"st{j+1}.bs", mse(zr[j] * I3[j] + (1 - zr[j]) * br, Kr, I3[j], 1), 3)
+o("st1.stated", 1 * (1 - zr[0]) * (1 + (1 - zr[0]) / zr.sum()), 3)
 o("stbound", 2.8 ** 2 / (4 * .2 * 2.6), 2)
 for J_ in (2, 10, 100):
     for r in (.1, .3, .5): o(f"eq{J_}.{int(10*r)}", (2 + (J_ - 2) * r) ** 2 / (4 * (1 - r) * (1 + (J_ - 1) * r)), 2)
@@ -74,5 +82,5 @@ for j in range(3):
 for c in (1.5, 2, 3, 5): o(f"kap{c:g}", (1 + c) ** 2 / (4 * c), 3)
 l = 900 * W; dt = W @ D
 o("tot.mse", mse(dt, K, l, 900 * W @ W), 0); o("tot.obs", mse(W, K, l, 900 * W @ W), 0)
-o("tot.sd", mse(dt, K, l, 900 * W @ W) ** .5, 0); o("tot.sdobs", mse(W, K, l, 900 * W @ W) ** .5, 0)
+o("tot.sd", mse(dt, K, l, 900 * W @ W) ** .5, 1); o("tot.sdobs", mse(W, K, l, 900 * W @ W) ** .5, 1)
 o.save()
