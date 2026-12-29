@@ -1,4 +1,4 @@
-# Plan for the book (draft 2, 2026-12-29)
+# Plan for the book (draft 3, 2026-12-29)
 
 *Status:* draft for discussion. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
@@ -10,23 +10,41 @@ Working title: *Credibility from error terms*.
 - **Promise:** one model language, one identity, and every rule compared through it. Bühlmann–Straub, then correlation, then the extensions.
   Known results are welcome and credited; the book claims coherence, not novelty.
 
-## 2. The spine
-**One language.** Data are a mean plus a sum of error terms: `y = Xβ + e₁ + e₂ + …`, each centred, with only variances and covariances assumed.
-Cohort levels, period noise, a common shock, a group level, a drifting level: each is one more term. When the terms are uncorrelated with each other,
-their covariances add: `K = θ₁V₁ + θ₂V₂ + …`. A new model is a new list of terms, and the same list says what has to be estimated.
+## 2. The theory, rebuilt
+The owner: we have full flexibility now, so rethink how the theory is built. Three ways to start were weighed:
 
-**One identity.** Predict a target with variance `v` and covariance `ℓ` with the data, by a linear rule with weights `d`. Its error is
-`MSE(d) = v − 2dᵀℓ + dᵀKd`. Among unbiased rules (`Xᵀd = x₀`), with `K` positive definite and `X` of full column rank, there is one best rule `d*`, and
+| Start from | For | Against |
+|---|---|---|
+| A risk parameter `Θ` (the textbooks) | Familiar | Correlation between cohorts is awkward to state |
+| A matrix `K` and a blend with factor `z` (thesis, paper, Lean) | Everything is ready | The blend is assumed before it is justified; `K` must be invertible; every simpler rule gets its own algebra |
+| **Error terms and covariances between premiums (proposed)** | One short argument covers the best rule, simpler rules and fitted rules | A step more abstract; needs a good example first |
 
-> `MSE(d) = MSE(d*) + (d − d*)ᵀ K (d − d*)`.
+**Step 1. Error terms.** Data are a mean plus a sum of error terms: `y = Xβ + e₁ + e₂ + …`, each centred, with only variances and covariances assumed.
+Cohort level, noise, common shock, group level, drift: each is one more term. When the terms are uncorrelated with each other their covariances add,
+`K = θ₁V₁ + θ₂V₂ + …`. A new model is a new list of terms, and the same list says what has to be estimated.
 
-*Proof.* `d*` satisfies `Kd* − ℓ = Xc` for some `c`. With `h = d − d*`, unbiasedness gives `Xᵀh = 0`, so the cross term `2hᵀ(Kd* − ℓ) = 2(Xᵀh)ᵀc` is zero. ∎
-(Lean: `Core.predMse_eq_blup_add`. Classical; its sources are to be traced in the chapter.)
+**Step 2. The best rule.** Let `m` be the target and `P` any unbiased linear premium. `P*` is best exactly when its error is uncorrelated with every difference `P − P*`: otherwise a
+little of that difference would improve it. Expanding the square then gives, at once,
 
-So ignoring correlation, using the blend, keeping the total or merging cohorts each have a price: the distance to `d*`.
+> `MSE(P) = MSE(P*) + Var(P − P*)`.
 
-**Where it stops.** It holds for fixed weights and a true `K`. Weights fitted on the same data are not fixed, so Part III needs more tools. Choosing a
-model from the data and non-linear rules do not follow from it either. The book says so rather than stretching it.
+In words: **the price of a simpler rule is the variance of the difference between the two premiums.** No matrix has to be inverted, so `K` may be singular (the premium `P*` is unique, its
+weights need not be). With matrices this is `(d − d*)ᵀK(d − d*)`, and the formula for `d*` is how one computes it.
+
+**Step 3. Simpler rules form a staircase.** The same argument holds inside a smaller class (rules on a line or plane: a blend, weights that ignore something). Going from the best rule to the best in a class, and
+on to a rule in that class, the prices add. The credibility factor `z` is then a *result*: for independent cohorts the best rule happens to be a blend. Under correlation it usually is not, and the staircase says what the blend costs.
+
+**Step 4. Fitted rules.** For any rule `P̂` with finite variance, also one whose weights or model were chosen from the data,
+
+> `MSE(P̂) = MSE(P*) + E(P̂ − P*)² + 2E[(P* − m)(P̂ − P*)]`.
+
+The last term is zero under normal data when the fit uses only differences that do not depend on the unknown mean (Kackar and Harville 1981, as cited by Das, Jiang and Rao 2004). Otherwise it can matter: in one quick
+simulated setting with skewed data it cancelled most of the middle term (−0.036 against 0.040; −0.0001 ± 0.0001 with normal data; `notes/book_core_check.py`, exploration). So Part III has one question: how large are these two terms?
+
+*Correction to drafts 1 and 2:* they said the identity stops at fitted rules and at choosing a model from the data. The two-term form does; the three-term form covers both. What it does not give is the size of the terms.
+
+**Status.** Known mathematics: the projection argument is classical, its sources are to be traced. In Lean: step 2 in matrix form for positive definite `K` (`Core.predMse_eq_blup_add`), step 3 (`Core.predMse_affine_eq_add`),
+step 4 (`Core.Target.integral_sq_plugIn`; normal case `plugIn_mse_of_normal`). Not found in Lean, a task for a later chat: step 2 as covariances of premiums, with `K` singular.
 
 ## 3. Notation: settle first
 Start from the paper's table (`paper/paper.tex`, "Notation"). To fix before the pilot:
@@ -35,7 +53,7 @@ Start from the paper's table (`paper/paper.tex`, "Notation"). To fix before the 
 3. **`σ_ij²` is not a square** when `i ≠ j`. Proposal: a covariance gets its own letter.
 4. **`K` depends on the data used:** single observations or cohort means. Each chapter says which in its first line.
 
-Lean names stay as they are; an appendix translates between Lean, the book and Bühlmann and Gisler. The Python library follows the book.
+Lean names stay as they are. An appendix translates between the book and Bühlmann and Gisler; the translation to Lean is kept outside the book. The Python library follows the book.
 
 ## 4. A chapter
 In this order, so that an actuary can stop halfway: (1) the question; (2) the answer in words; (3) a small example by hand; (4) how to do it;
@@ -59,11 +77,13 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 ## 5. Chapters (rough)
 | Part | Chapters | Main sources (blueprint chapter) |
 |---|---|---|
-| I. The core | 1 Two estimates of one rate · 2 **Error terms and the best rule (pilot)** · 3 Bühlmann–Straub and correlated cohorts · 4 Simpler rules, their price and the total | 01–05, 07, 10 |
+| I. The core | 1 One rate, too little data · 2 **Error terms and the best rule (pilot)** · 3 Where the credibility factor comes from: Bühlmann–Straub, and what correlation changes · 4 The staircase: simpler rules, their price and the total | 01–05, 07, 10 |
 | II. More error terms | 5 Unequal histories, groups and crossed levels · 6 Common shocks and monthly data · 7 Trends and drifting levels · 8 Several quantities and large claims · 9 Reserving | 09, 11–14, 17, 18, 22, 23 |
 | III. Not knowing the parameters | 10 Estimating variances and correlations · 11 Covariance tables that are valid · 12 What estimation costs · 13 Choosing: merging, cohorts, which model | 06, 08, 15, 16, 19, 21, 24, 25 |
 | IV. In use | 14 Credibility on top of a tariff · 15 Real portfolios from start to finish | 15; paper, "Four public data sets" |
-| Appendices | Matrix tools · beyond second moments (cumulants, normal noise) · notation · Lean and the repo, two pages | 10, 20 |
+| Appendices | Matrix tools · beyond second moments (cumulants, normal noise) · notation | 10, 20 |
+
+**Lean stays outside the book** (owner): no appendix. The preface says in a few lines what is machine-checked and refers to a list in the repo, ordered by the book's result numbers.
 
 **Left out:** the project's history, rankings seen only in simulation, the app, and results that need an obscure assumption (they stay in `FINDINGS.md`).
 
@@ -82,10 +102,12 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 - Chapters are never final, but releases are: numbered, so a reviewer can say which version they read.
 - **Replacing the paper and the handbook** (owner: in the long run). When a chapter is done, the old section shrinks to a pointer but keeps its heading and labels,
   because the companion's CI check fails if a label it cites is gone.
+- **Cleaning up the repo** (owner: a new release before anything is removed; a larger clean-up once the book has matured). Nothing is removed until a release holds it and a chapter covers it.
+  Files that posted articles link to stay where they are (`paper/journal/concordance.md`). The pilot removes nothing, so it need not wait for the release.
 - **Later:** the Python library, after Part I has settled the notation; posting, not decided.
 
 ## 8. The pilot: chapter 2
-Contents: the error-term model, why `K` is a real covariance, the best rule, the identity, one example by hand. No fitting.
+Contents: steps 1 and 2 of section 2, the matrix form for computing, one example by hand on the first version of the data set. No blend and no fitting.
 
 **Bar, set before writing:**
 1. Every printed proof is complete: after one round of fixes a fresh `sceptic` finds no missing step or condition.
@@ -94,11 +116,11 @@ Contents: the error-term model, why `K` is a real covariance, the best rule, the
 
 If 1 or 2 fails, change the template before the next chapter. If only 3 fails, that is one chapter on well-trodden ground: judge the point again after chapter 3.
 
-## 9. For the owner to decide
-1. **The notation change `Y_jt`** (section 3, item 1). Recommended: yes. It costs a translation table and is cheapest now.
-2. **The pilot and its bar** (section 8).
-3. **Articles 2 and 3 become chapter material** (article 2, what fitting costs: chapters 12 and 13; article 3, cohort means and immature years: chapters 4 and 9), and routine catch-ups of the paper and handbook stop; only errors are corrected there.
-   Recommended: yes. Article 1, version 2, is finished as planned, because it corrects a posted article.
+## 9. Decisions
+Owner, 2026-12-29: `Y_jt` for observations, `μ` only for true levels; the pilot and its bar; articles 2 and 3 become chapter material (article 2, what fitting costs: chapters 12 and 13; article 3, cohort means and
+immature years: chapters 4 and 9); routine catch-ups of the paper and handbook stop, errors are still corrected; article 1, version 2, is finished as planned.
+
+*Open:* the route in section 2.
 
 ## Learning log
-*(empty)*
+- 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
