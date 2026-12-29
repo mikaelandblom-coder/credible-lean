@@ -18,14 +18,14 @@ Chapter~\ref{ch:best} did not assume any such form. It looked for the best weigh
       z_j=\frac{\text{variance between cohorts}}{\text{variance between cohorts}+\text{error variance of the cohort's own mean}},
     \]
     and each cohort enters the collective estimate in proportion to its own factor. This is the rule of Bühlmann and Straub.
-  \item \textbf{An error that hits all cohorts alike} changes no rate. It makes every rate more uncertain by the same amount. It must be taken out of the error variance before the factor is computed.
-  \item \textbf{Errors that are correlated more for some cohorts than for others} break the form. The best rule then uses each of the other cohorts in its own way, and in general no single collective estimate serves everybody.
-  \item \textbf{A cohort that shares more error with the others than it has itself} gets a weight above one on its own mean. That is not a mistake: the others are used, with negative weight, to remove the shared error.
+  \item \textbf{An error that hits all cohorts alike} changes no weight. It moves every premium by the same amount and makes every premium more uncertain by the same amount. It must be taken out of the error variance before the factor is computed.
+  \item \textbf{Errors that are correlated more for some cohorts than for others} in general break the form. The best rule then uses each of the other cohorts in its own way, and no single collective estimate serves everybody.
+  \item \textbf{A cohort that shares more error with the others than it has itself} (measured against the average of the others that the best rule uses) gets a weight above one on its own mean. That is not a mistake: the others are used, with negative weight, to remove the shared error.
 \end{itemize}
 
 \section{An example by hand}\label{sec:factor:example}
 
-\paragraph{Three rates.} We take the three cohort means of Section~\ref{sec:best:example} and now set a rate for every cohort. The level variance is $\tau^2=900$, the noise variances of the means are $v_j=9000/w_\dotj$, and nothing is correlated.
+\paragraph{Three rates.} We take the three cohort means of Section~\ref{sec:best:example} and now set a rate for every cohort. The level variance is $\tau^2=900$, the noise variance of a single observation is $\sigma^2/w_{jt}$ with $\sigma^2=9000$, the noise variances of the means are $v_j=9000/w_\dotj$, and nothing is correlated.
 The factors are
 \[
   z_1=\frac{900}{900+225}=0.8,\qquad z_2=\frac{900}{900+900}=0.5,\qquad z_3=\frac{900}{900+3600}=0.2 .
@@ -49,14 +49,14 @@ Cohort & volume & own mean & $z_j$ & $\hat\mu$ & premium & MSE & $\mu$ known & n
 \caption{The three rates. The mean squared error in the MSE column is the sum of the two columns to the right of it: $\tau^2(1-z_j)$, which would remain if the overall level $\mu$ were known, and $\tau^2(1-z_j)^2/1.5$, the cost of not knowing it.}\label{tab:factor:three}
 \end{table}
 
-\paragraph{The total comes out right.} Multiply the premiums by the volumes 40, 10 and 2.5 and add: \N{tot}. The observed costs give the same: $40\cdot\N{y1}+10\cdot\N{y2}+2.5\cdot\N{y3}=\N{tot}$ (both computed before rounding). Corollary~\ref{cor:balance} shows that this is no accident here. It is in general lost
-when the errors are correlated, or when the weights of the total are not the volumes of the noise (Chapter~4).
+\paragraph{The total comes out right.} Multiply the premiums by the volumes 40, 10 and 2.5 and add: \N{tot}. The observed costs give the same: $40\cdot\N{y1}+10\cdot\N{y2}+2.5\cdot\N{y3}=\N{tot}$ (both computed before rounding; the rounded figures shown give 10264.8). Corollary~\ref{cor:balance} shows that this is no accident here. It is in general lost
+when the errors of different cohorts have unequal covariances, or when the weights of the total are not the volumes of the noise (Chapter~4).
 
-\paragraph{One error for everybody.} Suppose that all three means also contain one and the same error, say an index that was applied wrongly to all claims, with variance 100. Every error variance grows by 100, and every pair of errors now has covariance 100. The rates should not change: moving all the data by the same amount
+\paragraph{One error for everybody.} Suppose that all three means also contain one and the same error, say a fixed cost per policy that was booked wrongly for everybody, with variance 100. Every error variance grows by 100, and every pair of errors now has covariance 100. The weights should not change: moving all the data by the same amount
 moves every weighted average by that amount, whatever the weights. So the errors 204, 600 and 1104 become 304, 700 and 1204, and the best weights stay as they are.
 
 Somebody who measures the total error variance of cohort~2's mean, $900+100=1000$, and puts it in the formula gets $z_2=900/1900=\N{zn}$ instead of $0.5$. That is the wrong factor. What belongs in the formula is the error variance \emph{minus the covariance shared with the others}, $1000-100$.
-In this example the mistake is cheap: done for all three cohorts it gives cohort 2 the mean squared error \N{nmse} instead of 700.
+In this example the mistake is cheap: done for all three cohorts, so that $\hat\mu$ changes too, it gives cohort 2 the mean squared error \N{nmse} instead of 700.
 
 \paragraph{A weight above one.} Take two cohorts with $\tau^2=900$, error variances $v_1=100$ and $v_2=1600$, and covariance $c=200$ between the two errors (correlation $0.5$). With weights $1-d$ and $d$ on $\Yb_1$ and $\Yb_2$, the error of the premium for cohort~1 is
 $\varepsilon_1+d(\Yb_2-\Yb_1)$, where $\varepsilon_1$ is the error of $\Yb_1$. The difference has variance $1000+2500-2\cdot200=3100$ and covariance $200-100=100$ with $\varepsilon_1$. So the mean squared error is $100+2\cdot100\,d+3100\,d^2$, smallest at $d=-\tfrac1{31}$. The best rule is
@@ -69,9 +69,9 @@ $\Yb_1$ alone.
 \section{How to do it}\label{sec:factor:how}
 
 \begin{enumerate}
-  \item \textbf{Compute the cohort means, weighted by volume,} and the variance $v_j$ of the error in each. With independent noise it is $\sigma^2/w_\dotj$.
-  \item \textbf{Ask which errors the cohorts share,} and write down the covariance $c_{ij}$ of the errors of each pair. Shared errors come from wrong indices, weather, claims inflation, reserving practice, or claims that hit several cohorts.
-  \item \textbf{If all pairs have the same covariance $c$} (zero is the classical case), compute
+  \item \textbf{Compute the cohort means, weighted by volume,} and the variance $v_j$ of the error in each. When the noise terms are uncorrelated and have variance $\sigma^2/w_{jt}$, it is $\sigma^2/w_\dotj$.
+  \item \textbf{Ask which errors the cohorts share,} and write down the covariance $c_{ij}$ of the errors of each pair. Shared errors can come from wrong indices, weather, claims inflation, reserving practice, or claims that hit several cohorts.
+  \item \textbf{If all pairs have the same covariance $c$} (zero is the classical case), and no $\tau^2+v_j$ equals $c$, compute
     \[
       z_j=\frac{\tau^2}{\tau^2+v_j-c},\qquad b_j=\frac{z_j}{z_1+\dots+z_J},\qquad \hat\mu=\sum_jb_j\Yb_j,\qquad P_j=z_j\Yb_j+(1-z_j)\hat\mu .
     \]
@@ -79,13 +79,13 @@ $\Yb_1$ alone.
   \item \textbf{If the covariances differ,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~4.
 \end{enumerate}
 
-\paragraph{The year shock in the portfolio.} Add the \texttt{shock} column to the corner of the data. A year shock $\lambda_js_t$ with variance $\omega^2=400$ gives the errors of the means of cohorts $i$ and $j$ the covariance
+\paragraph{The year shock in the portfolio.} Add the \texttt{shock} column, which already holds $\lambda_js_t$, to the corner of the data (cohorts 1 to 3, years 1 to 4), with $\tau^2=900$ and $\sigma^2=9000$ as before. Shocks with variance $\Var(s_t)=\omega^2=400$, uncorrelated between years and with the noise, give the errors of the means of cohorts $i$ and $j$ the covariance
 \begin{equation}\label{eq:shockcov}
   c_{ij}=\lambda_i\lambda_j\,\omega^2\sum_t\frac{w_{it}}{w_{i\bullet}}\cdot\frac{w_{jt}}{w_{j\bullet}},
 \end{equation}
-and adds the same expression with $i=j$ to $\sigma^2/w_\dotj$. The error variances become \N{V11}, \N{V22} and \N{V33}, and the covariances $c_{12}=\N{V12}$, $c_{13}=\N{V13}$ and $c_{23}=\N{V23}$ (correlations \N{r12}, \N{r13} and \N{r23}). They are not equal, because the loadings $1$, $0.5$ and $1.5$ differ.
+and adds the same expression with $i=j$ to $\sigma^2/w_\dotj$. The error variances become \N{V11}, \N{V22} and \N{V33}, and the covariances $c_{12}=\N{V12}$, $c_{13}=\N{V13}$ and $c_{23}=\N{V23}$ (correlations of the errors \N{r12}, \N{r13} and \N{r23}). They are not equal, mainly because the loadings $1$, $0.5$ and $1.5$ differ; how the volumes are spread over the years matters a little too.
 Table~\ref{tab:factor:shock} compares the best weights with those of the example, which ignore the shock. Cohort~1 now leans more on cohort~2, which has the low loading, and less on cohort~3, with which it shares most.
-No common $\hat\mu$ explains the three rows. The price of ignoring all this is at most \N{sp3} on an error of \N{sm3}: with correlations of this size the classical rates are nearly as good.
+No common collective estimate explains the three rows. Ignoring all this costs cohort~1 a price of \N{sp1} on an error of \N{sm1}, about 0.6\,\%, and the other two still less in relation to their errors: with correlations of this size the classical rates are nearly as good.
 
 \begin{table}[ht]\centering\small
 \setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}c rrr r r c rrr r r r@{}}
@@ -99,14 +99,14 @@ Rate for & $\Yb_1$ & $\Yb_2$ & $\Yb_3$ & prem. & MSE && $\Yb_1$ & $\Yb_2$ & $\Yb
 3 & \N{d31} & \N{d32} & \N{d33} & \N{sP3} & \N{sm3} && \N{b31} & \N{b32} & \N{b33} & \N{sB3} & \N{so3} & \N{sp3}\\
 \bottomrule
 \end{tabular}
-\caption{Weights on the three cohort means when the data contain the year shock. The means are then \N{ys1}, \N{ys2} and \N{ys3}. All mean squared errors count the shock.}\label{tab:factor:shock}
+\caption{Weights on the three cohort means when the data contain the year shock. The means are then \N{ys1}, \N{ys2} and \N{ys3}. All mean squared errors count the shock. All figures are computed before rounding, so rounded weights and differences can be off in the last digit.}\label{tab:factor:shock}
 \end{table}
 
 \paragraph{Before you trust the answer.}
 \begin{itemize}
-  \item An estimate of the error variance from one cohort's own history contains the shared error too. Without $c$, the factor comes out too low when $c$ is positive.
+  \item An estimate of the error variance from one cohort's own history contains the shared error too, if that error changes from year to year. A shared error that is the same every year leaves no trace there. If the shared part is in $v_j$ and $c$ is forgotten, the factor comes out too low when $c$ is positive.
   \item ``The same covariance for all pairs'' is about covariances, not correlations. Equal correlations with unequal variances do not qualify.
-  \item With correlated errors the single observations can hold a little more than the cohort means (Section~\ref{sec:best:check}). ``Best'' in steps 3 and 4 means the best unbiased linear premium computed from the means. With uncorrelated noise as in Proposition~\ref{prop:means} it is also best for the single observations.
+  \item With correlated errors the single observations can hold more than the cohort means. In the example of Section~\ref{sec:best:check} the difference was tiny. It can be large: take two cohorts and six years, all volumes 1 except 50 for cohort~1 in year~1 and for cohort~2 in year~6, and a shock that adds an error with variance 10\,000 to every observation of a year, the same for both cohorts, with $\tau^2=900$ and $\sigma^2=9000$. The best rule for cohort~1 has mean squared error \N{means} from the means and \N{cells} from the single observations. ``Best'' in steps 3 and 4 means the best unbiased linear premium computed from the means. With uncorrelated noise as in Proposition~\ref{prop:means} it is also best for the single observations.
   \item The parameters $\tau^2$, $v_j$ and $c_{ij}$ are taken as known. Part~III is about not knowing them.
 \end{itemize}
 
@@ -161,7 +161,7 @@ The first term of \eqref{eq:bsmse} is the mean squared error of $z_j\Yb_j+(1-z_j
 estimated. It is small when the own factor is high or when the portfolio as a whole is informative.
 
 \begin{corollary}[The classical model from single observations]\label{cor:bscells}
-Let $Y_{jt}=\mu+a_j+e_{jt}$, where all terms have mean zero and are uncorrelated with each other, $\Var(a_j)=\tau^2>0$, $\Var(e_{jt})=\sigma^2/w_{jt}$ with $\sigma^2>0$ and $w_{jt}>0$, and these variances do not depend on $\mu$. There are $J\ge2$ cohorts, each with at least one observation; they need not have the same years.
+Let $Y_{jt}=\mu+a_j+e_{jt}$, where $\mu$ is unknown, all $a_j$ and $e_{jt}$ have mean zero and are uncorrelated with each other, $\Var(a_j)=\tau^2>0$, $\Var(e_{jt})=\sigma^2/w_{jt}$ with $\sigma^2>0$ and $w_{jt}>0$, and these variances do not depend on $\mu$. There are $J\ge2$ cohorts, each with at least one observation; they need not have the same years.
 Let $\kappa=\sigma^2/\tau^2$. Then the rule of Theorem~\ref{thm:bs} with $z_j=w_\dotj/(w_\dotj+\kappa)$ is best among all unbiased linear premiums for $\mu_j$ computed from the single observations.
 \end{corollary}
 \status{proved below; also checked in Lean for cohorts observed in the same years.}
@@ -182,10 +182,10 @@ $w_\dotj(1-z_j)=\kappa w_\dotj/(w_\dotj+\kappa)=\kappa z_j$. Hence $\sum_jw_\dot
 \subsection{An error shared by all}
 
 \begin{proposition}[A term of the same shape as the mean]\label{prop:common}
-In the setting of Definition~\ref{def:model}, add a new error term: $Xg$ to the data and $g_0$ to the target, where the random vector $g\in\R^q$ and the random variable $g_0$ have mean zero, finite variances not depending on $\beta$, and are uncorrelated with $y$ and $m$. Then the mean squared error of every unbiased linear premium, for given weights, grows
+In the setting of Definition~\ref{def:model}, add a new error term: $Xg$ to the data and $g_0$ to the target, where the random vector $g\in\R^q$ and the random variable $g_0$ have mean zero, finite variances, and covariances that do not depend on $\beta$, and are uncorrelated with $y$ and $m$. Then the mean squared error of every unbiased linear premium, for given weights, grows
 by the same amount $\Var(x_0\T g-g_0)$. In particular the best weights are the same as before.
 \end{proposition}
-\status{proved below; for $g_0=0$ and invertible covariance matrices also checked in Lean.}
+\status{proved below; for $g_0=0$, invertible covariance matrices and $X$ of full column rank also checked in Lean.}
 \begin{proof}
 If $X\T d=x_0$, then $d\T(y+Xg)-(m+g_0)=(d\T y-m)+(x_0\T g-g_0)$. The two brackets are uncorrelated and have mean zero, so their mean squares add. The second one does not contain $d$.
 \end{proof}
@@ -211,11 +211,11 @@ Let $d$ be the weights of $P_j^*$; they sum to one. For every $i$,
 Apart from the constant $c$ this is what the proof of Theorem~\ref{thm:bs}(b) computed, so the covariance of the error with $\Yb_i$ is $c+(1-z_j)\tau^2/z_\bullet$ for every $i$. The test is passed, and \eqref{eq:msebest} gives the same value as before plus $c$.
 \end{proof}
 
-When $c\ge0$ and $v_j\ge c$ for all $j$, every $z_j$ lies between 0 and 1, and the theorem agrees with Proposition~\ref{prop:common}: a common error with variance $c$, and own errors with variances $v_j-c$. The theorem also covers a cohort with $v_j<c$, where no such split exists because the own part would have a negative variance.
+The covariance $c$ may be negative. When $c\ge0$ and $v_j\ge c$ for all $j$, every $z_j$ lies between 0 and 1, and the theorem agrees with Proposition~\ref{prop:common}: a common error with variance $c$, and own errors with variances $v_j-c$. The theorem also covers a cohort with $v_j<c$, where no such split exists because the own part would have a negative variance.
 
 \subsection{When does the best rule have a credibility factor?}
 
-Every set of weights can be written as a factor times the own mean plus the rest times \emph{some} average of the data. A credibility factor is worth its name when the collective estimate is the same for everybody. So call a premium for cohort $j$ a \emph{blend} if it is
+Every set of weights that sum to one can be written as a factor times the own mean plus the rest times \emph{some} average of the data. A credibility factor is worth its name when the collective estimate is the same for everybody. The natural choice is the best estimate of $\mu$. We call a premium for cohort $j$ a \emph{blend} if it is
 \[
   z\,\Yb_j+(1-z)\,\hat\mu,\qquad z\in\R,
 \]
@@ -242,6 +242,35 @@ Conversely, if $c_{ij}=c$ for all $i\ne j$ and $c\neq\tau^2+v_j$, take $z=\tau^2
 Three cases are worth noting. With \emph{two} cohorts there is only one other cohort, so the best rule is always a blend, unless $c_{12}=\tau^2+v_j$. With three or more, all the cohorts have blends as their best rules only if all covariances are equal: row $i$ and row $j$ of the table share the element $c_{ij}$. That is the case of Theorem~\ref{thm:equal}.
 And cohort~$j$ alone may have a blend as its best rule while the other cohorts do not, since the condition concerns only row~$j$.
 
+One might still hope for a collective estimate that serves all cohorts without being the best estimate of $\mu$. The next result says exactly when there is one. The condition is wider than equal covariances, but special.
+
+\begin{proposition}[One collective estimate for everybody]\label{prop:onecollective}
+In the setting of Definition~\ref{def:means} the following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+  \item There are a weighted average $Q=\sum_iq_i\Yb_i$, $\sum_iq_i=1$, and factors $z_j\ne0$ such that $z_j\Yb_j+(1-z_j)Q$ is best for $\mu_j$, for every $j$.
+  \item There are numbers $u_j\neq-\tau^2$, $A_j$ and $f_j$ such that, for all $j$ and all $i\ne j$,
+  \[
+    c_{ij}=A_j-u_jf_i\qquad\text{and}\qquad v_j=u_j+A_j-u_jf_j .
+  \]
+\end{enumerate}
+Then one can take $z_j=\tau^2/(\tau^2+u_j)$ and choose $Q$ such that $\Cov(Q,\Yb_i)-\tau^2f_i$ is the same for all $i$.
+\end{proposition}
+\SP
+\begin{proof}
+Let $Q$ be a weighted average and $z_j\neq0$. Put $u_j=\tau^2(1-z_j)/z_j$, so $u_j\ne-\tau^2$ and $z_j=\tau^2/(\tau^2+u_j)$. By the test, $z_j\Yb_j+(1-z_j)Q$ is best for $\mu_j$ if and only if there is a number $C_j$ with
+\begin{equation}\label{eq:onecoll}
+  z_jc_{ij}+(1-z_j)\Cov(Q,\Yb_i)=C_j\ (i\neq j),\qquad z_j(\tau^2+v_j)-\tau^2+(1-z_j)\Cov(Q,\Yb_j)=C_j .
+\end{equation}
+Divide by $z_j$ and use $(1-z_j)/z_j=u_j/\tau^2$ and $\tau^2/z_j=\tau^2+u_j$. With $F_i=\Cov(Q,\Yb_i)/\tau^2$ and $B_j=C_j/z_j$, \eqref{eq:onecoll} says
+\[
+  c_{ij}=B_j-u_jF_i\ (i\ne j),\qquad v_j=u_j+B_j-u_jF_j .
+\]
+\emph{(i) implies (ii):} take $f=F$ and $A=B$. \emph{(ii) implies (i):} we need a $Q$ with $F_i=f_i+k$ for some number $k$; then the display holds with $B_j=A_j+u_jk$. Such a $Q$ has weights $q=\tau^2\Kb^{-1}(f+k\one)$, and $k$ is chosen so that they sum to one, which is possible because $\one\T\Kb^{-1}\one>0$.
+\end{proof}
+
+Equal covariances are the case $f=0$, $A_j=c$. Another case, easy to check by hand, has $\tau^2=900$, $v=(1300,1100,900)$, $c_{12}=300$, $c_{13}=200$ and $c_{23}=100$. The best rule is $\tfrac12\Yb_j+\tfrac12Q$ for every cohort, with $Q=\tfrac29\Yb_1+\tfrac39\Yb_2+\tfrac49\Yb_3$, whereas the best estimate of $\mu$ has weights
+$\tfrac5{18},\tfrac6{18},\tfrac7{18}$. (Here $u_j=900$, $f=(-\tfrac29,-\tfrac19,0)$ and $A=(200,100,0)$.) So the best factor $\tfrac12$ goes with a collective figure that is not the best estimate of the overall level.
+
 \subsection{When is the own weight above one?}
 
 \begin{proposition}[Shared error against own error]\label{prop:own}
@@ -260,17 +289,18 @@ The weights of $R$ sum to one, and $P^*=\Yb_j-(1-d_j)(\Yb_j-R)$. The variance of
 The left side is $v_j-\Cov(\varepsilon_j,R)$, because $\varepsilon_j$ is uncorrelated with $a_j$.
 \end{proof}
 
-If all covariances are equal to $c$, then $\Cov(\varepsilon_j,R)=c$, because the weights of $R$ sum to one and $\varepsilon_j$ is uncorrelated with the levels. The own weight then exceeds one exactly when $v_j<c$. At most one cohort can be in that position: from $c^2\le v_iv_j$ it follows that $v_i<c$ and $v_j<c$ cannot both hold.
+If all covariances are equal to $c$, then $\Cov(\varepsilon_j,R)=c$, because the weights of $R$ sum to one and $\varepsilon_j$ is uncorrelated with the levels. The own weight then exceeds one exactly when $v_j<c$. This also needs a word on the case $d_j=1$ that the proposition leaves out: then $S=\sum_{i\ne j}d_i\Yb_i$ has weights that sum to zero, the error is $\varepsilon_j+S$, and the test gives $0=\Cov(\varepsilon_j+S,S)=\Var(S)$, since $\Cov(\varepsilon_j,S)=c\cdot0$.
+So $S=0$, the rule is $\Yb_j$ alone, and its error has covariance $v_j$ with $\Yb_j$ and $c$ with the others; by the test $v_j=c$. At most one cohort can be in that position: from $c^2\le v_iv_j$ it follows that $v_i<c$ and $v_j<c$ cannot both hold.
 
 \begin{example}[A negative weight on a correlated neighbour]\label{ex:seven}
 Negative weights do not need a cohort with so little own error. Take seven cohorts with $\tau^2=900$ and $v_j=900$ for all of them. The errors of cohorts 1 and 2 have covariance 300, a correlation of one third, and all other errors are uncorrelated. The best rule for cohort~1 has weight \N{sev1} on its own mean, \N{sev2} on cohort 2, and
-\N{sev3} on each of the five others. A correlated neighbour is less useful than a stranger, and here worse than useless as a direct source. The rule that ignores the correlation gives cohort~2 the weight $\tfrac1{14}$, like the others. Its mean squared error is \N{sev.bs}, against \N{sev.mse} for the best rule.
+\N{sev3} on each of the five others. The neighbour's cost, if high, now says more about the shared error than about the overall level. The rule that ignores the correlation gives cohort~2 the weight $\tfrac1{14}$, like the others. Its mean squared error is \N{sev.bs}, against \N{sev.mse} for the best rule. Without any correlation the best rule would have \N{sev.c0}. A correlation does not always hurt: with covariance 800 instead of 300 the error is \N{sev.c800}, because the difference $\Yb_1-\Yb_2$ then shows the difference between the two levels almost without noise.
 \end{example}
 
 \section{What is open}\label{sec:factor:open}
 
 \begin{question}[When are all weights non-negative?]\label{q:sign}
-Many users will not accept a rate that goes down when another cohort's cost goes up.
+A rate that goes down when another cohort's cost goes up is hard to explain to anybody, so the question matters in practice.
 
 \emph{What is known.} With equal covariances $c$ and $v_j\geq c$ for all $j$, all weights are non-negative by Theorem~\ref{thm:equal}, because $0<z_j\le1$. Example~\ref{ex:seven} shows that positive correlations for a single pair can already give a negative weight, although the covariance is only a third of the error variances.
 
@@ -278,7 +308,7 @@ Many users will not accept a rate that goes down when another cohort's cost goes
 \end{question}
 
 \begin{question}[Which shared errors are equal?]
-Theorem~\ref{thm:equal} makes an error that is shared equally harmless for the rates. Whether the shared errors in real portfolios are close to equal, in covariance and not in correlation, is an empirical question. A year shock is proportional to the cost level in most descriptions of claims inflation, and then its loadings are as
+Theorem~\ref{thm:equal} makes an error that is shared equally harmless for the weights. Whether the shared errors in real portfolios are close to equal, in covariance and not in correlation, is an empirical question. If a year shock is proportional to the cost level, as an error in a claims index is, its loadings are as
 unequal as the levels. Chapter~4 gives the price when they are not equal; Chapter~15 is to look at real data.
 \end{question}
 
@@ -287,8 +317,9 @@ unequal as the levels. Chapter~4 gives the price when they are not equal; Chapte
 Nothing in this chapter is claimed as new.
 \begin{itemize}
   \item \emph{Theorem~\ref{thm:bs} and its corollaries} are the model and the rule of Bühlmann and Straub (1970, not read; as presented by Bühlmann and Gisler 2005, who also give the mean squared error and the property of the total). The derivation through the test, without a Bayes model or an inverse matrix, follows Chapter~\ref{ch:best}.
-  \item \emph{Correlated cohorts.} Yeo and Valdez (2006, read as the preprint of 2004) and Wen, Wu and Zhou (2009, read) treat dependence through an effect that is common to all risks, with a known overall mean, and Wen and Wu (2011, Sections 2 and 3.1 read) any covariances between the levels. In these papers the noise stays uncorrelated between risks. The two-cohort factor $\tau^2/(\tau^2+v_1-c_{12})$ is in Andblom (2023). For any covariance matrix the best rule is that of Goldberger (1962, abstract read).
-  \item \emph{Theorem~\ref{thm:blend}} was found while formalizing Andblom (2023). It is a short step from the best linear unbiased predictor, and we have not seen it stated elsewhere, but our search does not support a claim that it is new.
-  \item \emph{The best factor between two unbiased estimates,} used in Proposition~\ref{prop:own}, is the classical optimal combination of two forecasts, usually credited to Bates and Granger (1969, not read). That it can fall outside the interval from 0 to 1 when the errors are correlated is well known there. Example~\ref{ex:seven} was not traced.
-  \item \emph{Proposition~\ref{prop:common}} was not traced.
+  \item \emph{Correlated cohorts.} Yeo and Valdez (2006, read as the preprint of 2004) and Wen, Wu and Zhou (2009, read) treat dependence through an effect that is common to all risks, and Wen and Wu (2011, Sections 2 and 3.1 read) any covariances between the levels. In these papers the noise stays uncorrelated between risks. The two-cohort factor $\tau^2/(\tau^2+v_1-c_{12})$ is in Andblom (2023). For any covariance matrix the best rule is that of Goldberger (1962, abstract read).
+  \item \emph{Theorem~\ref{thm:blend}} was found while formalizing Andblom (2023). It is a short step from the best linear unbiased predictor, and a case of the theory of linear prediction sufficiency (Isotalo and Puntanen 2006, read), which asks when a compressed data set keeps the best predictor. Poon and Lu (2015, read in part) remark that the best premium need not have the form of a blend.
+  \item \emph{Proposition~\ref{prop:onecollective}} was found while this chapter was being checked. We have not searched for it in the literature.
+  \item \emph{The best factor between two unbiased estimates,} used in Proposition~\ref{prop:own}, is in Boor (1992, read) for credibility, for any two estimators with correlated errors, negative weights included. For forecasts it is usually credited to Bates and Granger (1969, not read). Example~\ref{ex:seven} was not traced.
+  \item \emph{Proposition~\ref{prop:common}.} That a common effect leaves the weights unchanged when the overall mean is unknown is, for credibility, in Wen, Wu and Zhou (2009). The general form was not traced.
 \end{itemize}

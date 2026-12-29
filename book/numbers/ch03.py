@@ -61,4 +61,19 @@ d, _ = best(K7, l7); assert np.allclose(d[2:], d[2])
 o("sev1", d[0], 3); o("sev2", d[1], 3); o("sev3", d[2], 3); o("sev.mse", mse(d, K7, l7), 1)
 d0 = np.full(7, 1/14); d0[0] += .5
 o("sev.bs", mse(d0, K7, l7), 1)
+for c in (0, 800):
+    K7[0, 1] = K7[1, 0] = c
+    o(f"sev.c{c}", mse(best(K7, l7)[0], K7, l7), 1)
+
+# One collective estimate for all that is not the best estimate of mu
+Kc = 900 * I3 + np.array([[1300, 300, 200], [300, 1100, 100], [200, 100, 900.0]]); q = np.array([2, 3, 4]) / 9
+for j in range(3):
+    assert np.allclose(best(Kc, 900 * I3[j])[0], .5 * I3[j] + .5 * q)
+assert np.allclose(best(Kc, np.zeros(3))[0], [5/18, 6/18, 7/18])
+
+# Two cohorts, six years, one large volume each, strong shock: means against single observations
+u = [dict(cohort=j, year=t, volume=50.0 if (j, t) in ((1, 1), (2, 6)) else 1.0, loading=5.0) for j in (1, 2) for t in range(1, 7)]
+Ku = cell_cov(u, shock=True); lu = np.array([900.0 * (c["cohort"] == 1) for c in u]); Au = mean_matrix(u)
+o("cells", mse(best(Ku, lu)[0], Ku, lu), 0)
+Ku = Au @ Ku @ Au.T; o("means", mse(best(Ku, 900 * I2[0])[0], Ku, 900 * I2[0]), 0)
 o.save()
