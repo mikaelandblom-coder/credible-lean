@@ -388,7 +388,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    (`Unequal.den_of_overlap_singleton`, `sigRhoHat_unbiasedMean`,
    `tauHat_unbiasedMean`, `KHat_unbiasedMean`, *proved*).
    *Corrected 2026-12-29:* "new" in the heading is too strong: about four lines, the proof of Poon's Theorem 4.5 with the sums over the shared periods (`studies/literature.md` §10fb).
-   *Credit:* short step (Poon (2013), Thm 4.5; Poon and Lu (2015); Cai & Zhang (2016) have the factor for equal volumes inside a proof; register N6); closest work logged: Schmidt (1977).
+   *Corrected again the same day:* it is in print. Andronov (2022, eq. (7), (10)), read in full, has the unbiased divisor for two regressions with any overlap; with the data multiplied by `√w` it is ours. The form in volumes, the condition for a positive divisor and `τ̂²` are not there.
+   *Credit:* known (the count: Andronov (2022), eq. (10), after scaling by `√w`; register N6); short step (Poon (2013), Thm 4.5; Poon and Lu (2015); Cai & Zhang (2016) have the factor for equal volumes inside a proof); closest work logged: Schmidt (1977).
 
 10. **Balance survives unequal lengths (new).** In the Bühlmann–Straub case
    (`σⱼₜ = σ/√wⱼₜ`, `ρᵢⱼ = δᵢⱼ`) with cohort `j` observed in `Tⱼ`, the
@@ -2304,7 +2305,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Qualified again by S138 (2026-12-07, `studies/runs/ultimates-persist.js`, target T7):** pricing with the Core BLUP whose `K = K_level(φ̂) + diag(σ̂²/(w p̂))`, φ̂ fitted from the triangles (variogram, no hand-set number), beats both exchangeable CL `w·p` and "as exact"
    in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
    but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.
-   *Credit:* short step (register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), Saluz, Bühlmann & Gisler (2014), Su, Stein & Robertson (2023), Neuhaus (2026).
+   *Corrected 2026-12-29:* that ultimates lose nothing for any row covariance is in print as mathematics: Piepho, Möhring, Schulz-Streeck & Ogutu (2012, §§2.2–2.4), field trials, read in full. The reading on development rows, with its conditions, is ours.
+   *Credit:* known (ultimates at `w·p` lose nothing: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), §§2.2–2.4, with all rows in one block; register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Saluz, Bühlmann & Gisler (2014), Su, Stein & Robertson (2023), Neuhaus (2026).
 
 90. **A market factor in the pricing BLUP: no fitted ranking for every world** (2026-12-07, study S139, `studies/runs/ultimates-market.js`; PLAN-ultimates U5 / T7 follow-up; → 89).
    *Question.* S138 found the CAS gain of a fitted year-persistence to be mostly a market movement common to companies. Does pricing with a fitted market term

@@ -4597,12 +4597,13 @@ Bell, Datta and Ghosh 2013, for any covariance matrices), and in Bayesian form
 for the posterior mean of any model (Datta et al.\ 2011), because then the
 base error is uncorrelated with the discrepancy. \emph{Used:} the
 decomposition of the fitted error, the jackknife, and the common shift as
-% novelty: N5 2026-12-29; novelty: N6 2026-12-29
+% novelty: N5 2026-12-29; novelty: N6 2026-12-29b
 the way to balance. \emph{Short steps from known work:} when the blend is the BLUP, so that
 their result applies (independent cohorts, two cohorts, equal covariances;
 \finding{18}), and that otherwise the shift loses at most the blend's own
-price against the BLUP (\finding{16}), a few lines from Bell, Datta and Ghosh; the
-per-pair count for cohorts with different histories (\finding{9}), a few lines from Poon and Lu (2015).
+price against the BLUP (\finding{16}), a few lines from Bell, Datta and Ghosh. The
+per-pair count for cohorts with different histories (\finding{9}) is in print: it is the divisor of Andronov (2022), after scaling
+the data by the root of the volume.
 
 \paragraph{Minimum-variance portfolios.}
 
@@ -4668,9 +4669,9 @@ was read in full or only from an abstract or summary.
   Bell, Datta and Ghosh (2013), Wang, Fuller and Qu (2008); Datta et al.\ (2011), via Pfeffermann (2013)
   and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP (any covariance matrices) or
   posterior mean; here the blend, which in general is not. The bound is three lines from theirs & full; Datta et al.\ by the two surveys \\
-% novelty: N6 2026-12-29
-  \emph{Not new, a short step (until 2026-12-29 listed as new):} per-pair count for unequal histories (\finding{9}) &
-  Poon (2013), Poon and Lu (2015); Cai and Zhang (2016) & Poon and Lu: all risks share the same periods; the same proof over the shared periods gives the count. Cai and Zhang: any missing pattern with equal volumes, the factor inside a proof & full; Cai and Zhang in part (§10fb) \\
+% novelty: N6 2026-12-29b
+  \emph{Not new, in print (until 2026-12-29 listed as new):} per-pair count for unequal histories (\finding{9}) &
+  Andronov (2022); Poon (2013), Poon and Lu (2015); Cai and Zhang (2016) & Andronov: the unbiased divisor for two regressions with any overlap; with the data scaled by the root of the volume it is ours. Poon and Lu: all risks share the same periods; the same proof over the shared periods gives the count. Cai and Zhang: any missing pattern with equal volumes, the factor inside a proof & full; Cai and Zhang in part (§10fb) \\
 % novelty: N7 2026-12-28
   Intervals for the blend with a common noise level (\finding{14}) &
   W. D. Fisher (1953); van Rijn, Weber and Merz (2026) & Fisher groups the raw observations by weighted least squares, with a cost per group and a flat prior, and has no

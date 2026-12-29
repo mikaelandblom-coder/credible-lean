@@ -133,8 +133,9 @@ Table~\ref{tab:novelty} compares the results with the closest work we know of. T
 weighted by premium times the developed share and not as Bornhuetter--Ferguson ultimates, is Korn's (2015). That a year's reported claims
 can be reduced to one number without loss is classical when accident years are independent (Hesselager and Witting 1988), also jointly for
 several correlated portfolios (Happ, Maier and Merz 2014). In field trials, analysing a first stage's means with their full covariance matrix
-is known to reproduce the one-stage analysis (Piepho et al.\ 2012). What we add is the same reduction for development rows with any covariance,
-so also for a cohort level that persists over the years; it takes a few lines from linear prediction sufficiency (Isotalo and Puntanen 2006). We also give the exact cost of doing otherwise.
+reproduces the one-stage analysis, whatever the covariance of the effects within a block (Piepho et al.\ 2012, Sections 2.2--2.4). With all rows in one block
+this is the mathematics of Proposition~\ref{prop:cl}(ii), so we do not claim that part as new; it also takes a few lines from linear prediction sufficiency
+(Isotalo and Puntanen 2006). What we add is its reading on development rows, with the conditions it needs there, so that it covers a cohort level that persists over the years, and the exact cost of doing otherwise.
 The price of a compression is the best linear unbiased predictor's orthogonality identity (Goldberger 1962) applied to cells;
 when a compression is free is a question of linear sufficiency (Baksalary and Kala 1981; Isotalo and Puntanen 2006). We add its readings on
 cohorts and periods and on development rows.
@@ -150,9 +151,9 @@ cohorts and periods and on development rows.
   Their identity and criterion read on cohorts and periods (both noise models) and on development rows \\
   Hesselager and Witting (1988); Happ, Maier and Merz (2014); Neuhaus (2019, 2026) &
   Credibility reserving with claims weighted by the developed share; a year's reported claims reduce to one linearly sufficient statistic, or to one vector for several correlated portfolios, with independent accident years &
-  The reduction for any covariance of the rows, accident years included, with unknown mean, for any target that depends on the row only; the price of dropping young years or entering them as mature \\
+  The reduction for any covariance of the rows, accident years included, with unknown mean, for any target that depends on the row only (the mathematics is in Piepho et al.); the price of dropping young years or entering them as mature \\
   Piepho et al.\ (2012) &
-  In field trials: a second stage on the first stage's means, with their full covariance matrix, gives the one-stage analysis &
+  In field trials: a second stage on the first stage's means, with their full covariance matrix, gives the one-stage analysis, for any covariance of the effects within a block &
   The reading on development rows, with the conditions on the pattern and the cells \\
   Korn (2015) &
   The pricing advice: chain-ladder ultimates, an incomplete year weighted by premium times the observed share, not Bornhuetter--Ferguson ultimates &
@@ -165,8 +166,8 @@ cohorts and periods and on development rows.
   The same form with the credibility estimate as prior, correlated with the year's level \\
   \bottomrule
 \end{tabular}
-\caption{The results against the closest prior work. Goldberger, Baksalary and Kala, Neuhaus (2019), Piepho et al.\ and Su, Stein and Robertson have been read here in abstract only, and Hesselager and Witting, Happ, Maier and Merz, Korn and Garrick, Taylor and Fernando in part. H\"urlimann has been read as a preprint.}
-% novelty: N71 2026-12-29
+\caption{The results against the closest prior work. Goldberger, Baksalary and Kala, Neuhaus (2019) and Su, Stein and Robertson have been read here in abstract only, and Hesselager and Witting, Happ, Maier and Merz, Korn and Garrick, Taylor and Fernando in part. H\"urlimann has been read as a preprint.}
+% novelty: N71 2026-12-29b
 % novelty: N72 2026-12-29
 \label{tab:novelty}
 \end{table}
@@ -571,7 +572,7 @@ cell noise, not shared). The proposition needs a variance proportional to the pa
 effect beyond the row (no calendar effect); where a year effect exists, it is part of $R$ and needs its own fit.
 For one accident year this is classical credibility reserving: the sum of a year's reported claims, suitably weighted, is linearly sufficient (Hesselager and Witting 1988, eq.~(8)),
 and the factor has the volume times the developed share (Neuhaus 2026, eq.~(8)). Happ, Maier and Merz (2014, Theorem~2.2) compress each accident year of several correlated portfolios
-to one vector, with independent accident years. Proposition~\ref{prop:cl} states the compression for every row covariance $R$,
+to one vector, with independent accident years. Proposition~\ref{prop:cl} states the compression for every row covariance $R$, as Piepho et al.\ (2012) do in field trials,
 so cohort levels that persist over the years, correlated cohorts and a year effect they share can be priced on ultimates rather than on cells.
 
 \paragraph{Treating young years as mature.}

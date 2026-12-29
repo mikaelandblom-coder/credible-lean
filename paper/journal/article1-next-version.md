@@ -62,7 +62,8 @@ from the list of claims, every sentence checked against its theorem *and* the mo
   contributions). Draft: Boor cited in the abstract's sentence, the table, the remark after the factor theorem (`rem:zreg`), changes list and references.
 - [x] When the price of the blend is zero (2026-12-28, `studies/literature.md` §10el): two lines from the BLUP, so a short step; version 1 presents it as its own. Draft: abstract sentence, related-work text, table and changes list.
 - [x] Common shift against the blend's price, and the per-pair count (2026-12-29, second review, `studies/literature.md` §10fb): short steps from Bell, Datta and Ghosh (2013) and from Poon and Lu (2015); version 1 presents both as its own. Draft: abstract sentence, table (Cai and Zhang 2016 added), changes list, references.
-- [ ] After this every contribution of article 1 that was checked is a short step from a named source. Its score of 21 (N 4) predates that: score the draft again before version 2 is posted.
+- [x] The per-pair count is in print (2026-12-29, §10fb): Andronov (2022, eq. (10)), read in full after the item above. Draft: own table row, changes list, references.
+- [ ] After this every contribution of article 1 that was checked is a short step from a named source, or in print. Its score of 21 (N 4) predates that: score the draft again before version 2 is posted.
 - [x] As an introduction to the framework (owner's idea, 2026-12-29: "maybe it could serve as an intro article"): paragraph "What this article is for", one sentence in the abstract, and Table `tab:models` (five models as `K = L + N`, and what applies to each). No new result.
 - [x] Version 2 need not pass the score gate (owner, 2026-12-29): it corrects a posted article that claims too much. The score is still taken and recorded.
 - [ ] One `sceptic` round on the text changed since 2026-12-27 (the credits, the framing, Table `tab:models`), then the owner's read.

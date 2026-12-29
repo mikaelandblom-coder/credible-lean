@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-29
+- Credit: the per-pair count for cohorts with different histories is in print (Andronov 2022), not ours.
+
 ## 2026-12-28
 - New, §7 ("Beyond second moments"), moved from article 2: what the first-order price leaves out, and a table with an example of what a cut and damped fit costs under four laws.
 - Corrected, appendix on novelty: the common shift is the best balance *if* the blend is the BLUP, not only then; the exact condition is stated.

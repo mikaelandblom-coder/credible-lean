@@ -226,11 +226,14 @@ particular covariance (Frees, Young and Luo 1999).
   Noise correlated within a period; the BLUP; pair estimators of the noise
   covariances; the remark that the best premium need not have the blend form &
   The blend's factor under this noise, its range (see Boor) and the own-data weight; the
-  exact price of the blend form; balance; their estimators with the sums over the shared periods only (a few lines) \\
-% novelty: N6 2026-12-29
+  exact price of the blend form; balance; their estimators with the sums over the shared periods only (see Andronov) \\
+% novelty: N6 2026-12-29b
+  Andronov (2022) &
+  Two regressions with only some observation times shared: the unbiased divisor for their error covariance, for any overlap &
+  Nothing new in the count: with the data scaled by $\sqrt w$ it is his divisor; here written in volumes, with a condition for it to be positive \\
   Cai and Zhang (2016) &
   Covariances from incomplete data, equal volumes: each mean over all of its own observations, products over the shared ones, and the factor of the bias &
-  The divisor with volumes \\
+  Volumes \\
   Goldberger (1962); Harville (1976) &
   The BLUP under any covariance; the excess of any unbiased rule as a
   quadratic form in $K$ &
@@ -1530,7 +1533,7 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
   \item Version 1 presented the factor and its range as not in earlier work. Both are a few lines from the best weight between two estimates with correlated errors (Boor 1992), now cited.
   \item Version 1 presented the condition for the price of the blend form to be zero as not in earlier work. It follows in two lines from the best linear unbiased predictor.
   \item Version 1 presented two more results as not in earlier work: that the common shift loses at most the price of the blend form, and the per-pair count for cohorts observed over different periods. The first takes a few lines from Bell, Datta and Ghosh (2013),
-    the second a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
+    the second is in print: after scaling the data by the root of the volume, it is the divisor of Andronov (2022). It is also a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
   \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise.
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
@@ -1576,6 +1579,7 @@ Issues of the repository named on the title page.
 \newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
 \bib{Andblom, M. (2023). Generalized B\"uhlmann--Straub credibility theory for correlated data. Master thesis 2023:2, Stockholm University.}
 \bib{Andblom, M. (2026). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Andronov, A. M. (2022). Simple unbiased estimators for seemingly unrelated regressions with incomplete data. \emph{J. Math.\ Sci.} 267(1), 139--145 (Russian original 2011).}
 \bib{Bell, W. R., Datta, G. S. and Ghosh, M. (2013). Benchmarking small area estimators. \emph{Biometrika} 100(1), 189--202.}
 \bib{Bloomfield, P. and Watson, G. S. (1975). The inefficiency of least squares. \emph{Biometrika} 62(1), 121--128.}
 \bib{Boor, J. A. (1992). Credibility based on accuracy. \emph{Proceedings of the Casualty Actuarial Society} 79, 166--185.}

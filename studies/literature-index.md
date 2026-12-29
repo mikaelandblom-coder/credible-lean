@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-849 papers: 223 full text, 455 abstract only, 128 not read, 43 not stated; 165 in references.tex.
+849 papers: 226 full text, 454 abstract only, 126 not read, 43 not stated; 166 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ando | 2023 | High-dimensional covariance matrix estimation: shrinkage toward a diagonal target | §10cq | abstract only | no |
 | Andrews | 1993 | Exactly median-unbiased estimation of first order autoregressive/unit root models | §10h | abstract only | no |
 | Andrews | 2005 |  | §10ed | abstract only | no |
-| Andronov | 2022 | Simple unbiased estimators for seemingly unrelated regressions with incomplete data | §10fb | not read | no |
+| Andronov | 2022 | Simple unbiased estimators for seemingly unrelated regressions with incomplete data | §10fb | full text | yes |
 | Angelica, Nurrohmah & Fithriani | 2021 | Bühlmann credibility model with correlated risk parameters | §10ao | abstract only | no |
 | Antonio & Beirlant | 2006 | Actuarial statistics with generalized linear mixed models | §8 | full text | no |
 | Arafa, Metiri, Saadoun & Remita | 2024 | On quantile credibility estimators under an equal correlation structure over risks | §10ap | abstract only | no |
@@ -169,7 +169,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cressie | 1990 | The origins of kriging | §10a | not stated | no |
 | Cressie & Johannesson | 2008 | Fixed rank kriging for very large spatial data sets | §10br | abstract only | no |
 | Cui, Hwang, Qiu, Blades & Churchill | 2005 | Improved statistical tests for differential gene expression by shrinking variance components estimates | §10de | abstract only | no |
-| Cunen, Walløe and Hjort | 2020 | Focused model selection for linear mixed models | §10fb | not read | no |
+| Cunen, Walløe & Hjort | 2020 | Focused model selection for linear mixed models, with an application to whale ecology | §10fb | full text | no |
 | Curse | 2009 |  | §10fa | not read | no |
 | Côté-Genest-Abdallah | 2016 | Rank-based methods for modeling dependence between loss triangles | §10au | abstract only | no |
 | Dai, Rigollet & Zhang | 2012 | Deviation optimal learning using greedy Q-aggregation | §10cl | abstract only | no |
@@ -631,7 +631,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pfeffermann & Tiller | 2006 | Small-area estimation with state-space models subject to benchmark constraints | §10d | not stated | no |
 | Pfeffermann | 2013 | New important developments in small area estimation | §10q2 | abstract only | yes |
 | Phipson, Lee, Majewski, Alexander & Smyth | 2016 | Robust hyperparameter estimation protects against hypervariable genes and improves power to detect differential expression | §10de | not stated | no |
-| Piepho, Möhring, Schulz-Streeck & Ogutu | 2012 | A stage-wise approach for the analysis of multi-environment trials | §10fb | abstract only | no |
+| Piepho, Möhring, Schulz-Streeck & Ogutu | 2012 | A stage-wise approach for the analysis of multi-environment trials | §10fb | full text | no |
 | Piepho, Williams & Ogutu | 2013 | A two-stage approach to recovery of inter-block information and shrinkage of block effect estimates | §10eh, §10ei | full text | yes |
 | Pinquet, Guillén & Bolancé | 2001 | Allowance for the age of claims in bonus-malus systems | §10c, §10h, §10bs | full text | no |
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
