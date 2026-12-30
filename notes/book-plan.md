@@ -188,7 +188,7 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - Sundt (1983), 10.1080/03461238.1983.10408696
 - De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
 **Reserving (ch. 9):**
-- Mack (2008) and Hesselager and Witting (1988): ASTIN Bulletin, to be fetched from cambridge.org
+- Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.

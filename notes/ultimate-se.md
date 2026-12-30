@@ -59,8 +59,8 @@ correlation between years is parameter error only (shared `p̂`, shared `ρ̂`).
 
 Parameters, from the triangle alone (no hand-set number):
 - `y_k` the CL pattern increments, `ρ̂` the Cape Cod rate (as in `estimate`).
-- `s_k² = σ² |y_k|` (one scale; the GVF form of Finding 87, and Mack 2008's variance proportional
-  to the pattern). `σ̂²` from the residuals `X_{s,k} − Û_s y_k` around each year's own CL level
+- `s_k² = σ² |y_k|` (one scale; the GVF form of Finding 87, our choice:
+  Mack (2008) keeps `s_k²` free per development year and rejects proportionality to the pattern; corrected 2026-12-30). `σ̂²` from the residuals `X_{s,k} − Û_s y_k` around each year's own CL level
   `Û_s = x_s/p_s`, weighted `1/(w_s|y_k|)`, leverage-corrected (`Σ(1 − |y_k|/p_s)`: CL is the GLS
   level when the variance is proportional to `y`). A per-column `s_k²` (Mack's tail rule) was tried
   first and failed in the tail, like Mack's own `σ_k²` (S136).

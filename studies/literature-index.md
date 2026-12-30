@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-886 papers: 280 full text, 439 abstract only, 116 not read, 51 not stated; 181 in references.tex.
+887 papers: 283 full text, 438 abstract only, 115 not read, 51 not stated; 181 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -376,7 +376,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Henzi and Ziegel | 2022 | Valid sequential inference on probability forecast performance | §10fj | full text | no |
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
 | Herrendörfer, Tuchscherer & Dietl | 1999 | Die Robustheit von BLUP und EBLUP | §10cj | abstract only | no |
-| Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch, §10dw | not read | no |
+| Hesselager, O. and Witting, T. | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch, §10dw, §10fo | full text | no |
 | Hesselager | 1992 | Rates of risk convergence of empirical linear Bayes estimators | §10cz | abstract only | no |
 | Hewitt | 1967 | Loss ratio distributions: a model | §10cy | not stated | no |
 | Hewitt | 1970 | Credibility for severity | §10ez | abstract only | no |
@@ -542,7 +542,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack | 2000 | Credible claims reserves: the Benktander method | §10ax, §10bk | full text | yes |
 | Mack & Fackler | 2003 | Exposure-rating in liability reinsurance | §10bh, §10bo | abstract only | no |
 | Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bl | full text | yes |
-| Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
+| Mack, T. | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba, §10fo | full text | no |
 | Magnus | 1999 | The traditional pretest estimator | §10dd | not stated | no |
 | Magnus | 2002 |  | §10dn | abstract only | no |
 | Mahler | 1986 | An actuarial note on credibility parameters | §10bg, §10cs, §10cy, §10cz | full text | yes |
@@ -797,6 +797,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tashman | 2000 | Out-of-sample tests of forecasting accuracy: an analysis and review | §10i | abstract only | no |
 | Taylor | 1978 | Statistical models for claims run-off | §10bm | full text | no |
 | Taylor, G. C. | 1979 | Credibility analysis of a general hierarchical model | §3, §10fn | full text | yes |
+| Taylor | 2002 |  | §10fo | full text | no |
 | Taylor | 2003 | Chain ladder bias | §10bm | full text | no |
 | Taylor | 2007 | Credibility, hypothesis testing and regression software | §7a, §10ao | full text | no |
 | Taylor | 2015 | Existence and Uniqueness of Chain Ladder Solutions | §10df, §10ee | abstract only | no |

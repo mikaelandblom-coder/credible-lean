@@ -73,7 +73,7 @@ function mackSE(tri, est, smooth) {
 function additiveFit(tri, w, est) {
   const S = tri.length, P = est.pattern.P, y = P.map((v, k) => v - (k ? P[k - 1] : 0)), rho = est.rho;
   const lev = []; for (let s = 0; s < S; s++) { const a = S - 1 - s; lev.push(tri[s][a] / P[a]); }   // year's own CL level U_s
-  // s_k^2 = sigma^2 |y_k| (one scale for all columns, the GVF form of S-studies 87 / Mack 2008's variance proportional to the pattern):
+  // s_k^2 = sigma^2 |y_k| (one scale for all columns, the GVF form of S-studies 87; not Mack 2008's, whose s_k^2 is free per year):
   // sigma^2 from the residuals around the year's own CL level, leverage-corrected (CL is the GLS level when Var is proportional to y).
   const ymax = Math.max(...y.map(Math.abs)), ya = y.map((v) => Math.max(Math.abs(v), 1e-3 * ymax));
   let num = 0, dof = 0;
