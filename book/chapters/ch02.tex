@@ -330,7 +330,7 @@ Condition \eqref{eq:normal} is also a quick test of a rule that somebody propose
 In the setting of Definition~\ref{def:model}, let $Y_{jt}=\mu+a_j+e_{jt}$ with one unknown mean $\mu$ and error terms $a_j$ and $e_{jt}$, and at least one observation of every cohort. Let the noise terms be uncorrelated with each other and with all levels, with $\Var(e_{jt})=\sigma^2/w_{jt}$ and $w_{jt}>0$, and let the levels $a_1,\dots,a_J$ have any covariances. Let the target be a linear combination of $\mu_1,\dots,\mu_J$, with $\mu_j=\mu+a_j$. Then the best unbiased linear premium computed from the cohort means $\Yb_1,\dots,\Yb_J$
 is best among all unbiased linear premiums computed from the single observations.
 \end{proposition}
-\status{proved below; also checked in Lean for uncorrelated levels, one cohort's level as target, and cohorts observed in the same years, with positive variances.}
+\status{proved below; also checked in Lean, with the covariance matrix of the single observations written down as numbers.}
 \begin{proof}
 Let $P=\sum_id_i\Yb_i$ be best among the rules based on the means, and $m$ the target. As a rule for the single observations $P$ has weights $d_iw_{it}/w_{i\bullet}$, with the same sum, so it is unbiased there too. By Theorem~\ref{thm:linear}(b), applied to the data $\Yb_1,\dots,\Yb_J$, $\Cov(P-m,\Yb_j)$ has the same value $\lambda$ for every $j$. Now
 \[

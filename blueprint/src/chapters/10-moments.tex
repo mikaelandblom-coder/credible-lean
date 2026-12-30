@@ -2702,6 +2702,42 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   $\mathrm{mse}(d) = v - 2d_1$ in the first case. Actual moments would give $\ell_1 = 0$ (Theorem~\ref{thm:Singular_exists}). In the second, $(1, 0)$ has the smaller value.
 \end{proof}
 
+\begin{lemma}[The cells see only the cohorts]\label{lem:Means_cells}
+  \lean{Credibility.Core.cellsCov, Credibility.Core.meanMat, Credibility.Core.meanMat_transpose_mulVec,
+        Credibility.Core.meanMat_transpose_mulVec_comp, Credibility.Core.posSemidef_cellsCov,
+        Credibility.Core.cellsCov_mulVec_meanMat, Credibility.Core.meanMat_transpose_mul_cellsCov}
+  \leanok
+  Cells $(j, t)$, $t \in T_j$, with $K = L_{ij} + \delta\,\sigma^2/w_{jt}$, and $A$ the volume-weighted means. Then $K(Ac)$ at cell $(j, t)$ is $(Lc)_j + \sigma^2c_j/w_{j\bullet}$, the same for all $t$, and $A^TKA = L + \mathrm{diag}(\sigma^2/w_{j\bullet})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum over the cells of a cohort.
+\end{proof}
+
+\begin{theorem}[Volume-weighted means are enough]\label{thm:Means_suffice}
+  \lean{Credibility.Core.forall_predMse_meanWeights_le}
+  \leanok
+  \uses{def:Blup, lem:Means_cells, lem:Singular_normal}
+  Let $L \succeq 0$, $\sigma^2 \ge 0$, $w_{jt} > 0$, one unknown mean, target $\sum_j g_j(\mu + a_j)$. If $c$ is best among the weights on the means with $\sum c = \sum g$, then $Ac$ sums to $\sum g$, has the same error, and is best among all weights on the cells with that sum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Means_cells, lem:Singular_normal, lem:Blup_aggregate}
+  $KAc - \ell$ is constant within cohorts, so it equals its own cohort mean $A^TKAc - A^T\ell = \lambda 1$ (Lemma~\ref{lem:Singular_normal}); by the same lemma on the cells, $Ac$ is best.
+\end{proof}
+
+\begin{corollary}[The classical model from single observations]\label{cor:Means_bs}
+  \lean{Credibility.Core.forall_predMse_blend_cells_le}
+  \leanok
+  \uses{thm:Means_suffice, cor:Core_mse_bs}
+  With uncorrelated levels of variance $\tau^2 > 0$, cohorts observed in any years, $v_j = \sigma^2/w_{j\bullet}$ and $z_j = \tau^2/(\tau^2 + v_j)$, the blend of the means $z_j\bar Y_j + (1 - z_j)\hat\mu$ is best for $\mu + a_j$ among all unbiased linear rules on the single observations.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Means_suffice, cor:Core_mse_bs, lem:Means_cells}
+  Theorem~\ref{thm:Means_suffice} with $L = \tau^2 I$ and Corollary~\ref{cor:Core_mse_bs}.
+\end{proof}
+
 \begin{theorem}[The staircase]\label{thm:Staircase}
   \lean{Credibility.Core.sqErr_eq_staircase}
   \leanok

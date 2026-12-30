@@ -236,5 +236,6 @@ import Credibility.Fitting.YearShiftOneRho
 import Credibility.Core.CohortMeans
 import Credibility.Core.PremiumClass
 import Credibility.Core.BlupSingular
+import Credibility.Core.MeansSuffice
 import Credibility.Moments.BestPremium
 import Credibility.Price.Staircase

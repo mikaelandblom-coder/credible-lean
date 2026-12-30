@@ -28,13 +28,13 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | Cor. `cor:formula` | the definition of `blup`, `predMse_blup`; the premium form `blup_dotProduct` | |
 | Prop. `prop:targets` (a) | `isBest_sum_linPremiums` (`Moments/BestPremium.lean`; any classes: `IsBest.sum`, `Core/PremiumClass.lean`); weights for `K ≻ 0`: `blup_smul_add` | |
 | (b) next year's outcome | `Target.sqErr_add_noise`; any class: `sqErr_add_target`, `isBest_add_target_iff` | |
-| Prop. `prop:means` | `blup_cells_eq_aggMat_mulVec_blupWeight` (`Core/CohortMeans.lean`): uncorrelated levels, same years for all, one cohort as target | unequal histories, correlated levels, general targets |
+| Prop. `prop:means` | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`): any years, any `L ⪰ 0`, any combination of the levels, `σ² ≥ 0`; the thesis's model with year correlation: `Core/CohortMeans.lean` | the covariance matrix of the cells is given as numbers, not derived from random variables |
 
 ### Chapter 3, Where the credibility factor comes from
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
 | Thm `thm:bs`, Bühlmann and Straub | `Core.predMse_blend_diag` (best and its error), `Core.blupWeight_diag_eq_blendWeight`; collective estimate: `Core.predMse_glsWeight` with `invTotal_inv_of_equalCov` at `c = 0` (all `Core/Core.lean`) | |
-| Cor. `cor:bscells`, from single observations | `blup_cells_eq_aggMat_mulVec_blupWeight` | cohorts with different years |
+| Cor. `cor:bscells`, from single observations | `Core.forall_predMse_blend_cells_le` (`Core/MeansSuffice.lean`), cohorts with any years | |
 | Cor. `cor:balance`, the total | `bs_balance` (`Core/Balance.lean`) | |
 | Prop. `prop:common`, a term of the same shape as the mean | `blup_add_of_mem_range`, `predMse_blup_add_of_mem_range` | a target that contains the term; singular `K` |
 | Thm `thm:equal`, equal covariances | `Core.predMse_blend_of_equalCov` (factors do not add up to zero, best, mean squared error), `Core.b_eq_of_equalCov`, `Core.bestZ_of_equalCov`, `blendWeight_eq_blupWeight_of_equalCol` | |
@@ -63,7 +63,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
    `P*` minimises `E(P − m)²` over `𝒫` iff `E[(P* − m)(P − P*)] = 0` for all `P ∈ 𝒫`; then `E(P − m)² = E(P* − m)² + E(P − P*)²`; the minimiser is a.e. unique. Mathlib's affine version (`EuclideanGeometry.orthogonalProjection`) needs a direction with an orthogonal projection; the theorem here takes the best premium as given and needs no completeness, so it is proved directly.
 2. **Done 2026-12-30** (`Core/BlupSingular.lean`, `Moments/BestPremium.lean`). **The best unbiased linear rule for singular `K`** (backs `thm:linear` (b)–(d)). `K` positive semidefinite, `ℓ` in the range that comes from actual moments (hypothesis: the block matrix `[K ℓ; ℓᵀ v]` is positive semidefinite), `x₀` in the range of `Xᵀ`:
    a solution of the bordered system exists; every solution is a minimiser and the reverse; minimisers differ by `h` with `Xᵀh = 0`, `Kh = 0`; `MSE = v − ℓᵀd* + x₀ᵀλ`. With the counterexample `K = 0`, `ℓ = (1,0)` when the block matrix is not positive semidefinite.
-3. **Volume-weighted means lose nothing, general form** (backs `prop:means`): unequal histories, any covariances of the levels, any target that is a combination of the levels.
+3. **Done 2026-12-30** (`Core/MeansSuffice.lean`). **Volume-weighted means lose nothing, general form** (backs `prop:means`): unequal histories, any covariances of the levels, any target that is a combination of the levels.
 4. **Done 2026-12-30** (`Core/PremiumClass.lean`, `Moments/BestPremium.lean`). **Any finite number of targets, and next year's outcome** (backs `prop:targets`).
 5. **Done 2026-12-30** (`Core/Blup.lean`). **The premium form of the best rule** (backs the last line of `cor:formula`).
 6. **When one collective estimate serves all cohorts** (backs `prop:onecollective`; found while writing, not in Lean in any form). With uncorrelated levels of variance `τ² > 0` and error covariance `V`: there are a weighted average `Q` and factors

@@ -174,7 +174,7 @@ estimated. It is small when the own factor is high or when the portfolio as a wh
 Let $Y_{jt}=\mu+a_j+e_{jt}$, where $\mu$ is unknown, all $a_j$ and $e_{jt}$ have mean zero and are uncorrelated with each other, $\Var(a_j)=\tau^2>0$, $\Var(e_{jt})=\sigma^2/w_{jt}$ with $\sigma^2>0$ and $w_{jt}>0$, and these variances do not depend on $\mu$. There are $J\ge2$ cohorts, each with at least one observation; they need not have the same years.
 Let $\kappa=\sigma^2/\tau^2$. Then the rule of Theorem~\ref{thm:bs} with $z_j=w_\dotj/(w_\dotj+\kappa)$ is best among all unbiased linear premiums for $\mu_j$ computed from the single observations.
 \end{corollary}
-\status{proved below; also checked in Lean for cohorts observed in the same years.}
+\status{proved below; also checked in Lean.}
 \begin{proof}
 The error of the volume-weighted mean is $\sum_tw_{jt}e_{jt}/w_\dotj$. Its variance is \[ \frac1{w_\dotj^2}\sum_tw_{jt}^2\,\frac{\sigma^2}{w_{jt}}=\frac{\sigma^2}{w_\dotj}, \] and the errors of different cohorts are uncorrelated. Moreover
 \[ \frac{\tau^2}{\tau^2+\sigma^2/w_\dotj}=\frac{w_\dotj}{w_\dotj+\kappa}. \]
