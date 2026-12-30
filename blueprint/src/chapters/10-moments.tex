@@ -2245,6 +2245,43 @@ lost by not using the best of them all?
   diagonal and $\tau^2 = z(K_{jj} - c)$; $z = 0$ would need $\tau^2 = 0$.
 \end{proof}
 
+\begin{theorem}[The mean squared error under equal covariances]\label{thm:Core_mse_equalCov}
+  \lean{Credibility.Core.predMse_blend_of_equalCov}
+  \leanok
+  \uses{def:Blup, lem:Core_blendWeight}
+  Let $K$ be positive definite, $K_{jj} = \tau^2 + v_j$, $K_{ij} = c$ for $i \ne j$, $\tau^2 \ne 0$, $\tau^2 + v_i \ne c$, $z_i = \tau^2/(\tau^2 + v_i - c)$ and $z_\bullet = \sum_i z_i$. Then $z_\bullet \ne 0$, the blend $w(z_j)$ has the smallest error for $\mu_j$ among the weights with sum one, and that error is
+  $c + \tau^2(1 - z_j) + \tau^2(1 - z_j)^2/z_\bullet$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blendWeight, thm:Core_b_eq_of_equalCov, lem:Core_invTotal_inv_of_equalCov, lem:Blup_pythagoras}
+  $Kw(z_j) - \tau^2 e_j$ is the constant $c + (1 - z_j)\tau^2/z_\bullet$, which gives optimality and, with $b_j = z_j/z_\bullet$, the error.
+\end{proof}
+
+\begin{theorem}[The error of the collective estimate]\label{thm:Core_mse_gls}
+  \lean{Credibility.Core.predMse_glsWeight}
+  \leanok
+  \uses{def:Blup, lem:mulVec_glsWeight}
+  Let $K$ be positive definite. The weights $b$ have the smallest $\mathrm{mse}$ for $\ell = 0$, $v = 0$ among the weights with sum one, and it is $1/u^TK^{-1}u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:mulVec_glsWeight, lem:sum_glsWeight, lem:Blup_pythagoras}
+  $Kb$ is constant.
+\end{proof}
+
+\begin{corollary}[Bühlmann and Straub: the mean squared error]\label{cor:Core_mse_bs}
+  \lean{Credibility.Core.predMse_blend_diag}
+  \leanok
+  \uses{thm:Core_mse_equalCov}
+  With uncorrelated errors, $K = \mathrm{diag}(\tau^2 + v_i) \succ 0$ and $z_i = \tau^2/(\tau^2 + v_i)$, the blend $w(z_j)$ is best for $\mu_j$ with error $\tau^2(1 - z_j) + \tau^2(1 - z_j)^2/z_\bullet$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_mse_equalCov}
+  Theorem~\ref{thm:Core_mse_equalCov} with $c = 0$.
+\end{proof}
+
 \begin{remark}[Finding 209: one collective figure for every cohort (by hand)]\label{rem:Core_oneCollective}
   \uses{cor:Core_blend_blup_equalCol}
   The corollary is about blends with the best estimate of the mean. With another average $Q$ in its place, one $Q$ and factors $z_j \ne 0$ give the best rule for every

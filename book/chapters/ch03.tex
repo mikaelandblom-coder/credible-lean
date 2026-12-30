@@ -151,7 +151,7 @@ In the setting of Definition~\ref{def:means} let $c_{ij}=0$ for all $i\neq j$, a
   \end{equation}
 \end{enumerate}
 \end{theorem}
-\status{proved below; that these weights are best is also checked in Lean, the mean squared error \eqref{eq:bsmse} on paper only.}
+\status{proved below; also checked in Lean.}
 \begin{proof}
 All weights below sum to one. Note that $\Var(\Yb_i)=\tau^2/z_i$ and that different means are uncorrelated.
 
@@ -210,7 +210,7 @@ In the setting of Definition~\ref{def:means} let $c_{ij}=c$ for all $i\ne j$, an
   \MSE(P_j^*)=c+\tau^2(1-z_j)+\frac{\tau^2(1-z_j)^2}{z_\bullet}.
 \]
 \end{theorem}
-\status{proved below; the weights are also checked in Lean, the mean squared error on paper only.}
+\status{proved below; also checked in Lean, where $\Kb$ is assumed positive definite (Definition~\ref{def:means} gives that).}
 \begin{proof}
 If $z_\bullet=0$, take $h_i=z_i$, which is not the zero vector. Its elements sum to zero, so with $\Kb_{ii}=c+\tau^2/z_i$ and $\Kb_{ij}=c$ we get $h\T\Kb h=c\bigl(\sum_ih_i\bigr)^2+\sum_i\frac{\tau^2}{z_i}h_i^2=0+\tau^2z_\bullet=0$. But $\Kb$ is positive definite. So $z_\bullet\ne0$.
 

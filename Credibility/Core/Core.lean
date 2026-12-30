@@ -1285,6 +1285,109 @@ theorem blendWeight_ne_blupWeight_of_glsWeight_eq_single [Nontrivial J] (hK : K.
   rw [hKij] at hi
   exact hτ (by linarith)
 
+/-! #### The mean squared error under equal covariances (book, `thm:bs`, `thm:equal`) -/
+
+/-- **Equal covariances** (book, `thm:equal`): with `zᵢ = τ²/(τ² + vᵢ - c)`, the sum `z•` is not
+zero, the blend `zⱼμ̂ⱼ + (1 - zⱼ)μ̂` has the smallest error for `μⱼ` among all weights with sum one,
+and that error is `c + τ²(1 - zⱼ) + τ²(1 - zⱼ)²/z•`. Here `μ̂ = Σᵢ zᵢμ̂ᵢ/z•`
+(`b_eq_of_equalCov`), `ℓ = τ²eⱼ` and `Var μⱼ = τ²`. -/
+theorem predMse_blend_of_equalCov (hK : K.PosDef) (hτ : τ2 ≠ 0) (c : ℝ)
+    (hc : ∀ i j, i ≠ j → K i j = c) (hdiag : ∀ j, K j j = τ2 + v j)
+    (hd : ∀ j, τ2 + v j ≠ c) (j : J) :
+    let z := fun i => τ2 / (τ2 + v i - c)
+    ∑ i, z i ≠ 0 ∧ ∑ i, blendWeight K j (z j) i = 1
+      ∧ (∀ e : J → ℝ, ∑ i, e i = 1 →
+          predMse K (τ2 • Pi.single j 1) τ2 (blendWeight K j (z j))
+            ≤ predMse K (τ2 • Pi.single j 1) τ2 e)
+      ∧ predMse K (τ2 • Pi.single j 1) τ2 (blendWeight K j (z j))
+          = c + τ2 * (1 - z j) + τ2 * (1 - z j) ^ 2 / ∑ i, z i := by
+  intro z
+  have : Nonempty J := ⟨j⟩
+  have hs := invTotal_inv_of_equalCov hK c hc hdiag hd
+  set V := ∑ i, (τ2 + v i - c)⁻¹ with hVd
+  have hV : V ≠ 0 := by
+    obtain ⟨hne, hinv⟩ := Kinv_one_of_equalCov hK c hc hdiag hd
+    have htot : invTotal K = (1 + c * V)⁻¹ * V := by
+      rw [invTotal, hinv, dotProduct_smul, one_dotProduct, smul_eq_mul]
+    intro h0; have := invTotal_pos hK; rw [htot, h0, mul_zero] at this; exact lt_irrefl _ this
+  have hZ : ∑ i, z i = τ2 * V := by
+    rw [hVd, mul_sum]; exact sum_congr rfl fun i _ => div_eq_mul_inv _ _
+  have hsum := sum_blendWeight hK j (z j)
+  set d := blendWeight K j (z j) with hdd
+  set lam := c + τ2 * (1 - z j) / ∑ i, z i with hlam
+  have hzj : z j * (τ2 + v j - c) = τ2 := div_mul_cancel₀ _ (sub_ne_zero.mpr (hd j))
+  -- `Kd - τ²eⱼ` is the constant `c + (1 - zⱼ)τ²/z•`
+  have hKd : K *ᵥ d = τ2 • (Pi.single j 1 : J → ℝ) + lam • 1 := by
+    funext i
+    have h1 : lam = z j * c + (1 - z j) * (invTotal K)⁻¹ := by
+      rw [hs, hlam, hZ]; field_simp; ring
+    rw [hdd, mulVec_blendWeight hK, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, Pi.one_apply,
+      smul_eq_mul, smul_eq_mul, mul_one]
+    by_cases h : i = j
+    · subst h
+      rw [Pi.single_eq_same, hdiag, h1]
+      linear_combination hzj
+    · rw [Pi.single_eq_of_ne h, hc i j h, h1]; ring
+  have hsymm : Kᵀ = K := by
+    rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.isHermitian
+  refine ⟨by rw [hZ]; exact mul_ne_zero hτ hV, hsum, fun e he => ?_, ?_⟩
+  · have horth : (e - d) ⬝ᵥ (K *ᵥ d - τ2 • (Pi.single j 1 : J → ℝ)) = 0 := by
+      rw [hKd, add_sub_cancel_left, dotProduct_smul, dotProduct_one]
+      simp only [Pi.sub_apply, sum_sub_distrib, he, hsum, sub_self, smul_zero]
+    rw [predMse_eq_add_of_orthogonal hK.isHermitian _ _ horth]
+    have := hK.posSemidef.dotProduct_mulVec_nonneg (e - d)
+    simp only [star_trivial] at this
+    linarith
+  · have hdj : d j = z j + (1 - z j) * (z j / ∑ i, z i) := by
+      rw [hdd, blendWeight, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, Pi.single_eq_same,
+        b_eq_of_equalCov hK hτ c hc hdiag hd, smul_eq_mul, smul_eq_mul, mul_one]
+    have hZ0 : ∑ i, z i ≠ 0 := by rw [hZ]; exact mul_ne_zero hτ hV
+    rw [predMse, hKd, dotProduct_add, dotProduct_smul, dotProduct_smul, dotProduct_one, hsum,
+      dotProduct_single, mul_one, hdj]
+    simp only [smul_eq_mul, mul_one, hlam]
+    field_simp
+    ring
+
+/-- **The error of the collective estimate** (book, `thm:bs` (a)): `b = glsWeight K` has the
+smallest error for the target `μ` (`ℓ = 0`, `Var = 0`) among all weights with sum one, and that
+error is `(uᵀK⁻¹u)⁻¹`: `c + τ²/z•` under equal covariances (`invTotal_inv_of_equalCov`). -/
+theorem predMse_glsWeight [Nonempty J] (hK : K.PosDef) :
+    (∀ e : J → ℝ, ∑ i, e i = 1 → predMse K 0 0 (glsWeight K) ≤ predMse K 0 0 e)
+      ∧ predMse K 0 0 (glsWeight K) = (invTotal K)⁻¹ := by
+  have hsum : ∑ i, glsWeight K i = 1 := sum_glsWeight hK
+  have hKb : K *ᵥ glsWeight K = (invTotal K)⁻¹ • (1 : J → ℝ) := by
+    rw [mulVec_glsWeight hK]; funext i; simp
+  refine ⟨fun e he => ?_, ?_⟩
+  · have horth : (e - glsWeight K) ⬝ᵥ (K *ᵥ glsWeight K - 0) = 0 := by
+      rw [sub_zero, hKb, dotProduct_smul, dotProduct_one]
+      simp only [Pi.sub_apply, sum_sub_distrib, he, hsum, sub_self, smul_zero]
+    rw [predMse_eq_add_of_orthogonal hK.isHermitian _ _ horth]
+    have := hK.posSemidef.dotProduct_mulVec_nonneg (e - glsWeight K)
+    simp only [star_trivial] at this
+    linarith
+  · rw [predMse, hKb, dotProduct_smul, dotProduct_one, hsum, dotProduct_zero]
+    simp
+
+/-- **Bühlmann and Straub** (book, `thm:bs` (b)), uncorrelated errors, `Kⱼⱼ = τ² + vⱼ > 0`: the
+blend with `zⱼ = τ²/(τ² + vⱼ)` is best for `μⱼ` among all weights with sum one, with error
+`τ²(1 - zⱼ) + τ²(1 - zⱼ)²/z•`. -/
+theorem predMse_blend_diag (hτ : τ2 ≠ 0) (hpos : ∀ i, 0 < τ2 + v i) (j : J) :
+    let K : Matrix J J ℝ := diagonal fun i => τ2 + v i
+    let z := fun i => τ2 / (τ2 + v i)
+    (∀ e : J → ℝ, ∑ i, e i = 1 →
+        predMse K (τ2 • Pi.single j 1) τ2 (blendWeight K j (z j))
+          ≤ predMse K (τ2 • Pi.single j 1) τ2 e)
+      ∧ predMse K (τ2 • Pi.single j 1) τ2 (blendWeight K j (z j))
+          = τ2 * (1 - z j) + τ2 * (1 - z j) ^ 2 / ∑ i, z i := by
+  intro K z
+  have hK : K.PosDef := by
+    rw [posDef_diagonal_iff]; exact hpos
+  have h := predMse_blend_of_equalCov (τ2 := τ2) (v := v) hK hτ 0
+    (fun i j hij => diagonal_apply_ne _ hij) (fun j => diagonal_apply_eq _ j)
+    (fun i => (hpos i).ne') j
+  simp only [sub_zero, zero_add] at h
+  exact ⟨h.2.2.1, h.2.2.2⟩
+
 /-! #### The best predictor as GLS mean plus predicted residuals
 
 `d*ᵀμ̂ = μ̂ + (L K⁻¹)ⱼ (μ̂ - μ̂ 1)`: the portfolio mean plus the regression of `μⱼ` on the
