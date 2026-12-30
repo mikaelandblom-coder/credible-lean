@@ -38,7 +38,7 @@ on to a rule in that class, the prices add. The credibility factor `z` is then a
 
 > `MSE(P̂) = MSE(P*) + E(P̂ − P*)² + 2E[(P* − m)(P̂ − P*)]`.
 
-The last term is zero under normal data when the fit uses only differences that do not depend on the unknown mean (Kackar and Harville 1981, as cited by Das, Jiang and Rao 2004). Otherwise it can matter: in one quick
+The last term is zero under normal data when the fit uses only differences that do not depend on the unknown mean (Kackar and Harville 1981, as recalled by Das, Jiang and Rao 2004, (1.5), read). Otherwise it can matter: in one quick
 simulated setting with skewed data it cancelled most of the middle term (−0.036 against 0.040; −0.0001 ± 0.0001 with normal data; `notes/book_core_check.py`, exploration). So Part III has one question: how large are these two terms?
 
 *Correction to drafts 1 and 2:* they said the identity stops at fitted rules and at choosing a model from the data. The two-term form does; the three-term form covers both. What it does not give is the size of the terms.
@@ -160,7 +160,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 **Proposals for the owner (steering files, not touched)**
 - CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
 - `CLAUDE.md`, "Words" and the table in the `documents` skill: add **book** (`book/`, plan `notes/book-plan.md`), and that the routine catch-ups of paper and handbook have stopped.
-- Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; De Vylder (1976); Bühlmann and Straub (1970) in translation; Wen, Wu and Zhou (2009); Bates and Granger (1969); Whitney (1918) and Mowbray (1914) for chapter 1.
+- Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; Bühlmann and Straub (1970) in translation; Mowbray (1914) for chapter 1. (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
 
 ## 11. How it looks (owner, 2026-12-30)
 - **Figures only where they help.** A figure must show something that is hard to see in the text or a table; "a chapter should have a chart" is no reason. Part I has six, and each has a job:
