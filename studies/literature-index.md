@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-886 papers: 273 full text, 441 abstract only, 121 not read, 51 not stated; 180 in references.tex.
+886 papers: 274 full text, 441 abstract only, 120 not read, 51 not stated; 180 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -115,7 +115,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Böhning, Malzahn & Dietz | 2002 | Some general points in estimating heterogeneity variance with the DerSimonian–Laird estimator | §10ec | abstract only | no |
 | Böhnstedt, Putter, Ouellette, Claeskens & Gampe | 2019 | Shifting attention to old age: Detecting mortality deceleration using focused model selection | §10dw | not read | no |
 | Bühlmann | 1967 | Experience rating and credibility | §10ff | full text | yes |
-| Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, §10ff, Bibliography | not read | yes |
+| Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, §10ff, §10fm, Bibliography | full text | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
 | Bühlmann | 1976 | Minimax credibility | §10fa | abstract only | no |
 | Bühlmann | 1985 |  | §10cw | full text | no |

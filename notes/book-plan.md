@@ -161,7 +161,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 **Proposals for the owner (steering files, not touched)**
 - CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
 - `CLAUDE.md` and the skills name the book and say what is no longer maintained: done 2026-12-30 (`CLAUDE.md`, "Book only").
-- Papers wanted as PDF: Bühlmann and Straub (1970) in translation; Mowbray (1914) for chapter 1. (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
+- Papers wanted as PDF: Mowbray (1914) for chapter 1. (Bühlmann and Straub 1970 read in the German original 2026-12-30, §10fm.) (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
 
 ## 11. How it looks (owner, 2026-12-30)
 - **Figures only where they help.** A figure must show something that is hard to see in the text or a table; "a chapter should have a chart" is no reason. Part I has six, and each has a job:
@@ -177,7 +177,6 @@ and Swindel (1976) was listed although its 1974 report version had been read in 
 Project Euclid answers this environment with a bot check.
 **Part I** (could change a credit or a sentence; Goldberger, Rao 1952, Zyskind, Harville and the published Swindel arrived and were read the same day, `studies/literature.md` §10fk; Cleveland and Schaible too, §10fl):
 - Lehmann and Scheffé (1950), Sankhya 10, 305-340, or Stein (1950), Ann. Math. Stat. 21, 406 (only to settle who had the test first)
-- Bühlmann and Straub (1970), English translation (a translation by C. E. Brooks, "Credibility for loss ratios", ARCH 1972.2, is named in one reference list found by search; not seen)
 **Part II, groups and crossed levels (ch. 5):**
 - Jewell (1975), collateral data, hierarchical model
 - Taylor (1979), 10.1080/03461238.1979.10413705
