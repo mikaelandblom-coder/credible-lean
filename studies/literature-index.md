@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-886 papers: 271 full text, 441 abstract only, 122 not read, 52 not stated; 180 in references.tex.
+886 papers: 273 full text, 441 abstract only, 121 not read, 51 not stated; 180 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -160,7 +160,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Claeskens, Magnus, Vasnev & Wang | 2016 | The forecast combination puzzle: a simple theoretical explanation | §10cv | full text | no |
 | Claeskens, Cunen & Hjort | 2026 | , arXiv 2603.16896, on focused model selection. Searched for words only, not read: fixed wide model or local asymptotics, nothing found on predicting many group levels. | §10fe | not read | no |
 | Clark | 2011 | Credibility for a tower of excess layers | §10af, §10bh, §10cm | full text | no |
-| Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
+| Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae, §10fl | full text | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
 | Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
 | Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef, §10fb | full text | yes |
@@ -713,7 +713,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Salvatore & Pagliarella | 2010 |  | §10fa | abstract only | no |
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
 | Saville & Herring | 2009 | Testing random effects in the linear mixed model using approximate Bayes factors | §10co | full text | no |
-| Schaible | 1978 | Choosing weights for composite estimators for small area statistics | §10cz, §10da | not read | no |
+| Schaible | 1978 | Choosing weights for composite estimators for small area statistics | §10cz, §10da, §10fl | full text | no |
 | Schlegel and Mamageishvili | 2026 | Path-Independent Deleveraging Rules | §10fa | full text | no |
 | Schmidt | 1977 | J. Econometrics | §10em | full text | no |
 | Schmidt & Schnaus | 1996 | An extension of Mack's model for the chain ladder method | §10bm | full text | no |

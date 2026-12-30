@@ -175,11 +175,9 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 Drawn from what the book cites and `studies/literature.md` has not read in full; no new search by topic. DOIs from SciSpace records, Cleveland's from OpenAlex. Corrected the same day: Cleveland's DOI was first given from memory and was wrong (…422),
 and Swindel (1976) was listed although its 1974 report version had been read in full (`studies/literature.md` §10cv).
 Project Euclid answers this environment with a bot check.
-**Part I** (could change a credit or a sentence; Goldberger, Rao 1952, Zyskind, Harville and the published Swindel arrived and were read the same day, `studies/literature.md` §10fk):
+**Part I** (could change a credit or a sentence; Goldberger, Rao 1952, Zyskind, Harville and the published Swindel arrived and were read the same day, `studies/literature.md` §10fk; Cleveland and Schaible too, §10fl):
 - Lehmann and Scheffé (1950), Sankhya 10, 305-340, or Stein (1950), Ann. Math. Stat. 21, 406 (only to settle who had the test first)
-- Bühlmann and Straub (1970), English translation
-- Cleveland (1971), Ann. Math. Statist. 42(2), 616-624, 10.1214/aoms/1177693411
-- Schaible (1978), Proc. Survey Research Methods Section, ASA, 741-746 (title also cited with "Weight"); only an extract read
+- Bühlmann and Straub (1970), English translation (a translation by C. E. Brooks, "Credibility for loss ratios", ARCH 1972.2, is named in one reference list found by search; not seen)
 **Part II, groups and crossed levels (ch. 5):**
 - Jewell (1975), collateral data, hierarchical model
 - Taylor (1979), 10.1080/03461238.1979.10413705
