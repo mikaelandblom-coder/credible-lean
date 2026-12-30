@@ -160,7 +160,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 **Proposals for the owner (steering files, not touched)**
 - CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
 - `CLAUDE.md` and the skills name the book and say what is no longer maintained: done 2026-12-30 (`CLAUDE.md`, "Book only").
-- Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; Bühlmann and Straub (1970) in translation; Mowbray (1914) for chapter 1. (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
+- Papers wanted as PDF: Bühlmann and Straub (1970) in translation; Mowbray (1914) for chapter 1. (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
 
 ## 11. How it looks (owner, 2026-12-30)
 - **Figures only where they help.** A figure must show something that is hard to see in the text or a table; "a chapter should have a chart" is no reason. Part I has six, and each has a job:
@@ -174,13 +174,10 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 Drawn from what the book cites and `studies/literature.md` has not read in full; no new search by topic. DOIs from SciSpace records, Cleveland's from OpenAlex. Corrected the same day: Cleveland's DOI was first given from memory and was wrong (…422),
 and Swindel (1976) was listed although its 1974 report version had been read in full (`studies/literature.md` §10cv).
 Project Euclid answers this environment with a bot check.
-**Part I** (could change a credit or a sentence):
-- Goldberger (1962), 10.1080/01621459.1962.10480665
-- Rao (1952), Sankhya 12, 27-42, or Lehmann and Scheffé (1950), Sankhya 10, 305-340
+**Part I** (could change a credit or a sentence; Goldberger, Rao 1952, Zyskind, Harville and the published Swindel arrived and were read the same day, `studies/literature.md` §10fk):
+- Lehmann and Scheffé (1950), Sankhya 10, 305-340, or Stein (1950), Ann. Math. Stat. 21, 406 (only to settle who had the test first)
 - Bühlmann and Straub (1970), English translation
-- Zyskind (1967), 10.1214/aoms/1177698779
 - Cleveland (1971), Ann. Math. Statist. 42(2), 616-624, 10.1214/aoms/1177693411
-- Harville (1981), 10.1214/aos/1176345467
 - Schaible (1978), Proc. Survey Research Methods Section, ASA, 741-746 (title also cited with "Weight"); only an extract read
 **Part II, groups and crossed levels (ch. 5):**
 - Jewell (1975), collateral data, hierarchical model
@@ -238,3 +235,6 @@ Project Euclid answers this environment with a bot check.
   - **Two promises not kept:** "a letter has one meaning throughout" (now limited to the letters in the table; a, A became θ₋, θ₊, h_j became f_j, δ became η, the drift reserve is ζ) and "each open question says what is known and what would settle it" (four did not).
   - Also fixed: two "Needs" boxes, an identity of the unwritten Part III used without stating it, a status line, three small wordings. **Not changed:** one wording of "checked in Lean" (the preface now says the two forms mean the same).
   - The fixes have had no separate reader; `make check` covers the numbers.
+- 2026-12-30, five Part I sources read in full (`studies/literature.md` §10fk). One false credit: chapter 3 gave Goldberger "any covariance matrix"; he assumes it positive definite. A scope written from an abstract. Also gained: chapter 1's two one-cohort conditions are in Swindel,
+  and the existence and uniqueness of weights for a mean with singular `K` are in Harville. The rule in the literature skill (from an abstract, report only what it states) already covers the cause.
+

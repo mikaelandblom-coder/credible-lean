@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-884 papers: 265 full text, 444 abstract only, 122 not read, 53 not stated; 180 in references.tex.
+886 papers: 271 full text, 441 abstract only, 122 not read, 52 not stated; 180 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -164,6 +164,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
 | Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
 | Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef, §10fb | full text | yes |
+| Cochrane and Orcutt | 1949 |  | §10fk | full text | no |
 | Cockroft | 2004 | Bayesian credibility for excess of loss reinsurance rating | §10af | not stated | no |
 | Consonni & Veronese | 1992 | , JASA 87: a conjugate prior on the | §10aq, §10bi | abstract only | yes |
 | Copas | 1983 | Regression, prediction and shrinkage | §10ah, §10bi, §10fc | abstract only | yes |
@@ -263,6 +264,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fay | 1987 | Application of multivariate regression to small domain estimation | §10bi | full text | yes |
 | Feldblum | 1998 | , discussion of Boor's | §10fa | full text | no |
 | Figueroa-López and Li | 2016 | Optimal Kernel Estimation of Spot Volatility of Stochastic Differential Equations | §10fa | full text | no |
+| Fisher | 1921 |  | §10fk | full text | no |
 | Fisher, W. D. | 1953 | On a pooling problem from the statistical decision viewpoint | §10ew | full text | yes |
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2, §10ew | abstract only | yes |
 | Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
@@ -321,7 +323,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gning & Pierre-Loti-Viaud | 2011 | On the existence of maximum likelihood estimators in a Poisson-gamma HGLM and a negative binomial regression model | §10ef | full text | no |
 | Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | full text | yes |
 | Gogol | 1990 | On Maximizing Profit Through Pricing | §10fa | full text | no |
-| Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be, §10fh | abstract only | yes |
+| Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be, §10fh, §10fk | full text | yes |
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
 | Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | yes |
@@ -433,7 +435,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Julier & Uhlmann | 1997 | A non-divergent estimation algorithm in the presence of unknown correlations | §10cs | abstract only | no |
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | On the eigenvalues of certain Hermitian forms | §6 | not stated | no |
-| Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4, §10fg, §10ff | full text | yes |
+| Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4, §10fg, §10ff, §10fk | full text | yes |
 | Kackar and Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4, §10ee, §10fb | full text | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kagan & Malinovsky | 2015 | On the structure of UMVUEs | §10ff | not stated | no |
@@ -671,8 +673,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pustejovsky & Tipton | 2022 | Meta-analysis with robust variance estimation: expanding the range of working models | §10ev | not stated | yes |
 | Raknerud | 2002 | Identification, estimation and testing in panel data models with attrition: the role of the missing at random assumption | §10f | not stated | no |
 | Ranney | 2023 | A Practical Model for Bayesian Trend Credibility | §10cm | abstract only | no |
-| Rao | 1952 |  | §10ff | not stated | no |
-| Rao | 1967 |  | §10cj, §10ed | abstract only | no |
+| Rao | 1952 | Some theorems on minimum variance estimation | §10ff, §10fk | full text | no |
+| Rao | 1967 |  | §10cj, §10ed, §10fk | abstract only | no |
 | Rao | 1971 | Estimation of variance and covariance components: MINQUE theory | §10h, §10t | full text | yes |
 | Rao | 1975 |  | §10en | full text | no |
 | Rao & Kleffe | 1988 | Estimation of Variance Components and Applications | §10h, §10l | abstract only | no |
@@ -785,7 +787,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee, §10fa | full text | yes |
 | Sundt | 1988 | Credibility estimators with geometric weights | §10fa | full text | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
-| Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
+| Swindel | 1976 | Good ridge estimators based on prior information | §10cv, §10fk | full text | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |
 | Takada | 2001 | Bayes sequential estimation of Poisson mean under a LINEX loss function | §10bu | abstract only | no |
 | Taketomi, Michimae, Chang & Emura | 2022 | meta.shrinkage: An R Package for Meta-Analyses for Simultaneously Estimating Individual Means | §10dx | abstract only | no |
@@ -899,4 +901,4 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zhao & Poudyal | 2026 | Robust quadratic credibility | §10l | abstract only | no |
 | Zhu & Timmermann | 2020 | Can two forecasts have the same conditional expected accuracy | §10cl | abstract only | yes |
 | Zimmerman & Cressie | 1992 | Mean squared prediction error in the spatial linear model with estimated covariance parameters | §10dc, §10dd | full text | yes |
-| Zyskind | 1967 | On canonical forms, non-negative covariance matrices and best and simple least squares linear estimators in linear models | §10ff | abstract only | no |
+| Zyskind | 1967 | On canonical forms, non-negative covariance matrices and best and simple least squares linear estimators in linear models | §10ff, §10fk | full text | no |
