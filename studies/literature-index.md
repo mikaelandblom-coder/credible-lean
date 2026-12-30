@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-884 papers: 265 full text, 444 abstract only, 122 not read, 53 not stated; 171 in references.tex.
+884 papers: 265 full text, 444 abstract only, 122 not read, 53 not stated; 180 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -46,7 +46,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
 | Avanzi, Taylor & Wong | 2016 | Correlations between insurance lines of business: an illusion or a real phenomenon? | §10bd, §10bi, §10au | full text | yes |
 | Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn | full text | no |
-| Bahadur and Savage | 1956 | The nonexistence of certain statistical procedures in nonparametric problems | §10dj, §10fj | full text | no |
+| Bahadur and Savage | 1956 | The nonexistence of certain statistical procedures in nonparametric problems | §10dj, §10fj | full text | yes |
 | Bai & Ng | 2002 | Determining the number of factors in approximate factor models | §10h | not read | no |
 | Bai | 2003 | Inferential theory for factor models of large dimensions | §10h | not read | no |
 | Bai | 2009 | Panel data models with interactive fixed effects | §9, §10d | not read | no |
@@ -163,7 +163,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
 | Cochran & Carroll | 1953 | A sampling investigation of the efficiency of weighting inversely as the estimated variance | §10dz | abstract only | no |
-| Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef, §10fb | full text | no |
+| Cochran | 1954 | The combination of estimates from different experiments | §10dz, §10ef, §10fb | full text | yes |
 | Cockroft | 2004 | Bayesian credibility for excess of loss reinsurance rating | §10af | not stated | no |
 | Consonni & Veronese | 1992 | , JASA 87: a conjugate prior on the | §10aq, §10bi | abstract only | yes |
 | Copas | 1983 | Regression, prediction and shrinkage | §10ah, §10bi, §10fc | abstract only | yes |
@@ -308,7 +308,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
 | Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af, §10cy | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
-| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | full text | no |
+| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | full text | yes |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10fa, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
 | Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bl | full text | yes |
@@ -319,12 +319,12 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
 | Gning & Pierre-Loti-Viaud | 2011 | On the existence of maximum likelihood estimators in a Poisson-gamma HGLM and a negative binomial regression model | §10ef | full text | no |
-| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | full text | no |
+| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu, §10ef | full text | yes |
 | Gogol | 1990 | On Maximizing Profit Through Pricing | §10fa | full text | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be, §10fh | abstract only | yes |
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
-| Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | no |
+| Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | yes |
 | Goulet | 2001 | A generalized crossed classification credibility model | §8 | abstract only | no |
 | Goulet, Forgues and Lu | 2006 | Credibility for severity revisited | §7, §10ca, §10ez | full text | no |
 | Grace | 2023 | Loss ratio dynamics | §10bc | abstract only | no |
@@ -530,7 +530,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Luo & Wu | 2026 | Zero-affected multivariate Tweedie models with common-shock dependence | §10cd | full text | no |
 | Lyu, Berg & Hofmann | 2020 | EB small area prediction under a zero-inflated lognormal model with correlated random area effects | §10ao | abstract only | no |
 | Ma | 1999 |  | §10eg | not stated | no |
-| Ma & Jørgensen | 2007 | Nested generalized linear mixed models: an orthodox best linear unbiased predictor approach | §10eg | full text | no |
+| Ma & Jørgensen | 2007 | Nested generalized linear mixed models: an orthodox best linear unbiased predictor approach | §10eg | full text | yes |
 | Ma, Nguyen & Jiang | 2025 | Developing a practical measure: an asymmetric mean squared prediction error for small area estimation | §10bt, §10o | full text | no |
 | Mack | 1990 | Improved estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Mack | 1993 | Distribution-free calculation of the standard error of chain ladder reserve estimates | §4, §7b, §10ay, §10ba, §10bk, §10bl, §10bm | full text | yes |
@@ -722,7 +722,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Schofield & Stock | 2025 | Claims inflation estimation | §10cm | abstract only | no |
 | Schott | 2005 |  | §10ed | not read | no |
 | Schreck, Slynko & Saadati | 2025 | Simulation study to evaluate when Plasmode simulation is superior to parametric simulation | §10cl | abstract only | no |
-| Schur | 1911 | Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen | §6 | not stated | no |
+| Schur | 1911 | Bemerkungen zur Theorie der beschränkten Bilinearformen mit unendlich vielen Veränderlichen | §6 | not stated | yes |
 | Schäfer & Strimmer | 2005 | A shrinkage approach to large-scale covariance matrix estimation | §1, §10ed, §10fg | full text | no |
 | Searle | 1971 | Linear Models | §10l | not read | no |
 | Searle, Casella & McCulloch | 1992 | Variance components | §10l | not read | no |
@@ -810,7 +810,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tibshirani and Rosset | 2019 | Excess optimism: how biased is the apparent error of an estimator tuned by SURE? | §10di, §10dk, §10fj | full text | no |
 | Tibshirani | 2023 | Cross-validation: what does it estimate and how well does it do it? | §10x | not read | no |
 | Tong & Wang | 2007 | Optimal shrinkage estimation of variances with applications to microarray data analysis | §10de | abstract only | no |
-| Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck, §10dc, §10dd | abstract only | no |
+| Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck, §10dc, §10dd | abstract only | yes |
 | Trenkler & Wei | 1996 | The Bayes estimator in a misspecified linear regression model | §10cs, §10cv | abstract only | no |
 | Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
 | Trippe, Deshpande and Broderick | 2022 | Confidently comparing estimates with the c-value | §10dj, §10dk, §10fj | full text | no |
@@ -868,7 +868,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Yancey, Judge & Bohrer | 1989 | Sampling performance of some joint one-sided preliminary test estimators under squared error loss | §10dw, §10ee | full text | no |
 | Yang & Wang | 2022 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §10q, §10q2, §10dr | full text | no |
 | Yang, Y. & Wang, L. | 2024 | Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk | §3 | abstract only | yes |
-| Yates & Cochran | 1938 |  | §10ef | full text | no |
+| Yates & Cochran | 1938 |  | §10ef | full text | yes |
 | Yatracos | 2005 | Artificially augmented samples, shrinkage, and mean squared error reduction | §10dk | abstract only | no |
 | Ye | 1998 | On Measuring and Correcting the Effects of Data Mining and Model Selection | §10x, §10bq | abstract only | no |
 | Yeo & Valdez | 2006 | Claim dependence with common effects in credibility models | §3, §10q, §10aj, §10dk | full text | yes |
