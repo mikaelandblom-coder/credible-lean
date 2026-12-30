@@ -1123,6 +1123,10 @@ default fit (correlated Bühlmann--Straub with credibility-weighted variances).
   paired losses) is weak with a few years of data (Finding~60): ``no evidence of a difference''
   is not evidence that two fits are equal. Paper: \paper{A fit with no tuning}, \paper{Choosing between fits on data}.
 \end{caveat}
+\begin{caveat}
+  Step 2 pulls only part of the way. \emph{Full} pooling has a guarantee the default has not: independent uncorrelated cohorts with equal numbers of years, bounded volumes, noise per unit of volume the same on average at every volume, $\tau^2 > 0$; then, with everything fitted and any claims law with two moments, its error settles at that of the best linear rule on the cohort's own mean as cohorts become many (Finding~202). The default's weak spot is few claims, some of them very large, with many cohorts: up to $156$\,\% of plain Bühlmann--Straub's error (simulation, S253). There, limit large claims first or use plain Bühlmann--Straub.
+  \lean{Credibility.WholeFit.pooled_fit_best}
+\end{caveat}
 
 \subsection*{The estimators}
 
@@ -2050,6 +2054,9 @@ With independent cohorts, no fitted correlation, the same expected claims per un
 \use Truncate the fit. A test of $\tau^2 = 0$ first can cost: in balanced normal portfolios with $T = 5$ (computed exactly, S206) a 20\% test was nearly a tie, and a 5\% test won only for $z$ below $0.22$, $0.19$, $0.12$ (6, 10, 30 cohorts) and was up to 27\%, 22\%, 14\% worse above.
 \begin{caveat}
   The limit is slow, and $\mathrm{sd}(\hat\tau^2)$ must be the true one, which skewed claims enlarge.
+\end{caveat}
+\begin{caveat}
+  \emph{Skewed claims, many independent cohorts, noise variances known:} the same prices hold for the errors summed by volume, not for each cohort, and one very small cohort can lose (by hand; Finding~207, S263). \emph{Noise variances from the same claims} (by hand; Finding~208): the same prices hold with Bühlmann--Straub's one pooled scale, if noise per unit of volume really is the same for all. They fail with one estimated variance per cohort, and in general with variances pulled to the pool. Pulled: keep the portfolio total and estimate $\tau^2$ by Result~\ref{res:estimation}, not by one MINQUE step; some claims laws then have one border and others none. With skewed claims, $100$ cohorts or more and factors of about $0.15$ or less, Bühlmann--Straub was the safer of the two (simulation).
 \end{caveat}
 
 \begin{result}[The covariance of a fitted $K$ (Henderson III, MINQUE)]\label{res:hendersonCov}
@@ -4416,6 +4423,12 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.VolumeRule.meanVar_volume_lt_iff}
   \lean{Credibility.VolumeRule.meanVar_lowGuess_le}
   \lean{Credibility.VolumeRule.below_border}
+  \item[{202. Pulling noise variances in the whole fit.}] Full pooling costs nothing in the limit when noise per unit of volume does not differ on average with volume; a fixed pull that wins with $\tau^2$ known can lose once $\tau^2$ is fitted. Recipe, Section~\ref{sec:recipe}.
+  \lean{Credibility.WholeFit.pooled_fit_best}
+  \lean{Credibility.WholeFit.pooled_fit_ceiling}
+  \lean{Credibility.WholeFit.pull_reverses}
+  \item[{207. Skewed claims do not change the case against testing first.}] For the portfolio's volume-weighted total, in the limit, noise variances known (by hand). A very small cohort can be an exception (Result~\ref{res:alwaysFit}).
+  \item[{208. Always fit or test, noise variances estimated from skewed claims.}] As with known variances for one pooled scale; not for own variances, and not in general for pulled ones (by hand; Result~\ref{res:alwaysFit}).
 \end{description}
 
 \end{document}
