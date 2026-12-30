@@ -20,7 +20,7 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   reported share and went into five places).
 - Writing an entry in `studies/literature.md`: cite as `**Authors (year)**, *Title*, venue/arXiv id`
   (the index takes the title from the italics right after the year), add a "For us:" line
-  (used, compare, or not used, and why; for the whole repo, not only the task that led to the paper: articles, paper,
+  (used, compare, or not used, and why; for the whole repo, not only the task that led to the paper: book, articles, paper,
   handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.

@@ -159,7 +159,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 
 **Proposals for the owner (steering files, not touched)**
 - CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
-- `CLAUDE.md`, "Words" and the table in the `documents` skill: add **book** (`book/`, plan `notes/book-plan.md`), and that the routine catch-ups of paper and handbook have stopped.
+- `CLAUDE.md` and the skills name the book and say what is no longer maintained: done 2026-12-30 (`CLAUDE.md`, "Book only").
 - Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; Bühlmann and Straub (1970) in translation; Mowbray (1914) for chapter 1. (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
 
 ## 11. How it looks (owner, 2026-12-30)

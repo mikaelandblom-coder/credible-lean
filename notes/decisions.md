@@ -23,6 +23,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 ## Decided
 - 2026-12-30 (owner): **Release v4.1.0** (`notes/release-v4.1.md`) before all attention goes, "very soon", to the book. After that the other documents are no longer maintained,
   except article 1, which is updated if it is approved. No bump of Lean or Mathlib for this release. Whether errors found later are still corrected there (as decided 2026-12-29) was not said.
+- 2026-12-30 (owner, asked with buttons): **In the documents no longer maintained, wrong claims are still fixed** (a false statement, number or credit, or an app giving wrong output), and nothing else: no new content, no catch-ups.
+  `CLAUDE.md` ("Book only"), the skills and the SessionStart "Pending" line now say so. No file removed.
 - 2026-12-30: **The look of the book:** figures only where they help illustrate, not for the sake of a chart; one accent colour; white paper; the owner's AI-made cover picture. Rules in `notes/book-plan.md` §11.
 - 2026-12-30 (owner, "Yes to both"): **The book is built by CI** and opens at `/latest/?book`; **next is Lean on the core price theorem** (`notes/book-results.md`, section 2), then Part II.
 - 2026-12-29 (owner, "Sounds great"): **The book builds the theory from error terms and covariances between premiums**, with the blend as a result (`notes/book-plan.md`, section 2). The pilot runs unattended overnight, with an ambitious scope.

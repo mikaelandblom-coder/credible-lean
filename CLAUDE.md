@@ -5,6 +5,14 @@ credibility theory for correlated data* (Stockholm University, 2023:2), then
 extending it. The owner wrote the thesis and steers from a phone; you grind
 tactics.
 
+## Book only (owner, 2026-12-30, after v4.1.0)
+Work goes to the book (`book/`, *Credibility from error terms*; plan `notes/book-plan.md`, Lean map `notes/book-results.md`).
+The **paper, handbook, app, blueprint text and thesis proposal are no longer maintained**: no catch-ups, no new content, no
+lines for new results, no next-chat proposals to update them. The one exception is article 1, updated if SSRN approves it.
+**Wrong claims are still corrected** (owner, 2026-12-30): a false statement, number or credit in one of them, or an app that
+gives wrong output, is fixed where it stands, and nothing else is changed with it. A chat that can't fix it adds
+`- [ ] **Error:** …` under "Pending" in that document's list; SessionStart counts only those. No file is removed for now.
+
 ## Truth first (owner, 2026-12-23)
 The goal is to find out what is true. Articles are a by-product; no result is needed. "It does
 not work", "no difference" and "we were wrong" are full results, reported as readily as a win.
@@ -63,7 +71,7 @@ This outranks every other goal here (a closed `sorry`, a green check, a finished
   before any Lean.
 - Questions are about this project. A general question ("how do we model
   frequency and severity?") means: how the repo does it. Answer from the repo
-  (Lean files, `FINDINGS.md`, notes, handbook, paper), point to where it lives,
+  (Lean files, book, `FINDINGS.md`, notes; also the handbook and paper, not updated since v4.1.0), point to where it lives,
   and flag gaps; bring in outside literature only as a comparison or when the
   repo has nothing on it.
 - At a natural break (a file done, a finding logged, context getting long), say
@@ -88,7 +96,7 @@ This outranks every other goal here (a closed `sorry`, a green check, a finished
 The weekly limit is the constraint; spend Opus where it pays.
 - **Opus**: new non-trivial Lean proofs, a `sorry` that resisted, new math or
   derivations, hunting counterexamples, designing a refactor.
-- **Sonnet**: everything else: docs and catch-ups, app/JS, studies, literature
+- **Sonnet**: everything else: book text and docs, JS, studies, literature
   notes, routine Lean (corollaries, `simpa using`, statement plumbing,
   blueprint bookkeeping), refactors following an agreed plan.
 - On Sonnet, when the task turns out to need Opus (a proof stuck after about
@@ -98,9 +106,9 @@ The weekly limit is the constraint; spend Opus where it pays.
 - Big files (`PROGRESS.md`, `studies/LOG.md`, `studies/literature.md`,
   `FINDINGS.md`, `paper/paper.tex`, `handbook/handbook.tex`, large `.lean`
   files): grep and read line ranges; never read one whole.
-- Lean chats stay on Lean and its ledger (blueprint, `FINDINGS.md`,
-  `PROGRESS.md`); updates to handbook, paper, app and proposal go to their
-  "Pending" lists and are done in catch-up chats (Sonnet).
+- Lean chats stay on Lean and its ledger (blueprint entries, `FINDINGS.md`,
+  `PROGRESS.md`, `notes/book-results.md`); an error found in a frozen document
+  goes to its "Pending" list ("Book only").
 - Keep improving how we work (owner, 2026-12-25), with tools of our own where they fit us better. When a chat shows a cost
   that comes back, name it at the end with its numbers and one proposed fix; the owner decides. A new tool gets a measure
   and a bar written down before it is tried, and is removed if it misses (model: `notes/lean-lsp-trial.md`).
@@ -112,12 +120,12 @@ first step of such work, also when the task turns into it midway; if the Skill t
 | Work | Skill | Sections it holds (older texts cite them as `CLAUDE.md`, "...") |
 |---|---|---|
 | Any `.lean` file; logging a finding in any chat | `lean` | Architecture; Lean workflow; When you close a `sorry` or log a finding |
-| Paper, handbook, companion, blueprint text, proposal, app, articles, reviews of them | `documents` | Five documents; Keeping the documents current |
+| Book, articles, reviews of them; a correction in the paper, handbook, companion, blueprint text, proposal or app | `documents` | Book only; Five documents; Keeping the documents current |
 | Simulation or real-data study, simulation package | `studies` | Studies |
 | Searching, reading, citing; any claim of novelty | `literature` | Literature and upstream |
 | Next-chat prompt, starting a session, "next" | `handoff` | Handoff, Dispatcher, Direction lines, Opus prompts |
 | Pull request or issue from outside | `pr-review` | Reviewing a pull request |
-| Status of the project, priorities, "catch up" (not a document's Pending list: `documents`) | `catch-up` | |
+| Status of the project, priorities, "catch up" | `catch-up` | |
 
 Agent `sceptic` (`.claude/agents/sceptic.md`): the owner wants it used, without asking, before telling them an article is
 ready and before logging a surprisingly good result. Give it the claim and where the evidence is, not your reasoning.
@@ -144,11 +152,11 @@ ready and before logging a surprisingly good result. Give it the claim and where
   then it is *exploration*: no Lean, no novelty claim. Steps, exceptions and record: `notes/prior-art-gate.md`. Combine the
   best existing pieces in this framework rather than reinvent them; note what is used in `studies/literature.md`.
 - Fitted models never need hand-set hyperparameters (`studies/PLAN.md` §1).
-- Never missed, whatever the task (details in the skills): no claim in the paper or an article on simulation alone; everything in
+- Never missed, whatever the task (details in the skills): no claim in the book, the paper or an article on simulation alone; everything in
   an article is reproducible by an outside reader without this repo (owner, 2026-12-27); a posted article is frozen; never commit other people's papers; no upstream contributions or posts (Zulip, Mathlib, GitHub);
   every claim of novelty has a row in `studies/novelty.md`; search the repo (`scripts/lit_refs.py --find`) before asking the
   owner for a reference; saved study outputs are never edited.
-- Words: **thesis** is only the original 2023 thesis, **thesis proposal** the draft for new thesis work, **paper** the main
+- Words: **book** is `book/`, **thesis** is only the original 2023 thesis, **thesis proposal** the draft for new thesis work, **paper** the main
   repo document, **companion** "The 2023 thesis, formalized".
 
 ## Layout

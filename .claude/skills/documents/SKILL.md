@@ -1,13 +1,24 @@
 ---
 name: documents
-description: Load before editing or reviewing the paper, handbook, companion, blueprint text, thesis proposal, app or an article in paper/journal, before a catch-up of a Pending list, and before applying a review. Says which content belongs where, how each document is built and checked, and how to keep it current.
+description: Load before editing or reviewing the book or an article in paper/journal, before applying a review, and before correcting an error in the paper, handbook, companion, blueprint text, thesis proposal or app (no longer maintained). Says what is maintained, which content belongs where, and how each document is built and checked.
 ---
 
 # The documents
 
 Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies in full.
 
+## Book only (owner, 2026-12-30)
+`CLAUDE.md`, "Book only", says what is frozen, the one exception (article 1) and that wrong claims are still corrected.
+- **The book** (`book/`, plan `notes/book-plan.md`, Lean map `notes/book-results.md`): `make -C book check` compares every
+  printed number; CI builds the PDF, at `/latest/?book`.
+- **Correcting a frozen document:** change what is wrong, in words ("Correct in the open"), and nothing around it. A correction in
+  the paper also gets a line in `paper/CHANGELOG.md`; a posted article and the companion keep their own rules below.
+- **What CI still asks of them,** which is upkeep of links and not of text: a renamed or moved declaration is followed in the
+  `\lean{}` links, the app's comments and the other checked links; every new theorem gets a blueprint entry (short statement,
+  `\lean{}`, `\leanok`, `\uses{}`), with no prose around it.
+
 ## Five documents, one home per kind of content (owner, 2026-11-16; companion added 2026-12-19)
+Since 2026-12-30 the paper, handbook, app, blueprint text and proposal below are frozen: the descriptions serve corrections.
 Words (owner, 2026-11-27): **thesis** means only the original 2023 thesis
 (`thesis/original/`); **thesis proposal** is the draft for upcoming thesis work
 (`studies/thesis-topics/proposal.tex`); **paper** is the main repo document
@@ -16,7 +27,7 @@ proposal is not "the thesis" either; **companion** is "The 2023 thesis, formaliz
 (`thesis/formalized/`), the frozen record of what the formalization changed in it.
 A formula lives in the handbook, an explanation in the paper, a proof in Lean
 and the blueprint; the others point to it. Don't restate across them.
-- **No claim on simulation alone** (owner, 2026-12-25): No claim in the paper or an article rests on simulation alone.
+- **No claim on simulation alone** (owner, 2026-12-25): No claim in the book, the paper or an article rests on simulation alone.
   Each needs a proof, an exact calculation, a published source, or real data (then worded for those portfolios only).
   Simulation has three uses there: an example of a claim that is supported that way, labelled as an example; a
   counterexample to "always", claiming no more than that it can happen; and a hypothesis for future work, worded as an
@@ -30,8 +41,7 @@ and the blueprint; the others point to it. Don't restate across them.
   for each number and each "proved", ask what a reader without the repo would need.
 - **Simulation package before app** (owner, 2026-12-23; for the time being): theory is implemented first in the
   simulation package (the fits in `app/engine.js`, the study library `studies/runs/lib.js`) and documented in its guide
-  `studies/ENGINE.md`. The app page matters less for now: keep it working and correct, but don't propose
-  new page features or put app items ahead of the package.
+  `studies/ENGINE.md`. The package stays in use for studies; the app page is frozen (2026-12-30).
 - **App** (`app/`, plan in `studies/PLAN.md`): an interactive app for
   practitioners showing the ideas at work, world model against fitted model
   (the fit never sees the true parameters). `engine.js`, Node tests
@@ -93,16 +103,9 @@ and the blueprint; the others point to it. Don't restate across them.
 - Before every push that touches a document (owner, 2026-12-30): `python3 scripts/prepush_check.py` (CI's checks that need
   neither Lean nor TeX). After the push, look at the CI run's result before calling the work done.
 - Install TeX and build locally only for figures, new macros, larger tables or build settings; CI compiles the rest.
-- "Pending" is a queue, not a parking place. The SessionStart hook runs
-  `scripts/pending_status.py`: per document, its open Pending items, the oldest
-  one's age, and the Lean commits since it last changed.
-- When a document has more than 10 open items or one older than a week, it
-  prints "catch-up due": the next-chat prompt then proposes a catch-up chat for
-  that document instead of new work (the owner may still decline). For a
-  document with few items but many Lean commits since it changed, look for
-  stale claims (e.g. a direction called open that is now done).
-- A catch-up chat takes one section or theme, ticks items off as it goes, and
-  deletes the "*Done*" notes it leaves (the commit log keeps them).
+- The "Pending" lists of the frozen documents hold errors only (`- [ ] **Error:** …`, with the date). The SessionStart hook
+  runs `scripts/pending_status.py`, which counts them. Older items stay as record; there are no catch-up chats for these
+  documents (owner, 2026-12-30).
 - Feedback (owner, 2026-12-19): a review of a document (AI or human) is applied
   to the document directly, with no triage file. What it teaches beyond that
   document goes to a lessons list (articles: "Lessons from feedback" in

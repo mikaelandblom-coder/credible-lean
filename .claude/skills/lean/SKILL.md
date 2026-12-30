@@ -67,26 +67,21 @@ results, corollaries and lemmas of what is here, refactors, or a known result fo
 ## When you close a `sorry` or log a finding
 Commit each closed `sorry` separately, with a short message, after:
 1. `python3 scripts/progress.py` (keeps `PROGRESS.md` current).
-2. Blueprint: `\leanok` on that proof in its chapter; new theorems need an
-   entry; update `\uses{}` when a proof changes (`scripts/CheckUses.lean`
+2. Blueprint (ledger only; its prose is frozen, `CLAUDE.md`, "Book only"): `\leanok` on that proof in its chapter; new
+   theorems need a short entry, because CI asks for one; update `\uses{}` when a proof changes (`scripts/CheckUses.lean`
    checks each edge is a direct reference). `scripts/blueprint_check.py` must
    pass.
 3. A finding: entry in `FINDINGS.md`, its index row with an **Evidence** cell (Lean link to
    the main proved declaration, `Sn` link to the study script, or a note/test file;
-   `scripts/findings_check.py` must pass), and a `remark` in the blueprint next to
-   the result it concerns, in the same commit; its line in the handbook's
-   appendix "Findings" (statement or counterexample, Lean links) goes under
-   "Pending" in `handbook/outline.md`.
+   `scripts/findings_check.py` must pass), in the same commit. No blueprint remark and no handbook line (2026-12-30); if the
+   finding shows a claim in a frozen document to be wrong, correct it or queue it there (`CLAUDE.md`, "Book only").
    Its **credit line** (owner, 2026-12-27), on its own line in the entry before "Lean:", says who was first:
    `*Credit:* known (Author 1984).`, `short step (Author 1984).`, `not found; closest Author (2013).` (needs its row in
    `studies/novelty.md`) or `not assessed.` Look first with `scripts/lit_refs.py --find <words>`. "Not assessed" is an honest
    answer: never guess, and never name a source from memory as if it had been read. `scripts/credit_check.py` (CI) fails without the line.
-4. Ask for each of the simulation package (with `studies/ENGINE.md`), handbook, paper, thesis proposal and, last, the app: does it need
-   this? In a Lean chat, add a line under "Pending" in `studies/PLAN.md`,
-   `handbook/outline.md`, `paper/outline.md` or
-   `studies/thesis-topics/outline.md`; a docs chat updates the document
-   directly. A paper change a reader would notice also gets a line in `paper/CHANGELOG.md` (newest first); the title page's
-   version line (date, commit) is written by CI.
+4. Ask whether the book or the simulation package (with `studies/ENGINE.md`) needs this. Book: a line in
+   `notes/book-results.md` (a docs chat may edit `book/` directly). Package: a line under "Pending" in `studies/PLAN.md`.
+   The paper, handbook, app and thesis proposal get nothing unless one of their claims is now wrong.
 5. After pushing a `.tex` change, check the Blueprint run on `main` (`gh api
    "repos/mikaelandblom-coder/credible-lean/actions/runs?head_sha=<sha>"`, then `.../runs/<id>/jobs`;
    TeX isn't installed in sessions) and fix it if it fails. Its

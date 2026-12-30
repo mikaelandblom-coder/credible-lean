@@ -10,7 +10,7 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
 ## Studies
 Simulation scripts `studies/runs/*.js`, outputs `studies/runs/*.out.txt`. Numbered observations
 S1, S2, … are logged in `studies/LOG.md` (index at its top; add a row
-for each new one). `studies/PLAN.md` is the app plan and its open Pending list;
+for each new one). `studies/PLAN.md` is the app plan and its open Pending list (the app page is frozen: errors and package work only);
 finished items move to `studies/PLAN-done.md`.
 - New studies use the library `studies/runs/lib.js`; guide `studies/ENGINE.md` (data shape, worlds, real data,
   named fits, scores). Name a fit with its version (`L.fit('corrBS/3')`); a changed default gets a new name.
