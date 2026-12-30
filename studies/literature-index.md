@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-876 papers: 253 full text, 448 abstract only, 122 not read, 53 not stated; 171 in references.tex.
+877 papers: 252 full text, 447 abstract only, 125 not read, 53 not stated; 171 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -117,6 +117,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, §10ff, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
 | Bühlmann | 1976 | Minimax credibility | §10fa | abstract only | no |
+| Bühlmann and Jewell | 1979 |  | §10fi | not read | no |
 | Bühlmann | 1985 |  | §10cw | full text | no |
 | Bühlmann & Gisler | 1997 | Credibility in the regression case revisited | §7, §7a, §10e | full text | no |
 | Bühlmann and Bühlmann | 1999 | Selection of credibility regression models | §10cz | full text | no |
@@ -307,11 +308,11 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
 | Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af, §10cy | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
-| Gisler | 1987 |  | §10fh, §10fi | full text | no |
+| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | not read | no |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10fa, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
-| Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bk, §10bl | full text | yes |
-| Gisler & Wüthrich | 2008 | Credibility for the chain ladder reserving method | §4, §7b, §10ax | abstract only | yes |
+| Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bl | full text | yes |
+| Gisler & Wüthrich | 2008 | Credibility for the chain ladder reserving method | §4, §7b, §10ax, §10bk | full text | yes |
 | Gisler | 2019 | The reserve uncertainties in the chain ladder model of Mack revisited | §10ay, §10ba | abstract only | no |
 | Gleser | 1979 | Minimax estimation of a normal mean vector when the covariance matrix is unknown | §10cp | abstract only | no |
 | Gleser | 1986 | Minimax estimators of a normal mean vector for arbitrary quadratic loss and unknown covariance matrix | §10cp | abstract only | no |
@@ -536,7 +537,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack | 1999 | The standard error of chain ladder reserve estimates: recursive calculation and inclusion of a tail factor | §10bm | full text | no |
 | Mack | 2000 | Credible claims reserves: the Benktander method | §10ax, §10bk | full text | yes |
 | Mack & Fackler | 2003 | Exposure-rating in liability reinsurance | §10bh, §10bo | abstract only | no |
-| Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bk, §10bl | full text | yes |
+| Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bl | full text | yes |
 | Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
 | Magnus | 1999 | The traditional pretest estimator | §10dd | not stated | no |
 | Magnus | 2002 |  | §10dn | abstract only | no |
@@ -579,7 +580,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Miyazaki, Judge & Yancey | 1986 | Estimation of Location Parameters Under Nonnormal Errors and Quadratic Loss | §10du | not read | no |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
 | Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | yes |
-| Moran | 1971 | Maximum-likelihood estimation in non-standard conditions | §10co, §10fh, §10fi | full text | no |
+| Moran | 1971 | Maximum-likelihood estimation in non-standard conditions | §10co, §10fh, §10fi | not read | no |
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris and Van Slyke | 1978 |  | §10cz | full text | no |
@@ -596,7 +597,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nelson and Foster | 1992 | Asymptotic filtering theory for univariate ARCH models | §10fa | not read | no |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Neuhaus | 1988 | Risk invariant linear estimation | §10cz, §10da, §10fa | full text | no |
-| Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da, §10fh | full text | yes |
+| Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da, §10fh, §10fi | full text | yes |
 | Neuhaus | 1995 | Balanced credibility estimation | §10fd, §10fh, §10fi | full text | yes |
 | Neuhaus | 1996 | Balanced credibility estimation | §10dk, §10fd | full text | yes |
 | Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch, §10fh | abstract only | no |
@@ -822,7 +823,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Venter | 1989 | A three-way credibility approach to loss reserving | §10ax, §10bi | abstract only | yes |
 | Venter | 1998 | Testing the assumptions of age-to-age factors | §10bm | not read | no |
 | Venter | 2003 | Credibility theory for dummies | §10ca | full text | no |
-| Venter | 2006 | Discussion of The mean square error of prediction in the chain ladder reserving method | §10bk, §10bl | full text | no |
+| Venter | 2006 | Discussion of The mean square error of prediction in the chain ladder reserving method | §10bl | full text | no |
 | Venter & Sahasrabuddhe | 2015 | A Note on Parameter Risk | §10ci | abstract only | no |
 | Verret & Walker | 2025 | Application of the Fay–Herriot model with correlated design errors: the Labour Force Survey experience | §10cr | full text | no |
 | Wacek | 2007 | The Path of the Ultimate Loss Ratio Estimate | §10bb | abstract only | no |

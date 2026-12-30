@@ -66,6 +66,8 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   `projecteuclid.org`, serves free without a login, owner 2026-12-26): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
   propose adding it to the environment.
+- **Never save a PDF** (owner, 2026-12-30): not in the repo, and no copy kept anywhere else. Delete what `fetch_paper.sh`
+  put in `.papers/` once it is read, or pipe a download straight into `pdftotext - -`; read an attached PDF where it lies.
 - Never commit other people's papers (PDFs, full text, long extracts) to the repo,
   from anyone (owner, 2026-12-12): only references and our own notes. `.papers/` is gitignored.
 - Connectors: for the literature rule, search with SciSpace (`search`, `fetch`:
