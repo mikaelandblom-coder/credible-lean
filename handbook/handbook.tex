@@ -1095,6 +1095,22 @@ The shrinkage of step 6 is the best linear predictor for an additive tariff unde
   The error $x_0^\top G_0x_0$ stays, and a mean per year needs the target's mean to be a combination of observed years. On CAS paid data with fitted moments the price of the tilt did not vanish for small companies (S194).
 \end{caveat}
 
+\begin{result}[A shared term: left out, estimated freely, or given credibility]\label{res:threeChoices}
+  A term $Af$ moves the data, one column per level, $\mathbb Ef = 0$, $\cov f = G$, $f$ uncorrelated with the target $\theta$ and the noise; the target is $\theta + g^\top f$. $K \succ 0$ is the covariance without the term, $[X\;A]$ has full column rank (a column per level beside a common mean: use contrasts), $d_0$ are the best weights without the term, $e_0$ their error in a world without it, $u = A^\top d_0 - g$, and $M = (A^\top RA)^{-1}$ is the covariance of the freely estimated effects ($R$ as in Result~\ref{res:sharedPrice}). The error above $e_0$ is
+  \[
+    \text{left out: } u^\top G u, \qquad \text{free: } u^\top M u, \qquad
+    \text{credibility, } G \text{ known: } \min_t\bigl\{t^\top M t + (u - t)^\top G (u - t)\bigr\}.
+  \]
+  So leaving out beats estimating freely iff $u^\top Gu < u^\top Mu$, and credibility is never worse than either; with one level contrast, or $G$ proportional to $M$, it saves at most half of the cheaper one. With a working $cG$ (right $K$ and pattern, $c$ not fitted on the same data) it is never worse than leaving out if $c \le 2$, never worse than free if $c \ge \tfrac12$. With $u = 0$ the three agree.
+  \lean{Credibility.Core.Target.mse_drop_sub_mse_keep}
+  \lean{Credibility.Core.predMse_blup_le_of_ref}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich_fromCols}
+\end{result}
+\use A year, zone or month effect, a group level, a crossed column, a tariff factor on an additive scale. The free choice needs a target it can estimate: not a level without data.
+\begin{caveat}
+  The three side by side are by hand; the links prove the fixed-coefficient form of the border, the factor of two in general form, and the price of leaving out against the best rule. $G$ and $K$ are given: with $G$ fitted, credibility can lose to both. Each level variance separately within a factor two is not enough ($G = I$, working $\operatorname{diag}(\tfrac12, 2)$, $u = (1, -2)$: up to $1.56$ times leaving out). ``Left out'' keeps the other variances; a refitted $\tau^2$ takes up part of the term. No novelty claimed (Findings 124, 134 (d), 146; Toro-Vizcarrondo and Wallace 1968, not read; Swindel 1976).
+\end{caveat}
+
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
 

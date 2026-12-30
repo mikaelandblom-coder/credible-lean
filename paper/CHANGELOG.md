@@ -12,6 +12,14 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-30
+- New, §8, groups: a shared term left out, estimated freely or given credibility, with the three error formulas (no claim of novelty).
+- New, §3 and §8: the exact cost of ignoring correlation, and no border from few years; the spread of yearly totals as an error of a total, and what few years cannot show (Findings 203–205).
+- §8, tariffs: the loop's tariff is too low by about `(p − 1)τ²` when `τ²` is common; the refit is Ma & Jørgensen's (2007).
+- Balance: the full predictor keeps the total for any level correlation when noise is uncorrelated with variance ∝ 1/volume (Gisler 1987).
+- Open directions: the exact interval for `k` under normal noise is in print (Harville & Fenech 1985) and did not keep 95 % on skewed claims in simulated worlds; pulling noise variances (Finding 202).
+- **Corrected:** the year-centred Bühlmann–Straub has been run on the crop data (no gain); it said it had not.
+- Credit added: Cochran (1954), Gning & Pierre-Loti-Viaud (2013), Mack (2000), Mahler (1986) and others.
+- Web version: the figures are drawn again.
 - §9, the Wisconsin tariff: the missing level term does not move the year-aware factor on this fund, and the formula's one-metric assumption does not hold for the fund's version (study 269).
 
 ## 2026-12-29

@@ -475,6 +475,7 @@ Placements for the outlines, not claims; no result here is an article of its own
 
 - **Five closed papers read (2026-12-28; literature §10ee).** *Article 2:* Theorem 6.3 is now a short step from Efron and Morris (1973, Lemma 2), no longer "not found"; the main result (0.84) is not touched. The score's N 3 leaned partly on that theorem: look at N again at the next scoring. *Article 3:* Theorem 3.1(iv) is Isotalo and Puntanen's criterion; the text already claimed only the readings. *Article 1, version 2:* Section 10 now cites Kackar and Harville (1984) directly.
 - **Findings 199–205 (2026-12-28; index rows and a word search of the drafts, not a full reread).** No contradiction seen with articles 1 (version 2), 2 and 3. 201 is in article 3 (Proposition 5.5).
+- **Credit for article 1, version 2 (2026-12-30, from the paper catch-up).** Section 8 could say that Wang, Fuller and Qu (2008, Theorem 1) already have the shift from the BLUP as best among all unbiased rules that keep the total (literature §10ef).
   203 (a) is the exact cost with a *known* mean; article 1's Proposition 4.9 bounds the cost with an estimated mean, so they are two settings. 204 and 205 have no article: the unbiased spread is a short step (N79) and did only partly well on real data (S257).
 
 ## Suggested order
