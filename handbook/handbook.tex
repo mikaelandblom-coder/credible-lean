@@ -363,6 +363,7 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.Core.commonShift_le_add}
 \end{result}
 \use Benchmarking (Wang, Fuller and Qu 2008). As an example, in 2000 random worlds with known moments the shift was never more than about 2\% worse than the best correction (not a bound). Any correction $\gamma$ loses exactly $V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ against the best one, and the common shift loses $\sum_j u_j(\kappa_j - \bar\kappa)^2/V$, the spread of the $\kappa_j$ about their $u$-mean. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
+From the best linear unbiased predictor instead of the blend the common shift is best among all linear unbiased predictors that keep $\sum_j u_j\hmu_j$, for any covariance matrices, correlated cohorts included (Bell, Datta and Ghosh 2013, Theorem~2). With $D$ now that predictor's imbalance it costs $\mathbb E D^2/\sum_j u_j$ on top of it (their (12), written for one total).
 
 \subsection*{Two cohorts}
 
@@ -497,6 +498,14 @@ $\rho = \rho_{12}$.
   first order (Finding 16 example: about $26\%$ too low, the true ones $35\%$ higher).
   \lean{Credibility.Core.linMse_ignoreCorr_stated_two_sided}
 \end{caveat}
+\paragraph{The exact cost for one cohort.} Leaving the correlation out of cohort $j$'s rate (mean, $\tau^2$ and noise variances known) gives the error $z_jv_j$, with $v_j$ its noise variance and $z_j = \tau^2/(\tau^2 + v_j)$. The best linear rule that knows the correlation is better by exactly
+\[
+  z_j^2\,E_j^\top K^{-1}E_j ,
+\]
+$E_j$ the noise covariances of cohort $j$ with the others. If the noise correlation matrix has its eigenvalues in $[1 - d, 1 + D]$, $d < 1$, the saving as a share of $z_jv_j$ lies between $z_jS_j/(1 + D)$ and $z_jS_j/(1 - d)$, $S_j = \sum_{i \ne j}(1 - z_i)r_{ij}^2$: own credibility times the squared correlations, each weighted by how little the other cohort's data are believed. The excess-error form is Goldberger's (1962) and Harville's (1976).
+  \lean{Credibility.Core.Estimates.mse_knownRate}
+  \lean{Credibility.Core.predMse_ignoring_sub_best}
+  \lean{Credibility.Core.ignoredShare_bounds_of_eigenvalues}
 
 \begin{result}[The best predictor on any wrong table]\label{res:workingTable}
   Any design and target; working moments $K', \ell', v'$ in place of $K, \ell, v$. If every combination $d^\top x + sY$ free of $\beta$ has true
@@ -906,7 +915,7 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \end{result}
 \use Credibility on top of a GLM: fit the tariff in credibility weights, not volume weights, shrink its covariate part by $\hat\gamma_Q$ (or $\hat\gamma$ with one year), then blend each entity toward its own tariff.
 \begin{caveat}
-  $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55. $\hat\gamma_Q$ is too large by the entity levels' part: add $\widehat{\tau^2}\,T\operatorname{tr}(V_t^{-1}LL^\top)$ to $Q/(T - 1)$. With equal volumes and known variances leaving it out costs at most $k/(4J)$ of the error ($J$ entities), so it matters only with few entities per covariate (by hand). On Wisconsin the term left $\hat\gamma_Q$ unchanged ($\widehat{\tau^2} = 0$; at most $0.03$ lower at S148's larger values), but there $\chi^2$ and $Q$ use two sandwich covariances, not the formula's one noise-only $V_t$, so it does not cover that $\hat\gamma_Q$ exactly (S269). After shrinking, reset the tariff's level in $w m^{2-p}$ (Handbook~(30)), not in total losses (on the Wisconsin property fund, S148).
+  $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55. $\hat\gamma_Q$ is too large by the entity levels' part: add $\widehat{\tau^2}\,T\operatorname{tr}(V_t^{-1}LL^\top)$ to $Q/(T - 1)$. With equal volumes and known variances leaving it out costs at most $k/(4J)$ of the error ($J$ entities), so it matters only with few entities per covariate (by hand). On Wisconsin the term left $\hat\gamma_Q$ unchanged ($\widehat{\tau^2} = 0$; at most $0.03$ lower at S148's larger values), but there $\chi^2$ and $Q$ use two sandwich covariances, not the formula's one noise-only $V_t$, so it does not cover that $\hat\gamma_Q$ exactly (S269). Fitting the second step alone, as if the tariff effects were clean data, gives the same predictor but wrong standard errors and cannot estimate the variances (Piepho, Williams and Ogutu 2013, from whom the predictor is a short step). After shrinking, reset the tariff's level in $w m^{2-p}$ (Handbook~(30)), not in total losses (on the Wisconsin property fund, S148).
 \end{caveat}
 
 \begin{result}[A multiplicative tariff: ratios with effective volumes]\label{res:ratioUnits}
@@ -996,9 +1005,9 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   \lean{Credibility.TariffLoop.tendsto_loop}
   \lean{Credibility.TariffLoop.refit_balanced}
 \end{result}
-\use For $p > 1$ never take the level from an offset GLM: refit in the weights $w(1 - z)$, or rescale each class.
+\use For $p > 1$ do not iterate the loop with an offset GLM. Refit in the weights $w(1 - z)$ (Ma and J{\o}rgensen 2007), or, for entities in several classes, multiply the loop's GLM weights by $\hat U^{p-1}$. The refit's mean equation has the true tariff as its only root, for any $\kappa$, $p$ and $\tau^2$ by class, if the volumes say nothing about the claims beyond the tariff (Finding~206, by hand). In a simulation with 3 entities per cell no gain was seen: no difference in three worlds, and in the fourth the refit was worse (S260).
 \begin{caveat}
-  A crossed multiplicative tariff can be overpriced in plain total, and so can a class when entities change class. Outside $1 \le p \le 2$ there can be several fixed points (Finding~151).
+  A crossed multiplicative tariff can be overpriced in plain total, and so can a class when entities change class. Outside $1 \le p \le 2$ there can be several fixed points (Finding~151). Scaling the prices to the total repairs only part, and no one factor repairs the tariff when $\tau^2$ differs between classes (Finding~206).
   \lean{Credibility.TariffLoop.crossed_overprices}
 \end{caveat}
 
@@ -1825,6 +1834,14 @@ With independent cohorts, no fitted correlation, the same expected claims per un
 \begin{caveat}
   Fails for a $\hat\tau^2$ cut at zero without level differences, and for a blend whose average is refitted under correlation (Finding~144). That the two terms are about equal is not proved here. The inequality for the best linear predictor is known (Zimmerman and Cressie 1992).
 \end{caveat}
+\paragraph{A total: the spread of its years.} With $a_t$ year $t$'s share of the volume (all under $\frac12$) and $Q_t$ the squared distance of year $t$'s total rate from own experience's total,
+\[
+  \hat S = \frac{\sum_t a_t^2Q_t/(1 - 2a_t)}{1 + \sum_t a_t^2/(1 - 2a_t)}
+\]
+is on average exactly the squared error of own experience's total ($s^2/T$ for equal years), and of any fit whose rates are shifted to that total. No correlation is estimated; any correlation between cohorts and any claims law with a variance. It needs constant levels, years that do not depend on each other, and each cohort's share of the volume constant (Finding~204; a short step from Ibragimov and M\"uller 2010).
+  \lean{Credibility.TotalSpread.integral_spreadError}
+  \lean{Credibility.TotalSpread.integral_spreadError_shifted}
+It is an average, not a kept probability: the $t$ limit is exact for normal data only, and with one bad year in ten often none has been seen. With dependent years it can be far too small. No upper limit for a total's yearly variance is finite and right without an assumption about the law; with kurtosis at most $\kappa$, a finite 95\,\% limit needs at least $13$ years at $\kappa = 3$ and $32$ at $\kappa = 9$, necessary and not shown to be enough (Finding~205, by hand). Say how many years a stated error rests on, and which largest year is assumed possible.
 
 \begin{result}[When a column is worth its price]\label{res:columnWorth}
   Extra design columns $A$ with coefficients $\gamma$, known $K$, both rules best linear unbiased for their design, $h$ what the smaller rule misses of the target's columns:
@@ -1840,7 +1857,7 @@ With independent cohorts, no fitted correlation, the same expected claims per un
 \end{result}
 \use A trend or a rating factor: one border for every cohort, volume and year.
 \begin{caveat}
-  Not a theorem about a rule that selects by the estimated border, and a $\widehat{\tau^2}$ refitted without the column takes up part of it.
+  Not a theorem about a rule that selects by the estimated border, and a $\widehat{\tau^2}$ refitted without the column takes up part of it. The rule needs $\Var\hat\gamma$, whose plug-in value is too small on average (unbiased moments, $\hat K \succ 0$), so a column is kept too often (normal data, translation-invariant fit; reasoned, not measured; Finding~146).
 \end{caveat}
 
 \begin{result}[The best predictor's price over the blend on the same fit]\label{res:blupPrice}
@@ -4443,8 +4460,19 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.WholeFit.pooled_fit_best}
   \lean{Credibility.WholeFit.pooled_fit_ceiling}
   \lean{Credibility.WholeFit.pull_reverses}
+  \item[{203. When a correlation is worth modelling.}] Ignoring it costs exactly $z_j^2E_j^\top K^{-1}E_j$ (Result~\ref{res:ignoreCorr}). No usable border was found, in the size of the correlations and the number of years, for when a whole estimated table pays (by hand and simulated).
+  \lean{Credibility.Core.predMse_ignoring_sub_best}
+  \item[{204. The spread of the yearly totals is an honest error of a total, on average.}] Result~\ref{res:statedError}. The price of keeping that total: for uncorrelated cohorts with noise $\sigma^2/w_j$, own experience's total has at most $1/\bar z$ times the best linear total's error, $\bar z$ the volume-weighted credibility (by hand). Tried once on real data (S257, US county murders, not insurance): for next year's miss it was less wrong than B\"uhlmann--Straub's stated error (the 90\,\% interval held 86.5\,\% against 60.5\,\%) but still too small; most of the gain came from a noise variance per county, without correlation (seen after the fact). That test bears only weakly on the formula and confirms nothing.
+  \lean{Credibility.TotalSpread.integral_spreadError_shifted}
+  \item[{205. What $T$ years cannot show, however many cohorts.}] A shock year so rare that it has not come leaves no trace, and all cohorts would have had it together. No finite upper limit without an assumption; under a normal common shock with variance $\varphi$ and equal loadings $\lambda$, a floor of $\lambda^2\varphi/T$ for the level (by hand; Result~\ref{res:statedError}).
+  \item[{206. The loop's tariff is too low by about $(p-1)\tau^2$.}] To first order, one factor for the whole tariff when $\kappa$ is right and $\tau^2$ is the same everywhere (few entities without claims, very large claims not carrying the variance); refitting in the weights $w(1-z)$ repairs any tariff in the limit of many entities (by hand; Result~\ref{res:tariffLoopPow}).
   \item[{207. Skewed claims do not change the case against testing first.}] For the portfolio's volume-weighted total, in the limit, noise variances known (by hand). A very small cohort can be an exception (Result~\ref{res:alwaysFit}).
   \item[{208. Always fit or test, noise variances estimated from skewed claims.}] As with known variances for one pooled scale; not for own variances, and not in general for pulled ones (by hand; Result~\ref{res:alwaysFit}).
+  \item[{209. One collective figure can serve every cohort although the covariances differ.}] Uncorrelated levels with variance $\tau^2 > 0$, noise variances $v_j$ and covariances $c_{ij}$, unknown mean, $J \ge 2$. One weighted average $Q$ and factors $z_j \ne 0$ give every cohort's best linear unbiased rule iff $c_{ij} = A_j - u_jf_i$ ($i \ne j$) and $v_j = u_j + A_j - u_jf_j$ for some $u_j \ne -\tau^2$, $A_j$, $f_j$; then $z_j = \tau^2/(\tau^2 + u_j)$. $Q$ is in general not the best estimate of the mean. A special condition that real covariances need not meet (by hand).
+  \item[{210. Covariances that do not fit together: a singular $K$ may have no best rule.}] If $K$, $\ell$ and $\Var m$ are moments of actual random variables, a best rule exists as soon as an unbiased one does. Put together separately they need not have one; with an invertible $K$ the mistake does not show in the rule, and the stated error can be negative. Check that the whole table, target included, is a covariance matrix.
+  \lean{Credibility.Core.Target.exists_isBest}
+  \lean{Credibility.Core.no_minimum_example}
+  \item[{211. Variances wrong by $20\,\%$ can cost far more than $4\,\%$ when the errors are correlated.}] The $4\,\%$ needs uncorrelated errors, or one factor for all error variances with right correlations. Two cohorts, level variance $1$, correlation $0.99$ assumed rightly, error variances assumed $100, 100$ and truly $80, 120$: the first cohort's error is $2.03$ times the best (computed).
 \end{description}
 
 \end{document}
