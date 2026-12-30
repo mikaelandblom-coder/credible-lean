@@ -2240,9 +2240,10 @@ lost by not using the best of them all?
   variances and covariances of the errors; then $z_j = \tau^2/(\tau^2 + u_j)$. Proof: the book, chapter 3; not in Lean.
 \end{remark}
 
-\begin{remark}[Finding 210: covariances that do not fit together (by hand)]\label{rem:Core_incompatible}
+\begin{remark}[Finding 210: covariances that do not fit together]\label{rem:Core_incompatible}
+  \uses{thm:Singular_exists, thm:Singular_examples}
   For positive definite $K$ the best rule exists whatever $\ell$ is. For singular $K$ it exists when $K$, $\ell$ and the variance of the target are moments of the same
-  random variables, and need not otherwise: $K = 0$, $\ell = (1, 0)$, one unknown mean. Proof: the book, chapter 2; not in Lean.
+  random variables, and need not otherwise: $K = 0$, $\ell = (1, 0)$, one unknown mean (Theorems~\ref{thm:Singular_exists}, \ref{thm:BestPremium}, \ref{thm:Singular_examples}).
 \end{remark}
 
 \begin{proposition}[The price is positive when $b = e_j$]\label{prop:Core_price_pos_single}
@@ -2538,6 +2539,69 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   \leanok
   \uses{lem:PremiumClass_parabola}
   By Lemma~\ref{lem:PremiumClass_parabola} $p$ is best iff $2tC + t^2\,\mathbb E(q - p)^2 \ge 0$ for all $t$ and $q$, with $C = \mathbb E[(p - m)(q - p)]$, and that holds iff $C = 0$. Take $t = 1$ for the price; two best premiums have price zero.
+\end{proof}
+
+\begin{lemma}[The first-order condition for a singular covariance matrix]\label{lem:Singular_normal}
+  \lean{Credibility.Core.exists_mulVec_eq_iff, Credibility.Core.forall_predMse_le_iff_normal, Credibility.Core.mulVec_eq_zero_iff_quad,
+        Credibility.Core.predMse_le_iff_of_normal, Credibility.Core.predMse_of_normal}
+  \leanok
+  \uses{def:Blup}
+  Let $K \succeq 0$ and $X$ be any design. $d$ has the smallest $\mathrm{mse}$ among the weights with the same $X^Td$ iff $Kd - \ell = X\lambda$ for some $\lambda$. Then the other weights that do as well are the $e$ with $X^Te = X^Td$ and $K(e - d) = 0$,
+  and with $X^Td = x_0$, $\mathrm{mse}(d) = v - \ell^Td + x_0^T\lambda$ (the last for any $K$).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_pythagoras}
+  Along $d + th$, $X^Th = 0$, the error is a parabola in $t$ with slope $2h^T(Kd - \ell)$ at $0$. So $Kd - \ell$ is orthogonal to the null space of $X^T$, that is, in the column space of $X$. The converse is Lemma~\ref{lem:Blup_pythagoras}; $h^TKh = 0$ iff $Kh = 0$.
+\end{proof}
+
+\begin{theorem}[When the system can be solved]\label{thm:Singular_exists}
+  \lean{Credibility.Core.exists_normal_iff, Credibility.Core.dotProduct_eq_zero_of_jointCov, Credibility.Core.posSemidef_of_jointCov,
+        Credibility.Core.exists_normal_of_jointCov}
+  \leanok
+  \uses{def:Blup, def:blup_joint}
+  Let $K \succeq 0$. $Kd - X\lambda = \ell$, $X^Td = x_0$ has a solution iff some $d$ has $X^Td = x_0$ and $h^T\ell = 0$ for every $h$ with $X^Th = 0$ and $Kh = 0$. The second condition holds when the joint covariance matrix of data and target is positive semidefinite.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Singular_normal}
+  The system with $-\lambda$ in the place of $\lambda$ has the symmetric matrix $\begin{pmatrix}K&X\\X^T&0\end{pmatrix}$, so it can be solved iff $(\ell, x_0)$ is orthogonal to its null space. If $Kh + Xg = 0$ and $X^Th = 0$ then $h^TKh = 0$, so $Kh = 0$ and $Xg = 0$, and $x_0^Tg = d^TXg = 0$.
+  If $Kh = 0$, the variance of $th^Tx - Y$ is $v - 2th^T\ell$, which is nonnegative for all $t$ only if $h^T\ell = 0$.
+\end{proof}
+
+\begin{theorem}[The best unbiased linear premium]\label{thm:BestPremium}
+  \lean{Credibility.Core.Target.unbiased, Credibility.Core.Target.unbiased_iff, Credibility.Core.Target.portLin_mem, Credibility.Core.portLin_mix,
+        Credibility.Core.Target.closedUnderMixing, Credibility.Core.Target.memLp_of_mem, Credibility.Core.Target.sub_eq_contrast,
+        Credibility.Core.Target.variance_portLin_add, Credibility.Core.Target.jointCov_posSemidef, Credibility.Core.Target.posSemidef,
+        Credibility.Core.Target.sqErr_portLin, Credibility.Core.Target.isBest_iff_normal, Credibility.Core.Target.isBest_iff_isBest,
+        Credibility.Core.Target.exists_isBest, Credibility.Core.Target.isBest_ae_eq, Credibility.Core.Target.isBest_weights_iff,
+        Credibility.Core.Target.weights_unique_iff, Credibility.Core.Target.sqErr_eq_quad, Credibility.Core.Target.sqErr_of_normal}
+  \leanok
+  \uses{def:Blup_Target, def:PremiumClass, def:blup_joint}
+  Let $x$ and $Y$ be random variables as in Definition~\ref{def:Blup_Target}, $K$ possibly singular, $X$ any design.
+  (a) $d^Tx$ is unbiased whatever $\beta$ is iff $X^Td = x_0$. These premiums are closed under mixing, and two of them differ by some $h^Tx$ with $X^Th = 0$, which has mean zero.
+  (b) Among them $d^Tx$ is best iff $Kd - \ell = X\lambda$ for some $\lambda$; so the same weights are best for every $\beta$.
+  (c) If there is one, there is a best one. It is unique almost surely; its weights are unique iff $X^Th = 0$, $Kh = 0$ only for $h = 0$.
+  (d) $\mathrm{MSE}(e^Tx) = \mathrm{MSE}(d^Tx) + (e - d)^TK(e - d)$ for best $d$, and $\mathrm{MSE}(d^Tx) = v - \ell^Td + x_0^T\lambda$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_unbiased, thm:Blup_mse_true, thm:PremiumClass_price, lem:Singular_normal, thm:Singular_exists, lem:Blup_pythagoras, lem:Blup_moments_lin}
+  The error of $d^Tx$ is $\mathrm{mse}(d)$ (Theorem~\ref{thm:Blup_mse_true}), and the joint covariance matrix of actual variables is positive semidefinite; then Lemma~\ref{lem:Singular_normal} and Theorem~\ref{thm:Singular_exists}. Uniqueness is Theorem~\ref{thm:PremiumClass_price}.
+\end{proof}
+
+\begin{theorem}[Numbers that do not belong together]\label{thm:Singular_examples}
+  \lean{Credibility.Core.not_exists_normal_example, Credibility.Core.no_minimum_example, Credibility.Core.isEmpty_target_example,
+        Credibility.Core.normal_not_minimum_example}
+  \leanok
+  \uses{def:Blup, def:Blup_Target}
+  Let two observations have one common unknown mean. With $K = 0$ and $\ell = (1, 0)$ the system has no solution, $\mathrm{mse}$ has no minimum over the weights with sum one, and no random variables have these moments.
+  With $K = -I$ and $\ell = 0$ the system has the solution $d = (1/2, 1/2)$, which is not a minimum.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Singular_exists, thm:BestPremium}
+  $\mathrm{mse}(d) = v - 2d_1$ in the first case. Actual moments would give $\ell_1 = 0$ (Theorem~\ref{thm:Singular_exists}). In the second, $(1, 0)$ has the smaller value.
 \end{proof}
 
 % STAIRS

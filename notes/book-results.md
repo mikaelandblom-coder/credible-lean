@@ -20,10 +20,11 @@ confirm them when it takes up the second list. "Paper" means proved in the book,
 |---|---|---|
 | Prop. `prop:add`, covariances add | none looked for beyond the moment layer | all: paper |
 | Thm `thm:price`, best premium and price, any class closed under mixing | `isBest_iff_orthogonal`, `IsBest.sqErr_eq`, `IsBest.ae_eq`; equal means: `isBest_iff_cov`, `IsBest.sqErr_eq_var` (`Core/PremiumClass.lean`; definitions `sqErr`, `ClosedUnderMixing`, `IsBest`) | |
-| Thm `thm:linear` (a) | `unbiased_iff` | closed under mixing (one line) |
-| (b) "if", and (d) `eq:pricequad` | `predMse_eq_add_of_normal` (any symmetric `K`, any `X`) | "only if" for singular `K` |
-| (b) "only if", (c), invertible `K` | `mulVec_blup`, `eq_blup_of_normal`, `blup_optimal`, `blup_unique`, `predMse_eq_blup_add` | existence and uniqueness for singular `K` |
-| (d) `eq:msebest` | for the closed form: `predMse_blup` | singular `K` |
+| Thm `thm:linear` (a) | `Target.unbiased_iff` (one law for each `β`), `Target.closedUnderMixing`, `Target.sub_eq_contrast` (`Moments/BestPremium.lean`) | |
+| (b), any positive semidefinite `K` | `Target.isBest_iff_normal`, `Target.isBest_iff_isBest` (same weights for every `β`); in numbers `forall_predMse_le_iff_normal` (`Core/BlupSingular.lean`) | |
+| (c) | `Target.exists_isBest`, `Target.isBest_ae_eq`, `Target.weights_unique_iff`; in numbers `exists_normal_iff` | |
+| (d) | `Target.sqErr_eq_quad`, `Target.sqErr_of_normal` | |
+| Remark `rem:compatible` | `not_exists_normal_example`, `no_minimum_example`, `isEmpty_target_example`, `normal_not_minimum_example` | |
 | Cor. `cor:formula` | the definition of `blup`, `predMse_blup` | the premium form `x₀ᵀβ̂ + ℓᵀK⁻¹(y − Xβ̂)` |
 | Prop. `prop:targets` (a) | `blup_smul_add` (two targets) | `r` targets; singular `K` |
 | (b) next year's outcome | none | all: paper |
@@ -60,7 +61,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
 
 1. **Done 2026-12-30** (`Core/PremiumClass.lean`). **The price theorem for square-integrable premiums** (backs `thm:price`, on which everything else rests). For `m`, and a set `𝒫` of functions in L² with `P + t(Q − P) ∈ 𝒫` for all real `t`:
    `P*` minimises `E(P − m)²` over `𝒫` iff `E[(P* − m)(P − P*)] = 0` for all `P ∈ 𝒫`; then `E(P − m)² = E(P* − m)² + E(P − P*)²`; the minimiser is a.e. unique. Mathlib's affine version (`EuclideanGeometry.orthogonalProjection`) needs a direction with an orthogonal projection; the theorem here takes the best premium as given and needs no completeness, so it is proved directly.
-2. **The best unbiased linear rule for singular `K`** (backs `thm:linear` (b)–(d)). `K` positive semidefinite, `ℓ` in the range that comes from actual moments (hypothesis: the block matrix `[K ℓ; ℓᵀ v]` is positive semidefinite), `x₀` in the range of `Xᵀ`:
+2. **Done 2026-12-30** (`Core/BlupSingular.lean`, `Moments/BestPremium.lean`). **The best unbiased linear rule for singular `K`** (backs `thm:linear` (b)–(d)). `K` positive semidefinite, `ℓ` in the range that comes from actual moments (hypothesis: the block matrix `[K ℓ; ℓᵀ v]` is positive semidefinite), `x₀` in the range of `Xᵀ`:
    a solution of the bordered system exists; every solution is a minimiser and the reverse; minimisers differ by `h` with `Xᵀh = 0`, `Kh = 0`; `MSE = v − ℓᵀd* + x₀ᵀλ`. With the counterexample `K = 0`, `ℓ = (1,0)` when the block matrix is not positive semidefinite.
 3. **Volume-weighted means lose nothing, general form** (backs `prop:means`): unequal histories, any covariances of the levels, any target that is a combination of the levels.
 4. **Any finite number of targets, and next year's outcome** (backs `prop:targets`).
