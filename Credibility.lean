@@ -234,3 +234,4 @@ import Credibility.Fitting.YearEffect
 import Credibility.Fitting.YearShift
 import Credibility.Fitting.YearShiftOneRho
 import Credibility.Core.CohortMeans
+import Credibility.Core.PremiumClass

@@ -2503,6 +2503,45 @@ Wolf (2004), and the one-factor covariance of single-index portfolios.
   Lemma~\ref{lem:Blup_pythagoras} with an empty design.
 \end{proof}
 
+\subsection*{The best premium in any class closed under mixing}
+
+The base of the book (\texttt{book/}): premiums are square-integrable random variables, and no covariance matrix is needed to say which one is best. The sections above are the linear case. Known: the projection theorem.
+
+\begin{definition}[Classes closed under mixing]\label{def:PremiumClass}
+  \lean{Credibility.Core.sqErr, Credibility.Core.ClosedUnderMixing, Credibility.Core.IsBest}
+  \leanok
+  Let $m$ be the target and $\mathcal P$ a set of square-integrable random variables, with $\mathrm{MSE}(p) = \mathbb E(p - m)^2$. $\mathcal P$ is closed under mixing if $p + t(q - p) \in \mathcal P$ for all $p, q \in \mathcal P$ and all real $t$;
+  $p \in \mathcal P$ is best if no $q \in \mathcal P$ has a smaller $\mathrm{MSE}$.
+\end{definition}
+
+\begin{lemma}[The parabola]\label{lem:PremiumClass_parabola}
+  \lean{Credibility.Core.integral_sq_quad, Credibility.Core.sqErr_mix, Credibility.Core.sqErr_nonneg, Credibility.Core.sqErr_comm,
+        Credibility.Core.sqErr_eq_zero_iff, Credibility.Core.sqErr_eq_add_of_orthogonal, Credibility.Core.sqErr_eq_variance}
+  \leanok
+  \uses{def:PremiumClass}
+  $\mathrm{MSE}(p + t(q - p)) = \mathrm{MSE}(p) + 2t\,\mathbb E[(p - m)(q - p)] + t^2\,\mathbb E(q - p)^2$. $\mathbb E(q - p)^2 = 0$ iff $q = p$ almost surely, and it is $\operatorname{Var}(q - p)$ when the means are equal.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the square and integrate.
+\end{proof}
+
+\begin{theorem}[The best premium and the price of another]\label{thm:PremiumClass_price}
+  \lean{Credibility.Core.isBest_iff_orthogonal, Credibility.Core.IsBest.sqErr_eq, Credibility.Core.IsBest.ae_eq,
+        Credibility.Core.isBest_iff_cov, Credibility.Core.IsBest.sqErr_eq_var}
+  \leanok
+  \uses{def:PremiumClass}
+  Let $\mathcal P$ be closed under mixing and $p \in \mathcal P$. Then $p$ is best iff $\mathbb E[(p - m)(q - p)] = 0$ for every $q \in \mathcal P$. If so, $\mathrm{MSE}(q) = \mathrm{MSE}(p) + \mathbb E(q - p)^2$ for every $q \in \mathcal P$, and every best premium equals $p$ almost surely.
+  If all premiums of $\mathcal P$ have the same mean, the condition is $\cov(p - m, q - p) = 0$ and the price is $\operatorname{Var}(q - p)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:PremiumClass_parabola}
+  By Lemma~\ref{lem:PremiumClass_parabola} $p$ is best iff $2tC + t^2\,\mathbb E(q - p)^2 \ge 0$ for all $t$ and $q$, with $C = \mathbb E[(p - m)(q - p)]$, and that holds iff $C = 0$. Take $t = 1$ for the price; two best premiums have price zero.
+\end{proof}
+
+% STAIRS
+
 \section*{Under symmetric noise: the plug-in predictor (distribution layer)}
 
 This section assumes symmetric noise; nothing else depends on it.
