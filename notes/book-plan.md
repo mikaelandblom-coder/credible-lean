@@ -171,17 +171,17 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 - Cover: the owner's picture, made with ChatGPT from a description by Claude (said in the preface); title and author are set in LaTeX.
 
 ## 12. Reading list for Parts I and II (2026-12-30; PDFs wanted from the owner)
-Drawn from what the book cites and `studies/literature.md` has not read in full; no new search by topic. DOIs from SciSpace records; Cleveland's only resolves at doi.org, title not checked.
-Project Euclid and the NC State repository answer this environment with a bot check.
+Drawn from what the book cites and `studies/literature.md` has not read in full; no new search by topic. DOIs from SciSpace records, Cleveland's from OpenAlex. Corrected the same day: Cleveland's DOI was first given from memory and was wrong (…422),
+and Swindel (1976) was listed although its 1974 report version had been read in full (`studies/literature.md` §10cv).
+Project Euclid answers this environment with a bot check.
 **Part I** (could change a credit or a sentence):
 - Goldberger (1962), 10.1080/01621459.1962.10480665
 - Rao (1952), Sankhya 12, 27-42, or Lehmann and Scheffé (1950), Sankhya 10, 305-340
 - Bühlmann and Straub (1970), English translation
 - Zyskind (1967), 10.1214/aoms/1177698779
-- Cleveland (1971), 10.1214/aoms/1177693422
+- Cleveland (1971), Ann. Math. Statist. 42(2), 616-624, 10.1214/aoms/1177693411
 - Harville (1981), 10.1214/aos/1176345467
-- Swindel (1976), 10.1080/03610927608827423
-- Schaible (1978), ASA Proc. Survey Research Methods, 741-746
+- Schaible (1978), Proc. Survey Research Methods Section, ASA, 741-746 (title also cited with "Weight"); only an extract read
 **Part II, groups and crossed levels (ch. 5):**
 - Jewell (1975), collateral data, hierarchical model
 - Taylor (1979), 10.1080/03461238.1979.10413705
