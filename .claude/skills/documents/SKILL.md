@@ -90,6 +90,9 @@ and the blueprint; the others point to it. Don't restate across them.
   `main`.
 
 ## Keeping the documents current
+- Before every push that touches a document (owner, 2026-12-30): `python3 scripts/prepush_check.py` (CI's checks that need
+  neither Lean nor TeX). After the push, look at the CI run's result before calling the work done.
+- Install TeX and build locally only for figures, new macros, larger tables or build settings; CI compiles the rest.
 - "Pending" is a queue, not a parking place. The SessionStart hook runs
   `scripts/pending_status.py`: per document, its open Pending items, the oldest
   one's age, and the Lean commits since it last changed.
