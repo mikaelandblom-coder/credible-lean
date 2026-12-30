@@ -312,7 +312,7 @@ Consider unbiased linear premiums.
   \item Let $e$ have mean zero, finite variance and covariance zero with every $y_i$ and with $m$. Then the best premium for $m$ is also best for $m+e$, and every premium in $\cU$ has its mean squared error raised by $\Var(e)$.
 \end{enumerate}
 \end{proposition}
-\status{proved below; for two targets and the weights of Corollary~\ref{cor:formula}, (a) is also checked in Lean; the rest on paper only.}
+\status{proved below; also checked in Lean.}
 \begin{proof}
 \emph{(a)} Let $d_k$, $\nu_k$ (in the place of $\lambda$), $\ell_k$ and $x_{0k}$ belong to target $k$. The target $\sum_kg_km_k$ has covariance $\sum_kg_k\ell_k$ with the data and mean $(\sum_kg_kx_{0k})\T\beta$. By linearity $d=\sum_kg_kd_k$ and $\lambda=\sum_kg_k\nu_k$ satisfy \eqref{eq:bordered} for it.
 

@@ -18,6 +18,8 @@ singular and `X` need not have full column rank; only first and second moments a
   the premium; `Target.isBest_weights_iff`, `Target.weights_unique_iff` say when the weights are unique;
 * `Target.sqErr_eq_quad`, `Target.sqErr_of_normal`: the price `(d - d*)ᵀK(d - d*)`, the best error
   `v - ℓᵀd* + x₀ᵀλ`;
+* `isBest_sum_linPremiums`: best premiums add over any finite number of targets (`prop:targets` (a));
+  `Target.sqErr_add_noise`: next year's outcome has the same best premium (`prop:targets` (b));
 * `Target.jointCov_posSemidef`: the table `[K ℓ; ℓᵀ v]` of actual moments is positive semidefinite;
   `isEmpty_target_example`: no random variables have `K = 0`, `ℓ = (1, 0)` (Finding 210).
 -/
@@ -35,6 +37,56 @@ lemma portLin_mix {Ω n : Type*} [Fintype n] (x : n → Ω → ℝ) (d e : n →
     mul_sum, ← sum_add_distrib]
   exact sum_congr rfl fun i _ => by ring
 
+section Linear
+
+variable {Ω : Type*} [MeasurableSpace Ω] {n q ι : Type*} [Fintype n] [Fintype q] [Fintype ι]
+  {X : Matrix n q ℝ} {x : n → Ω → ℝ} {x₀ : q → ℝ} {P : Measure Ω}
+
+/-- The linear premiums `dᵀx` with `Xᵀd = x₀`. -/
+def linPremiums (X : Matrix n q ℝ) (x : n → Ω → ℝ) (x₀ : q → ℝ) : Set (Ω → ℝ) :=
+  {p | ∃ d, Xᵀ *ᵥ d = x₀ ∧ p = portLin x d}
+
+omit [Fintype q] in
+lemma memLp_of_mem_linPremiums (hx : ∀ i, MemLp (x i) 2 P) {p : Ω → ℝ}
+    (hp : p ∈ linPremiums X x x₀) : MemLp p 2 P := by
+  obtain ⟨d, -, rfl⟩ := hp
+  exact memLp_finsetSum _ fun i _ => (hx i).const_mul (d i)
+
+omit [MeasurableSpace Ω] [Fintype q] in
+lemma closedUnderMixing_linPremiums (X : Matrix n q ℝ) (x : n → Ω → ℝ) (x₀ : q → ℝ) :
+    ClosedUnderMixing (linPremiums X x x₀) := by
+  rintro _ ⟨d, hd, rfl⟩ _ ⟨e, he, rfl⟩ t
+  exact ⟨d + t • (e - d), by rw [mulVec_add, mulVec_smul, mulVec_sub, hd, he, sub_self, smul_zero,
+    add_zero], portLin_mix _ _ _ _⟩
+
+/-- **Several targets** (book, `prop:targets` (a)), any finite number, `K` and `X` arbitrary: if `p k`
+is the best unbiased linear premium for `m k`, whose design vector is `x₀ k`, then `∑ₖ gₖpₖ` is the
+best one for `∑ₖ gₖmₖ`. -/
+theorem isBest_sum_linPremiums (hx : ∀ i, MemLp (x i) 2 P) {m p : ι → Ω → ℝ} {x₀ : ι → q → ℝ}
+    (hm : ∀ k, MemLp (m k) 2 P) (h : ∀ k, IsBest P (m k) (linPremiums X x (x₀ k)) (p k))
+    (g : ι → ℝ) :
+    IsBest P (∑ k, g k • m k) (linPremiums X x (∑ k, g k • x₀ k)) (∑ k, g k • p k) := by
+  choose d hd hp using fun k => (h k).1
+  have hs : ∑ k, g k • p k = portLin x (∑ k, g k • d k) := by
+    funext ω
+    simp only [hp, portLin, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_sum, sum_mul]
+    rw [sum_comm]
+    exact sum_congr rfl fun i _ => sum_congr rfl fun k _ => by ring
+  have hXs : Xᵀ *ᵥ (∑ k, g k • d k) = ∑ k, g k • x₀ k := by
+    simp only [mulVec_sum, mulVec_smul, hd]
+  refine IsBest.sum g hm (fun k => closedUnderMixing_linPremiums X x (x₀ k))
+    (fun k _ => memLp_of_mem_linPremiums hx) h (closedUnderMixing_linPremiums _ _ _)
+    (fun _ => memLp_of_mem_linPremiums hx) ⟨_, hXs, hs⟩ ?_
+  rintro _ ⟨e, he, rfl⟩ k
+  refine ⟨d k + (e - ∑ j, g j • d j), ?_, ?_⟩
+  · rw [mulVec_add, mulVec_sub, he, hXs, sub_self, add_zero, hd]
+  · rw [hs, hp]
+    funext ω
+    simp only [portLin, Pi.add_apply, Pi.sub_apply, ← sum_sub_distrib, ← sum_add_distrib]
+    exact sum_congr rfl fun i _ => by ring
+
+end Linear
+
 namespace Target
 
 variable {Ω : Type*} [MeasurableSpace Ω] {n q : Type*} [Fintype n] [Fintype q]
@@ -42,8 +94,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {n q : Type*} [Fintype n] [Fintype q]
   {P : Measure Ω}
 
 /-- The unbiased linear premiums: all `dᵀx` with `Xᵀd = x₀`. -/
-def unbiased (T : Target K ℓ v X x₀ β P) : Set (Ω → ℝ) :=
-  {p | ∃ d, Xᵀ *ᵥ d = x₀ ∧ p = portLin T.x d}
+def unbiased (T : Target K ℓ v X x₀ β P) : Set (Ω → ℝ) := linPremiums X T.x x₀
 
 /-- **Unbiased whatever `β` is** (book, `thm:linear` (a)): with one law `P β` for each `β`,
 `E(dᵀx) = E Y` for every `β` iff `Xᵀd = x₀`. -/
@@ -59,14 +110,10 @@ variable (T : Target K ℓ v X x₀ β P)
 lemma portLin_mem {d : n → ℝ} (hd : Xᵀ *ᵥ d = x₀) : portLin T.x d ∈ T.unbiased := ⟨d, hd, rfl⟩
 
 /-- The unbiased linear premiums are closed under mixing. -/
-theorem closedUnderMixing : ClosedUnderMixing T.unbiased := by
-  rintro _ ⟨d, hd, rfl⟩ _ ⟨e, he, rfl⟩ t
-  exact ⟨d + t • (e - d), by rw [mulVec_add, mulVec_smul, mulVec_sub, hd, he, sub_self, smul_zero,
-    add_zero], portLin_mix _ _ _ _⟩
+theorem closedUnderMixing : ClosedUnderMixing T.unbiased := closedUnderMixing_linPremiums X T.x x₀
 
-lemma memLp_of_mem {p : Ω → ℝ} (hp : p ∈ T.unbiased) : MemLp p 2 P := by
-  obtain ⟨d, -, rfl⟩ := hp
-  exact T.memLp_portLin d
+lemma memLp_of_mem {p : Ω → ℝ} (hp : p ∈ T.unbiased) : MemLp p 2 P :=
+  memLp_of_mem_linPremiums T.x_memLp hp
 
 variable [IsProbabilityMeasure P]
 
@@ -186,6 +233,29 @@ theorem sqErr_of_normal {d : n → ℝ} {c : q → ℝ} (hd : Xᵀ *ᵥ d = x₀
     (hc : K *ᵥ d - ℓ = X *ᵥ c) :
     sqErr P T.Y (portLin T.x d) = v - ℓ ⬝ᵥ d + x₀ ⬝ᵥ c := by
   rw [T.sqErr_portLin hd, predMse_of_normal v hc hd]
+
+/-- **Next year's outcome** (book, `prop:targets` (b)): let `ε` have mean zero and covariance zero
+with every data cell and with the target. Then every unbiased linear premium has `Var ε` added to its
+error for the target `Y + ε`, and the best ones are the same. -/
+theorem sqErr_add_noise {ε : Ω → ℝ} (hε : MemLp ε 2 P) (h0 : P[ε] = 0)
+    (hx : ∀ i, cov[T.x i, ε; P] = 0) (hY : cov[T.Y, ε; P] = 0) :
+    (∀ p ∈ T.unbiased, sqErr P (T.Y + ε) p = sqErr P T.Y p + Var[ε; P])
+      ∧ ∀ p, IsBest P (T.Y + ε) T.unbiased p ↔ IsBest P T.Y T.unbiased p := by
+  have horth : ∀ p ∈ T.unbiased, ∫ ω, (p ω - T.Y ω) * ε ω ∂P = 0 := by
+    intro p hp
+    have hpL := T.memLp_of_mem hp
+    obtain ⟨d, -, rfl⟩ := hp
+    have hc : cov[portLin T.x d, ε; P] = 0 := by
+      unfold portLin
+      rw [covariance_fun_sum_left (fun i => (T.x_memLp i).const_mul (d i)) hε]
+      exact sum_eq_zero fun i _ => by rw [covariance_const_mul_left, hx, mul_zero]
+    have h := covariance_sub_left hpL T.Y_memLp hε
+    rw [hc, hY, sub_zero, covariance_eq_sub (hpL.sub T.Y_memLp) hε, h0, mul_zero, sub_zero] at h
+    exact h
+  have hv : ∫ ω, ε ω ^ 2 ∂P = Var[ε; P] :=
+    (variance_of_integral_eq_zero hε.aestronglyMeasurable.aemeasurable h0).symm
+  exact ⟨fun p hp => by rw [sqErr_add_target T.Y_memLp (T.memLp_of_mem hp) hε (horth p hp), hv],
+    fun p => isBest_add_target_iff T.Y_memLp hε (fun _ => T.memLp_of_mem) horth⟩
 
 end Target
 

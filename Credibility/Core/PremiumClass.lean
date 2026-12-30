@@ -13,7 +13,9 @@ for any set of square-integrable functions.
 * `IsBest.sqErr_eq`: then `E(q - m)² = E(p - m)² + E(q - p)²`: the last term is the price of `q`;
 * `IsBest.ae_eq`: two best premiums are equal almost surely;
 * `isBest_iff_cov`, `IsBest.sqErr_eq_var`: the same with covariance and variance when all
-  premiums of the class have the same mean.
+  premiums of the class have the same mean;
+* `IsBest.sum`: best premiums add over targets; `isBest_add_target_iff`, `sqErr_add_target`: a term of
+  the target that no premium can follow changes no ranking (book, `prop:targets`).
 
 Existence of a best premium is not claimed. Mathlib's `EuclideanGeometry.orthogonalProjection` is the
 version for an affine subspace whose direction has an orthogonal projection; here the best premium is given,
@@ -127,6 +129,55 @@ theorem ae_eq (h : IsBest P m 𝒞 p) (hm : MemLp m 2 P) (h𝒞 : ClosedUnderMix
   linarith [hq.2 p h.1, sqErr_nonneg P p q]
 
 end IsBest
+
+/-- **Several targets** (book, `prop:targets` (a)): if `p k` is best in the class `𝒟 k` for the target
+`m k`, then `∑ₖ gₖpₖ` is best for `∑ₖ gₖmₖ` in any class `𝒞` containing it in which the differences
+`q - ∑ₖ gₖpₖ` are differences allowed in every `𝒟 k`. No condition on the numbers `gₖ`. -/
+theorem IsBest.sum {ι : Type*} [Fintype ι] {m p : ι → Ω → ℝ} {𝒟 : ι → Set (Ω → ℝ)} (g : ι → ℝ)
+    (hm : ∀ k, MemLp (m k) 2 P) (h𝒟 : ∀ k, ClosedUnderMixing (𝒟 k))
+    (hL𝒟 : ∀ k, ∀ q ∈ 𝒟 k, MemLp q 2 P) (h : ∀ k, IsBest P (m k) (𝒟 k) (p k))
+    (h𝒞 : ClosedUnderMixing 𝒞) (hL : ∀ q ∈ 𝒞, MemLp q 2 P) (hmem : ∑ k, g k • p k ∈ 𝒞)
+    (hdiff : ∀ q ∈ 𝒞, ∀ k, p k + (q - ∑ j, g j • p j) ∈ 𝒟 k) :
+    IsBest P (∑ k, g k • m k) 𝒞 (∑ k, g k • p k) := by
+  have hmm : MemLp (∑ k, g k • m k) 2 P := memLp_finsetSum' _ fun k _ => (hm k).const_smul _
+  rw [isBest_iff_orthogonal hmm h𝒞 hL hmem]
+  intro q hq
+  have hD : MemLp (q - ∑ j, g j • p j) 2 P := (hL q hq).sub (hL _ hmem)
+  have hi : ∀ k, Integrable (fun ω => g k * ((p k ω - m k ω) * (q - ∑ j, g j • p j) ω)) P :=
+    fun k => (((hL𝒟 k _ (h k).1).sub (hm k)).integrable_mul hD).const_mul _
+  have e : ∀ ω, ((∑ k, g k • p k) ω - (∑ k, g k • m k) ω) * (q ω - (∑ k, g k • p k) ω)
+      = ∑ k, g k * ((p k ω - m k ω) * (q - ∑ j, g j • p j) ω) := fun ω => by
+    simp only [Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
+      ← Finset.sum_sub_distrib, Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  rw [integral_congr_ae (.of_forall e), integral_finsetSum _ fun k _ => hi k]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  have h0 := (isBest_iff_orthogonal (hm k) (h𝒟 k) (hL𝒟 k) (h k).1).1 (h k) _ (hdiff q hq k)
+  simp only [Pi.add_apply, add_sub_cancel_left] at h0
+  rw [integral_const_mul, h0, mul_zero]
+
+/-- A term `ε` added to the target, orthogonal to the error `p - m`, adds `Eε²` to the error. -/
+theorem sqErr_add_target {ε : Ω → ℝ} (hm : MemLp m 2 P) (hp : MemLp p 2 P) (hε : MemLp ε 2 P)
+    (h : ∫ ω, (p ω - m ω) * ε ω ∂P = 0) :
+    sqErr P (m + ε) p = sqErr P m p + ∫ ω, ε ω ^ 2 ∂P := by
+  have h1 : Integrable (fun ω => (p ω - m ω) ^ 2) P := (hp.sub hm).integrable_sq
+  have h2 : Integrable (fun ω => (p ω - m ω) * ε ω) P := (hp.sub hm).integrable_mul hε
+  have e : ∀ ω, (p ω - (m + ε) ω) ^ 2
+      = (p ω - m ω) ^ 2 - 2 * ((p ω - m ω) * ε ω) + ε ω ^ 2 := fun ω => by
+    simp only [Pi.add_apply]; ring
+  have h12 : Integrable (fun ω => (p ω - m ω) ^ 2 - 2 * ((p ω - m ω) * ε ω)) P :=
+    h1.sub (h2.const_mul 2)
+  rw [sqErr, sqErr, integral_congr_ae (.of_forall e), integral_add h12 hε.integrable_sq,
+    integral_sub h1 (h2.const_mul 2), integral_const_mul, h, mul_zero, sub_zero]
+
+/-- **A term that no premium of the class can follow** (book, `prop:targets` (b)): if `ε` is
+orthogonal to every error `q - m`, the premiums best for `m + ε` are those best for `m`. -/
+theorem isBest_add_target_iff {ε : Ω → ℝ} (hm : MemLp m 2 P) (hε : MemLp ε 2 P)
+    (hL : ∀ q ∈ 𝒞, MemLp q 2 P) (h : ∀ q ∈ 𝒞, ∫ ω, (q ω - m ω) * ε ω ∂P = 0) :
+    IsBest P (m + ε) 𝒞 p ↔ IsBest P m 𝒞 p := by
+  refine and_congr_right fun hp => forall₂_congr fun q hq => ?_
+  rw [sqErr_add_target hm (hL p hp) hε (h p hp), sqErr_add_target hm (hL q hq) hε (h q hq),
+    add_le_add_iff_right]
 
 section EqualMeans
 

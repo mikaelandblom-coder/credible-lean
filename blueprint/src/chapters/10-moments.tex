@@ -2570,7 +2570,8 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
 \end{proof}
 
 \begin{theorem}[The best unbiased linear premium]\label{thm:BestPremium}
-  \lean{Credibility.Core.Target.unbiased, Credibility.Core.Target.unbiased_iff, Credibility.Core.Target.portLin_mem, Credibility.Core.portLin_mix,
+  \lean{Credibility.Core.linPremiums, Credibility.Core.memLp_of_mem_linPremiums, Credibility.Core.closedUnderMixing_linPremiums,
+        Credibility.Core.Target.unbiased, Credibility.Core.Target.unbiased_iff, Credibility.Core.Target.portLin_mem, Credibility.Core.portLin_mix,
         Credibility.Core.Target.closedUnderMixing, Credibility.Core.Target.memLp_of_mem, Credibility.Core.Target.sub_eq_contrast,
         Credibility.Core.Target.variance_portLin_add, Credibility.Core.Target.jointCov_posSemidef, Credibility.Core.Target.posSemidef,
         Credibility.Core.Target.sqErr_portLin, Credibility.Core.Target.isBest_iff_normal, Credibility.Core.Target.isBest_iff_isBest,
@@ -2588,6 +2589,54 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   \leanok
   \uses{lem:Blup_unbiased, thm:Blup_mse_true, thm:PremiumClass_price, lem:Singular_normal, thm:Singular_exists, lem:Blup_pythagoras, lem:Blup_moments_lin}
   The error of $d^Tx$ is $\mathrm{mse}(d)$ (Theorem~\ref{thm:Blup_mse_true}), and the joint covariance matrix of actual variables is positive semidefinite; then Lemma~\ref{lem:Singular_normal} and Theorem~\ref{thm:Singular_exists}. Uniqueness is Theorem~\ref{thm:PremiumClass_price}.
+\end{proof}
+
+\begin{theorem}[Several targets]\label{thm:Targets_sum}
+  \lean{Credibility.Core.IsBest.sum}
+  \leanok
+  \uses{def:PremiumClass, thm:PremiumClass_price}
+  Let $p_k$ be best in a class $\mathcal D_k$, closed under mixing, for the target $m_k$, $k = 1, \dots, r$. Let $\mathcal P$ be closed under mixing with $p = \sum_k g_kp_k \in \mathcal P$ and $p_k + (q - p) \in \mathcal D_k$ for every $q \in \mathcal P$.
+  Then $p$ is best in $\mathcal P$ for $\sum_k g_km_k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PremiumClass_price}
+  $\mathbb E[(p - \sum g_km_k)(q - p)] = \sum_k g_k\,\mathbb E[(p_k - m_k)(q - p)] = 0$ by Theorem~\ref{thm:PremiumClass_price} in each $\mathcal D_k$.
+\end{proof}
+
+\begin{theorem}[Best linear premiums add over targets]\label{thm:Targets_linear}
+  \lean{Credibility.Core.isBest_sum_linPremiums}
+  \leanok
+  \uses{thm:Targets_sum, thm:BestPremium}
+  Let $p_k$ be best among the $d^Tx$ with $X^Td = x_{0k}$ for the target $m_k$, $k = 1, \dots, r$. Then $\sum_k g_kp_k$ is best among the $d^Tx$ with $X^Td = \sum_k g_kx_{0k}$ for $\sum_k g_km_k$. No condition on $K$ or $X$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Targets_sum, thm:BestPremium}
+  A premium $q$ of the combined class minus $\sum_k g_kp_k$ is a contrast, so Theorem~\ref{thm:Targets_sum} applies.
+\end{proof}
+
+\begin{theorem}[A term that no premium can follow]\label{thm:Targets_added}
+  \lean{Credibility.Core.sqErr_add_target, Credibility.Core.isBest_add_target_iff}
+  \leanok
+  \uses{def:PremiumClass}
+  If $\mathbb E[(q - m)\varepsilon] = 0$, then $\mathbb E(q - m - \varepsilon)^2 = \mathbb E(q - m)^2 + \mathbb E\varepsilon^2$. If this holds for every $q$ of a class $\mathcal P$, the best premiums for $m + \varepsilon$ are those for $m$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the square.
+\end{proof}
+
+\begin{theorem}[Next year's outcome]\label{thm:Targets_noise}
+  \lean{Credibility.Core.Target.sqErr_add_noise}
+  \leanok
+  \uses{thm:Targets_added, thm:BestPremium}
+  Let $\varepsilon$ have mean zero and covariance zero with every $x_i$ and with $Y$. Then every unbiased linear premium has $\operatorname{Var}\varepsilon$ added to its error for the target $Y + \varepsilon$, and the best ones are the same as for $Y$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Targets_added, thm:BestPremium}
+  $\mathbb E[(q - Y)\varepsilon] = \cov(q - Y, \varepsilon) = 0$; Theorem~\ref{thm:Targets_added}.
 \end{proof}
 
 \begin{theorem}[Numbers that do not belong together]\label{thm:Singular_examples}

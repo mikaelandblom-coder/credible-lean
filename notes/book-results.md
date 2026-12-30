@@ -26,8 +26,8 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | (d) | `Target.sqErr_eq_quad`, `Target.sqErr_of_normal` | |
 | Remark `rem:compatible` | `not_exists_normal_example`, `no_minimum_example`, `isEmpty_target_example`, `normal_not_minimum_example` | |
 | Cor. `cor:formula` | the definition of `blup`, `predMse_blup` | the premium form `x₀ᵀβ̂ + ℓᵀK⁻¹(y − Xβ̂)` |
-| Prop. `prop:targets` (a) | `blup_smul_add` (two targets) | `r` targets; singular `K` |
-| (b) next year's outcome | none | all: paper |
+| Prop. `prop:targets` (a) | `isBest_sum_linPremiums` (`Moments/BestPremium.lean`; any classes: `IsBest.sum`, `Core/PremiumClass.lean`); weights for `K ≻ 0`: `blup_smul_add` | |
+| (b) next year's outcome | `Target.sqErr_add_noise`; any class: `sqErr_add_target`, `isBest_add_target_iff` | |
 | Prop. `prop:means` | `blup_cells_eq_aggMat_mulVec_blupWeight` (`Core/CohortMeans.lean`): uncorrelated levels, same years for all, one cohort as target | unequal histories, correlated levels, general targets |
 
 ### Chapter 3, Where the credibility factor comes from
@@ -64,7 +64,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
 2. **Done 2026-12-30** (`Core/BlupSingular.lean`, `Moments/BestPremium.lean`). **The best unbiased linear rule for singular `K`** (backs `thm:linear` (b)–(d)). `K` positive semidefinite, `ℓ` in the range that comes from actual moments (hypothesis: the block matrix `[K ℓ; ℓᵀ v]` is positive semidefinite), `x₀` in the range of `Xᵀ`:
    a solution of the bordered system exists; every solution is a minimiser and the reverse; minimisers differ by `h` with `Xᵀh = 0`, `Kh = 0`; `MSE = v − ℓᵀd* + x₀ᵀλ`. With the counterexample `K = 0`, `ℓ = (1,0)` when the block matrix is not positive semidefinite.
 3. **Volume-weighted means lose nothing, general form** (backs `prop:means`): unequal histories, any covariances of the levels, any target that is a combination of the levels.
-4. **Any finite number of targets, and next year's outcome** (backs `prop:targets`).
+4. **Done 2026-12-30** (`Core/PremiumClass.lean`, `Moments/BestPremium.lean`). **Any finite number of targets, and next year's outcome** (backs `prop:targets`).
 5. **The premium form of the best rule** (backs the last line of `cor:formula`).
 6. **When one collective estimate serves all cohorts** (backs `prop:onecollective`; found while writing, not in Lean in any form). With uncorrelated levels of variance `τ² > 0` and error covariance `V`: there are a weighted average `Q` and factors
    `zⱼ ≠ 0` with `zⱼȲⱼ + (1 − zⱼ)Q` best for every `j`, iff there are `uⱼ ≠ −τ²`, `Aⱼ`, `fⱼ` with `Vᵢⱼ = Aⱼ − uⱼfᵢ` for `i ≠ j` and `Vⱼⱼ = uⱼ + Aⱼ − uⱼfⱼ`. Worked example: `τ² = 900`, `v = (1300, 1100, 900)`, covariances `300, 200, 100`, all factors `1/2`, `Q = (2, 3, 4)/9`
