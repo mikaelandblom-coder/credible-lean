@@ -1,7 +1,7 @@
 # The book's results and Lean
 
-Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The names were looked up by reading the files, not by running Lean: a Lean chat should
-confirm them when it takes up the second list. "Paper" means proved in the book, on paper only.
+Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The names were looked up by reading the files, not by running Lean, except those of `thm:price`,
+`thm:linear`, `rem:compatible`, `thm:stairs`, `thm:wrong` and `thm:total`, which were built and checked 2026-12-30: a Lean chat should confirm the others when it takes up the second list. "Paper" means proved in the book, on paper only.
 
 ## 1. Result → Lean
 
@@ -45,15 +45,15 @@ confirm them when it takes up the second list. "Paper" means proved in the book,
 ### Chapter 4, The staircase
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
-| Thm `thm:stairs` | one step, matrix form: `predMse_affine_eq_add`, `predMse_affine_eq_blup_add` | any classes; the chain |
+| Thm `thm:stairs` | `sqErr_eq_staircase` (`Price/Staircase.lean`); one step in matrix form: `predMse_affine_eq_add`, `predMse_affine_eq_blup_add` | |
 | Prop. `prop:known`, known mean | none seen in this form | all: paper |
 | Prop. `prop:bayes`, conditional mean | none looked for | all: paper |
 | Prop. `prop:line`, best factor | `BlendMoments` (`Core/Blend.lean`), equal means | premiums with different means |
-| Thm `thm:wrong` (b), a wrong table | `Core.predMse_blup_working_le` (`Price/WorkingBound.lean`) | any class closed under mixing; singular `K` |
+| Thm `thm:wrong` (b), a wrong table ((a) is its assumption) | `IsBest.sqErr_working_le` (`Price/Staircase.lean`); matrix form `Core.predMse_blup_working_le` (`Price/WorkingBound.lean`) | |
 | Cor. `cor:wrong` (a) | `linMse_ignoreCorr_le_two_sided`, `linMse_ignoreCorr_equicorr_le` | |
 | (b) wrong `κ` | `Core.predMse_blup_sub_le_best` (`Price/WrongK.lean`) | |
 | (c) wrong variances | none | all: paper |
-| Thm `thm:total` | `balance_blup_cost` (observed volume-weighted total) | any total; that the common shift is the only best one |
+| Thm `thm:total` | (a) `Target.unbiased_total`, (b) `Target.sum_sqErr_total`; any classes: `sum_sqErr_eq_total`, `sum_sqErr_total_le`, `sum_sqErr_total_eq_iff` (`Price/Staircase.lean`); observed volume-weighted total: `balance_blup_cost` | |
 | Bound for the best blend, `(1 + ρ₊)/ρ₋` (in the open question) | none | all: paper |
 
 ## 2. What Lean should prove
@@ -70,8 +70,8 @@ In order of use to the book. Each is a known fact or a short proof that the book
    `zⱼ ≠ 0` with `zⱼȲⱼ + (1 − zⱼ)Q` best for every `j`, iff there are `uⱼ ≠ −τ²`, `Aⱼ`, `fⱼ` with `Vᵢⱼ = Aⱼ − uⱼfᵢ` for `i ≠ j` and `Vⱼⱼ = uⱼ + Aⱼ − uⱼfⱼ`. Worked example: `τ² = 900`, `v = (1300, 1100, 900)`, covariances `300, 200, 100`, all factors `1/2`, `Q = (2, 3, 4)/9`
    although the best estimate of the mean is `(5, 6, 7)/18`. No literature search has been made; do one before anything is called new.
 7. **The mean squared error of the Bühlmann–Straub premium** and of the premium under equal covariances (backs `eq:bsmse`, `thm:equal`): `c + τ²(1 − zⱼ) + τ²(1 − zⱼ)²/z•`, and `z• ≠ 0` under equal covariances.
-8. **The wrong-table bound in any class closed under mixing** (backs `thm:wrong`): two quadratic forms `N`, `Ñ` on the plane with `aÑ ≤ N ≤ AÑ`; the printed proof is ten lines and needs no matrices. Item 1 first.
-9. **The common shift is the only best way to reach a total** (backs `thm:total` (b)): the identity `Σ gⱼDⱼ² − B²/g• = Σ gⱼ(Dⱼ − B/g•)²` and item 1.
-10. **The staircase** (backs `thm:stairs`): induction on item 1.
+8. **Done 2026-12-30** (`Price/Staircase.lean`). **The wrong-table bound in any class closed under mixing** (backs `thm:wrong`): two quadratic forms `N`, `Ñ` on the plane with `aÑ ≤ N ≤ AÑ`; the printed proof is ten lines and needs no matrices. Item 1 first.
+9. **Done 2026-12-30** (`Price/Staircase.lean`). **The common shift is the only best way to reach a total** (backs `thm:total` (b)): the identity `Σ gⱼDⱼ² − B²/g• = Σ gⱼ(Dⱼ − B/g•)²` and item 1.
+10. **Done 2026-12-30** (`Price/Staircase.lean`). **The staircase** (backs `thm:stairs`): induction on item 1.
 11. **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error, short argument printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
 12. **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`): one-variable calculus, low priority; both known or a short step from Mahler (1986).

@@ -44,7 +44,7 @@ simulated setting with skewed data it cancelled most of the middle term (−0.03
 *Correction to drafts 1 and 2:* they said the identity stops at fitted rules and at choosing a model from the data. The two-term form does; the three-term form covers both. What it does not give is the size of the terms.
 
 **Status.** Known mathematics: the projection argument is classical, its sources are to be traced. In Lean: step 2 in matrix form for positive definite `K` (`Core.predMse_eq_blup_add`), step 3 (`Core.predMse_affine_eq_add`),
-step 4 (`Core.Target.integral_sq_plugIn`; normal case `plugIn_mse_of_normal`). Not found in Lean, a task for a later chat: step 2 as covariances of premiums, with `K` singular.
+step 4 (`Core.Target.integral_sq_plugIn`; normal case `plugIn_mse_of_normal`). Step 2 as covariances of premiums, with `K` singular: in Lean since 2026-12-30 (`Core/PremiumClass.lean`, `Moments/BestPremium.lean`).
 
 ## 3. Notation: settle first
 *Settled 2026-12-29* in the book's Appendix A (`book/chapters/notation.tex`): `Y_jt`, `μ` for true levels only, `v_j` and `c_ij` for the errors of the means, `K` single observations, `K̄` cohort means, `κ = σ²/τ²`, `φ` dispersion, `ψ` share within a group. The list below is the original one.

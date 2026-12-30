@@ -2604,7 +2604,47 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   $\mathrm{mse}(d) = v - 2d_1$ in the first case. Actual moments would give $\ell_1 = 0$ (Theorem~\ref{thm:Singular_exists}). In the second, $(1, 0)$ has the smaller value.
 \end{proof}
 
-% STAIRS
+\begin{theorem}[The staircase]\label{thm:Staircase}
+  \lean{Credibility.Core.sqErr_eq_staircase}
+  \leanok
+  \uses{def:PremiumClass}
+  Let $\mathcal P_0 \supseteq \dots \supseteq \mathcal P_k$ be closed under mixing, with best premiums $b_0, \dots, b_k$ for the same target. For $p \in \mathcal P_k$,
+  $\mathrm{MSE}(p) = \mathrm{MSE}(b_0) + \sum_{i<k}\mathbb E(b_i - b_{i+1})^2 + \mathbb E(p - b_k)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PremiumClass_price}
+  Induction on $k$: Theorem~\ref{thm:PremiumClass_price} in each class.
+\end{proof}
+
+\begin{theorem}[The cost of a wrong table, any class]\label{thm:PremiumClass_working}
+  \lean{Credibility.Core.quad_nonneg_of_ne, Credibility.Core.IsBest.sqErr_working_le}
+  \leanok
+  \uses{def:PremiumClass}
+  Let $\mathcal P$ be closed under mixing, and let the variables be square integrable under the true and the believed law. If $a\,\widetilde{\mathrm{MSE}}(q) \le \mathrm{MSE}(q) \le A\,\widetilde{\mathrm{MSE}}(q)$ for every $q \in \mathcal P$, $0 < a \le A$, then the premium that is best under the
+  believed law has at most $(a + A)^2/(4aA)$ times the true error of the best premium. Theorem~\ref{thm:Working_any} is the matrix form.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:PremiumClass_parabola, thm:PremiumClass_price, lem:wielandt}
+  On the line through the two best premiums both errors are quadratic forms, the believed one without a cross term; Lemma~\ref{lem:wielandt}.
+\end{proof}
+
+\begin{theorem}[Rates with a given total]\label{thm:PremiumClass_total}
+  \lean{Credibility.Core.sum_mul_sq_eq_shift, Credibility.Core.sum_sqErr_eq_total, Credibility.Core.sum_sqErr_total_le, Credibility.Core.sum_sqErr_total_eq_iff,
+        Credibility.Core.Target.unbiased_total, Credibility.Core.Target.sum_sqErr_total}
+  \leanok
+  \uses{def:PremiumClass, def:Blup_Target, thm:BestPremium}
+  Let $b_j$ be best for target $m_j$ in a class closed under mixing, $g_j > 0$ with sum $g_\bullet$, and $r_j$ members of the classes with $\sum_j g_jr_j = S$. With $B = S - \sum_j g_jb_j$,
+  $\sum_j g_j\mathrm{MSE}(r_j) \ge \sum_j g_j\mathrm{MSE}(b_j) + \mathbb E B^2/g_\bullet$, with equality iff $r_j = b_j + B/g_\bullet$ almost surely for every $j$.
+  For unbiased linear premiums from the same data, with $S$ unbiased and linear for $\sum_j g_jm_j$: the shifted rates are unbiased and linear, they add up to $S$, each has the error of $b_j$ plus $\operatorname{Var}(B)/g_\bullet^2$, and $\mathbb E B^2 = \operatorname{Var} B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PremiumClass_price, lem:PremiumClass_parabola, lem:Blup_moments_lin}
+  With $D_j = r_j - b_j$: $\sum_j g_jD_j^2 = B^2/g_\bullet + \sum_j g_j(D_j - B/g_\bullet)^2$. Take expectations and use Theorem~\ref{thm:PremiumClass_price} for each $j$.
+\end{proof}
+
 
 \section*{Under symmetric noise: the plug-in predictor (distribution layer)}
 

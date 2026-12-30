@@ -144,7 +144,7 @@ Let $\cP_1\supseteq\cP_2\supseteq\dots\supseteq\cP_k$ be classes of premiums, ea
   \MSE(P)=\MSE(P_1^*)+\sum_{i=1}^{k-1}\E(P_i^*-P_{i+1}^*)^2+\E(P-P_k^*)^2 .
 \]
 \end{theorem}
-\status{proved below, on paper only; a single step, for linear premiums and in matrix form, is also checked in Lean.}
+\SL
 \begin{proof}
 $P_{i+1}^*\in\cP_{i+1}\subseteq\cP_i$, so Theorem~\ref{thm:price} in the class $\cP_i$ gives $\MSE(P_{i+1}^*)=\MSE(P_i^*)+\E(P_{i+1}^*-P_i^*)^2$ for $i=1,\dots,k-1$. In the class $\cP_k$ it gives $\MSE(P)=\MSE(P_k^*)+\E(P-P_k^*)^2$. Add these equations.
 \end{proof}
@@ -211,7 +211,7 @@ Let $P^*$ be best in $\cP$ under the true assumptions and $\tilde P$ under the b
   \item $\displaystyle\MSE(\tilde P)\le\frac{(a+A)^2}{4aA}\,\MSE(P^*)$.
 \end{enumerate}
 \end{theorem}
-\status{proved below; (b) is also checked in Lean for unbiased linear premiums, positive definite covariance matrices and $X$ of full column rank.}
+\SL
 \begin{proof}
 (a) is the assumption for $P=\tilde P$. For (b) let $D=\tilde P-P^*$, and for real $s$ and $t$ put
 \[
@@ -280,7 +280,7 @@ In the setting of Definition~\ref{def:model} let $m_1,\dots,m_J$ be targets for 
   with equality if and only if $P_j=P_j^*+B/g_\bullet$ with probability one for every $j$.
 \end{enumerate}
 \end{theorem}
-\status{proved below; the total cost of the common shift in (a) is also checked in Lean for the levels of the cohorts, the observed volume-weighted total and positive definite $\Kb$, the rest on paper only.}
+\SL
 \begin{proof}
 Both $S$ and $\sum_jg_jP^*_j$ are unbiased for the same target, so $B$ is a contrast: it is linear and has mean zero for every $\beta$. This gives the first sentence of (a), and the second is \eqref{eq:pricevar}, as the difference to $P_j^*$ is $B/g_\bullet$.
 
