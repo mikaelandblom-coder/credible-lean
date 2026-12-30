@@ -74,6 +74,13 @@ $P-P^*$ has weights $\left(-\tfrac4{15},\tfrac13,-\tfrac1{15}\right)$ and varian
 \]
 The mean squared error should then be $600+300=900$. It is: the own mean misses $\mu_2$ only by its noise, whose variance is $9000/10=900$.
 
+Figure~\ref{fig:best:triangle} shows why the two numbers add. Let the distance between two random variables be the root of the mean square of their difference. The best premium is the allowed one nearest to the target, so the line to the target meets the allowed premiums at a right angle; ``uncorrelated'' is that right angle. The rest is the theorem of Pythagoras: $600+300=900$.
+
+\begin{figure}[ht]\centering
+\input{figures/best-triangle}
+\caption{The price of a simpler rule as a right triangle, drawn to scale for cohort 2 and its own mean. The numbers are the squares of the sides. The horizontal line stands for all allowed premiums, here the mixtures of $P^*$ and $P$.}\label{fig:best:triangle}
+\end{figure}
+
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l ccc rrr@{}}
 \toprule
@@ -102,6 +109,7 @@ have different weights and always give the same premium. The best premium is uni
 
 \section{How to do it}\label{sec:best:how}
 
+\begin{howto}
 \begin{enumerate}
   \item \textbf{List the error terms.} For every reason why an observation differs from the overall mean, write one term with mean zero. Say which observations share it and how large its variance is.
   \item \textbf{Build the covariances.} If the terms are uncorrelated with each other, their covariance tables add. Let $K$ hold the covariances of the data $y=(y_1,\dots,y_n)$ and $\ell$ those between the data and the target.
@@ -125,6 +133,7 @@ have different weights and always give the same premium. The best premium is uni
   \item \textbf{Read off the error.} The best premium is $P^*=d\T y$ and its mean squared error is $\Var(m)-\ell\T d+\lambda$. In the example this is $900-600+300=600$.
   \item \textbf{Price a simpler rule.} For weights $d'$ that also sum to one, the extra error is $(d'-d)\T K(d'-d)$. If it is small, use the simpler rule.
 \end{enumerate}
+\end{howto}
 
 \paragraph{A new term changes the list, not the method.} Add the \texttt{shock} column, which holds $\lambda_js_t$, to the twelve observations of the corner. The shock has $\omega^2=400$ and loadings $1$, $0.5$ and $1.5$ for cohorts 1 to 3. The third row of the table in step~2 is then added to $K$, and the same
 system is solved with twelve observations. Cohort~2's twelve weights are given in Table~\ref{tab:best:shock}. The mean squared error rises from 600 to \N{sh.mse}, and the premium, computed from the observations with the shock, is \N{sh.prem}.

@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[bookaxis,width=0.88\textwidth,height=8.4cm,xmin=0,xmax=2250,ymin=0.3,ymax=10.7,y dir=reverse,xlabel={Mean squared error},ymajorgrids=false,xmajorgrids,
+  ytick={1,...,10},yticklabels={\N{f.r1.name} (\N{f.r1.w}),\N{f.r2.name} (\N{f.r2.w}),\N{f.r3.name} (\N{f.r3.w}),\N{f.r4.name} (\N{f.r4.w}),\N{f.r5.name} (\N{f.r5.w}),\N{f.r6.name} (\N{f.r6.w}),\N{f.r7.name} (\N{f.r7.w}),\N{f.r8.name} (\N{f.r8.w}),\N{f.r9.name} (\N{f.r9.w}),\N{f.r10.name} (\N{f.r10.w})},
+  ylabel={Cohort (volume)},legend style={at={(0.98,0.97)},anchor=north east,draw=gridgray,font=\footnotesize,cells={anchor=west}},legend cell align=left]
+\addplot[only marks,mark=*,mark size=2.2pt,cred] coordinates {(\N{f.r1.c},1) (\N{f.r2.c},2) (\N{f.r3.c},3) (\N{f.r4.c},4) (\N{f.r5.c},5) (\N{f.r6.c},6) (\N{f.r7.c},7) (\N{f.r8.c},8) (\N{f.r9.c},9) (\N{f.r10.c},10)};
+\addplot[only marks,mark=o,mark size=4pt,line width=0.9pt,cred] coordinates {(\N{f.r1.f},1) (\N{f.r2.f},2) (\N{f.r3.f},3) (\N{f.r4.f},4) (\N{f.r5.f},5) (\N{f.r6.f},6) (\N{f.r7.f},7) (\N{f.r8.f},8) (\N{f.r9.f},9) (\N{f.r10.f},10)};
+\addplot[only marks,mark=diamond*,mark size=3.4pt,own] coordinates {(\N{f.r1.o},1) (\N{f.r2.o},2) (\N{f.r3.o},3) (\N{f.r4.o},4) (\N{f.r5.o},5) (\N{f.r6.o},6) (\N{f.r7.o},7) (\N{f.r8.o},8) (\N{f.r9.o},9) (\N{f.r10.o},10)};
+\addplot[only marks,mark=square*,mark size=2.3pt,coll] coordinates {(\N{f.r1.a},1) (\N{f.r2.a},2) (\N{f.r3.a},3) (\N{f.r4.a},4) (\N{f.r5.a},5) (\N{f.r6.a},6) (\N{f.r7.a},7) (\N{f.r8.a},8) (\N{f.r9.a},9) (\N{f.r10.a},10)};
+\legend{best rule,classical rule,own mean only,collective figure only}
+\end{axis}
+\end{tikzpicture}

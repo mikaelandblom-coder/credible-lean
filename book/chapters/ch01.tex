@@ -28,18 +28,30 @@ The mean weighted by volume is \N{one.m4} and the total volume is $w=10$. The ta
 \[
   Y_t=\mu+a+e_t .
 \]
-Here $\mu+a$ is the cohort's true cost, and $e_t$ is the chance in year $t$. The \emph{level} $a$ says how the cohort differs from the tariff. It is the same every year. Over many cohorts and years both are zero on average. We never see $a$ or $e_t$ alone, but we suppose that we know how large they typically are:
+Here $\mu+a$ is the cohort's true cost, and $e_t$ is the chance in year $t$. The \emph{level} $a$ says how the cohort differs from the tariff. It is the same every year. Over many cohorts and years both are zero on average. Figure~\ref{fig:one:errors} shows both for cohort~2. In practice we never see $a$ or $e_t$ alone, but we suppose that we know how large they typically are:
 \begin{itemize}
   \item cohorts differ from the tariff with variance $\tau^2=900$, a standard deviation of 30 euros;
   \item the chance in an observation with volume $w_t$ has variance $9000/w_t$, and the chances of different years are uncorrelated, so the chance in the mean over volume 10 has variance $v=900$ and standard deviation 30.
 \end{itemize}
 The ratio $\kappa=9000/900=10$, that is 10\,000 policy-years, is the volume at which the two are equally large. Cohort~2 has exactly this volume.
 
+\begin{figure}[ht]\centering
+\input{figures/one-errors}
+\caption{The two errors of cohort 2. The level is the same every year; the chance is new every year. Only a simulation can show the line of the true cost.}\label{fig:one:errors}
+\end{figure}
+
 \paragraph{Mixing.} A premium with weight $z$ on the own mean is $P=z\cdot\N{one.m4}+(1-z)\cdot200$. Its error contains $z$ times the chance and $1-z$ times the level. If chance and level are uncorrelated, the mean squared error is
 \[
   900\,z^2+900\,(1-z)^2 .
 \]
 It is 900 for $z=0$ (the tariff) and for $z=1$ (the own mean), and smallest at $z=\tfrac12$, where it is 450. The rate is $\tfrac12\cdot\N{one.m4}+\tfrac12\cdot200=\N{one.P4}$. Two sources that are equally bad, with uncorrelated errors that are zero on average, give, mixed half and half, a premium with half the mean squared error of either.
+
+\paragraph{More volume.} Figure~\ref{fig:one:volume} shows the mean squared errors for other volumes. The curve of the best mixture is the curve of the own mean moved $\kappa$ to the left: credibility is worth $\kappa$ units of data. The gain over the better of the two sources is largest at $w=\kappa$, where the error is halved, and fades on both sides.
+
+\begin{figure}[ht]\centering
+\input{figures/one-volume}
+\caption{Mean squared error against volume, for $\tau^2=900$ and $\sigma^2=9000$, so $\kappa=10$. The dot is cohort 2 after four years.}\label{fig:one:volume}
+\end{figure}
 
 \paragraph{More years.} Table~\ref{tab:one:years} repeats the calculation after each year. The weight on the own mean grows and the mean squared error falls. The premium does not have to come closer to the truth every year. The true cost $\mu+a$ is $200+28.53=\N{one.true}$, a figure that only a simulation can show. Years 5 and 6 happened to be cheap, and after six years the premium is further from the truth than after four.
 The mean squared error is right on average over many cohorts and many histories, not for this one.
@@ -64,12 +76,14 @@ Year & $Y_t$ & $w_t$ & $w$ & own mean & $z$ & premium & premium & own mean\\
 
 \section{How to do it}
 
+\begin{howto}
 \begin{enumerate}
   \item \textbf{Compute the own mean} $\Yb$ weighted by volume, and the total volume $w$.
   \item \textbf{Choose $\kappa$}: the variance of the chance in one unit of volume, $\sigma^2$, divided by the variance $\tau^2$ between cohorts. The first can be seen in one cohort if it has several years: how much its yearly figures spread around their mean, weighted by volume: with $T$ years, $\sum_tw_t(Y_t-\Yb)^2/(T-1)$ is right on average if the level is constant and the chances of different years are uncorrelated. One cohort's data say next to nothing about $\tau^2$: that takes several cohorts (Part~III) or a judgement of how much similar cohorts have differed.
   \item \textbf{Mix:} $P=z\Yb+(1-z)\mu$ with $z=w/(w+\kappa)$.
   \item \textbf{Say how good it is.} The mean squared error is $\sigma^2/(w+\kappa)$, provided that $\sigma^2$ and $\tau^2$ are right and that the conditions listed under ``Before you trust the answer'' hold.
 \end{enumerate}
+\end{howto}
 
 \paragraph{If $\kappa$ is only known roughly.} Table~\ref{tab:one:kappa} shows what a wrong $\kappa$ costs. In the table $\kappa$ is the true value. If all you know is that $\kappa$ lies between $\kappa_1$ and $\kappa_2$, use $\sqrt{\kappa_1\kappa_2}$. If $\kappa_2=4\kappa_1$ you lose at most 12.5\,\%, whatever the truth in that range and whatever the volume (Corollary~\ref{cor:geo}).
 

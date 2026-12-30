@@ -20,3 +20,4 @@ dvisvgm
 # the book
 enumitem
 microtype
+framed

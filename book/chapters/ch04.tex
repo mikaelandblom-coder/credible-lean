@@ -33,7 +33,12 @@ We go back to the rate for cohort 2 in the corner of the portfolio, without the 
   and its covariance with the error of $\Yb_2$ is $900-900\cdot\tfrac{10}{52.5}=\N{num}$. As in the two-cohort example of Section~\ref{sec:factor:example}, the best weight on $M$ is the ratio $1-z=\N{num}/\N{V}$, so $z=\N{z}$. The premium is \N{P.line}, with mean squared error $900-\N{num}^2/\N{V}=\N{line}$. The step costs \N{line.price}.
   \item \emph{The factor is fixed too,} at $z=0.5$, which would be right for the better collective estimate $\hat\mu$. The premium is \N{P.half}. The step costs $(\N{z}-0.5)^2\cdot\N{V}=\N{half.price}$ and the mean squared error is \N{half}.
 \end{enumerate}
-Table~\ref{tab:stairs:hand} adds them up. The figures teach something that is easily missed: a factor belongs to its collective figure. With the volume-weighted average the factor $0.5$ is too low, because $M$ contains less of cohort~2's own mean than $\hat\mu$ does (19\,\% against 33\,\%), and the rest of it is mostly one large cohort. More weight must therefore go to the own mean directly. Most of the avoidable error comes from keeping the old factor, not from the simpler average.
+Table~\ref{tab:stairs:hand} adds them up, and Figure~\ref{fig:stairs:steps} shows the steps. The figures teach something that is easily missed: a factor belongs to its collective figure. With the volume-weighted average the factor $0.5$ is too low, because $M$ contains less of cohort~2's own mean than $\hat\mu$ does (19\,\% against 33\,\%), and the rest of it is mostly one large cohort. More weight must therefore go to the own mean directly. Most of the avoidable error comes from keeping the old factor, not from the simpler average.
+
+\begin{figure}[ht]\centering
+\input{figures/stairs-steps}
+\caption{The staircase for cohort 2. Each bar is the mean squared error of the best premium in its class; the dark part is the price of the last step.}\label{fig:stairs:steps}
+\end{figure}
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l rrr@{}}
@@ -54,6 +59,7 @@ $M$ only, $z=0$ & \N{P.avg} & \N{st.avg.mse} & \N{st.avg.price} (from the third 
 
 \section{How to do it}
 
+\begin{howto}
 \begin{enumerate}
   \item \textbf{Write down the best rule} as in Chapter~\ref{ch:best}, with the covariances you believe in. It is the yardstick even if you never use it.
   \item \textbf{Write your rule as a chain of restrictions,} each class inside the one before: all weights that sum to one; a given collective figure and any factor; a given factor.
@@ -65,6 +71,7 @@ $M$ only, $z=0$ & \N{P.avg} & \N{st.avg.mse} & \N{st.avg.price} (from the third 
   \item \textbf{Ask how wrong the covariances could be.} Say that the level variance is between $a$ and $A$ times what you assumed, and that the error variances are too: each by its own factor if the errors are uncorrelated, or all by one factor if they are correlated and the correlations are right (Corollary~\ref{cor:wrong}(c)). Table~\ref{tab:stairs:bound} gives what this can cost at most.
   \item \textbf{Compare totals last.} Add the best rates, weighted by volume. If the total has to be the observed one, or another unbiased linear figure $S$, spread the difference evenly: add $(S-\sum_jw_\dotj P_j)/w_\dotall$ to every rate. The same shift reaches a fixed budget, but then Theorem~\ref{thm:total} does not give its price: that depends on how far the budget is from the unknown mean.
 \end{enumerate}
+\end{howto}
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l rrrr c l rrr@{}}
@@ -103,6 +110,13 @@ $j$ & $w_\dotj$ & $\lambda_j$ & $z_j$ & single obs. & means & given $b$ & classi
 \end{tabular}
 \caption{The staircase for every cohort, exact from the design. The loss compares the classical rule with the best rule from the single observations. All figures are computed before rounding.}\label{tab:stairs:all}
 \end{table}
+
+Figure~\ref{fig:stairs:all} shows four of these columns.
+
+\begin{figure}[ht]\centering
+\input{figures/stairs-all}
+\caption{Four rules for all ten cohorts, largest first, from Table~\ref{tab:stairs:all}. The ring of the classical rule sits around the dot of the best rule almost everywhere. The own mean is nearly as good for the largest cohorts and very poor for the smallest; the collective figure is far behind for the largest cohorts and least so for the smallest.}\label{fig:stairs:all}
+\end{figure}
 
 The upper steps are low. The classical rule loses between 0.4 and 3.4\,\% against the best rule, although it ignores a shock that hits all cohorts. Large cohorts whose loading is not low lose most in relative terms: their noise is small, so the shock is a large part of what remains. Leaving credibility out costs more. Against the best rule from the single observations, the own mean loses between \N{w.own.lo}\,\% (cohort~4) and \N{w.own.hi}\,\% (cohort~3), and the collective figure alone between \N{w.col.lo} and \N{w.col.hi}\,\%.
 This is one design. With other covariances the upper steps can be high, as the next paragraph shows.

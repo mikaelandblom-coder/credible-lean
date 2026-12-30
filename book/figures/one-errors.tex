@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[bookaxis,width=0.86\textwidth,height=6.2cm,xmin=0.4,xmax=7.6,ymin=130,ymax=280,xtick={1,...,6},xlabel={Year},ylabel={Euros per policy-year}]
+\addplot[tariffline] coordinates {(0.4,200) (6.4,200)};
+\addplot[thick,ink] coordinates {(0.4,\N{f.L}) (6.4,\N{f.L})};
+\foreach \t in {1,...,6} {\edef\tmp{\noexpand\draw[own,line width=1.2pt] (axis cs:\t,\N{f.L}) -- (axis cs:\t,\N{f.Y\t});}\tmp}
+\addplot[only marks,mark=*,mark size=2.6pt,own] coordinates {(1,\N{f.Y1}) (2,\N{f.Y2}) (3,\N{f.Y3}) (4,\N{f.Y4}) (5,\N{f.Y5}) (6,\N{f.Y6})};
+\draw[<->,ink] (axis cs:2.4,200) -- node[right=2pt,onplot] {level $a$} (axis cs:2.4,\N{f.L});
+\node[onplot,anchor=west] at (axis cs:6.45,\N{f.L}) {true cost};
+\node[onplot,anchor=west] at (axis cs:6.45,200) {tariff $\mu$};
+\node[onplot,anchor=west] at (axis cs:2.12,253) {chance $e_2$};
+\node[onplot,anchor=west] at (axis cs:1.1,\N{f.Y1}) {observation $Y_1$};
+\end{axis}
+\end{tikzpicture}

@@ -34,7 +34,12 @@ They add up to $1.5$. Divided by their sum they are the portfolio weights $b=\le
 \[
   \hat\mu=\tfrac8{15}\cdot\N{y1}+\tfrac13\cdot\N{y2}+\tfrac2{15}\cdot\N{y3}=\N{mu}.
 \]
-Each premium lies between the cohort's own mean and this one figure, see Table~\ref{tab:factor:three}. For cohort 2 the total weight on its own mean is $0.5+0.5\cdot\tfrac13=\tfrac23$, because its mean is also part of $\hat\mu$. These are the weights found in Chapter~\ref{ch:best}.
+Each premium lies between the cohort's own mean and this one figure, see Figure~\ref{fig:factor:pull} and Table~\ref{tab:factor:three}. The smaller the cohort, the larger the part of the way it is moved. For cohort 2 the total weight on its own mean is $0.5+0.5\cdot\tfrac13=\tfrac23$, because its mean is also part of $\hat\mu$. These are the weights found in Chapter~\ref{ch:best}.
+
+\begin{figure}[ht]\centering
+\input{figures/factor-pull}
+\caption{Every cohort is moved towards the same collective estimate, by the part $1-z_j$ of the distance: a fifth of the way for the largest cohort, four fifths for the smallest.}\label{fig:factor:pull}
+\end{figure}
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}c rrr r r rrr@{}}
@@ -68,6 +73,7 @@ $\Yb_1$ alone.
 
 \section{How to do it}\label{sec:factor:how}
 
+\begin{howto}
 \begin{enumerate}
   \item \textbf{Compute the cohort means, weighted by volume,} and the variance $v_j$ of the error in each. When the noise terms are uncorrelated and have variance $\sigma^2/w_{jt}$, it is $\sigma^2/w_\dotj$.
   \item \textbf{Ask which errors the cohorts share,} and write down the covariance $c_{ij}$ of the errors of each pair. Shared errors can come from wrong indices, weather, claims inflation, reserving practice, or claims that hit several cohorts.
@@ -78,6 +84,7 @@ $\Yb_1$ alone.
     With $c=0$ and $v_j=\sigma^2/w_\dotj$ the factor is $w_\dotj/(w_\dotj+\kappa)$ with $\kappa=\sigma^2/\tau^2$. The mean squared error is $c+\tau^2(1-z_j)+\tau^2(1-z_j)^2/(z_1+\dots+z_J)$.
   \item \textbf{If the covariances differ,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~\ref{ch:stairs}.
 \end{enumerate}
+\end{howto}
 
 \paragraph{The year shock in the portfolio.} Add the \texttt{shock} column, which already holds $\lambda_js_t$, to the corner of the data (cohorts 1 to 3, years 1 to 4), with $\tau^2=900$ and $\sigma^2=9000$ as before. Shocks with variance $\Var(s_t)=\omega^2=400$, uncorrelated between years, with the noise and with the levels, give the errors of the means of cohorts $i$ and $j$ the covariance
 \begin{equation}\label{eq:shockcov}

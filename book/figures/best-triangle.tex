@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=0.17cm,y=0.17cm]
+\coordinate (B) at (0,0); \coordinate (P) at (\N{f.p},0); \coordinate (M) at (0,\N{f.b});
+\draw[gridgray,line width=1pt] (-11,0) -- (31,0) node[lab,anchor=west,align=left] {allowed\\premiums};
+\draw[cred,line width=1.6pt] (B) -- node[lab,left] {$\MSE(P^*)=600$} (M);
+\draw[ink,line width=1.2pt] (B) -- node[lab,below] {price $300$} (P);
+\draw[own,line width=1.4pt] (P) -- node[lab,right=3pt] {$\MSE(P)=900$} (M);
+\draw[ink] (0,1.8) -| (1.8,0);
+\fill[ink] (M) circle[radius=2.2pt] node[lab,above] {the target $\mu_2$};
+\fill[cred] (B) circle[radius=2.6pt] node[lab,below left] {best premium $P^*$};
+\fill[own] (P) circle[radius=2.6pt] node[lab,below right] {own mean $P$};
+\end{tikzpicture}

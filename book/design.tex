@@ -1,0 +1,50 @@
+% The look of the book. Colours come from the cover; in figures teal = credibility, gold = own mean, grey = tariff or collective figure.
+\definecolor{navy}{HTML}{0B2A4E}
+\definecolor{cred}{HTML}{1F78A4}
+\definecolor{own}{HTML}{B8860B}
+\definecolor{coll}{HTML}{6B7280}
+\definecolor{gridgray}{HTML}{D5DAE0}
+\definecolor{ink}{HTML}{222B36}
+\definecolor{tint}{HTML}{EEF5F9}
+\definecolor{covergold}{HTML}{E3C98C}
+\hypersetup{linkcolor=cred!80!black,citecolor=cred!80!black,urlcolor=cred!80!black,pdftitle={Credibility from error terms},pdfauthor={Mikael Andblom}}
+
+% headings
+\titleformat{\chapter}[display]{\color{navy}}{\large\bfseries\color{cred}\chaptertitlename\ \thechapter}{6pt}{\Huge\bfseries}[\vspace{8pt}{\color{own}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{10pt}{26pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{navy}}{\thesubsection}{0.8em}{}
+\titleformat{\part}[display]{\centering\color{navy}}{\Large\bfseries\color{cred}\partname\ \thepart}{12pt}{\Huge\bfseries}
+
+% keep a heading with the lines after it, also when a framed block follows
+% (not directly after another heading, which must stay with this one)
+\makeatletter
+\newcommand{\keepnext}[1]{\par\if@nobreak\else\vskip 0pt plus #1\baselineskip\penalty-200\vskip 0pt plus -#1\baselineskip\fi}
+\makeatother
+\AddToHook{cmd/section/before}{\keepnext{9}}
+\AddToHook{cmd/subsection/before}{\keepnext{13}}
+\AddToHook{cmd/paragraph/before}{\keepnext{4}}
+
+% a thin line beside results; definitions, examples, remarks and questions stay plain
+\newenvironment{resultbar}{\def\FrameCommand{{\color{cred}\vrule width 2pt}\hspace{9pt}}\MakeFramed{\advance\hsize-\width\FrameRestore}}{\endMakeFramed}
+\makeatletter
+\@for\env:=theorem,proposition,corollary,lemma\do{\edef\tmp{\noexpand\AddToHook{env/\env/before}{\noexpand\begin{resultbar}}\noexpand\AddToHook{env/\env/after}{\noexpand\end{resultbar}}}\tmp}
+\makeatother
+% the steps under "How to do it" have a tinted background (breaks across pages)
+\newenvironment{howto}{\setlength{\FrameSep}{8pt}\def\FrameCommand{\fboxsep=\FrameSep\colorbox{tint}}\MakeFramed{\advance\hsize-\width\FrameRestore}}{\endMakeFramed}
+
+% figures
+\pgfplotsset{compat=1.17,bookaxis/.style={axis lines=left,axis line style={coll,-},tick style={coll},ticklabel style={font=\footnotesize,color=ink},label style={font=\footnotesize,color=ink},
+  ymajorgrids,grid style={gridgray,line width=0.4pt},tick align=outside}}
+\tikzset{lab/.style={font=\footnotesize,text=ink},onplot/.style={lab,fill=white,inner sep=1.5pt},own/.style={color=own},cred/.style={color=cred},coll/.style={color=coll},ink/.style={color=ink},
+  gridgray/.style={color=gridgray},tariffline/.style={color=coll,line width=1.1pt,dash pattern=on 5pt off 3pt},pull/.style={color=ink,line width=0.9pt,-{Stealth[length=5pt]},shorten >=4pt,shorten <=4pt}}
+
+% cover: the picture has no text; title and author are set here
+\newcommand{\bookcover}{\begin{titlepage}\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth,height=\paperheight]{cover.jpg}};
+  \node[anchor=north,text width=0.8\paperwidth,align=center,text=white] at ([yshift=-4.2cm]current page.north) {\fontsize{40}{48}\selectfont\bfseries\spaceskip=0.36em Credibility\\[2pt]from error terms\par};
+  \draw[covergold,line width=0.9pt] ([xshift=-2cm,yshift=-8.7cm]current page.north) -- ([xshift=2cm,yshift=-8.7cm]current page.north);
+  \node[anchor=north,text=covergold] at ([yshift=-9.3cm]current page.north) {\Large Mikael Andblom};
+  \node[anchor=south,text=white!75] at ([yshift=1.8cm]current page.south) {\normalsize Early draft};
+\end{tikzpicture}\end{titlepage}}

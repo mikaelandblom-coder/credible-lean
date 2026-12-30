@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[bookaxis,width=0.9\textwidth,height=5.2cm,xmin=168,xmax=226,ymin=0.4,ymax=3.9,ytick={1,2,3},
+  yticklabels={{cohort 3, $z=0.2$},{cohort 2, $z=0.5$},{cohort 1, $z=0.8$}},xlabel={Euros per policy-year},ymajorgrids=false,xmajorgrids]
+\draw[tariffline] (axis cs:\N{f.mu},0.4) -- (axis cs:\N{f.mu},3.45) node[lab,above] {collective estimate $\hat\mu$};
+\foreach \j/\r in {1/3,2/2,3/1} {\edef\tmp{\noexpand\draw[pull] (axis cs:\N{f.y\j},\r) -- (axis cs:\N{f.P\j},\r);}\tmp}
+\addplot[only marks,mark=*,mark size=3pt,own] coordinates {(\N{f.y1},3) (\N{f.y2},2) (\N{f.y3},1)};
+\addplot[only marks,mark=square*,mark size=2.8pt,cred] coordinates {(\N{f.P1},3) (\N{f.P2},2) (\N{f.P3},1)};
+\node[lab,above=3pt] at (axis cs:\N{f.y2},2) {own mean};
+\node[lab,above=3pt] at (axis cs:\N{f.P2},2) {premium};
+\end{axis}
+\end{tikzpicture}

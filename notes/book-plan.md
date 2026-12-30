@@ -160,6 +160,14 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 - `CLAUDE.md`, "Words" and the table in the `documents` skill: add **book** (`book/`, plan `notes/book-plan.md`), and that the routine catch-ups of paper and handbook have stopped.
 - Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; De Vylder (1976); Bühlmann and Straub (1970) in translation; Wen, Wu and Zhou (2009); Bates and Granger (1969); Whitney (1918) and Mowbray (1914) for chapter 1.
 
+## 11. How it looks (owner, 2026-12-30)
+- **Figures only where they help.** A figure must show something that is hard to see in the text or a table; "a chapter should have a chart" is no reason. Part I has six, and each has a job:
+  the two errors of one cohort; error against volume (credibility as `κ` extra units); the price as a right triangle; the pull towards the collective estimate; the steps of the staircase; four rules for all ten cohorts.
+  Considered and left out: the loss for a wrong `κ`, the wrong-table bounds, the year shock weights, the total. Their tables say it already.
+- Coordinates come from `book/numbers/figs.py` (in `make check`) or from an exact formula in the figure file (`book/figures/`). Colours mean the same everywhere: teal = credibility, gold = own mean, grey = tariff or collective figure.
+- Look in `book/design.tex`: navy and teal from the cover, a line beside results, a tint behind the steps of "How to do it", white paper. Wrap the steps in the environment `howto`; the line comes by itself.
+- Cover: the owner's picture, made with ChatGPT from a description by Claude (said in the preface); title and author are set in LaTeX.
+
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
 - 2026-12-29, chapter 2 (pilot):

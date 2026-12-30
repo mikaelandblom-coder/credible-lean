@@ -1,0 +1,13 @@
+\begin{tikzpicture}
+\begin{axis}[bookaxis,width=0.86\textwidth,height=6.4cm,xmin=0,xmax=50,ymin=0,ymax=1900,xlabel={Volume observed (thousands of policy-years)},ylabel={Mean squared error},clip=true]
+\draw[gridgray,line width=0.6pt] (axis cs:10,0) -- (axis cs:10,1900);
+\addplot[tariffline,domain=0:50,samples=2] {900};
+\addplot[own,line width=1.3pt,domain=4.6:50,samples=140] {9000/x};
+\addplot[cred,line width=1.6pt,domain=0:50,samples=120] {9000/(x+10)};
+\addplot[only marks,mark=*,mark size=2.4pt,cred] coordinates {(10,450)};
+\node[onplot,anchor=south east] at (axis cs:49.5,925) {tariff alone};
+\node[onplot,anchor=west] at (axis cs:6.9,1430) {own mean alone, $\sigma^2/w$};
+\node[onplot,anchor=north east] at (axis cs:9.4,420) {best mixture};
+\node[onplot,anchor=west] at (axis cs:10.5,1110) {$w=\kappa$: tariff and own mean equally good};
+\end{axis}
+\end{tikzpicture}
