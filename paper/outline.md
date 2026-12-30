@@ -128,6 +128,8 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+
+- §Balance speaks of the blend only: say that the full predictor with its fitted mean keeps the total on the volumes for any correlation of levels when the noise is uncorrelated with variance `∝ 1/volume` (Gisler 1987 for the hierarchical model; `literature.md` §10fi).
 - (Cleared 2026-12-27: the finance price behind Finding 131; Findings 129 (Hjort), 132/196 (damping guarantee wording), 191–193, 195, 197, 198, 200, 201; credit for Korn and for Happ, Maier and Merz. Kan–Zhou (2007) and DeMiguel et al. (2009) are unread and not cited; the appendix's row on 35 and the §11 question were updated.)
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that

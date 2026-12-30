@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-877 papers: 252 full text, 447 abstract only, 125 not read, 53 not stated; 171 in references.tex.
+876 papers: 253 full text, 447 abstract only, 123 not read, 53 not stated; 171 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -117,7 +117,6 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, §10ff, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
 | Bühlmann | 1976 | Minimax credibility | §10fa | abstract only | no |
-| Bühlmann and Jewell | 1979 |  | §10fi | not read | no |
 | Bühlmann | 1985 |  | §10cw | full text | no |
 | Bühlmann & Gisler | 1997 | Credibility in the regression case revisited | §7, §7a, §10e | full text | no |
 | Bühlmann and Bühlmann | 1999 | Selection of credibility regression models | §10cz | full text | no |
@@ -308,7 +307,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
 | Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af, §10cy | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
-| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | not read | no |
+| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | full text | no |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10fa, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
 | Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bl | full text | yes |
@@ -597,7 +596,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nelson and Foster | 1992 | Asymptotic filtering theory for univariate ARCH models | §10fa | not read | no |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Neuhaus | 1988 | Risk invariant linear estimation | §10cz, §10da, §10fa | full text | no |
-| Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da, §10fh, §10fi | full text | yes |
+| Neuhaus | 1989 | Mutual reinsurance and homogeneous linear estimation | §10da, §10fh | full text | yes |
 | Neuhaus | 1995 | Balanced credibility estimation | §10fd, §10fh, §10fi | full text | yes |
 | Neuhaus | 1996 | Balanced credibility estimation | §10dk, §10fd | full text | yes |
 | Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch, §10fh | abstract only | no |
