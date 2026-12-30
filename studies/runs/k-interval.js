@@ -1,4 +1,5 @@
-// S270: the exact interval for k (Harville and Fenech 1985) on skewed claims with few cohorts, against E.kRange.
+// S271: the exact interval for k (Harville and Fenech 1985) on skewed claims with few cohorts, against E.kRange.
+// Committed and first run as "S270" (6ee63e5), a number already taken; relabelled S271 and rerun, same code and seed.
 //
 // PROTOCOL, written and committed before the first run that shows results (2026-12-30).
 //   Question (notes/simulation-claims.md row 4): (1) does the exact normal-theory interval for k = σ²/τ²
@@ -146,7 +147,7 @@ function runWorld(p) {
 }
 
 // ---------------------------------------------------------------- main
-L.study({ S: 'S270', seed: SEED }, async () => {
+L.study({ S: 'S271', seed: SEED }, async () => {
   const { jobs } = L.args({});
   const worlds = L.grid({ law: L.range(LAWS.length), J: [5, 10, 20, 40, 160], z: [0.2, 0.5, 0.8] }).map((p, i) => ({ ...p, i }));
   const rows = await L.mapWorlds(__filename, worlds, runWorld, jobs, (p) => p.J * (p.law >= 4 ? 10 : 1));
