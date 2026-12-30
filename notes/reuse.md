@@ -34,7 +34,7 @@ Done
   release, one-Mathlib caveat, entry points.
 - CI (`scripts/handbook_check.py`) checks the README's `#check` names are
   proved declarations.
-- Releases v1.0.0–v4.0.0 exist (GitHub + Zenodo) and serve as pinnable tags.
+- Releases v1.0.0–v4.1.0 exist (GitHub + Zenodo) and serve as pinnable tags.
 
 Open (Lean chats, one step each, `lake build` after each)
 4. API docs with doc-gen4 in CI, published next to the blueprint. Needs a
@@ -42,5 +42,6 @@ Open (Lean chats, one step each, `lake build` after each)
 5. Next release (owner, 2026-12-01): first bump to the latest Lean and
    Mathlib (a lean chat), then state both versions in the release notes and
    update the README's `rev`. Same for every release after.
+   *Exception (owner, 2026-12-30):* v4.1.0 keeps the Lean and Mathlib of v4.0.0.
    Waits until the next release is due (owner, 2026-12-01: v3.0.0 just out). Module system (`allowNonModules`):
    revisit when Mathlib requires it.

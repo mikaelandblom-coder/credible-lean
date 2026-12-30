@@ -44,7 +44,7 @@ One spine, seven parts A–G (`unification.md` §2): predict a target from data 
   posted, 2 and 3 drafts, 8 and 10 retired).
   Their queues are the "Pending" lists (`SessionStart` prints their state).
 - **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30), v4.0.0 (2026-12-19,
-  [`release-v4.md`](release-v4.md)).
+  [`release-v4.md`](release-v4.md)), v4.1.0 (2026-12-30, [`release-v4.1.md`](release-v4.1.md)).
 
 ## 2. Open threads
 

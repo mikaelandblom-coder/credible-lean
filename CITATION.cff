@@ -4,8 +4,8 @@ message: >-
   To cite the code itself, use this software entry or the Zenodo DOI.
 title: "credible-lean: a Lean 4 formalization of correlated credibility theory"
 type: software
-version: 4.0.0
-date-released: "2026-12-19"
+version: 4.1.0
+date-released: "2026-12-30"
 authors:
   - given-names: Mikael
     family-names: Andblom
@@ -17,7 +17,9 @@ abstract: >-
   Credibility theory for data correlated across cohorts, from first and
   second moments only, machine-checked in Lean 4 + Mathlib: the formalized
   2023 master thesis, its extensions, a leanblueprint proof ledger, and a
-  dated list of gaps and new results found while formalizing. Version 4
+  dated list of gaps and new results found while formalizing. Version 4.1
+  adds what fitted credibility rates cost and when they are safe, credibility
+  on a fitted tariff, and Part I of a book (early draft). Version 4
   sorts the library into parts A-G (module paths changed), adds ultimates
   for pricing (Bornhuetter-Ferguson, chain ladder and Benktander as one
   blend), the plug-in price of fitted moments beyond Gaussian data, and the
