@@ -1881,6 +1881,7 @@ records are on average the cheap ones.
 \begin{definition}[Relative loss for one cohort]\label{def:relLoss}
   \lean{Credibility.relLoss, Credibility.sqrtRule, Credibility.sqrtRuleWorst, Credibility.kappaLoss}
   \leanok
+  \uses{thm:Share_k}
   With known mean, volume $w$ and $x = w/\kappa$, the factor $z$ loses the share
   $\big(z^2/x + (1-z)^2\big)(x+1) - 1$ of the best error. The square-root rule is
   $z = \min(1, \sqrt{x/R})$ with $R = F/\kappa$, and $h(f) = (f-1)^2/(4f)$.
