@@ -5,8 +5,11 @@
 
 Credibility theory for data that are correlated across cohorts, from first
 and second moments only, with every result machine-checked in Lean 4 +
-Mathlib. The main document is the paper
-**[*Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*](https://mikaelandblom-coder.github.io/credible-lean/paper/)**.
+Mathlib. The main document is the book
+**[*Credibility from error terms*](https://mikaelandblom-coder.github.io/credible-lean/latest/?book)**, still an early draft
+(Part I only). Moving the material over will take a while; until then the paper
+**[*Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*](https://mikaelandblom-coder.github.io/credible-lean/paper/)**
+covers far more. The paper is no longer extended, only corrected.
 The project grew out of the master thesis *Generalized Bühlmann–Straub
 credibility theory for correlated data* (M. Andblom, actuarial mathematics,
 Stockholm University, 2023:2;
@@ -82,8 +85,8 @@ proved, numerical or a remark.
 
 | | For | |
 |---|---|---|
-| **[Paper](https://mikaelandblom-coder.github.io/credible-lean/paper/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)) | understanding: the main document, concepts and key formulas, from the 2023 thesis on (draft; [changelog](paper/CHANGELOG.md)) | `paper/` |
-| **[Book](https://mikaelandblom-coder.github.io/credible-lean/latest/?book)** | *Credibility from error terms*: the theory built up from the start, with proofs and one worked data set (early draft, Part I only; no human has reviewed it yet) | `book/` |
+| **[Book](https://mikaelandblom-coder.github.io/credible-lean/latest/?book)** | the main document. *Credibility from error terms*: the theory built up from the start, with proofs and one worked data set (early draft, Part I only; no human has reviewed it yet) | `book/` |
+| **[Paper](https://mikaelandblom-coder.github.io/credible-lean/paper/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)) | understanding: concepts and key formulas, from the 2023 thesis on, far more than the book so far (draft, only corrected now; [changelog](paper/CHANGELOG.md)) | `paper/` |
 | **[Handbook](https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook)** | using: the formulas, with notes on when to use them (draft) | `handbook/` |
 | **[The 2023 thesis, formalized](https://mikaelandblom-coder.github.io/credible-lean/latest/?formalized)** | the original thesis against Lean: corrections and sharpenings, and each thesis equation mapped to its handbook result and Lean name (frozen companion to the paper) | `thesis/formalized/` |
 | **[App](https://mikaelandblom-coder.github.io/credible-lean/app/)** | seeing: pick a world, draw data, compare fitted models with the best blend (preview) | `app/` |

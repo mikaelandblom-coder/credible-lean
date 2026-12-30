@@ -21,7 +21,7 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
 Since 2026-12-30 the paper, handbook, app, blueprint text and proposal below are frozen: the descriptions serve corrections.
 Words (owner, 2026-11-27): **thesis** means only the original 2023 thesis
 (`thesis/original/`); **thesis proposal** is the draft for upcoming thesis work
-(`studies/thesis-topics/proposal.tex`); **paper** is the main repo document
+(`studies/thesis-topics/proposal.tex`); **paper** was the main repo document until the book (2026-12-30)
 below. The paper grew out of the thesis but is not "the thesis", and the
 proposal is not "the thesis" either; **companion** is "The 2023 thesis, formalized"
 (`thesis/formalized/`), the frozen record of what the formalization changed in it.
@@ -54,7 +54,7 @@ and the blueprint; the others point to it. Don't restate across them.
   is not a proved declaration: renaming or moving a linked theorem means
   updating the link. Built to `handbook.pdf`.
 - **Paper** (`paper/paper.tex`, outline `paper/outline.md`): the main
-  document of the project: concepts and key formulas, from the 2023 thesis
+  document before the book: concepts and key formulas, from the 2023 thesis
   on, and the first complete source for a reader. Explains concepts,
   organized for lookup; shows the ~10 formulas that carry the story and cites
   handbook numbers for the rest; no proofs and no Lean names (the handbook

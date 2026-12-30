@@ -156,8 +156,7 @@ ready and before logging a surprisingly good result. Give it the claim and where
   an article is reproducible by an outside reader without this repo (owner, 2026-12-27); a posted article is frozen; never commit other people's papers; no upstream contributions or posts (Zulip, Mathlib, GitHub);
   every claim of novelty has a row in `studies/novelty.md`; search the repo (`scripts/lit_refs.py --find`) before asking the
   owner for a reference; saved study outputs are never edited.
-- Words: **book** is `book/`, **thesis** is only the original 2023 thesis, **thesis proposal** the draft for new thesis work, **paper** the main
-  repo document, **companion** "The 2023 thesis, formalized".
+- Words: **book** is `book/`, the main repo document (owner, 2026-12-30), **thesis** is only the original 2023 thesis, **thesis proposal** the draft for new thesis work, **paper** `paper/` (main until the book; its material is moving over), **companion** "The 2023 thesis, formalized".
 
 ## Layout
 `notes/layout.md` maps topics to files in `Credibility/`; each file's module
