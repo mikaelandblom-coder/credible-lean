@@ -3573,6 +3573,26 @@ example ignoring the correlation between cohorts. How much can that cost?
   Damping by half ($\theta = 0.5$) at $J = 3$, $r = 0.5$ cuts the worst case from $56\%$ to $12.5\%$.
 \end{remark}
 
+\begin{theorem}[A bound for the best blend]\label{thm:Core_blend_gls}
+  \lean{Credibility.Core.linMse_blend_gls_le}
+  \leanok
+  \uses{def:Core_blup}
+  Let $K = \tau^2I + V$ with $\tau^2 > 0$ and $a\sum_i v_iy_i^2 \le y^TVy \le A\sum_i v_iy_i^2$
+  with $0 \le a \le 1 \le A$, $v_i = V_{ii} \ge 0$. Then the blend $d_j$ with the best estimate of
+  $\mu$ (generalized least squares under $K$) and $z_j = \tau^2/(\tau^2+v_j)$ satisfies
+  $a\,\mathrm{mse}_j(d_j) \le (1+A)\,\mathrm{mse}_j(d^*)$. So the best blend has at most
+  $(1+A)/a$ times the smallest error. The constant is not sharp.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_predForm, lem:Core_predForm_smul_one, thm:Core_mse_gls, cor:Core_mse_bs, lem:Core_blup_foc, def:Core_predForm}
+  Split the error into $x = z_j\varepsilon_j - (1-z_j)a_j$ and $y = (1-z_j)(\hat\mu-\mu)$.
+  $\mathbb E x^2 = \tau^2(1-z_j)$. The estimate $\hat\mu$ is at least as good as the one with weights
+  $z_i/z_\bullet$, whose error is at most $A\tau^2/z_\bullet$. From $\mathrm{Var}(Ax-y) \ge 0$,
+  $\mathbb E(x+y)^2 \le (1+A)(\mathbb Ex^2 + \mathbb Ey^2/A)$, so the blend has at most $1+A$ times
+  the error Bühlmann and Straub state. The best rule has at least $a$ times it.
+\end{proof}
+
 \begin{lemma}[A working model off by a common covariance]\label{lem:Core_quad_blupWeight_shift}
   \lean{Credibility.Core.quad_blupWeight_shift}
   \leanok

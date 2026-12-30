@@ -2093,6 +2093,133 @@ theorem linMse_ignoreCorr_equicorr_le {τ2 r : ℝ} {v : J → ℝ} (hτ : 0 < �
   rw [h0] at h
   convert h using 2 <;> ring
 
+/-- **A bound for the best blend** (book, open question on the price of the blend): let the noise
+covariance `V` lie between `a ≤ 1` and `A ≥ 1` times its diagonal (`a`, `A`: the smallest and the
+largest eigenvalue of the noise correlation matrix). Then the blend of cohort `j`'s mean with the best
+estimate of `μ` (GLS weights under the true `K = τ²I + V`), with the factor `zⱼ = τ²/(τ² + vⱼ)`, has
+`a·MSE ≤ (1 + A)·MSE(best rule)`. The best factor (`blendWeight_bestZ_optimal`) does no worse, so the
+best blend has at most `(1 + A)/a` times the smallest error. Not sharp. -/
+theorem linMse_blend_gls_le {τ2 a A : ℝ} {V : Matrix J J ℝ} (hτ : 0 < τ2) (hV : V.IsHermitian)
+    (hv : ∀ i, 0 ≤ V i i) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hA1 : 1 ≤ A)
+    (hlo : ∀ y : J → ℝ, a * ∑ i, V i i * y i ^ 2 ≤ y ⬝ᵥ (V *ᵥ y))
+    (hhi : ∀ y : J → ℝ, y ⬝ᵥ (V *ᵥ y) ≤ A * ∑ i, V i i * y i ^ 2) (j : J) :
+    a * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
+        (blendWeight (τ2 • 1 + V) j (τ2 / (τ2 + V j j)))
+      ≤ (1 + A) * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
+          (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+  have : Nonempty J := ⟨j⟩
+  have hA0 : 0 < A := one_pos.trans_le hA1
+  have hd : ∀ i, 0 < τ2 + V i i := fun i => add_pos_of_pos_of_nonneg hτ (hv i)
+  have hVpsd : V.PosSemidef := PosSemidef.of_dotProduct_mulVec_nonneg hV fun y => by
+    simpa using (mul_nonneg ha (sum_nonneg fun i _ => mul_nonneg (hv i) (sq_nonneg (y i)))).trans
+      (hlo y)
+  set K := τ2 • (1 : Matrix J J ℝ) + V with hKdef
+  have hK : K.PosDef := (PosDef.one.smul hτ).add_posSemidef hVpsd
+  set z := fun i => τ2 / (τ2 + V i i) with hz
+  set S := ∑ i, z i with hS
+  have hz0 : ∀ i, 0 < z i := fun i => div_pos hτ (hd i)
+  have hS0 : 0 < S := sum_pos (fun i _ => hz0 i) univ_nonempty
+  -- The two parts of the error: own data and level, and the collective estimate.
+  set x : J → ℝ := z j • Pi.single j 1 with hx
+  set y : J → ℝ := (1 - z j) • glsWeight K with hy
+  have hw : blendWeight K j (z j) = (1 : ℝ) • x + (1 : ℝ) • y := by
+    rw [one_smul, one_smul, blendWeight]
+  -- `Var(A x - y) ≥ 0`.
+  have hpos : 0 ≤ predForm K (τ2 • 1) j (A • x + (-1 : ℝ) • y) A := by
+    rw [hKdef, predForm_smul_one_add]
+    exact add_nonneg (mul_nonneg hτ.le (dotProduct_sub_two_mul_add_sq_nonneg _ j A))
+      (by simpa using hVpsd.dotProduct_mulVec_nonneg (A • x + (-1 : ℝ) • y))
+  have h1 := predForm_smul_add hK.isHermitian (τ2 • 1) j x y 1 1
+  rw [← hw, predForm_one] at h1
+  rw [predForm_smul_add hK.isHermitian] at hpos
+  -- The first part has mean square `τ²(1 - zⱼ)`.
+  have hX : predForm K (τ2 • 1) j x 1 = τ2 * (1 - z j) := by
+    have hxx : x ⬝ᵥ x = z j ^ 2 := by
+      simp [hx, dotProduct_smul, sq]
+    have hxj : x j = z j := by simp [hx]
+    have hxV : x ⬝ᵥ (V *ᵥ x) = z j ^ 2 * V j j := by
+      simp [hx, mulVec_smul, smul_dotProduct, dotProduct_smul, sq, mul_assoc]
+    rw [hKdef, predForm_smul_one_add, hxx, hxj, hxV]
+    have := (hd j).ne'
+    simp only [hz]
+    field_simp
+    ring
+  -- The collective estimate is at least as good as the one of Bühlmann and Straub.
+  have hY : y ⬝ᵥ (K *ᵥ y) ≤ (1 - z j) ^ 2 * (A * (τ2 / S)) := by
+    set c : J → ℝ := fun i => z i / S with hc
+    have hc1 : ∑ i, c i = 1 := by
+      simp only [hc, ← sum_div]
+      exact div_self hS0.ne'
+    have hq : ∀ w : J → ℝ, predMse K 0 0 w = w ⬝ᵥ (K *ᵥ w) := fun w => by simp [predMse]
+    have hbc := (predMse_glsWeight hK).1 c hc1
+    rw [hq, hq] at hbc
+    have hcc : τ2 * (c ⬝ᵥ c) + ∑ i, V i i * c i ^ 2 = τ2 / S := by
+      have e : ∀ i, τ2 * (c i * c i) + V i i * c i ^ 2 = τ2 / S ^ 2 * z i := fun i => by
+        have := (hd i).ne'
+        simp only [hc, hz]
+        field_simp
+      rw [dotProduct, mul_sum, ← sum_add_distrib]
+      simp only [e, ← mul_sum, ← hS]
+      field_simp
+    have hcK : c ⬝ᵥ (K *ᵥ c) ≤ A * (τ2 / S) := by
+      have h0 : 0 ≤ τ2 * (c ⬝ᵥ c) :=
+        mul_nonneg hτ.le (sum_nonneg fun i _ => mul_self_nonneg (c i))
+      have e : c ⬝ᵥ (K *ᵥ c) = τ2 * (c ⬝ᵥ c) + c ⬝ᵥ (V *ᵥ c) := by
+        simp [hKdef, add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul]
+      rw [e, ← hcc]
+      nlinarith [hhi c, mul_le_mul_of_nonneg_right hA1 h0]
+    have e : y ⬝ᵥ (K *ᵥ y) = (1 - z j) ^ 2 * (glsWeight K ⬝ᵥ (K *ᵥ glsWeight K)) := by
+      simp only [hy, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]
+      ring
+    rw [e]
+    exact mul_le_mul_of_nonneg_left (hbc.trans hcK) (sq_nonneg _)
+  -- So the blend is at most `1 + A` times the error Bühlmann and Straub state.
+  set B := τ2 * (1 - z j) + τ2 * (1 - z j) ^ 2 / S with hB
+  have hw_le : predMse K ((τ2 • 1 : Matrix J J ℝ) j) ((τ2 • 1 : Matrix J J ℝ) j j)
+      (blendWeight K j (z j)) ≤ (1 + A) * B := by
+    have hz1 : z j ≤ 1 := (div_le_one (hd j)).2 (le_add_of_nonneg_right (hv j))
+    have hX0 : 0 ≤ τ2 * (1 - z j) := mul_nonneg hτ.le (sub_nonneg.2 hz1)
+    have hC : 2 * (y ⬝ᵥ (K *ᵥ x) - y ⬝ᵥ (τ2 • (1 : Matrix J J ℝ)) j)
+        ≤ A * (τ2 * (1 - z j)) + (y ⬝ᵥ (K *ᵥ y)) / A := by
+      rw [← sub_le_iff_le_add', le_div_iff₀ hA0]
+      rw [hX] at hpos
+      nlinarith
+    have hYA : (y ⬝ᵥ (K *ᵥ y)) / A ≤ τ2 * (1 - z j) ^ 2 / S := by
+      rw [div_le_iff₀ hA0]
+      refine hY.trans_eq ?_
+      ring
+    have hY' : y ⬝ᵥ (K *ᵥ y) ≤ A * (τ2 * (1 - z j) ^ 2 / S) := hY.trans_eq (by ring)
+    rw [h1, hX, hB]
+    nlinarith
+  -- The best rule has at least `a` times that error.
+  have haB : a * B ≤ predMse K ((τ2 • 1 : Matrix J J ℝ) j) ((τ2 • 1 : Matrix J J ℝ) j j)
+      (blupWeight K (τ2 • 1) j) := by
+    set d := blupWeight K (τ2 • (1 : Matrix J J ℝ)) j
+    have hBS := (predMse_blend_diag (v := fun i => V i i) hτ.ne' hd j).1 d (sum_blupWeight hK _ j)
+    rw [(predMse_blend_diag (v := fun i => V i i) hτ.ne' hd j).2] at hBS
+    have hL : (τ2 • (1 : Matrix J J ℝ)) j = τ2 • Pi.single j 1 := by
+      funext i
+      simp [Matrix.one_apply, Pi.single_apply, eq_comm]
+    have hLj : (τ2 • (1 : Matrix J J ℝ)) j j = τ2 := by simp
+    rw [← hL] at hBS
+    refine (mul_le_mul_of_nonneg_left hBS ha).trans ?_
+    have hD : (diagonal fun i => τ2 + V i i) = τ2 • (1 : Matrix J J ℝ) + diagonal V.diag := by
+      ext i k
+      by_cases h : i = k
+      · subst h; simp
+      · simp [h]
+    have hdd : d ⬝ᵥ (diagonal V.diag *ᵥ d) = ∑ i, V i i * d i ^ 2 := by
+      simp only [dotProduct, mulVec_diagonal, diag_apply]
+      exact sum_congr rfl fun i _ => by ring
+    conv_lhs => arg 2; arg 3; rw [← hLj]
+    rw [← predForm_one, ← predForm_one, hD, hKdef, predForm_smul_one_add, predForm_smul_one_add,
+      hdd]
+    have hT := mul_nonneg hτ.le (dotProduct_sub_two_mul_add_sq_nonneg d j 1)
+    nlinarith [hlo d, mul_le_mul_of_nonneg_right ha1 hT]
+  calc a * _ ≤ a * ((1 + A) * B) := mul_le_mul_of_nonneg_left hw_le ha
+    _ = (1 + A) * (a * B) := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left haB (by linarith)
+
 /-- **A working model off by a common covariance**: if the working covariances are
 `K̃ = K - c·11ᵀ` (every entry lowered by `c`) and `L̃ = L - cI`, the best predictor `e` of
 the working model loses `(e - d*)ᵀK(e - d*) = -c(eⱼ - d*ⱼ)` against the true one

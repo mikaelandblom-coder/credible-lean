@@ -54,7 +54,7 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | (b) wrong `κ` | `Core.predMse_blup_sub_le_best` (`Price/WrongK.lean`) | |
 | (c) wrong variances | none | all: paper |
 | Thm `thm:total` | (a) `Target.unbiased_total`, (b) `Target.sum_sqErr_total`; any classes: `sum_sqErr_eq_total`, `sum_sqErr_total_le`, `sum_sqErr_total_eq_iff` (`Price/Staircase.lean`); observed volume-weighted total: `balance_blup_cost` | |
-| Bound for the best blend, `(1 + ρ₊)/ρ₋` (in the open question) | none | all: paper |
+| Bound for the best blend, `(1 + ρ₊)/ρ₋` (in the open question) | `Core.linMse_blend_gls_le` (`Core/Core.lean`; the factor `τ²/(τ² + vⱼ)`, so the best factor too) | |
 
 ## 2. What Lean should prove
 In order of use to the book. Each is a known fact or a short proof that the book prints; nothing here is claimed as new.
@@ -73,5 +73,5 @@ In order of use to the book. Each is a known fact or a short proof that the book
 8. **Done 2026-12-30** (`Price/Staircase.lean`). **The wrong-table bound in any class closed under mixing** (backs `thm:wrong`): two quadratic forms `N`, `Ñ` on the plane with `aÑ ≤ N ≤ AÑ`; the printed proof is ten lines and needs no matrices. Item 1 first.
 9. **Done 2026-12-30** (`Price/Staircase.lean`). **The common shift is the only best way to reach a total** (backs `thm:total` (b)): the identity `Σ gⱼDⱼ² − B²/g• = Σ gⱼ(Dⱼ − B/g•)²` and item 1.
 10. **Done 2026-12-30** (`Price/Staircase.lean`). **The staircase** (backs `thm:stairs`): induction on item 1.
-11. **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error, short argument printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
+11. **Done 2026-12-30** (`Core/Core.lean`). **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error. The book's statement and argument hold as printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
 12. **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`): one-variable calculus, low priority; both known or a short step from Mahler (1986).
