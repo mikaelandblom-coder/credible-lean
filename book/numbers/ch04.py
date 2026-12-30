@@ -83,4 +83,9 @@ for c in (1.5, 2, 3, 5): o(f"kap{c:g}", (1 + c) ** 2 / (4 * c), 3)
 l = 900 * W; dt = W @ D
 o("tot.mse", mse(dt, K, l, 900 * W @ W), 0); o("tot.obs", mse(W, K, l, 900 * W @ W), 0)
 o("tot.sd", mse(dt, K, l, 900 * W @ W) ** .5, 1); o("tot.sdobs", mse(W, K, l, 900 * W @ W) ** .5, 1)
+
+# Uneven mistakes in the error variances with correlated errors: Corollary (c) needs equal ones
+R2 = np.array([[1, .95], [.95, 1]]); I2 = np.eye(2); Kt = I2 + R2 * np.sqrt(np.outer([8, 12], [8, 12])); Ka = I2 + 10 * R2
+o("un.ratio", mse(best(Ka, I2[0])[0], Kt, I2[0], 1) / mse(best(Kt, I2[0])[0], Kt, I2[0], 1), 2)
+o("un.bound", 2 ** 2 / (4 * .8 * 1.2), 2)
 o.save()

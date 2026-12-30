@@ -24,7 +24,7 @@ add up to the total?
 We go back to the rate for cohort 2 in the corner of the portfolio, without the shock: $\tau^2=900$, $\sigma^2=9000$, volumes 40, 10 and 2.5, means \N{ybar1}, \N{ybar2} and \N{ybar3}. Four classes, each inside the one before:
 
 \begin{enumerate}
-  \item \emph{The overall level $\mu=200$ is known.} Any rule $c+d_1\Yb_1+d_2\Yb_2+d_3\Yb_3$ is allowed. The best one is $0.5\,\Yb_2+0.5\cdot200=\N{P.known}$, with mean squared error 450 (Section~\ref{sec:factor:example}).
+  \item \emph{The overall level $\mu=200$ is known.} Any rule $c+d_1\Yb_1+d_2\Yb_2+d_3\Yb_3$ is allowed. The best one is $0.5\,\Yb_2+0.5\cdot200=\N{P.known}$, with mean squared error 450. This is the rule of Section~\ref{sec:one:example}; Proposition~\ref{prop:known} shows that no other rule of this form is better.
   \item \emph{$\mu$ is unknown.} Weighted averages of the three means. The best one is \N{best}, with 600. The step costs 150.
   \item \emph{The collective figure is fixed as the average weighted by volume,} $M=(40\,\Yb_1+10\,\Yb_2+2.5\,\Yb_3)/52.5=\N{st.vol}$, a simple choice that needs no variances. Allowed is $z\Yb_2+(1-z)M$ with any $z$. The error of $M$ contains $\tfrac{10}{52.5}$ of the error of $\Yb_2$. The difference $\Yb_2-M$ has weights $\left(-\tfrac{16}{21},\tfrac{17}{21},-\tfrac1{21}\right)$ and variance
   \[
@@ -154,7 +154,7 @@ If all premiums in $\cP_i$ have the same mean, $\E(P_i^*-P_{i+1}^*)^2$ is a vari
 \subsection{Above the unbiased rules: a known mean, and known distributions}
 
 \begin{proposition}[A known mean]\label{prop:known}
-In the setting of Definition~\ref{def:model} suppose that $\beta$ is known, and let $\cP$ consist of all $c+d\T y$ with $c\in\R$ and $d\in\R^n$. There are weights with $Kd=\ell$. For all such $d$ the premium $x_0\T\beta+d\T(y-X\beta)$ is best in $\cP$, and its mean squared error is $v-\ell\T d$.
+In the setting of Definition~\ref{def:model} suppose that $\beta$ is known, and let $\cP$ consist of all $c+d\T y$ with $c\in\R$ and $d\in\R^n$. There are weights with $Kd=\ell$. For all such $d$ the premium $x_0\T\beta+d\T(y-X\beta)$ is best in $\cP$, and its mean squared error is $\Var(m)-\ell\T d$.
 \end{proposition}
 \SP
 \begin{proof}
@@ -165,7 +165,7 @@ $\E[(P^*-m)(P-P^*)]=\Cov(P^*-m,h\T y)=h\T(Kd-\ell)=0$, and $P^*$ is best by Theo
 The unbiased linear premiums form a class inside this one. So the price of not knowing $\beta$ is the mean square of the difference between the two best premiums. In the setting of Theorem~\ref{thm:bs} they are $z_j\Yb_j+(1-z_j)\mu$ and $z_j\Yb_j+(1-z_j)\hat\mu$, and the price is $(1-z_j)^2\tau^2/z_\bullet$, the second term of \eqref{eq:bsmse}.
 
 \begin{proposition}[Known distributions]\label{prop:bayes}
-Suppose that the joint distribution of $y$ and $m$ is known, and let $\cP$ consist of all functions of $y$ with finite variance. The best premium is the conditional mean $\E(m\mid y)$.
+Suppose that $m$ has finite variance and that the joint distribution of $y$ and $m$ is known, and let $\cP$ consist of all functions of $y$ with finite variance. The best premium is the conditional mean $\E(m\mid y)$.
 \end{proposition}
 \SP
 \begin{proof}
@@ -235,7 +235,7 @@ This gives $r\le(A-a)/(A+a)$. Finally
 \]
 \end{proof}
 
-If $a$ and $A$ are $1\mp\delta$ with a small $\delta$, the factor in (b) is $1/(1-\delta^2)$, about $1+\delta^2$. The stated error in (a) can be wrong by $\delta$ itself. A table that is off by up to 20\,\%, too high for some variances and too low for others, can cost up to 4\,\% in the premium and 20\,\% in the precision that we quote.
+If $a$ and $A$ are $1\mp\delta$ with a small $\delta$, the factor in (b) is $1/(1-\delta^2)$, about $1+\delta^2$. The stated error in (a) can be wrong by $\delta$ itself. A table that is off by up to 20\,\%, too high for some variances and too low for others, can cost up to about 4\,\% in the mean squared error of the premium and 20\,\% in the precision that we quote.
 
 \begin{corollary}\label{cor:wrong}
 In the setting of Definition~\ref{def:means} let all $v_j>0$.
@@ -262,6 +262,8 @@ Theorem~\ref{thm:wrong} applies with $a=\rho_-$ and $A=\rho_+$. With equal corre
 \emph{(c)} The first term is $h_0$ times the believed one. The second is $\sum_id_i^2h_i\tilde v_i$ if the errors are uncorrelated, and $h_1$ times the believed one if all $h_j$ are equal, because then all covariances of the errors are multiplied by $h_1$. In both cases it lies between $a$ and $A$ times the believed one.
 \end{proof}
 
+The condition in (c) is needed. With strongly correlated errors a good rule lives on differences in which most of the error cancels, and unequal mistakes in the variances spoil the cancelling. Take two cohorts with $\tau^2=1$ and errors with correlation 0.95. Assume error variances 10 and 10 when the true ones are 8 and 12. The true variances are then between $a=0.8$ and $A=1.2$ times the assumed ones, and the bound would be \N{un.bound}. The rule for cohort~1 has \N{un.ratio} times the smallest mean squared error.
+
 In the design of Table~\ref{tab:stairs:all} the correlation matrix of the errors of the ten means has eigenvalues between \N{ev0} and \N{ev1}. The bound in (a) is \N{evbound}. It concerns the rule that knows the right variances $v_j$, shock included, and leaves out only the covariances. Against the best rule from the means its largest factor over the ten cohorts is \N{evworst}, and its true error is between \N{st.lo} and \N{st.hi} times the stated one.
 The classical rule of the table leaves the shock out of the variances too. Its largest factor is only \N{clworst}, but the error that it states for itself, \eqref{eq:bsmse} with $\kappa=10$, is far off: the true one is between \N{cl.lo} and \N{cl.hi} times as large. The rates are nearly as good as they can be, and for the large cohorts their quoted precision is wrong by a factor of up to two.
 
@@ -270,28 +272,28 @@ The classical rule of the table leaves the shock out of the variances too. Its l
 By Proposition~\ref{prop:targets}(a), the volume-weighted sum of the best premiums is the best premium for the volume-weighted sum of the levels. No separate calculation for the total can do better within the class. But the sum need not be equal to the observed total.
 
 \begin{theorem}[Rates with a given total]\label{thm:total}
-In the setting of Definition~\ref{def:model} let $m_1,\dots,m_J$ be targets for the same data, let $P_j^*$ be the best unbiased linear premium for $m_j$, and let $g_1,\dots,g_J$ be positive numbers with sum $g_\bullet$. Let $S$ be an unbiased linear premium for $\sum_jg_jm_j$, and put $B=S-\sum_jg_jP_j^*$.
+In the setting of Definition~\ref{def:model} let $m_1,\dots,m_J$ be targets for the same data, let $P_j^*$ be the best unbiased linear premium for $m_j$, and let $\xi_1,\dots,\xi_J$ be positive numbers with sum $\xi_\bullet$. Let $S$ be an unbiased linear premium for $\sum_j\xi_jm_j$, and put $B=S-\sum_j\xi_jP_j^*$.
 \begin{enumerate}[label=(\alph*)]
-  \item The premiums $P_j^*+B/g_\bullet$ are unbiased and linear, and $\sum_jg_j(P_j^*+B/g_\bullet)=S$. The mean squared error of each of them is larger than that of $P_j^*$ by exactly $\Var(B)/g_\bullet^2$.
-  \item If $P_1,\dots,P_J$ are any unbiased linear premiums for $m_1,\dots,m_J$ with $\sum_jg_jP_j=S$, then
+  \item The premiums $P_j^*+B/\xi_\bullet$ are unbiased and linear, and $\sum_j\xi_j(P_j^*+B/\xi_\bullet)=S$. The mean squared error of each of them is larger than that of $P_j^*$ by exactly $\Var(B)/\xi_\bullet^2$.
+  \item If $P_1,\dots,P_J$ are any unbiased linear premiums for $m_1,\dots,m_J$ with $\sum_j\xi_jP_j=S$, then
   \[
-    \sum_jg_j\MSE(P_j)\ge\sum_jg_j\MSE(P_j^*)+\frac{\Var(B)}{g_\bullet},
+    \sum_j\xi_j\MSE(P_j)\ge\sum_j\xi_j\MSE(P_j^*)+\frac{\Var(B)}{\xi_\bullet},
   \]
-  with equality if and only if $P_j=P_j^*+B/g_\bullet$ with probability one for every $j$.
+  with equality if and only if $P_j=P_j^*+B/\xi_\bullet$ with probability one for every $j$.
 \end{enumerate}
 \end{theorem}
 \SL
 \begin{proof}
-Both $S$ and $\sum_jg_jP^*_j$ are unbiased for the same target, so $B$ is a contrast: it is linear and has mean zero for every $\beta$. This gives the first sentence of (a), and the second is \eqref{eq:pricevar}, as the difference to $P_j^*$ is $B/g_\bullet$.
+Both $S$ and $\sum_j\xi_jP^*_j$ are unbiased for the same target, so $B$ is a contrast: it is linear and has mean zero for every $\beta$. This gives the first sentence of (a), and the second is \eqref{eq:pricevar}, as the difference to $P_j^*$ is $B/\xi_\bullet$.
 
-\emph{(b)} Let $D_j=P_j-P_j^*$. Then $\sum_jg_jD_j=B$, and all $D_j$ have mean zero. By \eqref{eq:pricevar} the left side is $\sum_jg_j\MSE(P_j^*)+\sum_jg_j\E D_j^2$. And
+\emph{(b)} Let $D_j=P_j-P_j^*$. Then $\sum_j\xi_jD_j=B$, and all $D_j$ have mean zero. By \eqref{eq:pricevar} the left side is $\sum_j\xi_j\MSE(P_j^*)+\sum_j\xi_j\E D_j^2$. And
 \[
-  \sum_jg_jD_j^2-\frac{B^2}{g_\bullet}=\sum_jg_j\Bigl(D_j-\frac B{g_\bullet}\Bigr)^2\ge0 .
+  \sum_j\xi_jD_j^2-\frac{B^2}{\xi_\bullet}=\sum_j\xi_j\Bigl(D_j-\frac B{\xi_\bullet}\Bigr)^2\ge0 .
 \]
-Take expectations. Equality holds if and only if $\E(D_j-B/g_\bullet)^2=0$ for every $j$.
+Take expectations. Equality holds if and only if $\E(D_j-B/\xi_\bullet)^2=0$ for every $j$.
 \end{proof}
 
-With $g_j=w_\dotj$ and the observed total $S=\sum_jw_\dotj\Yb_j$, the correction $B$ is zero in the classical model (Corollary~\ref{cor:balance}). When it is not zero, spreading it evenly is, among unbiased linear rates, the cheapest way for the volume-weighted error, whatever the covariances are. The correction is not a sign of an error in the rates: the best rates have a total of their own,
+With $\xi_j=w_\dotj$ and the observed total $S=\sum_jw_\dotj\Yb_j$, the correction $B$ is zero in the classical model (Corollary~\ref{cor:balance}). When it is not zero, spreading it evenly is, among unbiased linear rates, the cheapest way for the volume-weighted error, whatever the covariances are. The correction is not a sign of an error in the rates: the best rates have a total of their own,
 and it is better, as an estimate of the true total, than the observed one. The mean squared errors differ by exactly $\Var(B)$.
 
 \section{What is open}

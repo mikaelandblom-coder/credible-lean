@@ -24,7 +24,7 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | (b), any positive semidefinite `K` | `Target.isBest_iff_normal`, `Target.isBest_iff_isBest` (same weights for every `β`); in numbers `forall_predMse_le_iff_normal` (`Core/BlupSingular.lean`) | |
 | (c) | `Target.exists_isBest`, `Target.isBest_ae_eq`, `Target.weights_unique_iff`; in numbers `exists_normal_iff` | |
 | (d) | `Target.sqErr_eq_quad`, `Target.sqErr_of_normal` | |
-| Remark `rem:compatible` | `not_exists_normal_example`, `no_minimum_example`, `isEmpty_target_example`, `normal_not_minimum_example` | |
+| Remark `rem:compatible` | `not_exists_normal_example`, `no_minimum_example`, `isEmpty_target_example`, `normal_not_minimum_example` | the criterion with the positive semidefinite table (added 2026-12-30; not looked for) |
 | Cor. `cor:formula` | the definition of `blup`, `predMse_blup`; the premium form `blup_dotProduct` | |
 | Prop. `prop:targets` (a) | `isBest_sum_linPremiums` (`Moments/BestPremium.lean`; any classes: `IsBest.sum`, `Core/PremiumClass.lean`); weights for `K ≻ 0`: `blup_smul_add` | |
 | (b) next year's outcome | `Target.sqErr_add_noise`; any class: `sqErr_add_target`, `isBest_add_target_iff` | |

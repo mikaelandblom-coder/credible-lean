@@ -75,6 +75,9 @@ This outranks every other goal here (a closed `sorry`, a green check, a finished
 - Before writing a next-chat prompt, asking with handoff buttons, or when told "next": load the `handoff` skill.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results useful to a pricing actuary with real portfolio
   data, under assumptions such data typically meet. Exploring is welcome when it is labelled as such.
+- Feedback, from the owner or a reviewer (owner, 2026-12-30): fix the points, then ask what let them through. Group them by cause and
+  repair the cause once, preferably by changing a check or step we already have, otherwise with one general sentence. No list of
+  pitfalls; if nothing general comes out, add nothing. Tell the owner what was changed.
 - Edge cases get logged, not chased: a result that matters only under an
   obscure assumption gets its line in `FINDINGS.md` (or "Parked" in
   `studies/PLAN.md`) with its counterexample, and the thread moves on.

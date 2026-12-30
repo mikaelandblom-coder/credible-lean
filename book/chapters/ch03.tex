@@ -82,7 +82,7 @@ $\Yb_1$ alone.
       z_j=\frac{\tau^2}{\tau^2+v_j-c},\qquad b_j=\frac{z_j}{z_1+\dots+z_J},\qquad \hat\mu=\sum_jb_j\Yb_j,\qquad P_j=z_j\Yb_j+(1-z_j)\hat\mu .
     \]
     With $c=0$ and $v_j=\sigma^2/w_\dotj$ the factor is $w_\dotj/(w_\dotj+\kappa)$ with $\kappa=\sigma^2/\tau^2$. The mean squared error is $c+\tau^2(1-z_j)+\tau^2(1-z_j)^2/(z_1+\dots+z_J)$.
-  \item \textbf{If the covariances differ,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~\ref{ch:stairs}.
+  \item \textbf{Otherwise,} fill the table $\Kb$ with $\tau^2+v_j$ on the diagonal and $c_{ij}$ elsewhere, and solve the system of Section~\ref{sec:best:how} once for each cohort. The solution need not have a credibility factor. Whether a rule with a factor is good enough is a question of price, treated in Chapter~\ref{ch:stairs}.
 \end{enumerate}
 \end{howto}
 
@@ -90,12 +90,12 @@ $\Yb_1$ alone.
 \begin{equation}\label{eq:shockcov}
   c_{ij}=\lambda_i\lambda_j\,\omega^2\sum_t\frac{w_{it}}{w_{i\bullet}}\cdot\frac{w_{jt}}{w_{j\bullet}},
 \end{equation}
-and adds the same expression with $i=j$ to $\sigma^2/w_\dotj$. The error variances become \N{V11}, \N{V22} and \N{V33}, and the covariances $c_{12}=\N{V12}$, $c_{13}=\N{V13}$ and $c_{23}=\N{V23}$ (correlations of the errors \N{r12}, \N{r13} and \N{r23}). They are not equal, mainly because the loadings $1$, $0.5$ and $1.5$ differ; how the volumes are spread over the years matters a little too.
+and add the same expression with $i=j$ to $\sigma^2/w_\dotj$. The error variances become \N{V11}, \N{V22} and \N{V33}, and the covariances $c_{12}=\N{V12}$, $c_{13}=\N{V13}$ and $c_{23}=\N{V23}$ (correlations of the errors \N{r12}, \N{r13} and \N{r23}). They are not equal, mainly because the loadings $1$, $0.5$ and $1.5$ differ; how the volumes are spread over the years matters a little too.
 Table~\ref{tab:factor:shock} compares the best weights with those of the example, which ignore the shock. Cohort~1 now leans more on cohort~2, which has the low loading, and less on cohort~3, with which it shares most.
 No common collective estimate explains the three rows. Ignoring all this costs cohort~1 a price of \N{sp1} on an error of \N{sm1}, about 0.6\,\%, and the other two still less in relation to their errors: in this example the classical rates are nearly as good.
 
 That is not a rule for small correlations. What a correlation costs depends on how many cohorts share it, because the noise that averages out in a large portfolio is the uncorrelated part only. Take 100 cohorts with $\tau^2=900$. Each has own noise with variance 20\,000, and 50 of them share an additional error with variance 2220, so that
-their errors have correlation \N{hund.r} with each other and all other pairs have correlation 0. For one of the 50 other cohorts the best rule has mean squared error \N{hund.low}, and the rule that ignores the correlation has \N{hund.low0}; for one of the 50 that share the error it is \N{hund.high} against \N{hund.high0}.
+their errors have correlation \N{hund.r} with each other and all other pairs have correlation 0. For one of the 50 other cohorts the best rule has mean squared error \N{hund.low}, and the rule that ignores the correlation but uses the right error variances (22\,220 for the 50 that share the error, 20\,000 for the others) has \N{hund.low0}; for one of the 50 that share the error it is \N{hund.high} against \N{hund.high0}.
 
 \begin{table}[ht]\centering\small
 \setlength{\tabcolsep}{4.5pt}\begin{tabular}{@{}c rrr r r c rrr r r r@{}}
@@ -202,7 +202,7 @@ If $X\T d=x_0$, then $d\T(y+Xg)-(m+g_0)=(d\T y-m)+(x_0\T g-g_0)$. The two bracke
 
 With one unknown mean, $Xg=g\one$ is one random amount added to every observation. If it is an error, $g_0=0$ and every mean squared error grows by $\Var(g)$. If it is a true movement of all levels, it is in the target too, $g_0=g$, and nothing changes at all. So levels that all have the same positive
 covariance $r\tau^2$ with each other, with $r<1$, are covered: write $a_j$ as a common part with variance $r\tau^2$ plus uncorrelated parts with variance $(1-r)\tau^2$. The rates and their mean squared errors are those of uncorrelated levels with variance $(1-r)\tau^2$. The $\tau^2$ in the credibility factor is the variance \emph{between}
-the cohorts. All this holds because $\mu$ is unknown, so that the common part cannot be told from it. If $\mu$ is known, the common part can be estimated from the data, and it then changes the best rule. (Only means, variances and covariances enter, so it does not matter whether the levels really arose as such sums.)
+the cohorts. All this holds because $\mu$ is unknown, so that the common part cannot be told from it. If $\mu$ is known, the common part can be estimated from the data, and it then changes the best rule. (Only means, variances and covariances enter, so it does not matter whether the levels really arose as such sums.) Levels with unequal covariances are outside this chapter: the covariances enter both $\Kb$ and $\ell$, and Theorem~\ref{thm:linear} has to be used directly (Chapter~5).
 
 \begin{theorem}[Equal covariances]\label{thm:equal}
 In the setting of Definition~\ref{def:means} let $c_{ij}=c$ for all $i\ne j$, and suppose that $\tau^2+v_j\neq c$ for all $j$. Put $z_j=\tau^2/(\tau^2+v_j-c)$. Then $z_\bullet=\sum_iz_i\ne0$, the rule $P_j^*=z_j\Yb_j+(1-z_j)\hat\mu$ with $\hat\mu=\sum_iz_i\Yb_i/z_\bullet$ is best for $\mu_j$, and

@@ -145,12 +145,18 @@ uncertain the premium is, and hardly at all for the premium itself. That is not 
 \toprule
 Cohort & Year 1 & Year 2 & Year 3 & Year 4 & sum\\
 \midrule
+\multicolumn{6}{@{}l}{\emph{Weights}}\\
 1 & \N{s11} & \N{s12} & \N{s13} & \N{s14} & \N{ssum1}\\
 2 & \N{s21} & \N{s22} & \N{s23} & \N{s24} & \N{ssum2}\\
 3 & \N{s31} & \N{s32} & \N{s33} & \N{s34} & \N{ssum3}\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Observed costs, shock included}}\\
+1 & \N{ys11} & \N{ys12} & \N{ys13} & \N{ys14} & \\
+2 & \N{ys21} & \N{ys22} & \N{ys23} & \N{ys24} & \\
+3 & \N{ys31} & \N{ys32} & \N{ys33} & \N{ys34} & \\
 \bottomrule
 \end{tabular}
-\caption{The best weights for cohort 2 when the data contain a year shock. Sums are computed before rounding.}\label{tab:best:shock}
+\caption{The best weights for cohort 2 when the data contain a year shock, and the costs that they are applied to. Sums are computed before rounding.}\label{tab:best:shock}
 \end{table}
 
 \paragraph{Before you trust the answer.}
@@ -286,6 +292,12 @@ By (b) and (c) it has a solution whenever $\cU$ is not empty, and every solution
 \begin{remark}[Where a singular $K$ can go wrong]\label{rem:compatible}
 The proof of (c) uses that $K$, $\ell$ and $\Var(m)$ are the moments of actual random variables. If they are only numbers that somebody has written down, say estimates made separately, the conclusion can fail when $K$ is singular. Take $K=0$, $\ell=(1,0)\T$ and one unknown mean. Then $d\T Kd-2d\T\ell+\Var(m)=\Var(m)-2d_1$, which has no
 minimum over $d_1+d_2=1$, and \eqref{eq:bordered} has no solution. No random variables have these moments, because data without variance cannot covary with anything. When $K$ is positive definite, \eqref{eq:bordered} has a solution for every $\ell$ if $\cU$ is not empty, so the same mistake could go unnoticed. A table that is not a covariance matrix at all is worse still: the system may then have a solution that is not a minimum.
+
+One check finds all these mistakes. The numbers are the moments of some random variables exactly when the table
+\[
+  \begin{pmatrix}K&\ell\\ \ell\T&\Var(m)\end{pmatrix}
+\]
+is symmetric and positive semidefinite. (Every covariance matrix is, and every such table $M$ is the covariance matrix of $M^{1/2}u$, where the elements of $u$ are uncorrelated with variance 1.) If $K$ is positive definite, the condition is $\Var(m)\ge\ell\T K^{-1}\ell$. So put the target into the table before checking it.
 \end{remark}
 
 \begin{corollary}[A formula]\label{cor:formula}
@@ -308,13 +320,13 @@ $d^{*\mathsf T}y=\ell\T K^{-1}y+\lambda\T X\T K^{-1}y$ and $\lambda\T X\T K^{-1}
 \begin{proposition}[Several targets, and next year's outcome]\label{prop:targets}
 Consider unbiased linear premiums.
 \begin{enumerate}[label=(\alph*)]
-  \item If $P_1^*,\dots,P_r^*$ are best for the targets $m_1,\dots,m_r$ from the same data, then $\sum_k g_kP_k^*$ is best for $\sum_kg_km_k$, for any numbers $g_k$.
+  \item If $P_1^*,\dots,P_r^*$ are best for the targets $m_1,\dots,m_r$ from the same data, then $\sum_k\xi_kP_k^*$ is best for $\sum_k\xi_km_k$, for any numbers $\xi_k$.
   \item Let $e$ have mean zero, finite variance and covariance zero with every $y_i$ and with $m$. Then the best premium for $m$ is also best for $m+e$, and every premium in $\cU$ has its mean squared error raised by $\Var(e)$.
 \end{enumerate}
 \end{proposition}
 \status{proved below; also checked in Lean.}
 \begin{proof}
-\emph{(a)} Let $d_k$, $\nu_k$ (in the place of $\lambda$), $\ell_k$ and $x_{0k}$ belong to target $k$. The target $\sum_kg_km_k$ has covariance $\sum_kg_k\ell_k$ with the data and mean $(\sum_kg_kx_{0k})\T\beta$. By linearity $d=\sum_kg_kd_k$ and $\lambda=\sum_kg_k\nu_k$ satisfy \eqref{eq:bordered} for it.
+\emph{(a)} Let $d_k$, $\nu_k$ (in the place of $\lambda$), $\ell_k$ and $x_{0k}$ belong to target $k$. The target $\sum_k\xi_km_k$ has covariance $\sum_k\xi_k\ell_k$ with the data and mean $(\sum_k\xi_kx_{0k})\T\beta$. By linearity $d=\sum_k\xi_kd_k$ and $\lambda=\sum_k\xi_k\nu_k$ satisfy \eqref{eq:bordered} for it.
 
 \emph{(b)} For $P\in\cU$, $P-m$ has mean zero and is uncorrelated with $e$, so $\E(P-m-e)^2=\MSE(P)+\Var(e)$. The added constant is the same for all rules.
 \end{proof}

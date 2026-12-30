@@ -149,7 +149,7 @@ The own mean has mean squared error $\sigma^2/w$. The best mixture has $\sigma^2
 \begin{proposition}[When a wrong weight still helps]\label{prop:safe}
 In the setting of Definition~\ref{def:one}, $P_z$ has a smaller mean squared error than the tariff $\mu$ if and only if $0<z<2z^*$, and a smaller one than the own mean if and only if $2z^*-1<z<1$. In particular, in the volume form, if $z=w/(w+\kappa')$ with $\tfrac12\kappa\le\kappa'\le2\kappa$, $P_z$ is better than both, whatever the volume $w>0$ is.
 \end{proposition}
-\status{proved below; that such a $\kappa'$ is never worse than either is also checked in Lean, there for whole portfolios.}
+\status{proved below; that such a $\kappa'$ is never worse than either is also checked in Lean, there for whole portfolios and any weighting of the cohorts, where the tariff is a known mean or the best average under the true covariances. Against an average computed with $\kappa'$ itself it can fail (the first point under ``Before you trust the answer'').}
 \begin{proof}
 By Theorem~\ref{thm:one} the mean squared error increases with the distance $|z-z^*|$. The tariff is $z=0$ at distance $z^*$, and $|z-z^*|<z^*$ means $0<z<2z^*$. The own mean is $z=1$ at distance $1-z^*$, and $|z-z^*|<1-z^*$ means $2z^*-1<z<1$. For $z=w/(w+\kappa')$ clearly $0<z<1$. Next,
 $z<2z^*$ says $w+\kappa<2(w+\kappa')$, which holds if $\kappa'\geq\tfrac12\kappa$. Finally $z>2z^*-1$ says $1-z<2(1-z^*)$, that is $\kappa'(w+\kappa)<2\kappa(w+\kappa')$, or $\kappa'(w-\kappa)<2\kappa w$. If $w\le\kappa$ the left side is not positive. If $w>\kappa$ it is less than $\kappa'w\le2\kappa w$.
@@ -204,7 +204,12 @@ With $\tau^2=900$ and $v=900$ the limit is $|a|<\N{lim}$: for cohorts further th
 \section{What is open}
 
 \begin{question}[Which $\kappa$ when the volume is known?]
-Corollary~\ref{cor:geo} guards against every volume at once. \emph{What is known.} For one cohort with a known noise variance and a range for $\tau^2$, Eldar and Merhav (2004) give the weight with the smallest worst excess error, in absolute and not in relative terms, and it depends on the volume. \emph{What would settle it.} One $\kappa'$ that is best in the worst case for a whole portfolio with given volumes,
+Corollary~\ref{cor:geo} guards against every volume at once. \emph{What is known.} In the relative terms of that corollary the volume does not help: with $\mu$ known, $\sqrt{\kappa_1\kappa_2}$ is the only best choice for each given volume $w>0$ as well, and so also for the largest loss among several cohorts. To see this, write the relative loss as
+\[
+  L(\kappa',\kappa)=\frac{w(\kappa'-\kappa)^2}{\kappa(w+\kappa')^2}=\frac{w}{(w+\kappa')^2}\Bigl(\frac{\kappa'^2}\kappa-2\kappa'+\kappa\Bigr).
+\]
+It is convex in $\kappa$, so its largest value on $[\kappa_1,\kappa_2]$ is at an end point, and it is the one at $\kappa_2$ exactly when $\kappa'^2\le\kappa_1\kappa_2$. Up to $\kappa_2$ the loss at $\kappa_2$ decreases strictly in $\kappa'$, and from $\kappa_1$ on the loss at $\kappa_1$ increases strictly. So the larger of the two is smallest where they are equal.
+In absolute terms the volume matters. For one cohort with a known noise variance and a range for $\tau^2$, Eldar and Merhav (2004) give the weight with the smallest worst excess error, and it depends on the volume. \emph{What would settle it.} The $\kappa'$ with the smallest worst case, over the range for $\kappa$, of the volume-weighted sum of the mean squared errors in a portfolio with given volumes and unknown $\mu$, divided by the smallest such sum,
 and a measurement of how much it gains over the geometric mean. We expect little, but have not computed it.
 \end{question}
 

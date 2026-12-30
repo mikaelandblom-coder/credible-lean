@@ -98,6 +98,8 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 
 ## 7. How we work
 - **The learning log:** each chapter ends with a dated entry in this note: gaps found, conditions that were missing, claims that fell, new questions. An error is also logged as a Finding.
+- **Test what the reader has.** The agent that checks proofs and numbers gets the built PDF and nothing else: no data file, no source, no explanation. What the book promises
+  about itself (one letter, one meaning; every number can be checked; what Lean has checked) is a claim like any other and is tested in the same pass.
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
 - One chapter per chat or a few. Opus for printed proofs and new mathematics, Sonnet for the rest. A new question is logged as open first, and followed up only if we choose to.
 - Chapters are never final, but releases are: numbered, so a reviewer can say which version they read.
@@ -198,3 +200,9 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
   - **A cohort far from the tariff is worse off with credibility** as soon as its level differs by more than `√(2τ² + v)` (known, Hull and Kolesár 2026). "Best" is an average over cohorts, and the book now says so in its first chapter.
   - Three "not traced" or "always" lines were wrong against our own log.
 - 2026-12-29, Part I read as a whole: the order holds. Changed: a road map in the preface, `v` had two meanings, chapter 4 now points back to chapter 1 for a wrong `κ`. Repetition is mild (the wrong `κ` in chapters 1 and 4, for one cohort and for a portfolio) and kept, because chapter 1 must stand alone.
+- 2026-12-30, outside AI review of Part I (Google's deep review; the owner asked for it). No theorem was found false. Applied: a wrong symbol in `prop:known`; `g` had two meanings (the weights of
+  several targets are now `ξ`); the yearly volumes were not in the book; the status line of `prop:safe` did not say what Lean compares with; a check for compatible moments; why `cor:wrong` (c) needs
+  equal mistakes; what Parts II to IV hold.
+  - **New:** in relative terms a known volume does not improve on `√(κ₁κ₂)` when `μ` is known. The open question at the end of chapter 1 is now about the portfolio total with unknown `μ`.
+  - **Why our own checks missed it.** The number checker was given the data file, so it could not see that the book lacks the volumes; and nobody tested what the book says about itself. Looking for more of the same kind found one that the review missed: the twelve costs with the shock (chapter 2) were not printed either. Hence "Test what the reader has" in section 7.
+  - Not applied: the limits for mean-dependent variances, which the open question in chapter 2 already asks for, and a constant noise variance over the years, which `prop:means` already assumes.
