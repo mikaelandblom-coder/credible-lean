@@ -177,19 +177,17 @@ and Swindel (1976) was listed although its 1974 report version had been read in 
 Project Euclid answers this environment with a bot check.
 **Part I** (could change a credit or a sentence; Goldberger, Rao 1952, Zyskind, Harville and the published Swindel arrived and were read the same day, `studies/literature.md` §10fk; Cleveland and Schaible too, §10fl):
 - Lehmann and Scheffé (1950), Sankhya 10, 305-340, or Stein (1950), Ann. Math. Stat. 21, 406 (only to settle who had the test first)
+Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (1981), De Vylder (1982).
 **Part II, groups and crossed levels (ch. 5):**
 - Jewell (1975), collateral data, hierarchical model
-- Taylor (1979), 10.1080/03461238.1979.10413705
 - Norberg (1986), 10.1080/03461238.1986.10413807
 - Dannenburg (1995), crossed classification credibility models
 - Goulet (2001), 10.1016/S0167-6687(00)00075-5
 **Drift (ch. 7):**
 - Gerber and Jones (1975), Trans. Soc. Actuaries 27
-- Sundt (1981), 10.1080/03461238.1981.10413728
 - Sundt (1983), 10.1080/03461238.1983.10408696
 - De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
 **Reserving (ch. 9):**
-- De Vylder (1982), 10.1016/0167-6687(82)90019-1
 - Mack (2008) and Hesselager and Witting (1988): ASTIN Bulletin, to be fetched from cambridge.org
 
 ## Learning log

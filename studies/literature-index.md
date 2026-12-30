@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-886 papers: 274 full text, 441 abstract only, 120 not read, 51 not stated; 180 in references.tex.
+886 papers: 280 full text, 439 abstract only, 116 not read, 51 not stated; 181 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -198,7 +198,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | De Vylder | 1976 | Geometrical credibility | §10ff, §10fg | full text | no |
 | De Vylder & Ballegeer | 1979 | A numerical illustration of optimal semilinear credibility | §10ff | not stated | no |
 | De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
-| De Vylder | 1982 | Estimation of IBNR claims by credibility theory | §10bb | not read | no |
+| De Vylder, F. | 1982 | Estimation of IBNR claims by credibility theory | §10bb, §10fn | full text | no |
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
 | Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn, §10dl | abstract only | no |
 | DeMiguel, Garlappi and Uppal | 2009 | Optimal versus naive diversification: how inefficient is the 1/N portfolio strategy? | §10ea, §10er | abstract only | no |
@@ -412,7 +412,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jang | 2026 | Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift | §10cw | abstract only | no |
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
 | Jewell | 1974 | Credible means are exact Bayesian for exponential families | §5, §10r, §10ap, §10bf, §10bu, §10fa | full text | yes |
-| Jewell | 1975 | The use of collateral data in credibility theory: a hierarchical model | §3, §7, §10c, §10h, §10ac, §10ao | abstract only | yes |
+| Jewell | 1975 | The use of collateral data in credibility theory: a hierarchical model | §3, §7, §10c, §10h, §10ac, §10ao, §10fn | full text | yes |
 | Jewell & Schnieper | 1985 | Credibility Approximations for Bayesian Prediction of Second Moments | §10ap, §10dp | abstract only | no |
 | Jewell | 1989 | A general framework for credibility prediction of multidimensional first and second moments | §10ap | abstract only | no |
 | Jiang | 1998 |  | §10eg | full text | no |
@@ -534,7 +534,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ma | 1999 |  | §10eg | not stated | no |
 | Ma & Jørgensen | 2007 | Nested generalized linear mixed models: an orthodox best linear unbiased predictor approach | §10eg | full text | yes |
 | Ma, Nguyen & Jiang | 2025 | Developing a practical measure: an asymmetric mean squared prediction error for small area estimation | §10bt, §10o | full text | no |
-| Mack | 1990 | Improved estimation of IBNR claims by credibility theory | §10bb | not read | no |
+| Mack | 1990 | Improved estimation of IBNR claims by credibility theory | §10bb | full text | no |
 | Mack | 1993 | Distribution-free calculation of the standard error of chain ladder reserve estimates | §4, §7b, §10ay, §10ba, §10bk, §10bl, §10bm | full text | yes |
 | Mack | 1994 | Measuring the variability of chain ladder reserve estimates | §10bm | not read | no |
 | Mack | 1997 | Schadenversicherungsmathematik | §10bj | full text | no |
@@ -709,7 +709,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Saleh & Sen | 1987 | Relative performance of Stein-rule and preliminary test estimators in linear models: Least squares theory | §10ek, §10eu, §10fb | full text | no |
 | Salkin & Lin | 1979 |  | §10fa | abstract only | no |
 | Saluz, Gisler & Wüthrich | 2011 | Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method | §10ba | abstract only | no |
-| Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | not read | no |
+| Saluz, Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson Reserving Method with Repricing | §10bb | full text | no |
 | Salvatore & Pagliarella | 2010 |  | §10fa | abstract only | no |
 | Salzmann & Wüthrich | 2012 | Modeling accounting year dependence in runoff triangles | §10be | full text | no |
 | Saville & Herring | 2009 | Testing random effects in the linear mixed model using approximate Bayes factors | §10co | full text | no |
@@ -783,7 +783,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sugasawa, Tamae & Kubokawa | 2017 | Bayesian Estimators for Small Area Models Shrinking Both Means and Variances | §10an, §10az, §10by, §10do, §10ex | abstract only | yes |
 | Sugasawa | 2020 | Robust Empirical Bayes Small Area Estimation with Density Power Divergence | §10fa | full text | no |
 | Sun & Stephens | 2018 | Solving the empirical Bayes normal means problem with correlated noise | §10ed | abstract only | no |
-| Sundt | 1981 | Recursive credibility estimation | §10c, §10h, §10fa | not read | no |
+| Sundt, B. | 1981 | Recursive credibility estimation | §10c, §10h, §10fa, §10fn | full text | yes |
 | Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee, §10fa | full text | yes |
 | Sundt | 1988 | Credibility estimators with geometric weights | §10fa | full text | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
@@ -796,7 +796,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tan | 2016 | Steinized empirical Bayes estimation for heteroscedastic data | §10dh | abstract only | no |
 | Tashman | 2000 | Out-of-sample tests of forecasting accuracy: an analysis and review | §10i | abstract only | no |
 | Taylor | 1978 | Statistical models for claims run-off | §10bm | full text | no |
-| Taylor | 1979 | Credibility analysis of a general hierarchical model | §3 | abstract only | yes |
+| Taylor, G. C. | 1979 | Credibility analysis of a general hierarchical model | §3, §10fn | full text | yes |
 | Taylor | 2003 | Chain ladder bias | §10bm | full text | no |
 | Taylor | 2007 | Credibility, hypothesis testing and regression software | §7a, §10ao | full text | no |
 | Taylor | 2015 | Existence and Uniqueness of Chain Ladder Solutions | §10df, §10ee | abstract only | no |

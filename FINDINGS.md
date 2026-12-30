@@ -2318,7 +2318,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
    but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.
    *Corrected 2026-12-29:* that ultimates lose nothing for any row covariance is in print as mathematics: Piepho, Möhring, Schulz-Streeck & Ogutu (2012, §§2.2–2.4), field trials, read in full. The reading on development rows, with its conditions, is ours.
-   *Credit:* known (ultimates at `w·p` lose nothing: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), §§2.2–2.4, with all rows in one block; register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Saluz, Bühlmann & Gisler (2014), Neuhaus (2026).
+   *Credit:* known (ultimates at `w·p` lose nothing: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), §§2.2–2.4, with all rows in one block; register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Saluz, Bühlmann & Gisler (2014), Neuhaus (2026), and De Vylder (1982), whose accident-year factor has the volume `p Σ y_s²` (§10fn).
 
 90. **A market factor in the pricing BLUP: no fitted ranking for every world** (2026-12-07, study S139, `studies/runs/ultimates-market.js`; PLAN-ultimates U5 / T7 follow-up; → 89).
    *Question.* S138 found the CAS gain of a fitted year-persistence to be mostly a market movement common to companies. Does pricing with a fitted market term
@@ -2889,14 +2889,21 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    several cohorts (Finding 25's two-cohort example is a cross-cohort effect). **The sign result for a stationary scalar
    AR(1) with `φ ≥ 0` and any unequal volumes is Pinquet's Props. 1, 3 (M-matrix argument); a level plus a stationary AR(1)
    shock on one series (a two-dimensional state, known mean) is his Prop. 8, stationary law, proof in his online appendix
-   (not seen).** Our 20 000-world check agrees with it. **What is new against the literature**
+   (not seen).** Our 20 000-world check agrees with it. **What is new against the literature** (corrected at the end of this entry)
    (`studies/literature.md` §10c, §10bs): the recursion itself is Gerber-Jones / De Jong-Zehnwirth; new here is the
    machine-checked equivalence with the repo's closed-form BLUP in `K = L + N` form, the explicit weight formula (Pinquet
    has no Kalman form) and the sign result **for time-varying `φ_t`, `q_t`, which includes the non-stationary random walk
    (Pinquet assumes stationarity)**; the sign result itself in the stationary case is not new. Pinquet does not treat
    several cohorts or a vector state. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (done: Finding 104), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
    (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.
-   *Credit:* short step (Pinquet (2020), Props. 1, 3, 8, for the sign in the stationary case; the recursion is Gerber and Jones (1975)).
+   **Corrected 2026-12-30:** the sign result for time-varying
+   `φ_t`, `q_t` is *not* new beyond a line. Sundt (1981, *Recursive credibility estimation*, read in full, `studies/literature.md`
+   §10fn) has this recursion with a coefficient and variances that change by year ((11), from his Theorem 2); with
+   `φ_t ≥ 0` every weight in it is nonnegative. He also gives the vector-state recursion (§5), so "open" above means open
+   for us in Lean. What is left as ours is the Lean proof of the equivalence with the closed form.
+   *Credit:* short step (Sundt (1981), (11), for the recursion and the sign with time-varying `φ_t`, `q_t`; Pinquet
+   (2020), Props. 1, 3, 8, for the sign in the stationary case; the updating formulas for a level that stays in
+   expectation go back to Gerber and Jones (1975), cited through Sundt, not read).
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
    and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/Models/KalmanMean.lean`).**
