@@ -135,8 +135,6 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - (Cleared 2026-12-25. In §5, four paragraphs after "k fitted on the same data": Findings 164, 170, 171, 186 (can a fitted `k` do badly, a budget as repair), 173, 174, 185 (what data can show), 187 (average level or next year's); 165 in §6; 163 beside the shrinking of the noise variances.
   *Left to the handbook's appendix "Findings"* (owner's scope): 167 to 169, 175 to 184, 188 to 190. *Judged not useful to a pricing actuary*, handbook only: 156 to 158, 162. S180: (a) the condition for a valid damped table is in §5; (b) the claim that the price can be read off the data is now "formulas that one data set can fill in"; (c) the sizes are simulation only and stay in the log. Finding 23 addendum: one clause in §8.3.)
-- [ ] (2026-12-30) Web figures: fix pushed (`paper/plastex.cfg`, pgf's `dvisvgm` driver), reproduced and checked locally without
-  Ghostscript. Tick off when the published `/paper/` shows drawings.
 - (Cleared 2026-12-23: Findings 133–137 in §5, "How wrong may k be?" and the three paragraphs after it.)
 - (Cleared 2026-12-23: Findings 127–132 in §3 "Any number of cohorts" and §5 (exact price; fit against the portfolio average; whole and damped tables).)
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)
