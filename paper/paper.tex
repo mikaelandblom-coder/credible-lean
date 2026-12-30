@@ -4179,7 +4179,19 @@ covariance is $\hat\gamma = 0.86$, against a held-out optimum near 0.3
 folds) gets most of the way without refitting on held-out years: deviance
 100.2 alone and 98.9 with per-layer credibility on top, against 98.4 for
 the held-out factor and 98.2 for experience credibility with no
-covariates (\study{98}, \study{99}). On this portfolio the tariff adds
+covariates (\study{98}, \study{99}).
+
+The missing level term does not move these factors (\study{269}). The fund's
+estimated level variance $\hat\tau^2$ is zero in the full data and in every
+fold, which is a truncated estimate and does not show that levels are absent.
+With the larger values of \study{148}, themselves upper figures, no factor
+falls by more than 0.03. (A second way of estimating the term, from the
+covariance of each entity's scores across years, came out negative and raised
+the factor to 0.64 on all years; held out it made no difference seen.) The
+formula also assumes that $\chi^2$ and $Q$ are measured in one covariance of
+pure noise. The fund's $\gamma_Q$ takes $\chi^2$ in an entity-clustered
+covariance of the pooled fit and $Q$ in one of each year's fit, so the result
+above does not cover it exactly. On this portfolio the tariff adds
 little that a new year confirms; the three steps are what keep it from
 costing. The steps are additive, while the fund's GLM multiplies. With its
 prices $m$ taken as known, the multiplicative step~3 is the same blend on the

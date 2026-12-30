@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-30
+- §9, the Wisconsin tariff: the missing level term does not move the year-aware factor on this fund, and the formula's one-metric assumption does not hold for the fund's version (study 269).
+
 ## 2026-12-29
 
 - Credibility on top of a tariff GLM: **corrected**, the year-aware factor counts the entities' own levels as effects of the tariff and is somewhat too large; what that costs at most (Finding 55).- Credit: the per-pair count for cohorts with different histories is in print (Andronov 2022), not ours.
