@@ -3797,7 +3797,7 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
   \[
     \cov(e_{\mathrm{BF}}, U) = -(1-p)\tau^2.
   \]
-  Fed with its SE as an independent observation it shrinks twice: the data get weight about $Z\cdot p$ (NCCI's $Z\cdot D$). With the Cape Cod prior from the same triangle,
+  Fed with its SE as an independent observation it shrinks twice: the data get weight about $Z\cdot p$. With the Cape Cod prior from the same triangle,
   $\hat L_{\mathrm{BF}} = M\hat L_{\mathrm{CL}}$, $M = \mathrm{diag}(p) + (1-p)\pi^{\mathsf T}$, $\pi_s = p_sw_s/\sum pw$, $M\mathbf 1 = \mathbf 1$ and $M$ invertible; Benktander is BF with $p$ replaced by $1 - (1-p)^2$.
   \lean{Credibility.Benktander.cov_bfErr_level}
   \lean{Credibility.Core.blup_congr}

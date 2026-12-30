@@ -71,7 +71,7 @@ Under correlation, the best blends may reproduce the portfolio's total claims fo
 Adding one amount to every rate restores the total; we bound its extra volume-weighted error over the best such correction.
 
 This is an introduction to one framework; its pieces are mostly known.
-% novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-29b; novelty: N91 2026-12-29
+% novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-30; novelty: N91 2026-12-29
 The factor's range is a few lines from work on combining two estimates, the price from the known predictor, the balanced correction from credibility and benchmarking. We give unbiased estimators, not
 what estimation adds to the error. Theorems are machine-checked in Lean~4; written with an AI assistant.
 \end{abstract}
@@ -1295,7 +1295,7 @@ to every rate, the \emph{common shift} $\gamma_j = 1/U$ with $U = \sum_iu_i$.
 \end{remark}
 
 How much can the shift lose in general? By at most the volume-weighted price of the blend form. This takes a few lines from Bell, Datta and Ghosh (2013),
-who show that the shift from the BLUP is best; we give a direct proof.
+who show that the shift from the BLUP is best, as Neuhaus (1995) had in credibility; we give a direct proof.
 
 \begin{theorem}[The shift costs at most the price of the blend form]\label{thm:shift}
   Let $K \succ 0$, $u_j > 0$, $\varphi = u$, $V > 0$, and let $z_j$ be any factors. Let

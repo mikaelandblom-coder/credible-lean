@@ -532,12 +532,12 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    statement, and a relative bound would need such limits as hypotheses.
    *Prior art, read 2026-12-28 (`literature.md` §10ef, §10eh):* Wang, Fuller & Qu (2008, Theorem 1), first in Wang (2000, thesis, Theorem 4.1): from the BLUP, independent
    areas, the correction with weights `∝ uⱼ/φⱼ` is the unique best among *all* linear unbiased rules that keep the total. A base that is not the BLUP is not treated.
-   Bell, Datta & Ghosh (2013, Theorem 2; §10ei) have the same for **any** covariance matrices and several totals: so from the BLUP the shift is best with correlation too.
+   Bell, Datta & Ghosh (2013, Theorem 2; §10ei) have the same for **any** covariance matrices and several totals: so from the BLUP the shift is best with correlation too (Neuhaus (1995, §5) had it in credibility; §10fi).
    *Corrected 2026-12-28:* "only without correlation" is too strong, and so was "iff the blend is the BLUP" (register, paper's appendix). With correlation the shift is still best wherever the blend is
    the BLUP (two cohorts, equal covariances; Finding 18), and also where `κⱼ` happens to be equal without that. Example [numerical]: four cohorts, `τ² = 1`, noise variances 1, correlation 0.5 between cohorts 1 and 2,
    −0.3 between 3 and 4, 0.1 otherwise, `u = (2, 2, 1, 1)`, best `z`: every `κⱼ` is 0.0925, the shift is best, and the blend's weights differ from the BLUP's by up to 0.09.
    The proved statement (constant `κⱼ`) and article 1 are right as they stand.
-   *Credit:* short step (Bell, Datta & Ghosh (2013), Theorem 2, and Neuhaus (1996), ASTIN Bulletin: the best estimator that keeps a total, from the best predictor; `studies/literature.md` §10fb, §10fd; register N5, N92).
+   *Credit:* short step (Bell, Datta & Ghosh (2013), Theorem 2, and Neuhaus (1995, 1996): the best estimator that keeps a total, from the best predictor, in 1995 also with an estimated mean; `studies/literature.md` §10fb, §10fd; register N5, N92).
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -1559,7 +1559,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    (2021), Theorem 2, give the same closed form for the multivariate nested error regression model (our substitution
    for equal unit sizes; preprint read in part). The fourth-cumulant part and the border against split are short steps.
    <!-- novelty: N11 2026-12-28 -->
-   Credit: short step (Ito and Kubokawa 2021).
+   *Credit:* short step (Ito and Kubokawa 2021); closest work logged: Prasad & Rao (1990).
 
 64. **Removing a year effect forces the mean residual covariance (proved: `YearEffect.removed_cov_weighted`,
    `removed_offDiag_mean`, `pair_sum_removed`, `rhoPooled_removed`, `rhoPooled_removed_le`; S106 (a)).** A common
@@ -2296,7 +2296,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    lifted, with the same error; a past or the current year's *true* ratio in the target (weight `b_s`) gives
    `l_s = Cov(level_s, Y) + b_s s²_s/w_s` (own noise at full volume in `ℓ`, at `w·p` in `K`). (iii) BF with an external prior is `p·CL + (1 − p)ρ`, its error correlated with
    the level (`−(1 − p)τ²`). Fed with its SE as an independent observation it shrinks twice: the data get weight `≈ Z·p`,
-   NCCI's `Z·D` (Su, Stein & Robertson 2023). (iv) BF with the Cape Cod prior from the same triangle is `M·CL`,
+   *(Corrected 2026-12-30: this compared the factor with NCCI's `Z·D`; that `D` is the primary share of expected losses, not a reported share; `studies/literature.md` §10fi.)* (iv) BF with the Cape Cod prior from the same triangle is `M·CL`,
    `M = diag(p) + (1 − p)πᵀ` invertible with `M1 = 1`, so with the right `K` it gives the CL answer (`blup_congr`): using the
    data twice costs nothing. Benktander is BF with `p → 1 − (1 − p)²`; the current year's unexpired part (U2) adds nothing.
    **First order (estimated pattern):** `f̂_k − f_k` has a noise-only numerator, so CL errors stay level-free but are
@@ -2318,7 +2318,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
    but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.
    *Corrected 2026-12-29:* that ultimates lose nothing for any row covariance is in print as mathematics: Piepho, Möhring, Schulz-Streeck & Ogutu (2012, §§2.2–2.4), field trials, read in full. The reading on development rows, with its conditions, is ours.
-   *Credit:* known (ultimates at `w·p` lose nothing: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), §§2.2–2.4, with all rows in one block; register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Saluz, Bühlmann & Gisler (2014), Su, Stein & Robertson (2023), Neuhaus (2026).
+   *Credit:* known (ultimates at `w·p` lose nothing: Piepho, Möhring, Schulz-Streeck & Ogutu (2012), §§2.2–2.4, with all rows in one block; register N71); short step (register N72: Garrick, Taylor & Fernando (2009), double shrinkage and deregression; `studies/literature.md` §10eo, §10fb); closest work logged: Saluz, Bühlmann & Gisler (2014), Neuhaus (2026).
 
 90. **A market factor in the pricing BLUP: no fitted ranking for every world** (2026-12-07, study S139, `studies/runs/ultimates-market.js`; PLAN-ultimates U5 / T7 follow-up; → 89).
    *Question.* S138 found the CAS gain of a fitted year-persistence to be mostly a market movement common to companies. Does pricing with a fitted market term
@@ -3158,6 +3158,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    remove the level part. Lean proves `d*`, `gₗ` by the Lagrange conditions (`blup_bal`, `blupDeriv_bal0`–`2`),
    `H` and an explicit `H⁻¹` (`hendersonMat_bal`, `hBal_mul_hBalInv`), no eigen-decomposition needed. **Not done:**
    the unbalanced case beyond S164's numbers; which forms, see Finding 110.
+   *Credit:* not found (register N25); closest work logged: Chen & Lahiri (2011), Theorem 2.1 (the exact price in the balanced normal case).
 
 110. **The plug-in's first-order cross term depends on the fit, not only on the model: it is linear in the
    estimator matrices, and invariant unbiased Henderson III / MINQUE fits reach every value unless the
@@ -3714,7 +3715,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Prior art* (`literature.md` §10ct, §10cv, §10cz): the criterion of (a) is known (against own experience, given the factor, also Morris & Lysy 2012, §3.3.1): Brown & Cohen (1974, Lemma 2.2) have it for normal data and two unbiased estimates of a common mean, and over the cohorts the tariff is one of them; see also Seshadri (1963), Shah (1964). *Corrected 2026-12-28:* "ours holds for any law" stood here as the difference; Efron & Morris (1973, Theorem 5 and Note 3) have it for any law too, against own experience, with a known mean and a factor fitted without the cohort (§10ee). Estimated forecast weights guarantee nothing in general (Claeskens et al. 2016). (b)–(e) and the counterexample were not found.
    <!-- novelty: N17 2026-12-23 -->
    **Lean:** `Moments/IndependentWeights.lean`: `Core.integral_sq_add_lin_sub` (the one identity behind all of it, any number of data values), `Core.integral_sq_add_mul_sub`, `Core.integral_sq_blend_sub_of_indep`. `Price/SafeFitFitted.lean`: (a) `FittedZ.mse_blend_sub_ref`, `FittedZ.mse_blend_le_ref_iff`, `FittedZ.mse_blend_le_ref_iff_mean`, `FittedZ.mse_blend_le_own_iff`; (b) `FittedZ.mse_blend_others`, `FittedZ.mse_blend_le_others`; (c) `FittedZ.mse_noise_seen_sub`, `FittedZ.mse_noise_seen_sub_le`; (d) `FittedZ.mse_level_seen_sub`; (e) `FittedZ.indepFun_of_contrast`; counterexamples `FittedZ.exists_shock_lt`, `FittedZ.exists_shock_gt`; Findings 133, 134 for weights fitted on other data `FittedZ.mse_lin_le_of_forall`.
-   *Credit:* not found (register N17); known in part (Efron and Morris (1973), Theorem 5, for (a); Seshadri (1963), Morris and Lysy (2012)); closest work logged: Dannenburg (1994), Claeskens, Magnus, Vasnev & Wang (2016), Greenshtein, Mantzura & Ritov (2019), Zhang, Ham & Jasin (2026).
+   *Credit:* not found (register N17); known in part (Efron and Morris (1973), Theorem 5, for (a); Seshadri (1963), Morris and Lysy (2012)); closest work logged: Shah (1964), Dannenburg (1994), Claeskens, Magnus, Vasnev & Wang (2016), Greenshtein, Mantzura & Ritov (2019), Zhang, Ham & Jasin (2026).
 136. **One cohort against the average with the model's own weights: `k̂ ≥ ¾k` is always enough, and below that only noisy cohorts can lose** (2026-12-22; S213; → 133, 134).
    **Claim** (in Lean, second moments only, working moments not taken from `y`; `notes/goal-safety.md`, S4). `K = L + V`, `K̂ = λL + νV`, `r = ν/λ = k̂/k`. `a`: weights of the average fitted with `K̂`; `d`: weights of the rule, same `K̂`.
    (a) *Exact, any covariance, design and target `ℓ`:* `ν(MSE(d) − MSE(a)) = (λ − 2ν)(d − a)ᵀℓ − (λ − ν)(dᵀLd − aᵀLa)`. The noise has dropped out: apart from `r` everything is read off the weights and the level pattern.

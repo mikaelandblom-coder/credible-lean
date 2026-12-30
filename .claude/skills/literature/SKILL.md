@@ -15,7 +15,9 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   topic or title, not number.
 - Prior art before proofs (owner, 2026-12-28): a claim meant as new passes the gate in `notes/prior-art-gate.md` first: said without
   our words, searched in at least three fields' vocabulary, the closest paper read in full, the shortest derivation from its theorem or proof written down (step 3b; a few lines means "short step"), a row in the record. An abstract is
-  never enough for "not found"; name the closest unread paper to the owner and ask for the PDF.
+  never enough for "not found"; name the closest unread paper to the owner and ask for the PDF. From an abstract,
+  report only what it states, in its own terms: don't gloss its symbols or words (2026-12-30: a D-ratio was logged as a
+  reported share and went into five places).
 - Writing an entry in `studies/literature.md`: cite as `**Authors (year)**, *Title*, venue/arXiv id`
   (the index takes the title from the italics right after the year), add a "For us:" line
   (used, compare, or not used, and why; for the whole repo, not only the task that led to the paper: articles, paper,

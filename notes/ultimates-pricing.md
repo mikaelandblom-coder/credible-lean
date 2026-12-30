@@ -18,7 +18,7 @@ ratios + an independent SE²". Under the additive model with variance proportion
 2. **BF and Benktander ultimates carry the same information as CL, recoded.** With an external
    prior `ρ`, `BF = p·CL + (1 − p)ρ`, a CL value already pulled towards the prior. Feeding it with
    its SE as if it were an independent observation shrinks twice: the data get weight about
-   `Z·p`, not `Z` (NCCI's `Z·D`, §10bb). With the Cape Cod prior from the same triangle, BF is an
+   `Z·p`, not `Z`. With the Cape Cod prior from the same triangle, BF is an
    invertible recode of the CL vector that keeps the mean. So the "data used twice" problem is
    harmless when the pricing step gets the right covariance, and nearly harmless here even with
    the naive diagonal one.
@@ -105,9 +105,9 @@ Here `SE²_CL = ((1 − p)²/p + (1 − p)) s²/w`, process part, from `notes/ul
   The naive use treats `L̂_BF` as an unbiased observation with variance
   `s²/w + MSE_BF`, where `MSE_BF = s²(1 − p)/w + (1 − p)²τ²`. This pulls towards the prior
   twice. The pricing estimate becomes `m + Z_naive Σ_s v_s p_s (L̂_CL,s − m)/Σ v`, so the
-  weight on the data is `Z_naive · (Σ v p/Σ v)`. In NCCI's plan, credibility acts on
-  reported + expected unreported, and the weight on the reported loss ratio is `Z·D` (Su, Stein
-  & Robertson 2023): the same factor `p`.
+  weight on the data is `Z_naive · (Σ v p/Σ v)`. (An earlier line here
+  said NCCI's plan has the same factor `Z·D`. Wrong: Su, Stein & Robertson's `D` is the primary share of expected
+  losses, not a reported share; corrected 2026-12-30, `studies/literature.md` §10fi.)
 - **Cape Cod prior** `ρ̂ = Σ x_s/Σ p_s w_s` (as in `Development.estimate`): `ρ̂ = πᵀL̂_CL` with
   `π_s = p_s w_s/Σ pw`. So `L̂_BF = M L̂_CL` with `M = diag(p) + (1 − p)πᵀ`.
   - `det M = Π p_s · (1 + Σ_s π_s (1 − p_s)/p_s) > 0` (matrix determinant lemma), and
