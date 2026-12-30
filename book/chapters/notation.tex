@@ -1,7 +1,7 @@
 \chapter{Notation}\label{app:notation}
 
-Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a volume-weighted mean.
-A letter has one meaning throughout; letters reserved for later parts are listed so that they are not reused.
+Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a volume-weighted mean (in $\Kb$, the covariance matrix of the means).
+The letters in this table keep their meaning throughout, and letters reserved for later parts are listed so that they are not reused. Three have a second, local use, where it is said: $s$ and $t$ as real numbers, $c$ as a constant, and $e$ without an index as an added error. Letters that are not in the table are introduced where they are used and may mean something else elsewhere.
 
 \begin{center}\small
 \begin{tabular}{@{}l p{7.6cm} p{3.6cm}@{}}
@@ -22,6 +22,8 @@ $\lambda_j s_t$ & year shock $s_t$, variance $\omega^2$, with loading $\lambda_j
 $\kappa=\sigma^2/\tau^2$ & the volume at which own data get half the weight & $\kappa$\\
 $v_j$; $c_{ij}$ & ($v$ in Chapter~\ref{ch:one}, with one cohort) variance of $\varepsilon_j$; covariance of $\varepsilon_i$ and $\varepsilon_j$, $i\neq j$ & $\sigma^2/w_{i\bullet}$; $0$\\
 $\rho_{ij}$ & correlation belonging to $c_{ij}$ & \\
+$\rho_-$, $\rho_+$; $r$ & smallest and largest eigenvalue of the correlation matrix of the errors; a correlation or share that is the same for all & \\
+$\theta_-$, $\theta_+$ & lower and upper factor between true and assumed values & \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Any data and any target}}\\
 $y$, $m$ & vector of data; target & \\
@@ -40,7 +42,7 @@ $z_j$ & credibility factor in $z_j\Yb_j+(1-z_j)\hat\mu$ & $\alpha_i$\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Reserved for Parts II and III}}\\
 $g_k$, $\gamma^2$ & level shared within group $k$ and its variance; $g$ without an index is shared by all cohorts & \\
-$r_{jt}$, $\delta^2$ & drift and the variance of its yearly step & \\
+$\zeta_{jt}$, $\delta^2$ & drift and the variance of its yearly step & \\
 $\phi$; $\psi$ & dispersion in a variance function; share of the level variance that is common to a group & \\
 $\kappa_3,\kappa_4$ & not used: cumulants are written $\operatorname{cum}_3$, $\operatorname{cum}_4$ & \\
 hat & on a parameter: estimated from data & \\
@@ -49,7 +51,7 @@ $\hat P$ & a premium computed with estimated parameters & \\
 \end{tabular}
 \end{center}
 
-Inside a proof, letters such as $f$, $q$, $u$ and $\eta$ may be local; they are then introduced where they are used. $\lambda$ without an index is the
+$\lambda$ without an index is the
 Lagrange multiplier of Chapter~\ref{ch:best} (the letter $\nu_k$ is used when there are several targets); $\lambda_j$ with a cohort index is a loading.
 
 \chapter{The simulated portfolio}\label{app:data}
@@ -84,4 +86,4 @@ Cohort $j$ & Year 1 & Year 2 & Year 3 & Year 4 & Year 5 & Year 6 & $w_\dotj$ & $
 \caption{The volumes $w_{jt}$ in thousands of policy-years, and the loadings of the year shock.}\label{tab:data:volumes}
 \end{table}
 
-All numbers in the text are computed without intermediate rounding from the values in the file and are then rounded for print.
+All numbers about this portfolio are computed without intermediate rounding from the values in the file and are then rounded for print.

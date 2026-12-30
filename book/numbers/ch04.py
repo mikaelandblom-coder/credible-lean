@@ -88,4 +88,7 @@ o("tot.sd", mse(dt, K, l, 900 * W @ W) ** .5, 1); o("tot.sdobs", mse(W, K, l, 90
 R2 = np.array([[1, .95], [.95, 1]]); I2 = np.eye(2); Kt = I2 + R2 * np.sqrt(np.outer([8, 12], [8, 12])); Ka = I2 + 10 * R2
 o("un.ratio", mse(best(Ka, I2[0])[0], Kt, I2[0], 1) / mse(best(Kt, I2[0])[0], Kt, I2[0], 1), 2)
 o("un.bound", 2 ** 2 / (4 * .8 * 1.2), 2)
+for name, s_, r_ in (("100", 100, .95), ("99", 100, .99)):
+    Ru = np.array([[1, r_], [r_, 1]]); Kt = I2 + s_ * Ru * np.sqrt(np.outer([.8, 1.2], [.8, 1.2])); Ka = I2 + s_ * Ru
+    o("un.ratio" + name, mse(best(Ka, I2[0])[0], Kt, I2[0], 1) / mse(best(Kt, I2[0])[0], Kt, I2[0], 1), 2)
 o.save()

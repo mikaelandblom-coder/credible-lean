@@ -1,6 +1,6 @@
 \chapter[The staircase: simpler rules]{The staircase: simpler rules, their price and the total}\label{ch:stairs}
 
-\chapterbox{Chapter~\ref{ch:best}, above all Theorem~\ref{thm:price}; from Chapter~\ref{ch:factor} the setting (Definition~\ref{def:means}) and the classical rule (Theorem~\ref{thm:bs}, Corollary~\ref{cor:balance}).}
+\chapterbox{Chapter~\ref{ch:best}, above all Theorem~\ref{thm:price}; also Theorem~\ref{thm:linear} and Proposition~\ref{prop:targets}(a); from Chapter~\ref{ch:one} Proposition~\ref{prop:kappa}; conditional expectations and eigenvalues in a few places; from Chapter~\ref{ch:factor} the setting (Definition~\ref{def:means}) and the classical rule (Theorem~\ref{thm:bs}, Corollary~\ref{cor:balance}).}
 {mostly the cohort means, covariance matrix $\Kb$. The table for the whole portfolio also uses the 60 single observations ($K$).}
 {\input{chapters/status04}}
 
@@ -14,7 +14,7 @@ add up to the total?
 \begin{itemize}
   \item \textbf{Simplifications form a staircase, and the prices of the steps add.} Every simplification restricts the premiums that we allow. If the classes are nested, each closed under mixing, and we take the best premium in each, the error of the simplest rule is the error of the best one plus one price for each step, and each price is the mean square of the difference between two premiums.
   \item \textbf{One can see which step matters.} In the simulated portfolio, replacing the best rule by the classical one costs at most 3.4\,\%. Using a cohort's own mean only costs from \N{w.own.lo}\,\% for the largest cohort to \N{w.own.hi}\,\% for the smallest.
-  \item \textbf{A slightly wrong table of covariances costs little in the rate and more in the stated precision.} If the allowed premiums can be mixed freely, and the true mean squared error of each of them is between $a$ and $A$ times the one we believe in, the rule from the wrong table is at most $(a+A)^2/(4aA)$ times as bad as the best one. When the errors of the cohorts are uncorrelated, getting $\kappa$ wrong by a factor of two costs at most 12.5\,\%. A table that is badly wrong, for instance one that leaves out strong correlations, can cost much more.
+  \item \textbf{A slightly wrong table of covariances costs little in the rate and more in the stated precision.} If the allowed premiums can be mixed freely, and the true mean squared error of each of them is between $\theta_-$ and $\theta_+$ times the one we believe in, the rule from the wrong table is at most $(\theta_-+\theta_+)^2/(4\theta_-\theta_+)$ times as bad as the best one. When the errors of the cohorts are uncorrelated, getting $\kappa$ wrong by a factor of two costs at most 12.5\,\%. A table that is badly wrong, for instance one that leaves out strong correlations, can cost much more.
     The error that we would \emph{quote} can be off by the full factor.
   \item \textbf{The best total is the total of the best rates.} It need not equal the observed total. Forcing it to be equal, with the same amount added to every rate, costs every rate the same amount of mean squared error, and that amount is known in advance.
 \end{itemize}
@@ -68,7 +68,7 @@ $M$ only, $z=0$ & \N{P.avg} & \N{st.avg.mse} & \N{st.avg.price} (from the third 
       1-z^*=\frac{v_j-q_jv_j-\sum_{i\ne j}q_ic_{ij}}{\Var(\Yb_j-Q)},\qquad\text{price}=(z-z^*)^2\,\Var(\Yb_j-Q).
     \end{equation}
     If you change the collective figure, compute the factor again.
-  \item \textbf{Ask how wrong the covariances could be.} Say that the level variance is between $a$ and $A$ times what you assumed, and that the error variances are too: each by its own factor if the errors are uncorrelated, or all by one factor if they are correlated and the correlations are right (Corollary~\ref{cor:wrong}(c)). Table~\ref{tab:stairs:bound} gives what this can cost at most.
+  \item \textbf{Ask how wrong the covariances could be.} Say that the level variance is between $\theta_-$ and $\theta_+$ times what you assumed, and that the error variances are too: each by its own factor if the errors are uncorrelated, or all by one factor if they are correlated and the correlations are right (Corollary~\ref{cor:wrong}(c)). Table~\ref{tab:stairs:bound} gives what this can cost at most.
   \item \textbf{Compare totals last.} Add the best rates, weighted by volume. If the total has to be the observed one, or another unbiased linear figure $S$, spread the difference evenly: add $(S-\sum_jw_\dotj P_j)/w_\dotall$ to every rate. The same shift reaches a fixed budget, but then Theorem~\ref{thm:total} does not give its price: that depends on how far the budget is from the unknown mean.
 \end{enumerate}
 \end{howto}
@@ -76,14 +76,14 @@ $M$ only, $z=0$ & \N{P.avg} & \N{st.avg.mse} & \N{st.avg.price} (from the third 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l rrrr c l rrr@{}}
 \toprule
-$A/a$ & 1.5 & 2 & 3 & 5 && Equal correlation $r$, ignored & $0.1$ & $0.3$ & $0.5$\\
+$\theta_+/\theta_-$ & 1.5 & 2 & 3 & 5 && Equal correlation $r$, ignored & $0.1$ & $0.3$ & $0.5$\\
 \cmidrule{1-5}\cmidrule{7-10}
 at most & \N{kap1.5} & \N{kap2} & \N{kap3} & \N{kap5} && $J=2$ cohorts & \N{eq2.1} & \N{eq2.3} & \N{eq2.5}\\
 &&&&&& $J=10$ & \N{eq10.1} & \N{eq10.3} & \N{eq10.5}\\
 &&&&&& $J=100$ & \N{eq100.1} & \N{eq100.3} & \N{eq100.5}\\
 \bottomrule
 \end{tabular}
-\caption{Upper bounds for the mean squared error of a rule computed from a wrong table, divided by that of the best rule. Left: $(a+A)^2/(4aA)$, which depends only on $A/a$. Right: the errors of the cohort means all have correlation $r$ with each other, and the rule ignores it but has the right variances. They are bounds: the actual loss can be much smaller, as in the example below.}\label{tab:stairs:bound}
+\caption{Upper bounds for the mean squared error of a rule computed from a wrong table, divided by that of the best rule. Left: $(\theta_-+\theta_+)^2/(4\theta_-\theta_+)$, which depends only on $\theta_+/\theta_-$. Right: the errors of the cohort means all have correlation $r$ with each other, and the rule ignores it but has the right variances. They are bounds: the actual loss can be much smaller, as in the example below.}\label{tab:stairs:bound}
 \end{table}
 
 \paragraph{The whole portfolio.} Table~\ref{tab:stairs:all} uses the design of all ten cohorts and six years with the year shock, that is, the volumes and loadings and the true variances $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$. No observed cost enters. The classical rule has $\kappa=10$, $z_j=w_\dotj/(w_\dotj+10)$ and the collective weights $b_j=z_j/z_\bullet$; it ignores the shock.
@@ -201,14 +201,14 @@ The levels are uncorrelated with $\varepsilon_j$, so the right side is $v_j-\Cov
 We now compute the best rule with covariances that are not the true ones. Let $\MSE(P)$ be the true mean squared error of $P$ and $\widetilde{\MSE}(P)$ the one we believe in, computed under another set of assumptions about the same variables.
 
 \begin{theorem}[The cost of a wrong table]\label{thm:wrong}
-Let $\cP$ be closed under mixing, and let all premiums in $\cP$ and the target have finite variance under both sets of assumptions. Suppose that for numbers $0<a\le A$
+Let $\cP$ be closed under mixing, and let all premiums in $\cP$ and the target have finite variance under both sets of assumptions. Suppose that for numbers $0<\theta_-\le \theta_+$
 \[
-  a\,\widetilde{\MSE}(P)\le\MSE(P)\le A\,\widetilde{\MSE}(P)\qquad\text{for all }P\in\cP .
+  \theta_-\,\widetilde{\MSE}(P)\le\MSE(P)\le \theta_+\,\widetilde{\MSE}(P)\qquad\text{for all }P\in\cP .
 \]
 Let $P^*$ be best in $\cP$ under the true assumptions and $\tilde P$ under the believed ones. Then
 \begin{enumerate}[label=(\alph*)]
-  \item the true error of $\tilde P$ is between $a$ and $A$ times the stated error $\widetilde{\MSE}(\tilde P)$;
-  \item $\displaystyle\MSE(\tilde P)\le\frac{(a+A)^2}{4aA}\,\MSE(P^*)$.
+  \item the true error of $\tilde P$ is between $\theta_-$ and $\theta_+$ times the stated error $\widetilde{\MSE}(\tilde P)$;
+  \item $\displaystyle\MSE(\tilde P)\le\frac{(\theta_-+\theta_+)^2}{4\theta_-\theta_+}\,\MSE(P^*)$.
 \end{enumerate}
 \end{theorem}
 \SL
@@ -217,7 +217,7 @@ Let $P^*$ be best in $\cP$ under the true assumptions and $\tilde P$ under the b
 \[
   N(s,t)=\E\bigl(s(P^*-m)+tD\bigr)^2,
 \]
-and let $\tilde N(s,t)$ be the same expression under the believed assumptions. Both are quadratic forms in $(s,t)$. For $s\ne0$, $N(s,t)=s^2\MSE\bigl(P^*+\tfrac tsD\bigr)$ and the premium in the bracket belongs to $\cP$, so $a\tilde N\le N\le A\tilde N$. Both sides are continuous, so this holds for $s=0$ too.
+and let $\tilde N(s,t)$ be the same expression under the believed assumptions. Both are quadratic forms in $(s,t)$. For $s\ne0$, $N(s,t)=s^2\MSE\bigl(P^*+\tfrac tsD\bigr)$ and the premium in the bracket belongs to $\cP$, so $\theta_-\tilde N\le N\le \theta_+\tilde N$. Both sides are continuous, so this holds for $s=0$ too.
 
 Let $B$ and $\tilde B$ be the symmetric bilinear forms that belong to $N$ and $\tilde N$, and let $e=(1,1)$ and $q=(0,1)$. Then $N(e)=\MSE(\tilde P)$ and $N(q)=\E D^2$. Because $P^*$ is best under the true assumptions, Theorem~\ref{thm:price} gives $B\bigl((1,0),q\bigr)=0$. Hence
 \[
@@ -225,17 +225,17 @@ Let $B$ and $\tilde B$ be the symmetric bilinear forms that belong to $N$ and $\
 \]
 Because $\tilde P$ is best under the believed ones, $\tilde B(e,q)=0$.
 
-If $N(q)=0$, then $\MSE(\tilde P)=\MSE(P^*)$, and (b) holds since $(a+A)^2\ge4aA$. Otherwise $N(e)>0$ as well. Put $x=e/\sqrt{N(e)}$, $y=q/\sqrt{N(q)}$ and $r=B(x,y)=\sqrt{N(q)/N(e)}$. Then $N(x+y)=2+2r$ and $N(x-y)=2-2r$. Since $\tilde B(x,y)=0$, $\tilde N(x+y)=\tilde N(x-y)$, and therefore
+If $N(q)=0$, then $\MSE(\tilde P)=\MSE(P^*)$, and (b) holds since $(\theta_-+\theta_+)^2\ge4\theta_-\theta_+$. Otherwise $N(e)>0$ as well. Put $x=e/\sqrt{N(e)}$, $y=q/\sqrt{N(q)}$ and $r=B(x,y)=\sqrt{N(q)/N(e)}$. Then $N(x+y)=2+2r$ and $N(x-y)=2-2r$. Since $\tilde B(x,y)=0$, $\tilde N(x+y)=\tilde N(x-y)$, and therefore
 \[
-  2+2r=N(x+y)\le A\,\tilde N(x+y)=A\,\tilde N(x-y)\le\frac Aa\,N(x-y)=\frac Aa(2-2r).
+  2+2r=N(x+y)\le \theta_+\,\tilde N(x+y)=\theta_+\,\tilde N(x-y)\le\frac{\theta_+}{\theta_-}\,N(x-y)=\frac{\theta_+}{\theta_-}(2-2r).
 \]
-This gives $r\le(A-a)/(A+a)$. Finally
+This gives $r\le(\theta_+-\theta_-)/(\theta_++\theta_-)$. Finally
 \[
-  \MSE(P^*)=N(e)-N(q)=(1-r^2)N(e)\ge\Bigl(1-\frac{(A-a)^2}{(A+a)^2}\Bigr)\MSE(\tilde P)=\frac{4aA}{(a+A)^2}\,\MSE(\tilde P).\qedhere
+  \MSE(P^*)=N(e)-N(q)=(1-r^2)N(e)\ge\Bigl(1-\frac{(\theta_+-\theta_-)^2}{(\theta_++\theta_-)^2}\Bigr)\MSE(\tilde P)=\frac{4\theta_-\theta_+}{(\theta_-+\theta_+)^2}\,\MSE(\tilde P).\qedhere
 \]
 \end{proof}
 
-If $a$ and $A$ are $1\mp\delta$ with a small $\delta$, the factor in (b) is $1/(1-\delta^2)$, about $1+\delta^2$. The stated error in (a) can be wrong by $\delta$ itself. A table that is off by up to 20\,\%, too high for some variances and too low for others, can cost up to about 4\,\% in the mean squared error of the premium and 20\,\% in the precision that we quote.
+If $\theta_-$ and $\theta_+$ are $1\mp\eta$ with a small $\eta$, the factor in (b) is $1/(1-\eta^2)$, about $1+\eta^2$. The stated error in (a) can be wrong by the fraction $\eta$ itself. For a table of covariances this gives the following (Corollary~\ref{cor:wrong}(c) below). If the errors are uncorrelated, and the level variance and each error variance differ from the assumed ones by at most 20\,\%, some upwards and some downwards, the rule loses at most about 4\,\% in mean squared error, and its true error is within 20\,\% of the one that we quote. With correlated errors, variances that are wrong by different factors can cost much more, even if every correlation is right.
 
 \begin{corollary}\label{cor:wrong}
 In the setting of Definition~\ref{def:means} let all $v_j>0$.
@@ -245,7 +245,7 @@ In the setting of Definition~\ref{def:means} let all $v_j>0$.
     \frac{(2+(J-2)r)^2}{4(1-r)(1+(J-1)r)} .
   \]
   \item \emph{A wrong $\kappa$.} Let the errors be uncorrelated. The rule of Theorem~\ref{thm:bs}, computed with $f\,v_j$ in the place of $v_j$ for all $j$, where $f>0$, has at most $(1+f)^2/(4f)$ times the mean squared error of the best one. In the classical model this is the use of $f\kappa$ instead of $\kappa$. For one cohort with known $\mu$ this is Proposition~\ref{prop:kappa}.
-  \item \emph{Wrong variances.} Let the true correlations of the errors be used, and let the true variances be $\tau^2=h_0\tilde\tau^2$ and $v_j=h_j\tilde v_j$, where $\tilde\tau^2>0$ and $\tilde v_j>0$ are the assumed ones and all $h_0,h_1,\dots,h_J$ lie between $a>0$ and $A$. Suppose that the errors are uncorrelated or that $h_1=\dots=h_J$. Then the rule from the assumed values has at most $(a+A)^2/(4aA)$ times the mean squared error of the best one.
+  \item \emph{Wrong variances.} Let the true correlations of the errors be used, and let the true variances be $\tau^2=f_0\tilde\tau^2$ and $v_j=f_j\tilde v_j$, where $\tilde\tau^2>0$ and $\tilde v_j>0$ are the assumed ones and all $f_0,f_1,\dots,f_J$ lie between $\theta_->0$ and $\theta_+$. Suppose that the errors are uncorrelated or that $f_1=\dots=f_J$. Then the rule from the assumed values has at most $(\theta_-+\theta_+)^2/(4\theta_-\theta_+)$ times the mean squared error of the best one.
 \end{enumerate}
 \end{corollary}
 \status{proved below; (a) and (b) also checked in Lean, (c) on paper only.}
@@ -255,14 +255,14 @@ For weights $d$ with $\sum_id_i=1$ and the target $\mu_j$,
   \MSE\Bigl(\sum_id_i\Yb_i\Bigr)=\tau^2\Bigl((1-d_j)^2+\sum_{i\ne j}d_i^2\Bigr)+\Var\Bigl(\sum_id_i\varepsilon_i\Bigr).
 \]
 \emph{(a)} The believed error has the same first term, and $\sum_id_i^2v_i$ as the second. With $u_i=d_i\sqrt{v_i}$ the true second term is $u\T R\,u$, where $R$ is the correlation matrix, and so it lies between $\rho_-$ and $\rho_+$ times $\sum_iu_i^2$. The eigenvalues of $R$ have average 1, because its diagonal elements are 1. So $\rho_-\le1\le\rho_+$, and the first term is also between these multiples of itself.
-Theorem~\ref{thm:wrong} applies with $a=\rho_-$ and $A=\rho_+$. With equal correlations the eigenvalues are $1-r$ and $1+(J-1)r$.
+Theorem~\ref{thm:wrong} applies with $\theta_-=\rho_-$ and $\theta_+=\rho_+$. With equal correlations the eigenvalues are $1-r$ and $1+(J-1)r$.
 
-\emph{(b)} The true second term is $1/f$ times the believed one and the first terms are equal, so one can take $a=\min(1,1/f)$ and $A=\max(1,1/f)$. Then $(a+A)^2/(4aA)=(1+f)^2/(4f)$.
+\emph{(b)} The true second term is $1/f$ times the believed one and the first terms are equal, so one can take $\theta_-=\min(1,1/f)$ and $\theta_+=\max(1,1/f)$. Then $(\theta_-+\theta_+)^2/(4\theta_-\theta_+)=(1+f)^2/(4f)$.
 
-\emph{(c)} The first term is $h_0$ times the believed one. The second is $\sum_id_i^2h_i\tilde v_i$ if the errors are uncorrelated, and $h_1$ times the believed one if all $h_j$ are equal, because then all covariances of the errors are multiplied by $h_1$. In both cases it lies between $a$ and $A$ times the believed one.
+\emph{(c)} The first term is $f_0$ times the believed one. The second is $\sum_id_i^2f_i\tilde v_i$ if the errors are uncorrelated, and $f_1$ times the believed one if all $f_j$ are equal, because then all covariances of the errors are multiplied by $f_1$. In both cases it lies between $\theta_-$ and $\theta_+$ times the believed one.
 \end{proof}
 
-The condition in (c) is needed. With strongly correlated errors a good rule lives on differences in which most of the error cancels, and unequal mistakes in the variances spoil the cancelling. Take two cohorts with $\tau^2=1$ and errors with correlation 0.95. Assume error variances 10 and 10 when the true ones are 8 and 12. The true variances are then between $a=0.8$ and $A=1.2$ times the assumed ones, and the bound would be \N{un.bound}. The rule for cohort~1 has \N{un.ratio} times the smallest mean squared error.
+The condition in (c) is needed. With strongly correlated errors a good rule lives on differences in which most of the error cancels, and unequal mistakes in the variances spoil the cancelling. Take two cohorts with $\tau^2=1$ and errors with correlation 0.95. Assume error variances 10 and 10 when the true ones are 8 and 12. The true variances are then between $\theta_-=0.8$ and $\theta_+=1.2$ times the assumed ones, and the bound would be \N{un.bound}. Their correlation is assumed rightly as 0.95. The rule for cohort~1 has \N{un.ratio} times the smallest mean squared error. With error variances of 100 in the place of 10, and the same factors, it has \N{un.ratio100} times, and with correlation 0.99 in addition \N{un.ratio99} times.
 
 In the design of Table~\ref{tab:stairs:all} the correlation matrix of the errors of the ten means has eigenvalues between \N{ev0} and \N{ev1}. The bound in (a) is \N{evbound}. It concerns the rule that knows the right variances $v_j$, shock included, and leaves out only the covariances. Against the best rule from the means its largest factor over the ten cohorts is \N{evworst}, and its true error is between \N{st.lo} and \N{st.hi} times the stated one.
 The classical rule of the table leaves the shock out of the variances too. Its largest factor is only \N{clworst}, but the error that it states for itself, \eqref{eq:bsmse} with $\kappa=10$, is far off: the true one is between \N{cl.lo} and \N{cl.hi} times as large. The rates are nearly as good as they can be, and for the large cohorts their quoted precision is wrong by a factor of up to two.
@@ -300,13 +300,19 @@ and it is better, as an estimate of the true total, than the observed one. The m
 
 \begin{question}[How much can the blend cost?]\label{q:blend}
 \emph{What is known.} The price of a blend is zero for all cohorts in the setting of Theorem~\ref{thm:equal}, and in the example above it is a third of the best error for one of them. If the collective figure is that of Theorem~\ref{thm:bs}, there is a bound: the best factor on it is at least as good as the rule of that theorem, to which Corollary~\ref{cor:wrong}(a) applies. For blends with the best estimate of $\mu$ we have only a rough bound. In the setting of Corollary~\ref{cor:wrong}(a), with $\rho_-$ and $\rho_+$ as there, the best blend has at most $(1+\rho_+)/\rho_-$ times the error of the best rule. To see this take the factor $z_j=\tau^2/(\tau^2+v_j)$. The error is $z_j\varepsilon_j-(1-z_j)a_j$ plus $(1-z_j)(\hat\mu-\mu)$. The first part has mean square $\tau^2(1-z_j)$.
-The second has at most $\rho_+(1-z_j)^2\tau^2/z_\bullet$, because $\hat\mu$ is at least as good as the collective estimate of Theorem~\ref{thm:bs}, whose true mean squared error is at most $\rho_+$ times the believed one, $\tau^2/z_\bullet$ (recall that $\rho_+\ge1$). By $(x+y)^2\le(1+\rho_+)(x^2+y^2/\rho_+)$ the sum has at most $1+\rho_+$ times the mean squared error \eqref{eq:bsmse} that Theorem~\ref{thm:bs} states. The best rule has a true error of at least $\rho_-$ times its believed error, and its believed error is at least the smallest one possible, which is \eqref{eq:bsmse}.
+The second has at most $\rho_+(1-z_j)^2\tau^2/z_\bullet$, because $\hat\mu$ is at least as good as the collective estimate of Theorem~\ref{thm:bs}, whose true mean squared error is at most $\rho_+$ times the believed one, $\tau^2/z_\bullet$ (recall that $\rho_+\ge1$). By $(x+y)^2\le(1+\rho_+)(x^2+y^2/\rho_+)$ the sum has at most $1+\rho_+$ times the mean squared error \eqref{eq:bsmse} that Theorem~\ref{thm:bs} states. The best rule has a true error of at least $\rho_-$ times its believed error, and its believed error is at least the smallest one possible, which is \eqref{eq:bsmse}. (This bound is proved here, on paper only.)
 
 \emph{What would settle it.} The smallest constant that bounds the price of the best blend in terms of the eigenvalues of the correlation matrix, for either collective figure.
 \end{question}
 
 \begin{question}[Scaling instead of shifting]
-Many offices multiply all rates by one number to reach a total. The number is a ratio of two linear expressions in the data, so the scaled rates are not linear and Theorem~\ref{thm:total} does not cover them. The three-term identity of Part~III does apply; what is missing is a bound on the last two terms that needs only means, variances and covariances. Some condition on the denominator is needed, since a ratio can have infinite variance.
+Many offices multiply all rates by one number to reach a total. The number is a ratio of two linear expressions in the data, so the scaled rates are not linear and Theorem~\ref{thm:total} does not cover them. 
+
+\emph{What is known.} For any premium $\hat P$ with finite variance and the best linear one $P^*$, expanding the square gives
+\[
+  \E(\hat P-m)^2=\E(P^*-m)^2+\E(\hat P-P^*)^2+2\,\E\bigl[(P^*-m)(\hat P-P^*)\bigr].
+\]
+\emph{What would settle it.} A bound on the last two terms for the scaled rates that needs only means, variances and covariances. Some condition on the denominator is needed, since a ratio can have infinite variance.
 \end{question}
 
 \begin{question}[Which step should an estimated rule stop at?]

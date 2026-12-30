@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-30) Finding 211, appendix line: variances off by 20 % with right correlations cost about 4 % only for uncorrelated errors; with correlation 0.99 the loss can be a factor 2 (two cohorts, computed).
 - [ ] (2026-12-28) Credit and one caution (`literature.md` §10ei). At `res:tariffThenExperience`: a short step from Piepho, Williams & Ogutu (2013); their warning that the second stage alone gives wrong standard errors. At balance: from the BLUP the shift is best for any covariance matrices (Bell, Datta & Ghosh 2013, Theorem 2), and their (12) is what it costs.
 - [ ] (2026-12-28) Finding 207 (by hand), appendix line, and one line at the "always fit" result: for skewed claims and many independent cohorts it holds for the errors summed by volume, and can fail for one very small cohort (S263).
 - [ ] (2026-12-29) Findings 209 (by hand) and 210 (in Lean since 2026-12-30: `Core.Target.exists_isBest`, `Core.no_minimum_example`), two appendix lines: one collective figure can serve every cohort with unequal covariances, exact condition; `K`, `ℓ` and `Var m` put together separately can leave a singular `K` without a best rule.

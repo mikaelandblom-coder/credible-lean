@@ -2764,6 +2764,13 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   On the line through the two best premiums both errors are quadratic forms, the believed one without a cross term; Lemma~\ref{lem:wielandt}.
 \end{proof}
 
+\begin{remark}[Finding 211: wrong variances with correlated errors]\label{rem:PremiumClass_wrongVariances}
+  \uses{thm:PremiumClass_working}
+  The bounds $a$, $A$ are on the mean squared errors of all premiums, not on the entries of the table. With correlated errors, variances that are off by different factors give
+  no such bounds with $a$, $A$ near 1: two cohorts, level variance 1, error correlation 0.99, error variances assumed 100 and 100 and in truth 80 and 120, correlation right,
+  lose a factor 2.03. Computed in \texttt{book/numbers/ch04.py}, not in Lean.
+\end{remark}
+
 \begin{theorem}[Rates with a given total]\label{thm:PremiumClass_total}
   \lean{Credibility.Core.sum_mul_sq_eq_shift, Credibility.Core.sum_sqErr_eq_total, Credibility.Core.sum_sqErr_total_le, Credibility.Core.sum_sqErr_total_eq_iff,
         Credibility.Core.Target.unbiased_total, Credibility.Core.Target.sum_sqErr_total}
