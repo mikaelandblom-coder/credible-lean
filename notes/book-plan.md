@@ -156,7 +156,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 - "Every number recomputed by a fresh agent" catches arithmetic and unclear definitions, but not a badly chosen example. The sentence "small correlations cost little" passed it; the `sceptic` found it.
 
 **Proposals for the owner (steering files, not touched)**
-- CI: a step in the `docs` job of `.github/workflows/blueprint.yml`, after the handbook: `make -C book check && make -C book`, copy `book.pdf` to the site, and a `/latest/?book` link when the book may be shown. `make check` needs Python with numpy. Check `.github/texlive-packages.txt` against `book/preamble.tex`.
+- CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
 - `CLAUDE.md`, "Words" and the table in the `documents` skill: add **book** (`book/`, plan `notes/book-plan.md`), and that the routine catch-ups of paper and handbook have stopped.
 - Papers wanted as PDF: Rao (1952) or Lehmann and Scheffé (1950) for the test; De Vylder (1976); Bühlmann and Straub (1970) in translation; Wen, Wu and Zhou (2009); Bates and Granger (1969); Whitney (1918) and Mowbray (1914) for chapter 1.
 

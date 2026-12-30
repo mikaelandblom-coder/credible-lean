@@ -5,7 +5,9 @@
 \input{numbers/ch04}
 \title{Credibility from error terms}
 \author{Mikael Andblom\\[4pt]\normalsize draft, written with Claude (see the preface)}
-\date{Version 0.1, December 2026}
+% version.tex is written by CI: date and commit of the last change
+\InputIfFileExists{version}{}{\newcommand{\docversion}{local build}}
+\date{Version 0.1, early draft\\[2pt]\small\docversion}
 \begin{document}
 \frontmatter
 \maketitle

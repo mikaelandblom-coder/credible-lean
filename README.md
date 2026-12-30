@@ -83,6 +83,7 @@ proved, numerical or a remark.
 | | For | |
 |---|---|---|
 | **[Paper](https://mikaelandblom-coder.github.io/credible-lean/paper/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)) | understanding: the main document, concepts and key formulas, from the 2023 thesis on (draft; [changelog](paper/CHANGELOG.md)) | `paper/` |
+| **[Book](https://mikaelandblom-coder.github.io/credible-lean/latest/?book)** | *Credibility from error terms*: the theory built up from the start, with proofs and one worked data set (early draft, Part I only; no human has reviewed it yet) | `book/` |
 | **[Handbook](https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook)** | using: the formulas, with notes on when to use them (draft) | `handbook/` |
 | **[The 2023 thesis, formalized](https://mikaelandblom-coder.github.io/credible-lean/latest/?formalized)** | the original thesis against Lean: corrections and sharpenings, and each thesis equation mapped to its handbook result and Lean name (frozen companion to the paper) | `thesis/formalized/` |
 | **[App](https://mikaelandblom-coder.github.io/credible-lean/app/)** | seeing: pick a world, draw data, compare fitted models with the best blend (preview) | `app/` |

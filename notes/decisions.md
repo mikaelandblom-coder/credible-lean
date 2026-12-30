@@ -21,6 +21,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-30 (owner, "Yes to both"): **The book is built by CI** and opens at `/latest/?book`; **next is Lean on the core price theorem** (`notes/book-results.md`, section 2), then Part II.
 - 2026-12-29 (owner, "Sounds great"): **The book builds the theory from error terms and covariances between premiums**, with the blend as a result (`notes/book-plan.md`, section 2). The pilot runs unattended overnight, with an ambitious scope.
 - 2026-12-29 (owner, "Your 3 decisions make sense"): **The book:** `Y_jt` for observations; chapter 2 as pilot, with its bar; articles 2 and 3 become chapter material, and routine catch-ups of the paper and handbook stop (errors are still corrected).
   Also: no Lean appendix, the Lean list stays outside the book and is referred to; the theory may be rebuilt from scratch; a new release before anything is removed from the repo, and a larger clean-up once the book has matured.

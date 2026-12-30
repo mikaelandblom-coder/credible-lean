@@ -17,3 +17,6 @@ titlesec
 pgf
 pgfplots
 dvisvgm
+# the book
+enumitem
+microtype

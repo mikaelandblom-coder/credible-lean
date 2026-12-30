@@ -3,7 +3,7 @@
      file for 10 minutes, and phone PDF viewers keep old copies longer. This page reads
      the deployed commit (version.txt, written by CI) without cache and opens the PDF
      under a URL that changes with every deploy: ../handbook.pdf?v=<commit>.
-     /latest/?handbook opens the handbook (also paper, formalized, thesis-proposal, blueprint);
+     /latest/?handbook opens the handbook (also book, paper, formalized, thesis-proposal, blueprint);
      /latest/?article-2 opens article 2 of the series (paper/journal/series.json, written by CI to
      ../series.json; ?article is article 1); a #fragment (e.g. #nameddest=result.12) is passed on. Without a name: a list. -->
 <html lang="en">
@@ -25,6 +25,7 @@
 <body>
 <h1>Latest documents</h1>
 <ul id="docs">
+  <li><a data-doc="book" href="../book.pdf">Book: Credibility from error terms</a> <span class="muted">(early draft, Part I)</span></li>
   <li><a data-doc="paper" href="../paper.pdf">Paper</a> (<a href="../paper/">web</a>)</li>
   <li><a data-doc="handbook" href="../handbook.pdf">Handbook</a></li>
   <li><a data-doc="formalized" href="../formalized.pdf">The 2023 thesis, formalized</a></li>
@@ -37,7 +38,7 @@
 browser or viewer can show an old copy.</p>
 <script>
 (function () {
-  var docs = ['paper', 'handbook', 'formalized', 'thesis-proposal', 'blueprint'];
+  var docs = ['book', 'paper', 'handbook', 'formalized', 'thesis-proposal', 'blueprint'];
   var want = location.search.slice(1).split('&')[0];
   var series = [];
   function pdf(name, q) { return '../' + name + '.pdf' + q; }

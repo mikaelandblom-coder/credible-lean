@@ -1,7 +1,7 @@
 name: Blueprint
 
 # Builds Lean, the blueprint (web + pdf) and checks they agree, in three parallel
-# jobs (`lean`, `docs`, `app`); `docs` also builds the handbook and the paper (PDF,
+# jobs (`lean`, `docs`, `app`); `docs` also builds the handbook, the book and the paper (PDF,
 # and the paper as a web page at /paper/) and copies the app (app/) to /app/;
 # `app` runs the app's Node tests, skipped when nothing they read has changed.
 # Deploys to GitHub Pages on pushes to main.
@@ -203,6 +203,19 @@ jobs:
           printf '\\newcommand{\\docversion}{%s}\n' "$v" > version.tex
           latexmk -xelatex -interaction=nonstopmode -halt-on-error handbook.tex
           cp handbook.pdf ../blueprint/web/handbook.pdf
+
+      # The book (notes/book-plan.md). First check that the data set and every printed number are what
+      # the scripts make. LaTeX is called here, not through book/Makefile, which hides its errors.
+      - name: Build the book
+        working-directory: book
+        run: |
+          bash ../scripts/retry.sh pip install numpy==2.5.3
+          make check
+          v=$(git log -1 --format='%cs, commit %h' -- .)
+          printf '\\newcommand{\\docversion}{%s}\n' "$v" > version.tex
+          latexmk -pdf -interaction=nonstopmode -halt-on-error book.tex
+          if grep -qE "(Reference|Citation) .* undefined" book.log; then echo "undefined reference"; exit 1; fi
+          cp book.pdf ../blueprint/web/book.pdf
 
       # The paper (paper/outline.md): a PDF next to the handbook, and one web
       # page with a search box at /paper/ (plasTeX comes with leanblueprint).
