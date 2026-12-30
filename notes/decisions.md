@@ -21,6 +21,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-30 (owner, "Yes"): **The handbook, paper and articles 2 and 3 are ticked off in one checklist outside them,** `notes/book-coverage.md`, and archived whole when their lines are settled. No shrinking to pointers.
+  Article 1 and the companion stay. Archiving the retired articles 8 and 10 is a separate small job, not started. What is marked `out` in the list is Claude's proposal.
 - 2026-12-30 (owner): **Release v4.1.0** (`notes/release-v4.1.md`) before all attention goes, "very soon", to the book. After that the other documents are no longer maintained,
   except article 1, which is updated if it is approved. No bump of Lean or Mathlib for this release. Whether errors found later are still corrected there (as decided 2026-12-29) was not said.
 - 2026-12-30 (owner, asked with buttons): **In the documents no longer maintained, wrong claims are still fixed** (a false statement, number or credit, or an app giving wrong output), and nothing else: no new content, no catch-ups.

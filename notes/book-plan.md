@@ -103,8 +103,9 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
 - One chapter per chat or a few. Opus for printed proofs and new mathematics, Sonnet for the rest. A new question is logged as open first, and followed up only if we choose to.
 - Chapters are never final, but releases are: numbered, so a reviewer can say which version they read.
-- **Replacing the paper and the handbook** (owner: in the long run). When a chapter is done, the old section shrinks to a pointer but keeps its heading and labels,
-  because the companion's CI check fails if a label it cites is gone.
+- **Replacing the paper and the handbook** (owner: in the long run). `notes/book-coverage.md` lists every handbook result, paper section and result of articles 2 and 3, with where the book has it or why not.
+  Finishing a chapter includes settling its lines there. The old documents are not touched; one whose lines are all settled is archived whole. (Owner, 2026-12-30; replaces "the old section shrinks to a pointer".)
+  Before the handbook or paper goes, the companion's links to it must point to the archived version, since CI checks those labels.
 - **Cleaning up the repo** (owner: a new release before anything is removed; a larger clean-up once the book has matured). Nothing is removed until a release holds it and a chapter covers it.
   Files that posted articles link to stay where they are (`paper/journal/concordance.md`). The pilot removes nothing, so it need not wait for the release.
 - **Later:** the Python library, after Part I has settled the notation; posting, not decided.
