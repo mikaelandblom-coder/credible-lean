@@ -170,6 +170,33 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 - Look in `book/design.tex`: navy and teal from the cover, a line beside results, a tint behind the steps of "How to do it", white paper. Wrap the steps in the environment `howto`; the line comes by itself.
 - Cover: the owner's picture, made with ChatGPT from a description by Claude (said in the preface); title and author are set in LaTeX.
 
+## 12. Reading list for Parts I and II (2026-12-30; PDFs wanted from the owner)
+Drawn from what the book cites and `studies/literature.md` has not read in full; no new search by topic. DOIs from SciSpace records; Cleveland's only resolves at doi.org, title not checked.
+Project Euclid and the NC State repository answer this environment with a bot check.
+**Part I** (could change a credit or a sentence):
+- Goldberger (1962), 10.1080/01621459.1962.10480665
+- Rao (1952), Sankhya 12, 27-42, or Lehmann and Scheffé (1950), Sankhya 10, 305-340
+- Bühlmann and Straub (1970), English translation
+- Zyskind (1967), 10.1214/aoms/1177698779
+- Cleveland (1971), 10.1214/aoms/1177693422
+- Harville (1981), 10.1214/aos/1176345467
+- Swindel (1976), 10.1080/03610927608827423
+- Schaible (1978), ASA Proc. Survey Research Methods, 741-746
+**Part II, groups and crossed levels (ch. 5):**
+- Jewell (1975), collateral data, hierarchical model
+- Taylor (1979), 10.1080/03461238.1979.10413705
+- Norberg (1986), 10.1080/03461238.1986.10413807
+- Dannenburg (1995), crossed classification credibility models
+- Goulet (2001), 10.1016/S0167-6687(00)00075-5
+**Drift (ch. 7):**
+- Gerber and Jones (1975), Trans. Soc. Actuaries 27
+- Sundt (1981), 10.1080/03461238.1981.10413728
+- Sundt (1983), 10.1080/03461238.1983.10408696
+- De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
+**Reserving (ch. 9):**
+- De Vylder (1982), 10.1016/0167-6687(82)90019-1
+- Mack (2008) and Hesselager and Witting (1988): ASTIN Bulletin, to be fetched from cambridge.org
+
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
 - 2026-12-29, chapter 2 (pilot):
