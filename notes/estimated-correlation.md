@@ -41,7 +41,7 @@ are skewed? What does it need: years, a kurtosis bound, a known largest claim?
 **Q3. The limit.** A shock shared by all gives one draw a year, however many cohorts there are. What must *every* method fail at with `T` years? When do more cohorts help (local or mixed-sign correlation), and when not?
 
 *By hand, simplest case only (normal shock with unknown mean, seen directly):* a one-sided 95 % upper limit for its standard deviation is 2.4 times the estimate at 5 years, 1.6 at 10, 1.4 at 20. No number of cohorts
-improves this. For any law with only a finite variance we expect no honest upper limit at all; not proved here, probably known in kind (Bahadur and Savage 1956, from memory, unread).
+improves this. For any law with only a finite variance we expect no honest upper limit at all; not proved here, probably known in kind (Bahadur and Savage 1956; read since, `literature.md` §10fj).
 
 ## Stages, each with a bar
 
