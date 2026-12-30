@@ -296,7 +296,7 @@ If $K$ is invertible and the columns of $X$ are linearly independent, the best w
 and $\MSE(d^{*\mathsf T}y)=\Var(m)-\ell\T K^{-1}\ell+(x_0-X\T K^{-1}\ell)\T(X\T K^{-1}X)^{-1}(x_0-X\T K^{-1}\ell)$.
 With $\hat\beta=(X\T K^{-1}X)^{-1}X\T K^{-1}y$, the premium is $P^*=x_0\T\hat\beta+\ell\T K^{-1}(y-X\hat\beta)$.
 \end{corollary}
-\status{proved below; the weights and their error are also checked in Lean, the last formula on paper only.}
+\status{proved below; also checked in Lean.}
 \begin{proof}
 A covariance matrix that is invertible is positive definite, and so is its inverse. So $X\T K^{-1}X$ is positive definite too, hence invertible, when the columns of $X$ are linearly independent. Solve \eqref{eq:normal} for $d^*$, insert in $X\T d^*=x_0$ and solve for $\lambda$. For the error write $r=x_0-X\T K^{-1}\ell$, so $\lambda=(X\T K^{-1}X)^{-1}r$. In \eqref{eq:msebest},
 $\ell\T d^*=\ell\T K^{-1}\ell+(X\T K^{-1}\ell)\T\lambda$, and so $\Var(m)-\ell\T d^*+x_0\T\lambda=\Var(m)-\ell\T K^{-1}\ell+r\T\lambda$. For the premium,

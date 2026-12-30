@@ -292,6 +292,35 @@ theorem predMse_blup {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
   simp only [r, sub_dotProduct, dotProduct_comm g] at hr ⊢
   linarith
 
+/-- **The premium form** (book, `cor:formula`): `d*ᵀy = x₀ᵀβ̂ + ℓᵀK⁻¹(y - Xβ̂)` for every data
+vector `y`, with `β̂ = (XᵀK⁻¹X)⁻¹XᵀK⁻¹y`. It needs only a symmetric `K`; the inverses are the
+matrix inverses, so the statement means what it says when `K` and `XᵀK⁻¹X` are invertible. -/
+theorem blup_dotProduct {K : Matrix n n ℝ} (hK : K.IsHermitian) (X : Matrix n q ℝ) (ℓ : n → ℝ)
+    (x₀ : q → ℝ) (y : n → ℝ) :
+    blup K X ℓ x₀ ⬝ᵥ y
+      = x₀ ⬝ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ y)))
+        + ℓ ⬝ᵥ (K⁻¹ *ᵥ (y - X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ y))))) := by
+  have hKi : (K⁻¹)ᵀ = K⁻¹ := by
+    rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.inv
+  have hM : ((Xᵀ * K⁻¹ * X)⁻¹)ᵀ = (Xᵀ * K⁻¹ * X)⁻¹ := by
+    rw [transpose_nonsing_inv, transpose_mul, transpose_mul, transpose_transpose, hKi,
+      Matrix.mul_assoc]
+  have hs : ∀ a b : n → ℝ, (K⁻¹ *ᵥ a) ⬝ᵥ b = a ⬝ᵥ (K⁻¹ *ᵥ b) := fun a b => by
+    rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, hKi, dotProduct_comm]
+  set β := (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ y)) with hβ
+  set r := x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ) with hr
+  -- `(K⁻¹XM⁻¹r)ᵀy = rᵀβ̂`
+  have h1 : (K⁻¹ *ᵥ (X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ r))) ⬝ᵥ y = r ⬝ᵥ β := by
+    have hX : ∀ (a : q → ℝ) (b : n → ℝ), (X *ᵥ a) ⬝ᵥ b = a ⬝ᵥ (Xᵀ *ᵥ b) := fun a b => by
+      rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, dotProduct_comm]
+    have hMs : ∀ a b : q → ℝ, ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ a) ⬝ᵥ b = a ⬝ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ b) :=
+      fun a b => by rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, hM, dotProduct_comm]
+    rw [hs, hX, hMs, hβ]
+  have h2 : r ⬝ᵥ β = x₀ ⬝ᵥ β - ℓ ⬝ᵥ (K⁻¹ *ᵥ (X *ᵥ β)) := by
+    rw [hr, sub_dotProduct, ← hs ℓ, mulVec_transpose, ← dotProduct_mulVec]
+  rw [blup, mulVec_add, add_dotProduct, ← hr, h1, h2, hs, mulVec_sub, dotProduct_sub]
+  ring
+
 /-! ### Misspecified weights: the loss is bounded by the misfit of the first-order condition
 
 The best weights satisfy `Kd* - ℓ ∈ col(X)`. Any unbiased `d` misses this by

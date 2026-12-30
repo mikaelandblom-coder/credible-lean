@@ -1433,6 +1433,18 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   - g^TX^TK^{-1}\ell + v$.
 \end{proof}
 
+\begin{theorem}[The premium form]\label{thm:Blup_premium}
+  \lean{Credibility.Core.blup_dotProduct}
+  \leanok
+  \uses{def:Blup}
+  Let $K$ be symmetric and $\hat\beta = (X^TK^{-1}X)^{-1}X^TK^{-1}y$. For every data vector $y$,
+  $d^{*T}y = x_0^T\hat\beta + \ell^TK^{-1}(y - X\hat\beta)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Write $d^*$ out and move the symmetric matrices to the other side of each product.
+\end{proof}
+
 \begin{lemma}[Aggregated data are restricted weights]\label{lem:Blup_aggregate}
   \lean{Credibility.Core.predMse_mulVec, Credibility.Core.transpose_mul_mulVec}
   \leanok
