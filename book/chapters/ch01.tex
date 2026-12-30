@@ -174,7 +174,7 @@ And $(x+f)^2-4xf=(x-f)^2\ge0$, with equality only for $x=f$. For $f=1$ both side
 \begin{proposition}[Full credibility]\label{prop:sqrt}
 In the setting of Definition~\ref{def:one}, volume form, let $z=\min(1,\sqrt{w/F})$ with $F>0$ and put $R=F/\kappa$ and $x=w/\kappa$. The relative loss is $\bigl((x+1)/\sqrt R-\sqrt x\bigr)^2$ for $x\le R$ and $1/x$ for $x\geq R$. Its supremum over all volumes is $\max\bigl(\tfrac1R,\ \tfrac1R(\tfrac R4-1)^2\bigr)$. This is smallest for $R=8$, that is $F=8\kappa$, where it is $\tfrac18$.
 \end{proposition}
-\SP
+\SL
 \begin{proof}
 As in the last proof the relative loss is $(z-z^*)^2(x+1)^2/x$, which is the square of $z(x+1)/\sqrt x-\sqrt x$. With $z=\sqrt{x/R}$ and with $z=1$ this gives the two formulas. For $x\ge R$ the loss is at most $1/R$, attained at $x=R$. For $0<x\le R$ put $s=\sqrt x$ and $g(s)=(s^2+1)/\sqrt R-s$. This is a convex parabola with $g(0)=g(\sqrt R)=1/\sqrt R$ and its minimum at $s=\sqrt R/2$, where it is
 $\frac1{\sqrt R}-\frac{\sqrt R}4=-\frac1{\sqrt R}\bigl(\frac R4-1\bigr)$. The largest value of $g^2$ on an interval is at an end point or at the minimum of $g$, which gives the supremum.
@@ -185,7 +185,7 @@ The first number, $1/R$, decreases in $R$. The second is at least as large as th
 \begin{corollary}[A range for $\kappa$]\label{cor:geo}
 In the setting of Definition~\ref{def:one}, volume form, suppose for a given $\tau^2>0$ that $\kappa$ is only known to lie in $[\kappa_1,\kappa_2]$ with $0<\kappa_1\le\kappa_2$. Let $\kappa'>0$ and use $P_z$ with $z=w/(w+\kappa')$. Among all such $\kappa'$, the largest relative loss of $P_z$ (Proposition~\ref{prop:kappa}) over all $\kappa$ in the interval and all volumes is smallest for $\kappa'=\sqrt{\kappa_1\kappa_2}$ and no other. It is then $(q-1)^2/(4q)$ with $q=\sqrt{\kappa_2/\kappa_1}$.
 \end{corollary}
-\SP
+\SL
 \begin{proof}
 Let $h(f)=(f-1)^2/(4f)=\tfrac14(f+1/f)-\tfrac12$. It satisfies $h(f)=h(1/f)$ and increases for $f\ge1$. By Proposition~\ref{prop:kappa} the largest loss over all volumes for a given $\kappa$ is $h(\kappa'/\kappa)$, attained at the volume $w=\kappa'$. So the largest over the interval is $h(\max(\kappa'/\kappa_1,\kappa_2/\kappa'))$ whenever this maximum is at least 1, and it always is, because the product of the two numbers is $\kappa_2/\kappa_1\ge1$.
 (For $\kappa$ in the interval, $\kappa'/\kappa\le\kappa'/\kappa_1$ and $\kappa/\kappa'\le\kappa_2/\kappa'$, and the larger of the two bounds is attained at an end point.) The maximum of two positive numbers with a given product is smallest when they are equal, that is, for $\kappa'=\sqrt{\kappa_1\kappa_2}$ only.

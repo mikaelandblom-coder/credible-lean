@@ -1877,3 +1877,40 @@ records are on average the cheap ones.
   With uneven yearly volumes it can turn, seen only for very uneven years and hardly any differences between cohorts (study S243). If claim sizes move with the level it can turn too (study S244). Not covered: $\hat\tau^2$ from the same claims. By Theorem~\ref{thm:WeightSign_total} the shortfall
   can be read off a portfolio, and keeping the total returns exactly it (Corollary~\ref{cor:WeightSign_balanced}; Theorem~\ref{thm:Core_balanced_unbiased}).
 \end{remark}
+
+\begin{definition}[Relative loss for one cohort]\label{def:relLoss}
+  \lean{Credibility.relLoss, Credibility.sqrtRule, Credibility.sqrtRuleWorst, Credibility.kappaLoss}
+  \leanok
+  With known mean, volume $w$ and $x = w/\kappa$, the factor $z$ loses the share
+  $\big(z^2/x + (1-z)^2\big)(x+1) - 1$ of the best error. The square-root rule is
+  $z = \min(1, \sqrt{x/R})$ with $R = F/\kappa$, and $h(f) = (f-1)^2/(4f)$.
+\end{definition}
+
+\begin{theorem}[Full credibility at $8\kappa$]\label{thm:sqrtRule}
+  \lean{Credibility.isGreatest_relLoss_sqrtRule, Credibility.one_eighth_le_sqrtRule_worst, Credibility.sqrtRule_worst_eq_iff, Credibility.relLoss_eq, Credibility.relLoss_sqrtRule_of_le, Credibility.relLoss_sqrtRule_of_ge, Credibility.one_eighth_lt_sqrtRuleWorst, Credibility.sqrtRuleWorst_eight}
+  \leanok
+  \uses{def:relLoss}
+  The largest relative loss of the square-root rule over all volumes is
+  $\max\big(1/R, (R/4-1)^2/R\big)$. It is at least $1/8$, with equality only for $R = 8$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:relLoss}
+  For $x \le R$ the loss is $(x+1-\sqrt{xR})^2/R$, and $-(R/4-1) \le x+1-\sqrt{xR} \le 1$; for
+  $x \ge R$ it is $1/x$.
+\end{proof}
+
+\begin{theorem}[The geometric mean of a range for $\kappa$]\label{thm:kappaRange}
+  \lean{Credibility.isGreatest_relLoss_range, Credibility.kappaLoss_sqrt_le, Credibility.kappaLoss_eq_sqrt_iff, Credibility.relLoss_wrongKappa, Credibility.kappaLoss_le, Credibility.sqrt_le_max_and_eq_iff}
+  \leanok
+  \uses{def:relLoss}
+  If $\kappa \in [\kappa_1,\kappa_2]$ and $z = w/(w+\kappa')$, the largest relative loss over the range
+  and all volumes is $h(\max(\kappa'/\kappa_1, \kappa_2/\kappa'))$. It is smallest for
+  $\kappa' = \sqrt{\kappa_1\kappa_2}$ and no other.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:relLoss}
+  The loss is $x(f-1)^2/(x+f)^2 \le h(f)$ with $f = \kappa'/\kappa$, equality at $x = f$;
+  $h(f) = h(1/f)$ increases for $f \ge 1$.
+\end{proof}

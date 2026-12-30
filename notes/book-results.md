@@ -11,8 +11,8 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | Thm `thm:one`, the best mixture | `errVar_eq`, `bestZ_unique` (`Core/Blend.lean`), for given variances and covariances | the volume form `σ²/(w + κ)` as a statement of its own |
 | Prop. `prop:safe`, factor two | `Core.forall_predMse_tariff_le_iff`, `Core.forall_predMse_blup_le_own_iff` (`Price/SafeFit.lean`), whole portfolios, "never worse"; for one cohort `errVar_le_zero_iff`, `errVar_le_one_iff`, `errVar_factorTwo` (`Core/Blend.lean`) | only that it is strictly better |
 | Prop. `prop:kappa`, a wrong `κ` | `oneCohortMse_sub`, `Core.predMse_blup_sub_le_best` (`Price/WrongK.lean`) | when equality holds |
-| Prop. `prop:sqrt`, full credibility at `8κ` | none | all: paper (known, Mahler 1986) |
-| Cor. `cor:geo`, geometric mean | none looked for beyond Finding 141 (c), by hand | all: paper |
+| Prop. `prop:sqrt`, full credibility at `8κ` | `isGreatest_relLoss_sqrtRule`, `one_eighth_le_sqrtRule_worst`, `sqrtRule_worst_eq_iff`; the loss from the variances: `relLoss_eq` (`Price/FullCredibility.lean`) | (known, Mahler 1986) |
+| Cor. `cor:geo`, geometric mean | `isGreatest_relLoss_range`, `kappaLoss_sqrt_le`, `kappaLoss_eq_sqrt_iff` (`Price/FullCredibility.lean`) | |
 | Prop. `prop:fixed`, one given cohort | `integral_sq_blend_given_level` (`Core/ObservedBest.lean`) | the condition on `a²` |
 
 ### Chapter 2, Error terms and the best rule
@@ -74,4 +74,4 @@ In order of use to the book. Each is a known fact or a short proof that the book
 9. **Done 2026-12-30** (`Price/Staircase.lean`). **The common shift is the only best way to reach a total** (backs `thm:total` (b)): the identity `Σ gⱼDⱼ² − B²/g• = Σ gⱼ(Dⱼ − B/g•)²` and item 1.
 10. **Done 2026-12-30** (`Price/Staircase.lean`). **The staircase** (backs `thm:stairs`): induction on item 1.
 11. **Done 2026-12-30** (`Core/Core.lean`). **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error. The book's statement and argument hold as printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
-12. **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`): one-variable calculus, low priority; both known or a short step from Mahler (1986).
+12. **Done 2026-12-30** (`Price/FullCredibility.lean`). **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`); both known or a short step from Mahler (1986). Both statements hold as printed.

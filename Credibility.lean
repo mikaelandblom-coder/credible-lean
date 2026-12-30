@@ -138,6 +138,7 @@ import Credibility.Price.BlupPrice
 import Credibility.Core.JointCov
 import Credibility.Price.SafeFit
 import Credibility.Price.SafeFitModels
+import Credibility.Price.FullCredibility
 import Credibility.Price.SafeFitFitted
 import Credibility.Price.SafeFitAverage
 import Credibility.Price.SafeFitLayers
