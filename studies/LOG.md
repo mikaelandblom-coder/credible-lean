@@ -3849,7 +3849,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     stay in different metrics, so the theorem does not cover S99's γ_Q exactly; no per-block factor. Three terms and two post
     hoc checks were run, nothing dropped.
   *General:* none: one data set. Finding 55 (D) keeps its statement.
-- S271. *[simulation; protocol committed before the run]* **The exact interval for `k` (Harville and Fenech 1985) does not keep its 95 % on skewed claims** (2026-12-30; `notes/simulation-claims.md` row 4). `runs/k-interval.js`, output `k-interval.out.txt`; reference in the output's last line, seed 2701.
+- S271. *[simulation; protocol committed before the run]* **The exact interval for `k` (Harville and Fenech 1985) does not keep its 95 % on skewed claims** (2026-12-30; `notes/simulation-claims.md` row 4). `runs/k-interval.js`, output `k-interval.out.txt`; reference `S271, seed 2701, engine dcbd66c`.
   Eight laws (one all-normal control, three additive with skewed levels or noise, four compound Poisson), `J` = 5 to 160 cohorts, 5 years, volumes over a factor 30, median `z` 0.2, 0.5, 0.8: 120 worlds, 20,000 draws each; `E.kRange` (B = 1000) on the first 4,000 where `J` ≤ 40 (96 worlds).
   *Control:* all-normal worlds 94.8 to 95.2 %; `kRange` there at 20 cohorts, `z` = 0.5: 87.1 %, as S225.
   PRIMARY: **against the idea.** Below 93 % by more than 2 SE in 31 of 63 skewed worlds with `J` ≤ 20 (range 75.6 to 96.3 %). At 20 cohorts and `z` = 0.5: exponential levels 89.6, gamma noise 93.1, both 88.8, claims with lognormal size 91.5, Pareto size 89.4, lognormal levels and size 81.5, fixed claim size 94.4 (normal control 95.1).
@@ -3857,7 +3857,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *Against `E.kRange`:* it is below 93 % in all 96 worlds (63.3 to 92.8 %). On the same draws the exact interval covers more beyond 2 SE in 70 worlds, `kRange` is nearer 95 % beyond 2 SE in 16 (all at 20 or 40 cohorts; the second criterion is also met), no difference seen in 10. With 5 cohorts the exact interval is higher in all 24 comparisons, with 10 in 20 of 24 and lower in none.
   *What the ranges say at 5 cohorts:* at `z` = 0.5 the exact one has no upper end for `k` in 67 to 77 % of draws and spans 0.82 to 0.85 of the scale of `z`: it says almost nothing, which is the honest width.
   *Post hoc:* coverage is mostly worse at larger `z`. The fixed-size world also has a noise variance that moves with the level and covers about 94 %, so at level cv 0.3 that alone did little; the study does not otherwise separate level skew from level-dependent noise.
-  *Run:* first as "S270" (a number already taken), then again as S271 with the same code and seed. The numbers here are read from the first run; the S271 output is not yet saved or compared. Nothing dropped, one seed.
+  *Run:* first as "S270" (a number already taken), then again as S271 with the same code and seed. The saved output (engine dcbd66c) equals the first run line for line apart from the reference line. Nothing dropped, one seed.
   *Limits:* equal numbers of years, one spread of volumes, no common year effect, laws chosen by us; no real portfolio.
   *General:* open. Target, not proved: with normal noise, equal volumes and levels of non-zero excess kurtosis, the coverage of the normal-theory interval tends, as `J` grows, to a limit other than 95 %.
 
