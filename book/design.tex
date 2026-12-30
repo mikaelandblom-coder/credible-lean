@@ -19,7 +19,8 @@
 % keep a heading with the lines after it, also when a framed block follows
 % (not directly after another heading, which must stay with this one)
 \makeatletter
-\newcommand{\keepnext}[1]{\par\if@nobreak\else\vskip 0pt plus #1\baselineskip\penalty-200\vskip 0pt plus -#1\baselineskip\fi}
+\newcommand{\keepnext}[1]{\par\if@nobreak\else\penalty-100\begingroup\dimen@\pagegoal\advance\dimen@-\pagetotal
+  \ifdim #1\baselineskip>\dimen@\ifdim\dimen@>0pt\vfil\break\fi\fi\endgroup\fi}
 \makeatother
 \AddToHook{cmd/section/before}{\keepnext{9}}
 \AddToHook{cmd/subsection/before}{\keepnext{13}}
