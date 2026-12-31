@@ -57,7 +57,7 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | Bound for the best blend, `(1 + ρ₊)/ρ₋` (in the open question) | `Core.linMse_blend_gls_le` (`Core/Core.lean`; the factor `τ²/(τ² + vⱼ)`, so the best factor too) | |
 
 ### Chapter 5, Unequal histories, groups and crossed levels
-Names found by reading the files 2026-12-31, not by running Lean, except those of `thm:levels`, built and checked the same day.
+Names found by reading the files 2026-12-31, not by running Lean, except those of `thm:levels` and `thm:groups`, built and checked the same day.
 
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
@@ -66,9 +66,9 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 | (b) the formula and the ceiling, (c) even years | none | all: paper |
 | Thm `thm:levels` (a) own weight times own error variance | `Core.predMse_blupWeight_eq_own`, `Core.blupWeight_self_pos`, `Core.blupWeight_self_le_one` (`Core/LevelTotal.lean`) | the covariances are given as numbers |
 | (b) the total | `Core.sum_mul_blupWeight_eq_iff`, with volumes `Core.sum_volume_mul_blupWeight` (`Core/LevelTotal.lean`) | the same |
-| Thm `thm:groups` (a) | `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`), in the notation of the 2023 model (`φ`); any block diagonal `K`: `Core.glsWeight_blockDiag`, `Core.invTotal_blockDiag` | |
-| (b) rate of a group | in another form: `Unequal.groupEffect_eq_blup`, `Unequal.NoiseG.mse_groupEffect_blup` (Henderson's equations) | the factor `Z_k` and `eq:groupmse` |
-| (c) premium in two steps | none | all: paper |
+| Thm `thm:groups` (a) | `Groups.collective_best` (`Models/GroupsTwoStep.lean`); with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | the covariances are given as numbers |
+| (b) rate of a group, `eq:groupmse` | `Groups.groupRate_best` | the same |
+| (c) premium in two steps, `eq:twostepmse` | `Groups.twoStep_best`, `Groups.blupWeight_eq_twoStep` | the same |
 | Cor. `cor:newcohort` | the step from a target to target plus noise: `Target.sqErr_add_noise` | the corollary itself |
 | Prop. `prop:alone`, `prop:ignore` | none | all: paper |
 | Thm `thm:fulltable` | `Crossed.blup_balanced`; the errors summed over all cells: `Crossed.sum_linMse_blup` (`Models/Crossed.lean`) | the error of a single cell |
@@ -93,7 +93,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
 10. **Done 2026-12-30** (`Price/Staircase.lean`). **The staircase** (backs `thm:stairs`): induction on item 1.
 11. **Done 2026-12-30** (`Core/Core.lean`). **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error. The book's statement and argument hold as printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
 12. **Done 2026-12-30** (`Price/FullCredibility.lean`). **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`); both known or a short step from Mahler (1986). Both statements hold as printed.
-13. **Groups in two steps** (backs `thm:groups`; result 3 of `notes/book-plan.md` §13). `K = diag(τ² + v) + γ² Σ_k 1_k1_kᵀ` with `τ², γ², v_j > 0`. With `z_j = τ²/(τ² + v_j)`, `Z_k = γ²/(γ² + τ²/z_(k))`: the best rule for `ℓ = γ²1_k` is `G_k`, for `ℓ = γ²1_k + τ²e_j` it is `z_jȲ_j + (1 − z_j)G_k`,
+13. **Done 2026-12-31** (`Models/GroupsTwoStep.lean`). **Groups in two steps** (backs `thm:groups`; result 3 of `notes/book-plan.md` §13). `K = diag(τ² + v) + γ² Σ_k 1_k1_kᵀ` with `τ², γ², v_j > 0`. With `z_j = τ²/(τ² + v_j)`, `Z_k = γ²/(γ² + τ²/z_(k))`: the best rule for `ℓ = γ²1_k` is `G_k`, for `ℓ = γ²1_k + τ²e_j` it is `z_jȲ_j + (1 − z_j)G_k`,
    with the errors `eq:groupmse` and `eq:twostepmse`. The printed proof checks the normal equations, so `Core.eq_blup_of_normal` should do. Known (Jewell 1975 as reported by Taylor 1979).
 14. **A new cohort** (backs `cor:newcohort`; result 4): from 13 and `Target.sqErr_add_noise`; in a known group `τ² + MSE(G_k)`, in a new one `τ² + γ² + γ²/Z•`.
 15. **Done 2026-12-31** (`Core/LevelTotal.lean`). **The total for any level covariances** (backs `thm:levels` (b); result 5): `K = C + diag(v)`, `C ⪰ 0`, `v_j > 0`, `d_j` best for `ℓ = Ce_j`: `Σ u_jd_j = u` iff `u_jv_j` is constant. Generalizes `bs_balance`. Known for the hierarchical model (Gisler 1987, without proof).

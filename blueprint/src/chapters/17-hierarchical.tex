@@ -1150,3 +1150,39 @@ that of Definition~\ref{def:U_Noise} plus the group component.
   and the $\gamma_g$ with each other. As before, the Gaussians are only a
   witness.
 \end{proof}
+
+\section*{Groups in two steps, uncorrelated errors}
+
+\begin{definition}[Groups with uncorrelated errors]\label{def:Groups_twoStep}
+  \lean{Credibility.Groups.levelCov, Credibility.Groups.cov, Credibility.Groups.ownZ, Credibility.Groups.sumZ, Credibility.Groups.groupZ, Credibility.Groups.groupMean, Credibility.Groups.collective, Credibility.Groups.groupRate, Credibility.Groups.twoStep}
+  \leanok
+  \uses{def:KG}
+  $L = \tau^2I + \gamma^2\sum_k\mathbf 1_k\mathbf 1_k^T$, $K = L + \mathrm{diag}(v)$, $z_j = \tau^2/(\tau^2 + v_j)$, $z_{(k)} = \sum_{j \in k} z_j$, $Z_k = \gamma^2/(\gamma^2 + \tau^2/z_{(k)})$, $Z_\bullet = \sum_k Z_k$; group means with weights $z_j/z_{(k)}$,
+  $\hat\mu$ with weights $Z_k/Z_\bullet$ on them, $G_k = Z_k\bar Y_{(k)} + (1 - Z_k)\hat\mu$ and $P_j = z_j\bar Y_j + (1 - z_j)G_{k(j)}$.
+\end{definition}
+
+\begin{lemma}[The covariances with the data]\label{lem:Groups_cov}
+  \lean{Credibility.Groups.levelCov_apply, Credibility.Groups.levelCov_posSemidef, Credibility.Groups.cov_posDef, Credibility.Groups.cov_mulVec, Credibility.Groups.ownZ_pos, Credibility.Groups.sumZ_pos, Credibility.Groups.groupZ_pos, Credibility.Groups.sum_groupZ_pos, Credibility.Groups.sum_groupMean_group, Credibility.Groups.sum_groupMean, Credibility.Groups.cov_mulVec_groupMean, Credibility.Groups.cov_mulVec_collective, Credibility.Groups.sum_collective_group, Credibility.Groups.sum_collective, Credibility.Groups.sum_groupRate, Credibility.Groups.sum_groupRate_group, Credibility.Groups.cov_mulVec_groupRate, Credibility.Groups.cov_mulVec_twoStep, Credibility.Groups.sum_twoStep}
+  \leanok
+  \uses{def:Groups_twoStep}
+  Let $\tau^2, \gamma^2, v_j > 0$ and let every group have a cohort. All the weights sum to one, and $\operatorname{cov}(\bar Y_{(k)}, \bar Y_i) = (\gamma^2/Z_k)[i \in k]$, $\operatorname{cov}(\hat\mu, \bar Y_i) = \gamma^2/Z_\bullet$,
+  $\operatorname{cov}(G_k, \bar Y_i) = \gamma^2[i \in k] + (1 - Z_k)\gamma^2/Z_\bullet$ and $\operatorname{cov}(P_j, \bar Y_i) = L_{ji} + (1 - z_j)(1 - Z_{k(j)})\gamma^2/Z_\bullet$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:sameGroup}
+  $(Ke)_i = (\tau^2 + v_i)e_i + \gamma^2\sum_{j \in k(i)} e_j$ and $(\tau^2 + v_i)z_i = \tau^2$.
+\end{proof}
+
+\begin{theorem}[Groups in two steps]\label{thm:Groups_twoStep}
+  \lean{Credibility.Core.best_of_normal_one, Credibility.Groups.collective_best, Credibility.Groups.groupRate_best, Credibility.Groups.twoStep_best, Credibility.Groups.blupWeight_eq_twoStep}
+  \leanok
+  \uses{def:Groups_twoStep, def:Core_blup}
+  Under the same conditions $\hat\mu$ is best for $\mu$ with error $\gamma^2/Z_\bullet$, $G_k$ is best for $\mu + g_k$ with error $\gamma^2(1 - Z_k) + \gamma^2(1 - Z_k)^2/Z_\bullet$, and $P_j$ is best for $\mu_j$ with error
+  $\tau^2(1 - z_j) + (1 - z_j)^2\,\mathrm{MSE}(G_{k(j)})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Groups_cov, lem:Singular_normal, lem:eq_blupWeight_of_mulVec, thm:LevelTotal_own}
+  Each covariance with the data in Lemma~\ref{lem:Groups_cov} is that of the target plus a constant, which is the first-order condition. The errors of $\hat\mu$ and $G_k$ follow from Lemma~\ref{lem:Singular_normal}, that of $P_j$ from its own weight (Theorem~\ref{thm:LevelTotal_own}).
+\end{proof}
