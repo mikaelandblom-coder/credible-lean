@@ -292,7 +292,7 @@ In the setting of Definition~\ref{def:levels} let $P_j^*$ be the best premium fo
   \item Let $u_1,\dots,u_J$ be real numbers. Then $\sum_ju_jP_j^*=\sum_ju_j\Yb_j$ for all data if and only if $u_jv_j$ is the same for all $j$. In particular, if $v_j=\sigma^2/w_j$ with $\sigma^2>0$, then $\sum_jw_jP_j^*=\sum_jw_j\Yb_j$.
 \end{enumerate}
 \end{theorem}
-\status{proved below, on paper only; (b) for uncorrelated levels of equal variance is Corollary~\ref{cor:balance}, checked in Lean.}
+\status{proved below; also checked in Lean, with the variances and covariances written down as numbers.}
 \begin{proof}
 \emph{(a)} $\Yb_j-P_j^*$ is a contrast, so by the test it is uncorrelated with the error $P_j^*-\mu_j$. And $\Yb_j-P_j^*=\varepsilon_j-(P_j^*-\mu_j)$. Hence
 \[

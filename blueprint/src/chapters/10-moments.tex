@@ -2738,6 +2738,31 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   Theorem~\ref{thm:Means_suffice} with $L = \tau^2 I$ and Corollary~\ref{cor:Core_mse_bs}.
 \end{proof}
 
+\begin{theorem}[The error is the own weight times the own error variance]\label{thm:LevelTotal_own}
+  \lean{Credibility.Core.posDef_add_diagonal, Credibility.Core.predMse_blupWeight_eq_own, Credibility.Core.predMse_add_diagonal,
+        Credibility.Core.blupWeight_self_pos, Credibility.Core.blupWeight_self_le_one}
+  \leanok
+  \uses{def:Core_blup}
+  Let $K = L + \mathrm{diag}(v)$ with $L \succeq 0$ and $v_j > 0$, and let $d_j$ be the best weights for $\mu_j$. Then $\mathrm{MSE}(d_j) = d_{jj}v_j$ and $0 < d_{jj} \le 1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blup_foc, thm:Core_blup_optimal, lem:Singular_normal}
+  Row $j$ of $Kd_j - L_j = \nu_j\mathbf 1$ is $L_j^Td_j + v_jd_{jj} - L_{jj} = \nu_j$, and $\mathrm{MSE}(d_j) = L_{jj} - L_j^Td_j + \nu_j$. For any weights the error is $(d - e_j)^TL(d - e_j) + \sum_i d_i^2v_i$: positive when $\sum_i d_i = 1$, and $v_j$ at $d = e_j$.
+\end{proof}
+
+\begin{theorem}[The total for any level covariances]\label{thm:LevelTotal_total}
+  \lean{Credibility.Core.sum_mul_blupWeight_eq_iff, Credibility.Core.sum_volume_mul_blupWeight}
+  \leanok
+  \uses{def:Core_blup}
+  In the same setting $\sum_j u_j\,d_j^Ty = \sum_j u_jy_j$ for all data $y$ iff $u_jv_j$ is the same for all $j$. In particular the volumes keep the total when $v_j = \sigma^2/w_j$. Theorem~\ref{thm:bs_balance} is the case $L = \tau^2I$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LevelTotal_own, lem:Core_blup_foc}
+  Let $h = u - \sum_j u_jd_j$. Then $(Kh)_i = u_iv_i - \sum_j u_j\nu_j$ and $\sum_i h_i = 0$. If $u_iv_i$ is constant, $h^TKh = 0$, so $h = 0$. If $h = 0$, $u_iv_i = \sum_j u_j\nu_j$.
+\end{proof}
+
 \begin{theorem}[The staircase]\label{thm:Staircase}
   \lean{Credibility.Core.sqErr_eq_staircase}
   \leanok
