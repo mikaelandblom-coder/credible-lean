@@ -189,12 +189,9 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - Sundt (1983), 10.1080/03461238.1983.10408696
 - De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
 - Read in full 2026-12-31 (`studies/literature.md` §10fp): Ahn, Jeong, Lu and Wüthrich (2025), Boor (2015)
-**Recent, from topic searches 2026-12-31** (§10fp; abstracts only so far):
-- *Part I:* Yan and Song (2022), 10.1016/j.insmatheco.2022.02.003 (no open copy: PDF wanted; read before Part I is called done)
-- *Ch. 5:* Desjardins, Dionne and Lu (2023), 10.1002/jae.2949; Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7)
-- *Ch. 7:* Ahn, Jeong and Lu (2021), on the ordering of credibility factors, arXiv 2109.07956; Chen, Cheung, Choi and Yam (2020), 10.1016/j.insmatheco.2020.04.015 (no open copy: PDF wanted)
-- *Ch. 8:* Jeong (2024), 10.1016/j.insmatheco.2023.12.007 (draft on SSRN 4432932: PDF wanted)
-- *Ch. 10:* Lee, Kim and Ahn (2020), arXiv 1811.04522
+**Recent, from topic searches 2026-12-31** (§10fp):
+- Read 2026-12-31 (`studies/literature.md` §10fq), none changes chapters 1 to 4: Yan and Song (2022); Ahn, Jeong and Lu (2021) (preprint); Chen, Cheung, Choi and Yam (2020); Jeong (2024) (its Corollary 3 needs equal Tweedie powers); Lee, Kim and Ahn (2020) (preprint).
+- *Ch. 5:* Desjardins, Dionne and Lu (2023), 10.1002/jae.2949 (working paper at CIRRELT 2021-08 and HEC Montréal 21-02, hosts not open in Default); Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7; PDF wanted, or SSRN 2888146)
 **Reserving (ch. 9):**
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 

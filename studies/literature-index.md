@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-892 papers: 285 full text, 443 abstract only, 113 not read, 51 not stated; 182 in references.tex.
+893 papers: 289 full text, 440 abstract only, 113 not read, 51 not stated; 182 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -22,6 +22,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Adusumilli, Kasy & Wilson | 2026 | From cross-validation to SURE: asymptotic risk of tuned regularized estimators | §10di, §10dk | abstract only | no |
 | Afshartous & de Leeuw | 2002 | Decomposition of Prediction Error in Multilevel Models | §10be | abstract only | no |
 | Afshartous & de Leeuw | 2005 | Decomposition of Prediction Error in Multilevel Models | §10bi | abstract only | yes |
+| Ahn, J. Y., Jeong, H. and Lu, Y. | 2021 | On the ordering of credibility factors | §10fq | full text | no |
 | Ahn, J. Y., Jeong, H., Lu, Y. and Wüthrich, M. V. | 2025 | An observation-driven state-space count model for experience rating | §10fp | full text | no |
 | Ajne | 1994 | Additivity of chain-ladder projections | §10bd, §10bm, §10fa | full text | no |
 | Akgün and Okui | 2026 | Robust Inference Methods for Latent Group Panel Models Under Possible Group Non-Separation | §10fa | full text | no |
@@ -46,7 +47,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Atkins | 2024 |  | §10fa | abstract only | no |
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
 | Avanzi, Taylor & Wong | 2016 | Correlations between insurance lines of business: an illusion or a real phenomenon? | §10bd, §10bi, §10au | full text | yes |
-| Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn, §10fp | full text | no |
+| Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn, §10fp, §10fq | full text | no |
 | Bahadur and Savage | 1956 | The nonexistence of certain statistical procedures in nonparametric problems | §10dj, §10fj | full text | yes |
 | Bai & Ng | 2002 | Determining the number of factors in approximate factor models | §10h | not read | no |
 | Bai | 2003 | Inferential theory for factor models of large dimensions | §10h | not read | no |
@@ -145,7 +146,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen & Lahiri | 2008 | On mean squared prediction error estimation in small area estimation problems | §10cc | abstract only | yes |
 | Chen, Lin & Reed | 2010 | A Monte Carlo evaluation of the efficiency of the PCSE estimator | §10cp | abstract only | no |
 | Chen & Lahiri | 2011 | On the estimation of mean squared prediction error in small area estimation | §10fh, §10fi | full text | no |
-| Chen, Cheung, Choi and Yam | 2020 | Evolutionary credibility risk premium | §10c, §10fp | abstract only | no |
+| Chen, Y., Cheung, K. C., Choi, H. M. C. and Yam, S. C. P. | 2020 | Evolutionary credibility risk premium | §10c, §10fp, §10fq | full text | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc, §10ek, §10fa | full text | yes |
 | Chen, Deb & Ignatiadis | 2026 | Normal approximations in nonparametric empirical Bayes | §10do, §10dq | full text | no |
@@ -209,7 +210,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Derrick | 2018 |  | §10fa | abstract only | no |
 | DerSimonian & Laird | 1986 | Meta-analysis in clinical trials | §10ah | not read | no |
 | DerSimonian & Kacker | 2007 | Random-effects model for meta-analysis of clinical trials: an update | §10dc, §10dd | full text | no |
-| Desjardins, Dionne and Lu | 2023 | Hierarchical random-effects model for the insurance pricing of vehicles belonging to a fleet | §10fp | abstract only | no |
+| Desjardins, Dionne and Lu | 2023 | Hierarchical random-effects model for the insurance pricing of vehicles belonging to a fleet | §10fp, §10fq | abstract only | no |
 | Devroye, Lerasle, Lugosi & Oliveira | 2016 | Sub-Gaussian mean estimators | §10dj | abstract only | no |
 | Dey & Berger | 1983 | On truncation of shrinkage estimators in simultaneous estimation of normal means | §10di, §10fa | abstract only | no |
 | Dey, Martin & Williams | 2024 | Multiple testing in generalized universal inference | §10dl | abstract only | no |
@@ -485,7 +486,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kutta, Schumann & Dette | 2025 | Inference for forecasting accuracy: pooled versus individual estimators in high-dimensional panel data | §10eu | not stated | no |
 | Kwon | 2025 | Optimal shrinkage estimation of fixed effects in linear panel data models | §10fj | full text | no |
 | Kézdi | 2004 | Robust standard error estimation in fixed-effects panel models | §9 | full text | no |
-| Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an, §10fa | full text | yes |
+| Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an, §10fa, §10fq | full text | yes |
 | Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di, §10dj | abstract only | no |
 | Lahiri & Rao | 1995 | Robust estimation of mean squared error of small area estimators | §10m, §10n | abstract only | yes |
 | Lahiri & Maiti | 2006 | Nonnegative mean squared prediction error estimation in small area estimation | §10de | abstract only | no |
@@ -509,9 +510,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Lee & Nelder | 1996 | Hierarchical Generalized Linear Models | §10df | abstract only | no |
 | Lee & Ha | 2010 | Orthodox BLUP versus h-likelihood methods for inferences about random effects in Tweedie mixed models | §10eg | full text | no |
 | Lee & Shi | 2019 | A dependent frequency–severity approach to modeling longitudinal insurance claims | §10ag | not read | no |
-| Lee, Kim and Ahn | 2020 | The Poisson random effect model for experience ratemaking: Limitations and alternative solutions | §10fp | abstract only | yes |
+| Lee, W., Kim, J. and Ahn, J. Y. | 2020 | The Poisson random effect model for experience ratemaking: Limitations and alternative solutions | §10fp, §10fq | full text | yes |
 | Lee, Barber & Willett | 2023 | Distribution-free inference with hierarchical data | §10cc, §10eg | abstract only | no |
-| Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp, §10fp | abstract only | no |
+| Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp, §10fp, §10fq | full text | no |
 | Lee, Kim & So | 2026 | Counting models with excessive zeros ensuring stochastic monotonicity | §10aq | abstract only | no |
 | Leeb & Pötscher | 2006 | Performance limits for estimators of the risk or distribution of shrinkage-type estimators, and some general lower risk-bound results | §10dj | abstract only | no |
 | Lehmann and Scheffé | 1950 |  | §10ff | not stated | no |

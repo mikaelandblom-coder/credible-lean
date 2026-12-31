@@ -709,6 +709,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    predictors are not ordered: don't claim an order between the vector and separate blends.
    With one collective shared by the components the order holds (Finding 52).
    *Credit:* not assessed. Closest read: Bühlmann (1974), whose single-statistic predictors have no order.
+   Closest since: Jeong (2024), the best linear premium for several coverages with one correlation (`studies/literature.md` §10fq).
 
 23. **A common period shock does not shrink with volume; the thesis's fixed `ρᵢⱼ` makes it
    shrink (new; modelling remark, no Lean statement affected).** Eq. (16) gives
@@ -789,6 +790,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    best predictor here, not a fitting error; a predictor restricted to nonnegative weights
    (like the thesis blend) gives this up.
    *Credit:* not assessed. Closest read: Pinquet (2020), one series only; closest work logged: Pinquet, Guillén & Bolancé (2001).
+   Closest since: Ahn, Jeong and Lu (2021), negative and unordered weights under positive autocorrelation for one series
+   (`studies/literature.md` §10fq).
 
 26. **The shock fit absorbs only part of a persistent factor (new; `notes/card-data.md`
    Step 5, literature §10h item 3).** Fitting `Shock` (`Ĉ` from within-card residuals
@@ -1696,6 +1699,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    predicts `σⱼ²` from `X̄ⱼ` alone. **Prior art to check:** Yong, Zeng & Zhang (2025, NAAJ) blend the mean
    and the process variance jointly (abstract only). Not yet tested: whether `γ̂` is stable on data.
    *Credit:* not assessed. Closest work logged: Jewell & Schnieper (1985), Yong, Zeng & Zhang (2025), Wen & Liu (2026).
+   Closest since: Chen, Cheung, Choi and Yam (2020), mean and noise variance predicted together for a moving level
+   (`studies/literature.md` §10fq).
 69. **A variance that depends on the level does not change the best linear weights (proved; Lean
    `VarianceBlend.mse_affine_of_levelNoise`, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`; S115, `notes/variance-blend.md` §7).**
    Exploration, owner 2026-12-04. One class, cells `Xₜ = μⱼ + eₜ` with `E[eₜ | μⱼ, σⱼ²] = 0` and
@@ -2906,6 +2911,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    expectation go back to Gerber and Jones (1975), cited through Sundt, not read).
    Closest since: Ahn, Jeong, Lu and Wüthrich (2025), whose Bayes premium for Poisson counts with moving gamma levels
    has this recursion's weights (our algebra, computed; `studies/literature.md` §10fp).
+   Also: Ahn, Jeong and Lu (2021), weights increasing towards the newest year under an AR(1) level (`studies/literature.md` §10fq).
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
    and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/Models/KalmanMean.lean`).**
