@@ -45,13 +45,14 @@ closest paper read in full. No row: stop, say so, and give a prompt for a Defaul
 results, corollaries and lemmas of what is here, refactors, or a known result formalized with its credit.
 
 ## Lean workflow
-- One chat per file or batch of `sorry`s; one `sorry` at a time, `lake build`
-  after each step. `lake` is in `~/.elan/bin` (add it to `PATH`).
+- One chat per file or batch of `sorry`s; one `sorry` at a time,
+  `bash scripts/build.sh` after each step (also with targets; never a bare `lake build`). `lake` is in `~/.elan/bin` (add it to `PATH`).
 - Lean, Mathlib and a project build come from the environment's saved snapshot
   (setup script `scripts/fetch_mathlib.sh --build`, not rerun per chat). The
   SessionStart hook starts `lake build` in the background (log:
-  `.lake/session-build.log`); the first `lake build` waits for it and only
-  compiles what changed.
+  `.lake/session-build.log`); `scripts/build.sh` waits for it and then only
+  compiles what changed. A bare `lake build` does not wait, and then both can fail with "no such file
+  or directory" (corrected 2026-12-31; this text said that it waits). "`lake build`" elsewhere in our rules means the script.
 - Prefer existing Mathlib lemmas: `exact?`, `apply?`, or grep in
   `.lake/packages/mathlib`.
 - Versions: Lean v4.37.0-rc2, Mathlib master 7a77fffb (pinned 2026-12-12; tag v4.36.0 fc4f59e5 was the previous pin).

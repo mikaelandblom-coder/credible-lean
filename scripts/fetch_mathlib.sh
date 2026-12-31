@@ -36,9 +36,10 @@ case "$MODE" in
       || echo "fetch_mathlib: project build not finished (it will finish in the session)"
     ;;
   --background)
-    # Detached: a later `lake build` in the chat waits for this one and is then quick.
+    # Detached: a later `scripts/build.sh` in the chat waits for this one and is then quick
+    # (a bare `lake build` does not wait, and both can fail).
     mkdir -p .lake
-    setsid nohup lake build >.lake/session-build.log 2>&1 </dev/null &
+    setsid nohup bash scripts/build.sh >.lake/session-build.log 2>&1 </dev/null &
     echo "fetch_mathlib: lake build started in the background (log: .lake/session-build.log)"
     ;;
 esac
