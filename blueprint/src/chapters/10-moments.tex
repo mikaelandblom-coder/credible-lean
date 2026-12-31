@@ -2718,7 +2718,7 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   \lean{Credibility.Core.forall_predMse_meanWeights_le}
   \leanok
   \uses{def:Blup, lem:Means_cells, lem:Singular_normal}
-  Let $L \succeq 0$, $\sigma^2 \ge 0$, $w_{jt} > 0$, one unknown mean, target $\sum_j g_j(\mu + a_j)$. If $c$ is best among the weights on the means with $\sum c = \sum g$, then $Ac$ sums to $\sum g$, has the same error, and is best among all weights on the cells with that sum.
+  Let $L \succeq 0$, $\sigma^2 \ge 0$, $w_{jt} > 0$, one unknown mean, and a target whose covariance $\ell_j$ with the cell $(j, t)$ is the same for all $t$ (any target uncorrelated with the noise). If $c$ is best among the weights on the means with $\sum c = s$, then $Ac$ sums to $s$, has the same error, and is best among all weights on the cells with that sum.
 \end{theorem}
 \begin{proof}
   \leanok

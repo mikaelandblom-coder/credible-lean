@@ -6,8 +6,8 @@ import Credibility.Core.Core
 Book, `book/chapters/ch02.tex`, Proposition `prop:means`. The observations are cells `(j, t)`,
 `t : T j`, so the cohorts may have different years. `Y_jt = μ + a_j + e_jt` with one unknown mean,
 levels with **any** covariance matrix `L ⪰ 0`, noise uncorrelated with everything and
-`Var e_jt = σ²/w_jt`, `σ² ≥ 0`. The target is any combination `Σⱼ gⱼ(μ + a_j)`. Then the best
-unbiased linear rule computed from the volume-weighted cohort means, used as a rule on the
+`Var e_jt = σ²/w_jt`, `σ² ≥ 0`. The target is any variable whose covariance with a cell depends on
+the cohort only, so any target uncorrelated with the noise. Then the best unbiased linear rule computed from the volume-weighted cohort means, used as a rule on the
 observations, is best among all unbiased linear rules on the observations
 (`forall_predMse_meanWeights_le`). No matrix is assumed invertible: with `σ² = 0` the covariance
 matrix of the observations is singular.
@@ -97,25 +97,27 @@ lemma meanMat_transpose_mul_cellsCov [∀ j, Nonempty (T j)] (L : Matrix J J ℝ
   funext j
   rw [Pi.add_apply, mulVec_diagonal, div_mul_eq_mul_div]
 
-/-- **Volume-weighted means are enough** (book, `prop:means`): let `c` be best, for the target
-`Σⱼ gⱼ(μ + a_j)`, among the weights on the cohort means with `Σc = Σg`. Then the weights `Ac` on
-the cells are unbiased, have the same error, and are best among all weights on the cells with
-`Σe = Σg`. -/
+/-- **Volume-weighted means are enough** (book, `prop:means`, `prop:effective`): take any target with
+covariance `ℓⱼ` with every cell of cohort `j`, the same in all its years (a target uncorrelated with
+the noise: any combination of the levels, with `ℓ = Lg`; the mean `μ`; a group's level; a cohort
+without data) and any variance `v`, and any sum `s` that unbiasedness asks of the weights. Let `c` be
+best for it among the weights on the cohort means with `Σc = s`. Then the weights `Ac` on the cells
+have the same sum and error, and are best among all weights on the cells with sum `s`. -/
 theorem forall_predMse_meanWeights_le [∀ j, Nonempty (T j)] {L : Matrix J J ℝ}
     (hL : L.PosSemidef) {σ2 : ℝ} (hσ : 0 ≤ σ2) {w : (Σ j, T j) → ℝ} (hw : ∀ p, 0 < w p)
-    (g c : J → ℝ) (v : ℝ) (hc : ∑ j, c j = ∑ j, g j)
-    (hbest : ∀ c' : J → ℝ, ∑ j, c' j = ∑ j, g j →
+    (ℓ c : J → ℝ) (v s : ℝ) (hc : ∑ j, c j = s)
+    (hbest : ∀ c' : J → ℝ, ∑ j, c' j = s →
       predMse ((meanMat w)ᵀ * cellsCov L σ2 w * meanMat w)
-          ((meanMat w)ᵀ *ᵥ fun p => (L *ᵥ g) p.1) v c
+          ((meanMat w)ᵀ *ᵥ fun p => ℓ p.1) v c
         ≤ predMse ((meanMat w)ᵀ * cellsCov L σ2 w * meanMat w)
-          ((meanMat w)ᵀ *ᵥ fun p => (L *ᵥ g) p.1) v c') :
-    ∑ p, (meanMat w *ᵥ c) p = ∑ j, g j
-      ∧ predMse (cellsCov L σ2 w) (fun p => (L *ᵥ g) p.1) v (meanMat w *ᵥ c)
+          ((meanMat w)ᵀ *ᵥ fun p => ℓ p.1) v c') :
+    ∑ p, (meanMat w *ᵥ c) p = s
+      ∧ predMse (cellsCov L σ2 w) (fun p => ℓ p.1) v (meanMat w *ᵥ c)
           = predMse ((meanMat w)ᵀ * cellsCov L σ2 w * meanMat w)
-              ((meanMat w)ᵀ *ᵥ fun p => (L *ᵥ g) p.1) v c
-      ∧ ∀ e : (Σ j, T j) → ℝ, ∑ p, e p = ∑ j, g j →
-          predMse (cellsCov L σ2 w) (fun p => (L *ᵥ g) p.1) v (meanMat w *ᵥ c)
-            ≤ predMse (cellsCov L σ2 w) (fun p => (L *ᵥ g) p.1) v e := by
+              ((meanMat w)ᵀ *ᵥ fun p => ℓ p.1) v c
+      ∧ ∀ e : (Σ j, T j) → ℝ, ∑ p, e p = s →
+          predMse (cellsCov L σ2 w) (fun p => ℓ p.1) v (meanMat w *ᵥ c)
+            ≤ predMse (cellsCov L σ2 w) (fun p => ℓ p.1) v e := by
   have hK := posSemidef_cellsCov hL hσ hw
   have hsum : ∑ p, (meanMat w *ᵥ c) p = ∑ j, c j := by
     have h1 : ∀ j, ∑ t, (meanMat w *ᵥ c) ⟨j, t⟩ = c j := fun j => by
@@ -134,8 +136,8 @@ theorem forall_predMse_meanWeights_le [∀ j, Nonempty (T j)] {L : Matrix J J �
       rw [replicateCol_one_transpose_mulVec, replicateCol_one_transpose_mulVec] at he
       exact (congrFun he ()).trans hc)
   -- on the cells `K(Ac) - ℓ` is constant within cohorts, so it is its own cohort mean, `λ`
-  set u : J → ℝ := fun j => (L *ᵥ c) j + σ2 * c j / (∑ t, w ⟨j, t⟩) - (L *ᵥ g) j with hu
-  have hcell : cellsCov L σ2 w *ᵥ (meanMat w *ᵥ c) - (fun p => (L *ᵥ g) p.1)
+  set u : J → ℝ := fun j => (L *ᵥ c) j + σ2 * c j / (∑ t, w ⟨j, t⟩) - ℓ j with hu
+  have hcell : cellsCov L σ2 w *ᵥ (meanMat w *ᵥ c) - (fun p => ℓ p.1)
       = fun p => u p.1 := by
     rw [cellsCov_mulVec_meanMat L σ2 hw]; rfl
   have hul : u = fun _ => lam () := by
@@ -144,7 +146,7 @@ theorem forall_predMse_meanWeights_le [∀ j, Nonempty (T j)] {L : Matrix J J �
     rw [← h]
     funext j
     simp [mulVec, dotProduct]
-  have hnormal : cellsCov L σ2 w *ᵥ (meanMat w *ᵥ c) - (fun p => (L *ᵥ g) p.1)
+  have hnormal : cellsCov L σ2 w *ᵥ (meanMat w *ᵥ c) - (fun p => ℓ p.1)
       = replicateCol Unit (1 : (Σ j, T j) → ℝ) *ᵥ lam := by
     rw [hcell, hul]
     funext p
@@ -174,21 +176,17 @@ theorem forall_predMse_blend_cells_le [∀ j, Nonempty (T j)] {τ2 σ2 : ℝ} (h
   have hKm : (meanMat w)ᵀ * cellsCov (τ2 • (1 : Matrix J J ℝ)) σ2 w * meanMat w
       = diagonal fun i => τ2 + v i := by
     rw [meanMat_transpose_mul_cellsCov _ _ hw, smul_one_eq_diagonal, diagonal_add]
-  have hg : (τ2 • (1 : Matrix J J ℝ)) *ᵥ Pi.single j 1 = τ2 • (Pi.single j 1 : J → ℝ) := by
-    rw [smul_mulVec, one_mulVec]
-  have hsg : ∑ i, (Pi.single j 1 : J → ℝ) i = 1 := by simp
   have hℓ : (meanMat w)ᵀ *ᵥ ℓ = τ2 • (Pi.single j 1 : J → ℝ) :=
     meanMat_transpose_mulVec_comp hw _
   have hbs := (predMse_blend_diag (τ2 := τ2) (v := v) hτ.ne' hpos j).1
   have hD : (diagonal fun i => τ2 + v i).PosDef := by
     rw [posDef_diagonal_iff]; exact hpos
-  have h := forall_predMse_meanWeights_le hL hσ hw (Pi.single j 1)
-    (blendWeight (diagonal fun i => τ2 + v i) j (τ2 / (τ2 + v j))) τ2
-    (by rw [hsg]; exact sum_blendWeight hD j _) (fun c' hc' => by
-      rw [hg, hKm, show (meanMat w)ᵀ *ᵥ (fun p => (τ2 • (Pi.single j 1 : J → ℝ)) p.1)
+  have h := forall_predMse_meanWeights_le hL hσ hw (τ2 • Pi.single j 1)
+    (blendWeight (diagonal fun i => τ2 + v i) j (τ2 / (τ2 + v j))) τ2 1
+    (sum_blendWeight hD j _) (fun c' hc' => by
+      rw [hKm, show (meanMat w)ᵀ *ᵥ (fun p => (τ2 • (Pi.single j 1 : J → ℝ)) p.1)
         = τ2 • (Pi.single j 1 : J → ℝ) from hℓ]
-      exact hbs c' (hc'.trans hsg))
-  rw [hg, hsg] at h
+      exact hbs c' hc')
   exact ⟨h.1, h.2.2⟩
 
 end Core

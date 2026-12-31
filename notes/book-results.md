@@ -28,7 +28,7 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | Cor. `cor:formula` | the definition of `blup`, `predMse_blup`; the premium form `blup_dotProduct` | |
 | Prop. `prop:targets` (a) | `isBest_sum_linPremiums` (`Moments/BestPremium.lean`; any classes: `IsBest.sum`, `Core/PremiumClass.lean`); weights for `K ≻ 0`: `blup_smul_add` | |
 | (b) next year's outcome | `Target.sqErr_add_noise`; any class: `sqErr_add_target`, `isBest_add_target_iff` | |
-| Prop. `prop:means` | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`): any years, any `L ⪰ 0`, any combination of the levels, `σ² ≥ 0`; the thesis's model with year correlation: `Core/CohortMeans.lean` | the covariance matrix of the cells is given as numbers, not derived from random variables |
+| Prop. `prop:means` | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`): any years, any `L ⪰ 0`, any target uncorrelated with the noise (so any combination of the levels), `σ² ≥ 0`; the thesis's model with year correlation: `Core/CohortMeans.lean` | the covariance matrix of the cells is given as numbers, not derived from random variables |
 
 ### Chapter 3, Where the credibility factor comes from
 | Book result | Lean | Not covered by Lean |
@@ -61,7 +61,7 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
-| Prop. `prop:effective`, effective volumes | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`), with effective volumes as volumes, for combinations of the levels | the covariance matrix of the cells is given as numbers; other targets (`μ`, a group's level, a cohort without data) |
+| Prop. `prop:effective`, effective volumes | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`), with effective volumes as volumes, for any target uncorrelated with the noise | the covariance matrix of the cells is given as numbers |
 | Cor. `cor:effective` (a) | `Core.forall_predMse_blend_cells_le`, `bs_balance`, same reading | |
 | (b) the formula and the ceiling, (c) even years | `Core.div_effVol`, `Core.effVol_lt_self`, `Core.effVol_lt_w0`, `Core.factor_effVol_lt_ceiling`, `Core.ceiling_eq`; (c) `Core.sum_effVol_le`, `Core.strictMonoOn_effVolBound`, `Core.tendsto_effVolBound` (`Core/EffectiveVolume.lean`) | |
 | Thm `thm:levels` (a) own weight times own error variance | `Core.predMse_blupWeight_eq_own`, `Core.blupWeight_self_pos`, `Core.blupWeight_self_le_one` (`Core/LevelTotal.lean`) | the covariances are given as numbers |
@@ -101,4 +101,4 @@ In order of use to the book. Each is a known fact or a short proof that the book
 17. **Leaving the groups out** (backs `prop:ignore`): (a), (b) from `IsBest.sqErr_working_le` with `θ₋ = 1 − ψ`, `θ₊ = 1 + (n − 1)ψ`; (c) the cap `(1 + ψ)/(1 − ψ)` for any group sizes, from non-negative weights; its sharpness for a new cohort is a limit and can wait. Not searched for in the literature: prior-art gate first if it is to be called more than a step.
 18. **Each group on its own** (backs `prop:alone`): the best rule with weights that sum to one in the own group and to zero in the others, and its price.
 19. **Done 2026-12-31** (`Core/EffectiveVolume.lean`, `Crossed.predMse_blup_cell`). **Effective volume** (backs `cor:effective` (b), (c)): `σ²/w + σ₀² = σ²/w^e`, the ceiling, and the bound by concavity. Easy; last. With it the error of one cell in `thm:fulltable` (from 16).
-20. **Means are enough for any target uncorrelated with the noise** (backs `prop:effective` as widened 2026-12-31): `forall_predMse_meanWeights_le` with `ℓ` constant within each cohort instead of a combination of the levels. The printed proof is one line from the normal equations; perhaps the Lean proof already gives it.
+20. **Done 2026-12-31** (`Core/MeansSuffice.lean`). **Means are enough for any target uncorrelated with the noise** (backs `prop:effective` as widened 2026-12-31): `forall_predMse_meanWeights_le` with `ℓ` constant within each cohort instead of a combination of the levels. The Lean proof already gave it: the theorem is now stated in `ℓ` and in the sum of the weights, and the combination of the levels is the case `ℓ = Lg`.

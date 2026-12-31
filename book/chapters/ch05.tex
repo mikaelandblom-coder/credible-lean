@@ -244,7 +244,7 @@ The number $\sigma^2$ only sets the unit in which volume is counted. With the va
 \begin{proposition}[Means weighted by effective volume are enough]\label{prop:effective}
 In the setting of Definition~\ref{def:hist} let the target $m$ have a known multiple of $\mu$ as its mean and a finite variance, let it be uncorrelated with all noise terms, and let its variance and its covariances with the levels not depend on $\mu$. Linear combinations of $\mu_1,\dots,\mu_J$ are such targets; so are $\mu$ itself and the level of a cohort without data. The best unbiased linear premium computed from $\Yb^{\mathrm e}_1,\dots,\Yb^{\mathrm e}_J$ is best among all unbiased linear premiums computed from the single observations. The errors $\Yb^{\mathrm e}_j-\mu_j$ are uncorrelated with each other and with all levels, and have variances $\sigma^2/\we_\dotj$.
 \end{proposition}
-\status{proved below; for targets that are linear combinations of $\mu_1,\dots,\mu_J$ also checked in Lean (as Proposition~\ref{prop:means}, which allows any positive volumes), with the covariance matrix of the single observations written down as numbers.}
+\status{proved below; also checked in Lean, for any positive volumes and with the covariances written down as numbers.}
 \begin{proof}
 Let $P=\sum_jd_j\Yb_j^{\mathrm e}$ be the best unbiased linear premium computed from the means. By Theorem~\ref{thm:linear}(b) its error $P-m$ has the same covariance with each $\Yb_j^{\mathrm e}$. We show that it has this covariance with every single observation too; then $P$ is best among the unbiased linear premiums computed from them, by the same theorem. The noise term $e_{jt}$ enters the error only through $P$, with the weight $d_j\we_{jt}/\we_\dotj$, and $\Var(e_{jt})=\sigma^2/\we_{jt}$. So
 \[

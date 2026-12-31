@@ -1009,7 +1009,7 @@ main results: mostly thesis-facing statements proved from a general result
 | ✅ | `Credibility.Core.posSemidef_cellsCov` |  |  |
 | ✅ | `Credibility.Core.cellsCov_mulVec_meanMat` |  | **The cells see only the cohorts**: for weights `Ac` on the cells, the covariance with cell `(j, t)` is `(Lc)_j + σ²c_j/w_j•`, the same for all `t` |
 | ✅ | `Credibility.Core.meanMat_transpose_mul_cellsCov` |  | The covariance matrix of the means, `AᵀKA = L + diag(σ²/w_j•)` |
-| ✅ | `Credibility.Core.forall_predMse_meanWeights_le` |  | **Volume-weighted means are enough** (book, `prop:means`): let `c` be best, for the target `Σⱼ gⱼ(μ + a_j)`, among the weights on the cohort means with `Σc = Σg` |
+| ✅ | `Credibility.Core.forall_predMse_meanWeights_le` |  | **Volume-weighted means are enough** (book, `prop:means`, `prop:effective`): take any target with covariance `ℓⱼ` with every cell of cohort `j`, the same in all its years (a target uncorrelated with the noise: any combination of the levels, with `ℓ = Lg`; the mean `μ`; a group's level; a cohort without data) and any variance `v`, and any sum `s` that unbiasedness asks of the weights |
 | ✅ | `Credibility.Core.forall_predMse_blend_cells_le` |  | **The classical model from single observations** (book, `cor:bscells`), cohorts with any years: uncorrelated levels with variance `τ² > 0` |
 
 ## `Core/Merging` — Merging two cohorts: Result A of `notes/merging-cohorts.md` (Case A)
