@@ -1,3 +1,4 @@
+import Credibility.Core.LevelTotal
 import Credibility.Models.Hierarchical
 /-!
 # Crossed levels: two groupings at once
@@ -599,6 +600,29 @@ theorem sum_linMse_blend_zBlend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ
   field_simp
   ring
 
+/-- **The error of one cell** (book, `thm:fulltable`): the same for every cell,
+`σ²/(n_A n_T) · (1 + (n_A - 1)z_r + (n_T - 1)z_c + (n_A - 1)(n_T - 1)z_i)`, that is `σ²` times
+the weight of the cell on itself (`Core.predMse_blupWeight_eq_own`). -/
+theorem predMse_blup_cell [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2)
+    (hγ : 0 ≤ γ2) (hσ : 0 < σ2) (c : A × T) :
+    Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
+        (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
+      = σ2 / (Fintype.card A * Fintype.card T)
+        * (1 + (Fintype.card A - 1) * zRow T α2 γ2 σ2 + (Fintype.card T - 1) * zCol A β2 γ2 σ2
+          + (Fintype.card A - 1) * (Fintype.card T - 1) * zCell γ2 σ2) := by
+  have hA : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
+  have hT : (0 : ℝ) < Fintype.card T := by exact_mod_cast Fintype.card_pos
+  have hK : (KBal α2 β2 γ2 σ2 : Matrix (A × T) (A × T) ℝ)
+      = LBal α2 β2 γ2 + diagonal fun _ => σ2 := by
+    rw [KBal, K, LBal, Matrix.smul_one_eq_diagonal]
+  have hown := Core.predMse_blupWeight_eq_own (J := A × T) (L := LBal α2 β2 γ2)
+    (v := fun _ => σ2) (levelCov_posSemidef _ _ hα hβ hγ) (fun _ => hσ) c
+  rw [← hK] at hown
+  rw [hown, blupWeight_KBal hα hβ hγ hσ]
+  simp only [layer, ite_true]
+  field_simp
+  ring
+
 /-- **The error of the crossed predictor**, summed over the table:
 `σ² + Σₖ mₖλₖσ²/(λₖ + σ²)`. The grand mean costs `σ²`; each layer is shrunk by its own `zₖ`
 (`notes/crossed-2x2.md` §3). -/
@@ -613,26 +637,8 @@ theorem sum_linMse_blup [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα :
         + (Fintype.card A - 1) * (Fintype.card T - 1) * (γ2 * σ2 / (γ2 + σ2)) := by
   have hA : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
   have hT : (0 : ℝ) < Fintype.card T := by exact_mod_cast Fintype.card_pos
-  have h1 : 0 < Fintype.card T * α2 + γ2 + σ2 := by positivity
-  have h2 : 0 < Fintype.card A * β2 + γ2 + σ2 := by positivity
-  have h3 : 0 < γ2 + σ2 := by positivity
-  have hterm : ∀ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
-      (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
-      = (σ2 + (Fintype.card A - 1) * ((Fintype.card T * α2 + γ2) * σ2
-            / (Fintype.card T * α2 + γ2 + σ2))
-        + (Fintype.card T - 1) * ((Fintype.card A * β2 + γ2) * σ2
-            / (Fintype.card A * β2 + γ2 + σ2))
-        + (Fintype.card A - 1) * (Fintype.card T - 1) * (γ2 * σ2 / (γ2 + σ2)))
-        / (Fintype.card A * Fintype.card T) := by
-    intro c
-    have hcc : LBal α2 β2 γ2 c c = α2 + β2 + γ2 := by simp [LBal, levelCov_apply]
-    rw [Core.predMse, hcc, blupWeight_KBal hα hβ hγ hσ, mulVec_layer, LBal_eq_layer,
-      layer_dotProduct_layer, layer_dotProduct_layer]
-    simp only [zRow, zCol, zCell]
-    field_simp
-    ring
-  simp only [hterm, Finset.sum_const, Finset.card_univ, Fintype.card_prod, nsmul_eq_mul,
-    Nat.cast_mul]
+  simp only [predMse_blup_cell hα hβ hγ hσ, Finset.sum_const, Finset.card_univ, Fintype.card_prod,
+    nsmul_eq_mul, Nat.cast_mul, zRow, zCol, zCell]
   field_simp
 
 /-! #### Equicorrelated noise

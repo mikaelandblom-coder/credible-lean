@@ -2763,6 +2763,29 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   Let $h = u - \sum_j u_jd_j$. Then $(Kh)_i = u_iv_i - \sum_j u_j\nu_j$ and $\sum_i h_i = 0$. If $u_iv_i$ is constant, $h^TKh = 0$, so $h = 0$. If $h = 0$, $u_iv_i = \sum_j u_j\nu_j$.
 \end{proof}
 
+\begin{theorem}[Effective volume]\label{thm:EffectiveVolume}
+  \lean{Credibility.Core.effVol, Credibility.Core.effVol_pos, Credibility.Core.div_effVol, Credibility.Core.effVol_lt_self,
+        Credibility.Core.effVol_lt_w0, Credibility.Core.ceiling_eq, Credibility.Core.factor_effVol_lt_ceiling}
+  \leanok
+  Let $w_0 = \sigma^2/\sigma_0^2$ and $w^e = ww_0/(w + w_0)$. Then $\sigma^2/w^e = \sigma^2/w + \sigma_0^2$, $w^e < \min(w, w_0)$, and the factor $w^e_\bullet/(w^e_\bullet + \kappa)$ of $T$ years is below $Tw_0/(Tw_0 + \kappa) = \tau^2/(\tau^2 + \sigma_0^2/T)$, $\kappa = \sigma^2/\tau^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Algebra.
+\end{proof}
+
+\begin{theorem}[Even years are best]\label{thm:EffectiveVolume_even}
+  \lean{Credibility.Core.sum_effVol_le, Credibility.Core.strictMonoOn_effVolBound, Credibility.Core.tendsto_effVolBound}
+  \leanok
+  \uses{thm:EffectiveVolume}
+  With total volume $W$ over $T$ years, $w^e_\bullet \le Ww_0/(W/T + w_0)$, with equality iff all years are equal. The bound increases with $T$ and tends to $W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EffectiveVolume}
+  With $y_t = w_t + w_0$ and $m$ their mean, the gap is $w_0^2\sum_t (y_t - m)^2/(y_tm^2)$.
+\end{proof}
+
 \begin{theorem}[The staircase]\label{thm:Staircase}
   \lean{Credibility.Core.sqErr_eq_staircase}
   \leanok

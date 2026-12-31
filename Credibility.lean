@@ -238,6 +238,7 @@ import Credibility.Core.CohortMeans
 import Credibility.Core.PremiumClass
 import Credibility.Core.BlupSingular
 import Credibility.Core.MeansSuffice
+import Credibility.Core.EffectiveVolume
 import Credibility.Core.LevelTotal
 import Credibility.Models.GroupsTwoStep
 import Credibility.Moments.BestPremium

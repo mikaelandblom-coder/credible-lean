@@ -170,6 +170,21 @@ All cells of $A \times T$ observed, $n_A$ rows, $n_T$ columns, $\Sigma = \sigma^
   it is the same for every cell, and $n_An_T$ times it is the sum above.
 \end{proof}
 
+\begin{theorem}[The error of one cell]\label{thm:crossed_cell}
+  \lean{Credibility.Crossed.predMse_blup_cell}
+  \leanok
+  \uses{thm:crossed_balanced, thm:LevelTotal_own, lem:crossed_posDef}
+  In the balanced table every cell's best predictor has the mean squared error
+  \[
+    \frac{\sigma^2}{n_An_T}\bigl(1 + (n_A - 1)z_r + (n_T - 1)z_c + (n_A - 1)(n_T - 1)z_i\bigr).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:crossed_balanced, thm:LevelTotal_own, lem:crossed_posDef}
+  It is $\sigma^2$ times the weight of the cell on itself (Theorem~\ref{thm:LevelTotal_own}).
+\end{proof}
+
 \begin{theorem}[The best common factor and the crossed predictor's error]\label{thm:crossed_bestZ}
   \lean{Credibility.Crossed.layerSignal, Credibility.Crossed.zBlend,
     Credibility.Crossed.invTotal_KBal, Credibility.Crossed.bestZ_KBal,
@@ -189,11 +204,11 @@ All cells of $A \times T$ observed, $n_A$ rows, $n_T$ columns, $\Sigma = \sigma^
 \begin{proof}
   \leanok
   \uses{thm:Core_levelMoments_bestZ_eq, thm:crossed_blend_excess, lem:crossed_layer,
-    lem:crossed_posDef, thm:crossed_balanced}
+    lem:crossed_posDef, thm:crossed_balanced, thm:crossed_cell}
   Eq.~(26) (Theorem~\ref{thm:Core_levelMoments_bestZ_eq}) with $b = 1/(n_An_T)$ and
   $K\mathbf 1 = \kappa\mathbf 1$. The excess of Theorem~\ref{thm:crossed_blend_excess} is a
   parabola in $z$ with vertex $\sum_k m_k(\lambda_k + \sigma^2)z_k/W = \bar z$. The error of the
-  best predictor: $d^{*T}Kd^* - 2d^{*T}L_c + L_{cc}$ on layer vectors.
+  best predictor is the sum of Theorem~\ref{thm:crossed_cell} over the cells.
 \end{proof}
 
 \begin{lemma}[A common term does not move the best predictor]\label{lem:Core_blupWeight_add_rankOne}
