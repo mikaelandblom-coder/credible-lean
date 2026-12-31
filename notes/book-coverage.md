@@ -36,7 +36,7 @@ Labels are the handbook's, without `res:`.
 | Result | Status | Where, or why |
 |---|---|---|
 | `bs` Bühlmann–Straub is a special case, and it is balanced | in | `cor:bscells`, `cor:balance` |
-| `sizeInZ` Size belongs in the factor, not in the year weights | part | a wrong factor: `thm:one`, `prop:kappa`. Wrong year weights: ch. 5, section on the noise variance (if it is written, plan §10) |
+| `sizeInZ` Size belongs in the factor, not in the year weights | part | a wrong factor: `thm:one`, `prop:kappa`. Wrong year weights: ch. 5, first section (plan §13) |
 | `balance` Which weights balance the blend | out | only the classical case is in (`cor:balance`); for the rest `thm:total` gives the answer a reader needs |
 | `bestBalanced` The best blend that is balanced | out | shifting the rates is better (`thm:total`) |
 | `commonShift` If you must balance, shift all rates | in | `thm:total`, from the best premiums. Out: the bound when one starts from the blends |

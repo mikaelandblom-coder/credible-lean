@@ -1,6 +1,6 @@
 # Plan for the book (draft 4, 2026-12-29)
 
-*Status:* Part I (chapters 1 to 4) is written and checked by AI; Parts II to IV are not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
+*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is planned (§13, 2026-12-31), the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
 
 ## 1. What it is for
@@ -142,7 +142,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 **The core stands on two facts:** the test and the price, for any class closed under mixing. Chapters 2 to 4 use nothing else that is general. Three steps from §2 are in the book; the fourth (fitted rules) opens Part III.
 
 **What Part II needs from the foundation**
-- Cohorts with different years, and drift: Definition `def:means` has no years. The data must be single observations, and Proposition `prop:means` (nothing is lost by taking means) stops holding with drift and shocks. Decide per chapter whether `K` or `K̄` is used.
+- Cohorts with different years, and drift: Definition `def:means` has no years. The data must be single observations, and Proposition `prop:means` (nothing is lost by taking means) stops holding with drift and shocks. Decide per chapter whether `K` or `K̄` is used. *Chapter 5: `K̄`, with precision-weighted means (§13).*
 - Correlated or grouped levels: the target covariance `ℓ` is no longer `τ²` in one place. `thm:linear` covers it; the formulas of chapter 3 do not.
 - Reserving and a tariff as mean: several unknown parameters, `Xβ`. Chapter 2 has it; chapters 3 and 4 have one mean only.
 - New columns in the data set: group level, drift, months. Each with its own random stream, design written first.
@@ -151,11 +151,11 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 - The three-term identity for fitted rules, with its proof and the condition under which the last term is zero.
 - An estimated table must be a possible covariance matrix, target included (Finding 210).
 - A stated precision that survives a wrong table. In Part I the rate is robust and its quoted error is not (off by a factor of up to 2 in our own portfolio).
-- Noise variance that grows with the claims level: best weights then depend on the unknown mean (open question in chapter 2). For claim counts this is the normal case, so it should not wait until chapter 8.
+- Noise variance that grows with the claims level: best weights then depend on the unknown mean (open question in chapter 2). For claim counts this is the normal case, so it should not wait until chapter 8. *Placed 2026-12-31: chapter 10, first section (§13).*
 
 **Flaws of this plan that now show**
 - Chapter 4 carries three subjects: the staircase, wrong tables, the total. If it grows, wrong tables should become a chapter of their own; they are what a practitioner fears most.
-- The noise variance `σ²/w` is assumed in every example, and Part II has no chapter on it. Proposal: the first section of chapter 5, or a short chapter before it.
+- The noise variance `σ²/w` is assumed in every example, and Part II has no chapter on it. Proposal: the first section of chapter 5, or a short chapter before it. *Settled 2026-12-31: the first section of chapter 5 (§13).*
 - The bar tests proofs and numbers, not whether an actuary understands the text. No human has read a chapter. The first such reading will probably change more than another round of `sceptic`.
 - "Every number recomputed by a fresh agent" catches arithmetic and unclear definitions, but not a badly chosen example. The sentence "small correlations cost little" passed it; the `sceptic` found it.
 
@@ -191,9 +191,98 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - Read in full 2026-12-31 (`studies/literature.md` §10fp): Ahn, Jeong, Lu and Wüthrich (2025), Boor (2015)
 **Recent, from topic searches 2026-12-31** (§10fp):
 - Read 2026-12-31 (`studies/literature.md` §10fq), none changes chapters 1 to 4: Yan and Song (2022); Ahn, Jeong and Lu (2021) (preprint); Chen, Cheung, Choi and Yam (2020); Jeong (2024) (its Corollary 3 needs equal Tweedie powers); Lee, Kim and Ahn (2020) (preprint); Desjardins, Dionne and Lu (working paper of 2021, CIRRELT 2021-08; ch. 5).
+- Seen 2026-12-31 in three searches for chapter 5 (§10fr), abstracts only; none has to be read before the chapter is written.
 - *Ch. 5, still unread:* Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7; PDF wanted, or SSRN 2888146)
 **Reserving (ch. 9):**
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
+
+## 13. Chapter 5: the plan (2026-12-31)
+*Unequal histories, groups and crossed levels.* Needs chapters 2 and 3; the total also chapter 4. All variances known. Nothing is written or drawn yet. The numbers below are exact mean squared errors that follow from the design,
+computed in a scratch script (not committed); `numbers/ch05.py` must compute them again.
+
+**The question.** Some cohorts have one year of data and others six, some are neighbours and others are not. How much is each history worth, and who should borrow from whom?
+**The answer in words.** First reduce each cohort to one mean and the variance of its error; that step does not ask who is related to whom. Then let the levels decide who borrows from whom. With groups the borrowing goes in two steps, cohort to group
+and group to portfolio, each with its own credibility factor. With two crossed groupings it does not go in steps in general, and one solves the system of chapter 2.
+
+### Settled: where the noise variance is treated
+**In the first section of chapter 5, not in a chapter of its own.**
+- With noise `σ²/w` and nothing else, unequal histories change nothing: `cor:bscells` already allows any years. A history matters beyond its volume only when a year has noise that volume does not remove. So the noise variance *is* the subject "unequal histories".
+- With known variances it needs one proposition and one corollary. That is a section. If the writing shows that it needs more than that and one example, make it a chapter and say so here.
+- It is the first new term in "More error terms", and the simplest: it is uncorrelated between cohorts and between years.
+
+| Question about the noise variance | Where |
+|---|---|
+| A part that does not shrink with volume; own `σ_j²`; any known variance per cell | ch. 5, first section |
+| It depends on the cohort's *random* level | in ch. 2 (after `prop:add`): the average variance is used. Ch. 5 repeats it in one sentence |
+| It depends on the *unknown* mean (claim counts; `q:variance`) | ch. 10, first section. The weights then use an estimated mean, so the rule is no longer linear |
+| It follows a *known* tariff | ch. 14; the first section of ch. 5 covers it once the numbers are given |
+| Yearly noise shared by cohorts | ch. 6. Precision-weighted means then stop being enough |
+| Estimating it | ch. 10 |
+
+### Sections
+1. **What a year is worth.** `Var(e_jt) = σ²/w_jt + σ₀²`. With `w₀ = σ²/σ₀²` a year counts as the effective volume `w w₀/(w + w₀)`, never more than `w₀`, and every formula of chapter 3 holds with effective volumes in place of volumes. The factor of a cohort with `T` years stays below `T w₀/(T w₀ + κ)`.
+2. **Groups, by hand** (the corner). 3. **How to do it**: the steps for groups; the system for anything else; a cohort or cell without data. 4. **Crossed levels**: the corner is a 2 × 2 table with one empty cell. 5. **Before you trust the answer.** 6. **Theorems and proofs.** 7. **What is open.** 8. **Sources and credit.**
+
+### Results, with what we have
+"Checked" means numerically against a direct solution, not proved. Nothing here is claimed as new.
+
+| | Statement | Proof | Lean |
+|---|---|---|---|
+| 1 | **Precision-weighted means are enough:** uncorrelated noise with any known variances `1/p_jt`, any level covariances, any combination of the levels as target | that of `prop:means`, with `p` for `w` and 1 for `σ²` | have it, as we read it: `Core.forall_predMse_meanWeights_le` with those values |
+| 2 | Corollary: effective volume, and the ceiling on the factor | two lines from 1 and `thm:bs` | the algebra of `w₀`: missing |
+| 3 | **Groups in two steps.** `z_j = τ²/(τ² + v_j)`; group mean with weights `z_j`, `z_k•` their sum; `Z_k = γ²/(γ² + τ²/z_k•)`; `μ̂` with weights `Z_k`; group rate `G_k = Z_k Ȳ_k + (1 − Z_k)μ̂`; premium `z_j Ȳ_j + (1 − z_j)G_k`. `MSE(G_k) = γ²(1 − Z_k) + γ²(1 − Z_k)²/Z•` and `MSE = τ²(1 − z_j) + (1 − z_j)² MSE(G_k)` | the test of chapter 3; checked | weights of the collective estimate: `glsWeight_KG`, `glsWeight_blockDiag`; the premium in two steps and its error: missing |
+| 4 | Corollary: a new cohort in group `k` gets `G_k`, with error `τ² + MSE(G_k)` | from 3 | missing |
+| 5 | **The total comes out right for any level covariances:** uncorrelated errors of the means with variance `σ²/w_j•` give `Σ w_j• P_j* = Σ w_j• Ȳ_j`. Not so within one region, nor with real volumes once `σ₀² > 0` (then for effective volumes) | four lines: `Q = Σ w_j•(Ȳ_j − P_j*)` is a contrast that has the same covariance with every `Ȳ_i`, so `Var Q = 0`; checked in 300 random cases | only the case of uncorrelated levels seen (`bs_balance`) |
+| 6 | **Crossed levels:** the covariances, and the system. No chain of factors in general; in a full table with equal noise one factor each for rows, columns and cells | `thm:linear`; the balanced table by the test | `Models/Crossed.lean`: `blup_balanced`, `K_posDef`; an empty cell: `missing_blup` (equal noise) |
+
+Price of leaving groups out: `thm:price`. "Each region on its own" is best in the smaller class that is unbiased whatever the region levels are, so it is a step of the staircase (`thm:stairs`) and the limit `γ² → ∞`.
+**Before you trust the answer** must say: (a) `τ²` in `z_j` is the variance *within* a group, `γ² + τ²` the total; (b) a group helps through its neighbours' data, so a group with one small cohort helps little; (c) groups chosen by looking at the same data are chapter 13;
+(d) a few regions say little about `γ²` (chapter 10).
+**Open questions to state:** when a crossed table can be solved in steps; what a wrong grouping costs (known for a wrong table: `thm:wrong`; the sharp size for groups not looked for).
+
+### Settled: the data columns (design version 2)
+Seven new columns, appended last, so every existing number stays. Written into `book/data/DESIGN.md` and committed **before** the script is run.
+
+| Column | Meaning | Law | Variance |
+|---|---|---|---|
+| `region`, `type` | labels, 1 to 3 and 1 to 4 | given | |
+| `first`, `last` | the years the cohort is observed in the section on histories | given | |
+| `yearly` | second part of the noise `e_jt` | shape 4, one draw per cohort and year | `σ₀² = 300` |
+| `group` | level of the region | shape 4, one draw per region | `γ₁² = 450` |
+| `group2` | level of the type | shape 4, one draw per type | `γ₂² = 200` |
+
+| | Type 1 | Type 2 | Type 3 | Type 4 |
+|---|---|---|---|---|
+| Region 1 | 1 | 3 | 6 | 9 |
+| Region 2 | 2 | *empty* | 5 | 10 |
+| Region 3 | 4 | 8 | 7 | *empty* |
+
+- **One new term at a time:** section 1 uses `mean + level + noise + yearly`, the groups `mean + level + noise + group`, crossed levels add `group2`. `level` keeps its variance 900 and is now the part that a cohort has alone. No chapter 1 to 4 number moves.
+- **Histories:** cohort 1 starts in year 5, all others have six years. Cohort 1 then has volume 26 in two years and cohort 5 has 26 in six. Classically both get the factor 0.722; with `yearly` 0.645 and 0.694, and the errors (known mean) are 320 and 275 where the classical formula says 250 for both.
+- **Why `σ₀² = 300`:** `w₀ = 30`, so volumes 6, 7.5 and 20 count as 5, 6 and 12. No other variance has this value, nor 450 or 200, so a mix-up of two variances shows in the numbers.
+- **Why `γ₁² = 450`:** the corner (cohorts 1 and 3 in one region, 2 in another; own factors 0.8, 0.2, 0.5) gets group factors 1/3 and 1/5, collective weights 5/8 and 3/8, and errors 207, 675 and 1152 for cohorts 1, 2 and 3. A new cohort: 1575 in region 1, 1800 in region 2. `γ₁² = 900` would also be easy by hand but would hide a mix-up with `τ²`.
+- **Why this table:** cohort 3, small, has the large cohort 1 as neighbour; each region has a large and a small cohort; the corner is a 2 × 2 table with one empty cell; the tables stay connected.
+- **Streams:** `group/<region>/0`, `group2/<type>/0`, `yearly/<cohort>/<year>`.
+- **Can go negative.** With the new terms the design no longer guarantees positive costs. In 20,000 redraws with other random numbers some cell was negative in 0.75 % (groups) and 0.06 % (yearly). If it happens in the file, it stays and is mentioned.
+- **Too small for chapter 10:** three regions and four types cannot show how well `γ²` is estimated. That chapter needs a larger table.
+
+**What the portfolio shows, known before the draw.** Groups are no large win here: a rule that ignores them (total level variance, one collective estimate) has 0.6 to 8.1 % more error, most for the small cohorts, and "each region on its own" 1.1 to 9.8 %.
+For a new cohort the same rule has 12 to 14 % more error than the group rate, and for the two empty cells 12 % more than the best rule from row and column. With `yearly` the classical *rate* of cohort 4 is only 2 % worse than the best, but the error it states is 65 where the true one is 108 (known mean): again the stated precision is the weak spot, as in chapter 4.
+The chapter says this as it is; the variances are not raised to make groups look better.
+
+### Notation to add
+`σ₀²`, `w₀`; effective volume `w^e` (a tilde already means "believed"); `Z_k`, `z_k•`, `G_k`; for two groupings `g⁽¹⁾, g⁽²⁾` with `γ₁², γ₂²`, and plain `g_k, γ²` when there is one. No new letter for the second noise part: it belongs to `e_jt`.
+
+### Sources
+- *Read, enough to write:* Taylor (1979) (two steps at any depth; do not use his Theorem 5 as printed), Goulet (1998) §8 (crossed model, no closed form; secondary for Dannenburg), Meyers (1985), read in part (noise that volume does not remove, factor `E/(EJ + K)`), Desjardins, Dionne and Lu (2021), Jeong (2024).
+- *Not read, cited only as such:* Jewell (1975), Norberg (1986), Dannenburg (1995), Goulet (2001), Taylor (2018); Bühlmann and Gisler (2005), chapter 6, beyond its estimation section. Result 3 is credited to Jewell as reported by Taylor. Most useful as PDF: Jewell, then Bühlmann and Gisler's chapter 6.
+- *Not traced:* result 5. Expected in the mixed-model literature (Henderson's equations give it in a line, our algebra); search by result before the credit section is written.
+
+### Order of work
+1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit. 2. `numbers/ch05.py`. 3. The chapter. 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
+5. The bar of chapter 2: a fresh `sceptic` on proofs and conditions; every number recomputed from the built PDF alone; something learned. In chapter 1 conditions failed most often, so one definition holds the whole setting of each section and every result names it.
+
+**Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
 
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
@@ -238,4 +327,4 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
   - The fixes have had no separate reader; `make check` covers the numbers.
 - 2026-12-30, five Part I sources read in full (`studies/literature.md` §10fk). One false credit: chapter 3 gave Goldberger "any covariance matrix"; he assumes it positive definite. A scope written from an abstract. Also gained: chapter 1's two one-cohort conditions are in Swindel,
   and the existence and uniqueness of weights for a mean with singular `K` are in Harville. The rule in the literature skill (from an abstract, report only what it states) already covers the cause.
-
+- 2026-12-31, planning chapter 5: unequal histories are a question about the noise variance, not about missing years. And the total comes out right for *any* covariances of the levels as long as the noise is `σ²/w`: `cor:balance` is stated for uncorrelated levels only, which is narrower than needed (not wrong).
