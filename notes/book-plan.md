@@ -190,8 +190,8 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
 - Read in full 2026-12-31 (`studies/literature.md` §10fp): Ahn, Jeong, Lu and Wüthrich (2025), Boor (2015)
 **Recent, from topic searches 2026-12-31** (§10fp):
-- Read 2026-12-31 (`studies/literature.md` §10fq), none changes chapters 1 to 4: Yan and Song (2022); Ahn, Jeong and Lu (2021) (preprint); Chen, Cheung, Choi and Yam (2020); Jeong (2024) (its Corollary 3 needs equal Tweedie powers); Lee, Kim and Ahn (2020) (preprint).
-- *Ch. 5:* Desjardins, Dionne and Lu (2023), 10.1002/jae.2949 (working paper at CIRRELT 2021-08 and HEC Montréal 21-02, hosts not open in Default); Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7; PDF wanted, or SSRN 2888146)
+- Read 2026-12-31 (`studies/literature.md` §10fq), none changes chapters 1 to 4: Yan and Song (2022); Ahn, Jeong and Lu (2021) (preprint); Chen, Cheung, Choi and Yam (2020); Jeong (2024) (its Corollary 3 needs equal Tweedie powers); Lee, Kim and Ahn (2020) (preprint); Desjardins, Dionne and Lu (working paper of 2021, CIRRELT 2021-08; ch. 5).
+- *Ch. 5, still unread:* Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7; PDF wanted, or SSRN 2888146)
 **Reserving (ch. 9):**
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 

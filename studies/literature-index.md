@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-893 papers: 289 full text, 440 abstract only, 113 not read, 51 not stated; 182 in references.tex.
+894 papers: 290 full text, 440 abstract only, 113 not read, 51 not stated; 182 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -210,7 +210,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Derrick | 2018 |  | §10fa | abstract only | no |
 | DerSimonian & Laird | 1986 | Meta-analysis in clinical trials | §10ah | not read | no |
 | DerSimonian & Kacker | 2007 | Random-effects model for meta-analysis of clinical trials: an update | §10dc, §10dd | full text | no |
-| Desjardins, Dionne and Lu | 2023 | Hierarchical random-effects model for the insurance pricing of vehicles belonging to a fleet | §10fp, §10fq | abstract only | no |
+| Desjardins, D., Dionne, G. and Lu, Y. | 2021 | Hierarchical random effects model for insurance pricing of vehicles belonging to a fleet | §10fq | full text | no |
+| Desjardins, Dionne and Lu | 2023 | Hierarchical random-effects model for the insurance pricing of vehicles belonging to a fleet | §10fp | abstract only | no |
 | Devroye, Lerasle, Lugosi & Oliveira | 2016 | Sub-Gaussian mean estimators | §10dj | abstract only | no |
 | Dey & Berger | 1983 | On truncation of shrinkage estimators in simultaneous estimation of normal means | §10di, §10fa | abstract only | no |
 | Dey, Martin & Williams | 2024 | Multiple testing in generalized universal inference | §10dl | abstract only | no |
