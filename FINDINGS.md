@@ -2904,6 +2904,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Credit:* short step (Sundt (1981), (11), for the recursion and the sign with time-varying `φ_t`, `q_t`; Pinquet
    (2020), Props. 1, 3, 8, for the sign in the stationary case; the updating formulas for a level that stays in
    expectation go back to Gerber and Jones (1975), cited through Sundt, not read).
+   Closest since: Ahn, Jeong, Lu and Wüthrich (2025), whose Bayes premium for Poisson counts with moving gamma levels
+   has this recursion's weights (our algebra, computed; `studies/literature.md` §10fp).
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
    and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/Models/KalmanMean.lean`).**

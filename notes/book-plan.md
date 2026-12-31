@@ -100,6 +100,7 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 - **The learning log:** each chapter ends with a dated entry in this note: gaps found, conditions that were missing, claims that fell, new questions. An error is also logged as a Finding.
 - **Test what the reader has.** The agent that checks proofs and numbers gets the built PDF and nothing else: no data file, no source, no explanation. What the book promises
   about itself (one letter, one meaning; every number can be checked; what Lean has checked) is a claim like any other and is tested in the same pass.
+- **Recent work first** (2026-12-31, after the owner's question about old references): before a chapter is written, a topic search of the last ten years. The §12 list was drawn from what the book already cited, which can only lead backwards.
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
 - One chapter per chat or a few. Opus for printed proofs and new mathematics, Sonnet for the rest. A new question is logged as open first, and followed up only if we choose to.
 - Chapters are never final, but releases are: numbered, so a reviewer can say which version they read.
@@ -187,6 +188,13 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - Gerber and Jones (1975), Trans. Soc. Actuaries 27
 - Sundt (1983), 10.1080/03461238.1983.10408696
 - De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
+- Read in full 2026-12-31 (`studies/literature.md` §10fp): Ahn, Jeong, Lu and Wüthrich (2025), Boor (2015)
+**Recent, from topic searches 2026-12-31** (§10fp; abstracts only so far):
+- *Part I:* Yan and Song (2022), 10.1016/j.insmatheco.2022.02.003 (no open copy: PDF wanted; read before Part I is called done)
+- *Ch. 5:* Desjardins, Dionne and Lu (2023), 10.1002/jae.2949; Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7)
+- *Ch. 7:* Ahn, Jeong and Lu (2021), on the ordering of credibility factors, arXiv 2109.07956; Chen, Cheung, Choi and Yam (2020), 10.1016/j.insmatheco.2020.04.015 (no open copy: PDF wanted)
+- *Ch. 8:* Jeong (2024), 10.1016/j.insmatheco.2023.12.007 (draft on SSRN 4432932: PDF wanted)
+- *Ch. 10:* Lee, Kim and Ahn (2020), arXiv 1811.04522
 **Reserving (ch. 9):**
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 
