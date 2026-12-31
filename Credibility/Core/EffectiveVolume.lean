@@ -1,4 +1,4 @@
-import Mathlib
+import Credibility.Core.MeansSuffice
 /-!
 # Effective volume [B]
 
@@ -12,7 +12,7 @@ at most `Ww₀/(W/T + w₀)`, with equality iff all years are equal (`sum_effVol
 increases with `T` and tends to `W` (`strictMonoOn_effVolBound`, `tendsto_effVolBound`).
 -/
 
-open Finset Filter Topology
+open Finset Filter Matrix Topology
 
 namespace Credibility
 namespace Core
@@ -48,6 +48,18 @@ theorem ceiling_eq {σ2 s0 τ2 t : ℝ} (hσ : 0 < σ2) (hs : 0 < s0) (hτ : 0 <
   have h1 : 0 < t * τ2 + s0 := by positivity
   have h2 : 0 < τ2 * t + s0 := by positivity
   field_simp
+
+/-- **Noise that volume does not remove is a change of volumes**: the cells with noise variances
+`σ²/w_jt + σ₀²` have the covariance matrix `cellsCov` of the effective volumes. So the volume-weighted
+means of `Core/MeansSuffice.lean`, weighted by effective volumes, are enough here too. -/
+theorem cellsCov_effVol {J : Type*} [DecidableEq J] {T : J → Type*} [∀ j, DecidableEq (T j)]
+    (L : Matrix J J ℝ)
+    {σ2 s0 : ℝ} (hσ : 0 < σ2) (hs : 0 < s0) {w : (Σ j, T j) → ℝ} (hw : ∀ p, 0 < w p) :
+    cellsCov L σ2 (fun p => effVol (σ2 / s0) (w p))
+      = L.submatrix Sigma.fst Sigma.fst + diagonal fun p => σ2 / w p + s0 := by
+  unfold cellsCov
+  exact congrArg (fun f => L.submatrix Sigma.fst Sigma.fst + diagonal f)
+    (funext fun p => div_effVol hσ hs (hw p))
 
 /-- **A ceiling on the factor** (book, `cor:effective` (b)): however large the years, the factor of
 a cohort with `T` years is below `Tw₀/(Tw₀ + κ)`. -/

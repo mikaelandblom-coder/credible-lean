@@ -63,7 +63,7 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 |---|---|---|
 | Prop. `prop:effective`, effective volumes | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`), with effective volumes as volumes, for any target uncorrelated with the noise | the covariance matrix of the cells is given as numbers |
 | Cor. `cor:effective` (a) | `Core.forall_predMse_blend_cells_le`, `bs_balance`, same reading | |
-| (b) the formula and the ceiling, (c) even years | `Core.div_effVol`, `Core.effVol_lt_self`, `Core.effVol_lt_w0`, `Core.factor_effVol_lt_ceiling`, `Core.ceiling_eq`; (c) `Core.sum_effVol_le`, `Core.strictMonoOn_effVolBound`, `Core.tendsto_effVolBound` (`Core/EffectiveVolume.lean`) | |
+| (b) the formula and the ceiling, (c) even years | `Core.div_effVol`, `Core.effVol_lt_self`, `Core.effVol_lt_w0`, `Core.factor_effVol_lt_ceiling`, `Core.ceiling_eq`, `Core.cellsCov_effVol`; (c) `Core.sum_effVol_le`, `Core.strictMonoOn_effVolBound`, `Core.tendsto_effVolBound` (`Core/EffectiveVolume.lean`) | |
 | Thm `thm:levels` (a) own weight times own error variance | `Core.predMse_blupWeight_eq_own`, `Core.blupWeight_self_pos`, `Core.blupWeight_self_le_one` (`Core/LevelTotal.lean`) | the covariances are given as numbers |
 | (b) the total | `Core.sum_mul_blupWeight_eq_iff`, with volumes `Core.sum_volume_mul_blupWeight` (`Core/LevelTotal.lean`) | the same |
 | Thm `thm:groups` (a) | `Groups.collective_best` (`Models/GroupsTwoStep.lean`); with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | the covariances are given as numbers |

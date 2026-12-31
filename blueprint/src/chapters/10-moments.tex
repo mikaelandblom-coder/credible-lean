@@ -2774,6 +2774,18 @@ The base of the book (\texttt{book/}): premiums are square-integrable random var
   Algebra.
 \end{proof}
 
+\begin{theorem}[Two parts of noise are effective volumes]\label{thm:EffectiveVolume_cells}
+  \lean{Credibility.Core.cellsCov_effVol}
+  \leanok
+  \uses{thm:EffectiveVolume, lem:Means_cells}
+  Cells with noise variances $\sigma^2/w_{jt} + \sigma_0^2$ have the covariance matrix of Lemma~\ref{lem:Means_cells} with the volumes $w^e_{jt}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EffectiveVolume, lem:Means_cells}
+  $\sigma^2/w^e = \sigma^2/w + \sigma_0^2$.
+\end{proof}
+
 \begin{theorem}[Even years are best]\label{thm:EffectiveVolume_even}
   \lean{Credibility.Core.sum_effVol_le, Credibility.Core.strictMonoOn_effVolBound, Credibility.Core.tendsto_effVolBound}
   \leanok
