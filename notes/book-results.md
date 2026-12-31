@@ -56,6 +56,24 @@ Two lists, kept outside the book on purpose (`notes/book-plan.md` §5). The name
 | Thm `thm:total` | (a) `Target.unbiased_total`, (b) `Target.sum_sqErr_total`; any classes: `sum_sqErr_eq_total`, `sum_sqErr_total_le`, `sum_sqErr_total_eq_iff` (`Price/Staircase.lean`); observed volume-weighted total: `balance_blup_cost` | |
 | Bound for the best blend, `(1 + ρ₊)/ρ₋` (in the open question) | `Core.linMse_blend_gls_le` (`Core/Core.lean`; the factor `τ²/(τ² + vⱼ)`, so the best factor too) | |
 
+### Chapter 5, Unequal histories, groups and crossed levels
+Names found by reading the files 2026-12-31; nothing was run in Lean.
+
+| Book result | Lean | Not covered by Lean |
+|---|---|---|
+| Prop. `prop:effective`, effective volumes | `forall_predMse_meanWeights_le` (`Core/MeansSuffice.lean`), with effective volumes as volumes, for combinations of the levels | the covariance matrix of the cells is given as numbers; other targets (`μ`, a group's level, a cohort without data) |
+| Cor. `cor:effective` (a) | `Core.forall_predMse_blend_cells_le`, `bs_balance`, same reading | |
+| (b) the formula and the ceiling, (c) even years | none | all: paper |
+| Thm `thm:levels` (a) own weight times own error variance | none | all: paper |
+| (b) the total | `bs_balance` for uncorrelated levels of equal variance | any level covariances, and the converse |
+| Thm `thm:groups` (a) | `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`), in the notation of the 2023 model (`φ`); any block diagonal `K`: `Core.glsWeight_blockDiag`, `Core.invTotal_blockDiag` | |
+| (b) rate of a group | in another form: `Unequal.groupEffect_eq_blup`, `Unequal.NoiseG.mse_groupEffect_blup` (Henderson's equations) | the factor `Z_k` and `eq:groupmse` |
+| (c) premium in two steps | none | all: paper |
+| Cor. `cor:newcohort` | the step from a target to target plus noise: `Target.sqErr_add_noise` | the corollary itself |
+| Prop. `prop:alone`, `prop:ignore` | none | all: paper |
+| Thm `thm:fulltable` | `Crossed.blup_balanced`; the errors summed over all cells: `Crossed.sum_linMse_blup` (`Models/Crossed.lean`) | the error of a single cell |
+| Prop. `prop:emptycell` | `Crossed.missing_blup`; its error, not printed in the book: `Crossed.missing_predMse` | |
+
 ## 2. What Lean should prove
 In order of use to the book. Each is a known fact or a short proof that the book prints; nothing here is claimed as new.
 
@@ -75,3 +93,12 @@ In order of use to the book. Each is a known fact or a short proof that the book
 10. **Done 2026-12-30** (`Price/Staircase.lean`). **The staircase** (backs `thm:stairs`): induction on item 1.
 11. **Done 2026-12-30** (`Core/Core.lean`). **A bound for the best blend** (backs the open question): `(1 + ρ₊)/ρ₋` times the best error. The book's statement and argument hold as printed. Not sharp: the largest ratio seen in 20,000 random cases was half of it.
 12. **Done 2026-12-30** (`Price/FullCredibility.lean`). **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`); both known or a short step from Mahler (1986). Both statements hold as printed.
+13. **Groups in two steps** (backs `thm:groups`; result 3 of `notes/book-plan.md` §13). `K = diag(τ² + v) + γ² Σ_k 1_k1_kᵀ` with `τ², γ², v_j > 0`. With `z_j = τ²/(τ² + v_j)`, `Z_k = γ²/(γ² + τ²/z_(k))`: the best rule for `ℓ = γ²1_k` is `G_k`, for `ℓ = γ²1_k + τ²e_j` it is `z_jȲ_j + (1 − z_j)G_k`,
+   with the errors `eq:groupmse` and `eq:twostepmse`. The printed proof checks the normal equations, so `Core.eq_blup_of_normal` should do. Known (Jewell 1975 as reported by Taylor 1979).
+14. **A new cohort** (backs `cor:newcohort`; result 4): from 13 and `Target.sqErr_add_noise`; in a known group `τ² + MSE(G_k)`, in a new one `τ² + γ² + γ²/Z•`.
+15. **The total for any level covariances** (backs `thm:levels` (b); result 5): `K = C + diag(v)`, `C ⪰ 0`, `v_j > 0`, `d_j` best for `ℓ = Ce_j`: `Σ u_jd_j = u` iff `u_jv_j` is constant. Generalizes `bs_balance`. Known for the hierarchical model (Gisler 1987, without proof).
+16. **The error is the own weight times the own error variance** (backs `thm:levels` (a)): in the setting of 15, `MSE = d_jj v_j` and `0 < d_jj ≤ 1`. Three lines from the normal equations. 15 and 16 first: they are short and hold for every level structure.
+17. **Leaving the groups out** (backs `prop:ignore`): (a), (b) from `IsBest.sqErr_working_le` with `θ₋ = 1 − ψ`, `θ₊ = 1 + (n − 1)ψ`; (c) the cap `(1 + ψ)/(1 − ψ)` for any group sizes, from non-negative weights; its sharpness for a new cohort is a limit and can wait. Not searched for in the literature: prior-art gate first if it is to be called more than a step.
+18. **Each group on its own** (backs `prop:alone`): the best rule with weights that sum to one in the own group and to zero in the others, and its price.
+19. **Effective volume** (backs `cor:effective` (b), (c)): `σ²/w + σ₀² = σ²/w^e`, the ceiling, and the bound by concavity. Easy; last. The error of one cell in `thm:fulltable` can go with it (from 16).
+20. **Means are enough for any target uncorrelated with the noise** (backs `prop:effective` as widened 2026-12-31): `forall_predMse_meanWeights_le` with `ℓ` constant within each cohort instead of a combination of the levels. The printed proof is one line from the normal equations; perhaps the Lean proof already gives it.

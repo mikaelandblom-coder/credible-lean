@@ -1,6 +1,6 @@
 \chapter{Notation}\label{app:notation}
 
-Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a volume-weighted mean (in $\Kb$, the covariance matrix of the means).
+Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a weighted mean (in $\Kb$, the covariance matrix of the means); the weights are the volumes unless the table says otherwise.
 The letters in these tables keep their meaning throughout, and letters reserved for later parts are listed so that they are not reused. Three have a second, local use, where it is said: $s$ and $t$ as real numbers, $c$ as a constant, and $e$ without an index as an added error. Letters that are not in the tables are introduced where they are used and may mean something else elsewhere.
 
 \begin{center}\small
@@ -11,12 +11,12 @@ Symbol & Meaning & Bühlmann and Gisler (2005)\\
 $j\le J$; $t\le T$ & cohort (a rate to set); year & $i$, contract; $j$, year\\
 $Y_{jt}$, $w_{jt}$ & observed cost per unit of volume; volume & $X_{ij}$, $w_{ij}$\\
 $\we_{jt}$, $\we_\dotj$; $w_0$ & effective volume $\sigma^2/\Var(e_{jt})$, its sum over the years; its upper limit $\sigma^2/\sigma_0^2$ & \\
-$w_\dotj$, $w_\dotall$ & total volume of cohort $j$; of all cohorts & $w_{i\bullet}$, $w_{\bullet\bullet}$\\
-$\Yb_j$ & cohort mean $\sum_t w_{jt}Y_{jt}/w_\dotj$ & $X_i$\\
+$w_\dotj$, $w_\dotall$ & total volume of cohort $j$ in the years observed; of all cohorts & $w_{i\bullet}$, $w_{\bullet\bullet}$\\
+$\Yb_j$; $\Yb^{\mathrm e}_j$ & cohort mean $\sum_t w_{jt}Y_{jt}/w_\dotj$; the same with effective volumes & $X_i$\\
 $\mu$; $\mu_j=\mu+a_j$ & overall level; true level of cohort $j$ & $\mu_0$; $\mu(\Theta_i)$\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Error terms, all with mean zero}}\\
-$a_j$ & level of cohort $j$, variance $\tau^2$ & $\mu(\Theta_i)-\mu_0$\\
+$a_j$ & level of cohort $j$, variance $\tau^2$; with groups, the part that the cohort has alone & $\mu(\Theta_i)-\mu_0$\\
 $e_{jt}$ & noise, variance $\sigma^2/w_{jt}$, in Chapter~\ref{ch:groups} also $\sigma^2/w_{jt}+\sigma_0^2$ & $X_{ij}-\mu(\Theta_i)$\\
 $\varepsilon_j$ & error of the cohort mean, $\Yb_j-\mu_j$ (without index in Chapter~\ref{ch:one}) & $X_i-\mu(\Theta_i)$\\
 $\lambda_j s_t$ & year shock $s_t$, variance $\omega^2$, with loading $\lambda_j$ & \\
@@ -45,7 +45,7 @@ Symbol & Meaning & Bühlmann and Gisler (2005)\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Rules}}\\
 $b_j$; $\hat\mu$ & portfolio weights, sum one; collective estimate $\sum_jb_j\Yb_j$ & $\alpha_i/\alpha_\bullet$\\
-$z_j$ & credibility factor in $z_j\Yb_j+(1-z_j)\hat\mu$ & $\alpha_i$\\
+$z_j$ & credibility factor in $z_j\Yb_j+(1-z_j)\hat\mu$; with groups, $G_k$ in the place of $\hat\mu$ & $\alpha_i$\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Groups (Chapter~\ref{ch:groups})}}\\
 $g_k$, $\gamma^2$ & level shared within group $k$ and its variance; $g$ without an index is shared by all cohorts & \\
@@ -81,11 +81,11 @@ The last seven columns are for Chapter~\ref{ch:groups}.
   \item \texttt{region} (1 to 3) and \texttt{type} (1 to 4) are labels, given in Table~\ref{tab:data:groups}.
   \item \texttt{first} and \texttt{last} are the years in which a cohort counts as observed when unequal histories are studied: cohort~1 in years 5 and 6, every other cohort in years 1 to 6.
   \item \texttt{yearly} is a second part of the noise, one draw per cohort and year, with variance $\sigma_0^2$ whatever the volume. The noise is then \texttt{noise}${}+{}$\texttt{yearly}, with variance $\sigma^2/w_{jt}+\sigma_0^2$.
-  \item \texttt{group} is a level shared by the cohorts of a region, with variance $\gamma_1^2$, and \texttt{group2} a level shared by the cohorts of a type, with variance $\gamma_2^2$. The column \texttt{level} is then the part that a cohort has alone.
+  \item \texttt{group} is a level shared by the cohorts of a region, with variance $\gamma_1^2$ (written $\gamma^2$ where there is only one grouping), and \texttt{group2} a level shared by the cohorts of a type, with variance $\gamma_2^2$. The column \texttt{level} is then the part that a cohort has alone.
 \end{itemize}
 The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$, $\sigma_0^2=300$, $\gamma_1^2=450$ and $\gamma_2^2=200$; without the new terms $\kappa=\sigma^2/\tau^2=10$. All terms are independent draws from centred gamma distributions and are skewed to the right: shape $2w_{jt}$ for the noise, shape 4 for all others.
 A cost made of \texttt{mean}, \texttt{level} and \texttt{noise} is positive by construction. With \texttt{shock}, \texttt{yearly}, \texttt{group} or \texttt{group2} added, it can in principle be negative. In the file as drawn, every cost is positive with \texttt{shock} added, with \texttt{yearly} added, with \texttt{group} added, and with \texttt{group} and \texttt{group2} added.
-Table~\ref{tab:data:volumes} gives the volumes and loadings. With the parameters, Table~\ref{tab:data:groups} and the years of observation they determine every mean squared error that the text gives for this portfolio; the observed costs that the text uses are printed in the chapters.
+Table~\ref{tab:data:volumes} gives the volumes and loadings. With the parameters, Table~\ref{tab:data:groups} and the years of observation they determine every mean squared error that the text gives for this portfolio; the observed costs that the text uses, or the cohort means made from them, are printed in the chapters and in Table~\ref{tab:data:yearly}.
 The file, the script and the full design, with laws, seed and reasons, are in the folder \texttt{book/data} of \url{https://github.com/mikaelandblom-coder/credible-lean}. Each version of the design was written before the columns that it added were drawn; the last seven columns were chosen after the others had been seen, and adding them changed no earlier number. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
 
 \begin{table}[ht]\centering\small
@@ -119,6 +119,26 @@ Region 3 & 4 & 8 & 7 & ---\\
 \bottomrule
 \end{tabular}
 \caption{The cohort in each combination of region and type; two combinations are empty.}\label{tab:data:groups}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r rrrrrr@{}}
+\toprule
+Cohort $j$ & Year 1 & Year 2 & Year 3 & Year 4 & Year 5 & Year 6\\
+\midrule
+1 & --- & --- & --- & --- & \N{v.cost.1.5} & \N{v.cost.1.6}\\
+2 & \N{v.cost.2.1} & \N{v.cost.2.2} & \N{v.cost.2.3} & \N{v.cost.2.4} & \N{v.cost.2.5} & \N{v.cost.2.6}\\
+3 & \N{v.cost.3.1} & \N{v.cost.3.2} & \N{v.cost.3.3} & \N{v.cost.3.4} & \N{v.cost.3.5} & \N{v.cost.3.6}\\
+4 & \N{v.cost.4.1} & \N{v.cost.4.2} & \N{v.cost.4.3} & \N{v.cost.4.4} & \N{v.cost.4.5} & \N{v.cost.4.6}\\
+5 & \N{v.cost.5.1} & \N{v.cost.5.2} & \N{v.cost.5.3} & \N{v.cost.5.4} & \N{v.cost.5.5} & \N{v.cost.5.6}\\
+6 & \N{v.cost.6.1} & \N{v.cost.6.2} & \N{v.cost.6.3} & \N{v.cost.6.4} & \N{v.cost.6.5} & \N{v.cost.6.6}\\
+7 & \N{v.cost.7.1} & \N{v.cost.7.2} & \N{v.cost.7.3} & \N{v.cost.7.4} & \N{v.cost.7.5} & \N{v.cost.7.6}\\
+8 & \N{v.cost.8.1} & \N{v.cost.8.2} & \N{v.cost.8.3} & \N{v.cost.8.4} & \N{v.cost.8.5} & \N{v.cost.8.6}\\
+9 & \N{v.cost.9.1} & \N{v.cost.9.2} & \N{v.cost.9.3} & \N{v.cost.9.4} & \N{v.cost.9.5} & \N{v.cost.9.6}\\
+10 & \N{v.cost.10.1} & \N{v.cost.10.2} & \N{v.cost.10.3} & \N{v.cost.10.4} & \N{v.cost.10.5} & \N{v.cost.10.6}\\
+\bottomrule
+\end{tabular}
+\caption{The observed costs $Y_{jt}$ behind Table~\ref{tab:groups:hist}: mean, level, noise and \texttt{yearly}, in the years from \texttt{first} to \texttt{last}.}\label{tab:data:yearly}
 \end{table}
 
 All numbers about this portfolio are computed without intermediate rounding from the values in the file and are then rounded for print.

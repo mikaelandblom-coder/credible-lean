@@ -95,6 +95,9 @@ for c in hs:
         assert c["volume"] == 13
         o(f"h.c1.y{c['year']:.0f}", value(c, "yearly"))
 o("h.eff13", 13 * W0 / (13 + W0))
+o("h.uneven", sum(w * W0 / (w + W0) for w in (25, .2, .2, .2, .2, .2)))
+for c in hs:                                         # Appendix B: the costs behind the own means
+    o(f"cost.{c['cohort']:.0f}.{c['year']:.0f}", value(c, "yearly"))
 d4 = zc[3] * I[3] + (1 - zc[3]) * bc
 o("h4.under", mse(d4, Kw, C[:, 3]) / (TAU2 * (1 - zc[3]) * (1 + (1 - zc[3]) / zc.sum())), 2)
 # the total: with effective volumes, not with real ones
@@ -260,6 +263,15 @@ for _ in range(300):
     for i, k in enumerate(sorted(set(g))):
         d, m = rule(K, C, t2 + g2, ell=g2 * (g == k))
         assert np.isclose(d @ y, s["G"][i]) and np.isclose(m, t2 + s["mG"][i])
+    # prop:ignore (c): the cap (1 + psi)/(1 - psi), whatever the sizes of the groups
+        cap = (t2 + 2 * g2) / t2
+        assert mse(zi[j] * np.eye(n)[j] + (1 - zi[j]) * bi, K, C[:, j], C[j, j]) <= m * cap * (1 + 1e-9)
+        assert mse(bi, K, g2 * (g == g[j]), t2 + g2) <= (t2 + s["mG"][i]) * cap * (1 + 1e-9)
+    # the errors of the collective estimate, for mu and for a new cohort in a new group; a region's premiums less its cost
+    d, m = rule(K, C, 0, ell=np.zeros(n)); assert np.isclose(d @ y, s["mu"]) and np.isclose(m, g2 / s["Z"].sum())
+    d, m = rule(K, C, t2 + g2, ell=np.zeros(n)); assert np.isclose(d @ y, s["mu"]) and np.isclose(m, t2 + g2 + g2 / s["Z"].sum())
+    for i, k in enumerate(sorted(set(g))):
+        q = g == k; assert np.isclose(((s["P"] - y) / v)[q].sum(), s["zk"][i] * (1 - s["Z"][i]) * (s["mu"] - s["yk"][i]) / t2)
     # result 6: full table, equal noise: the best weights are the mean plus one factor each for row, column and cell
     a, b_ = int(rng.integers(2, 5)), int(rng.integers(2, 5)); r = np.repeat(np.arange(a), b_); t = np.tile(np.arange(b_), a)
     g1, g3, t2, v1 = rng.uniform(.1, 10, 4); N = a * b_
@@ -279,6 +291,27 @@ for _ in range(300):
     # equal volumes: the largest effective volume for a given total and number of years
     T_ = int(rng.integers(1, 7)); w_ = rng.uniform(.1, 40, T_)
     assert (w_ * W0 / (w_ + W0)).sum() <= w_.sum() * W0 / (w_.sum() / T_ + W0) + 1e-9
+
+# prop:effective for targets that are no combination of the levels: means of a history give the rule from single observations
+for _ in range(100):
+    n = int(rng.integers(2, 6)); c = np.repeat(np.arange(n), rng.integers(1, 5, n)); g = rng.integers(0, 3, n); vc = rng.uniform(.1, 10, len(c))
+    t2, g2 = rng.uniform(.1, 10, 2); C = t2 * np.eye(n) + g2 * (g[:, None] == g); A = (c == np.arange(n)[:, None]) / vc; A = A / A.sum(1, keepdims=True)
+    K = C[np.ix_(c, c)] + np.diag(vc); u = rng.uniform(-1, 1, n)       # any covariances of the target with the levels
+    for ell in (np.zeros(n), g2 * (g == g[0]), u):
+        assert np.allclose(best(K, ell[c])[0], best(A @ K @ A.T, ell)[0] @ A)
+
+# ---------- Sentences of the text that a counterexample or a limit supports ----------
+# prop:ignore (c) is sharp for a new cohort: groups of n and n^2 cohorts, psi = 1/3 (one mean per group is enough here)
+last = 0
+for n in (10, 100, 1000):
+    t2, g2, v1, N = 2., 1., 1., n + n * n
+    rate = t2 + g2 * ((1 - n / N) ** 2 + (n * n / N) ** 2) + (t2 + v1) / N; Z = [g2 / (g2 + (t2 + v1) / m) for m in (n, n * n)]
+    ratio = rate / (t2 + g2 * (1 - Z[0]) + g2 * (1 - Z[0]) ** 2 / sum(Z)); assert last < ratio < 2; last = ratio
+assert last > 1.99
+# a region below the portfolio by volume-weighted means that still pays less than its cost
+w = np.array([200, 1, 1, 1, 50, 5.]); y = np.array([190, 260, 260, 260, 200, 205.]); g = np.array([1, 1, 1, 1, 2, 2])
+s = two_steps(y, SIGMA2 / w, g, TAU2, GAMMA12); q = g == 1
+assert w[q] @ y[q] / w[q].sum() < w @ y / w.sum() and w[q] @ s["P"][q] < w[q] @ y[q]
 
 if "--redraws" in sys.argv:
     n = 200_000; g_ = np.random.default_rng(1)

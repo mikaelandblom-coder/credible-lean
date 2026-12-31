@@ -14,7 +14,7 @@ no pointers, no shrinking, only corrections of errors. When a document has no li
 
 | | in | part | plan | out | else | undecided | all |
 |---|---|---|---|---|---|---|---|
-| Handbook results | 16 | 18 | 123 | 3 | 0 | 2 | 162 |
+| Handbook results | 21 | 19 | 117 | 3 | 0 | 2 | 162 |
 | Paper sections | 2 | 13 | 11 | 2 | 1 | 0 | 29 |
 | Articles 2 and 3 | 4 | 3 | 16 | 1 | 0 | 0 | 24 |
 
@@ -36,7 +36,7 @@ Labels are the handbook's, without `res:`.
 | Result | Status | Where, or why |
 |---|---|---|
 | `bs` Bühlmann–Straub is a special case, and it is balanced | in | `cor:bscells`, `cor:balance` |
-| `sizeInZ` Size belongs in the factor, not in the year weights | part | a wrong factor: `thm:one`, `prop:kappa`. Wrong year weights: ch. 5, first section (plan §13) |
+| `sizeInZ` Size belongs in the factor, not in the year weights | in | a wrong factor: `thm:one`, `prop:kappa`; the right year weights and what the volumes alone cost: `prop:effective`, first section of ch. 5 with its table. Out: the price of wrong year weights as a formula of its own (`thm:price` gives it) |
 | `balance` Which weights balance the blend | out | only the classical case is in (`cor:balance`); for the rest `thm:total` gives the answer a reader needs |
 | `bestBalanced` The best blend that is balanced | out | shifting the rates is better (`thm:total`) |
 | `commonShift` If you must balance, shift all rates | in | `thm:total`, from the best premiums. Out: the bound when one starts from the blends |
@@ -142,21 +142,21 @@ Labels are the handbook's, without `res:`.
 ### Cohorts observed over different periods
 | Result | Status | Where, or why |
 |---|---|---|
-| `unequal` Unequal lengths: the recipe still works | part | uncorrelated noise: `cor:bscells`. Correlated: ch. 5 |
+| `unequal` Unequal lengths: the recipe still works | part | uncorrelated noise: `cor:bscells`, and with a yearly part `cor:effective`. Correlated, with the condition year by year: ch. 6 (ch. 5 has uncorrelated noise only) |
 | `unequal_est` Unequal lengths: estimation | plan | ch. 10 |
 
 ### A shared level within groups
 | Result | Status | Where, or why |
 |---|---|---|
 | `phi` One shared level drops out | part | the rates: text after `prop:common`. What the estimators see: ch. 10 |
-| `groups` Several groups | plan | ch. 5 |
-| `twostage` Two-stage weights | plan | ch. 5 |
+| `groups` Several groups | part | `thm:groups`, for uncorrelated errors. Correlated errors: ch. 6. Out: the best factor when there is one collective figure for all (the best rule replaces it) |
+| `twostage` Two-stage weights | part | `thm:groups`(a), for uncorrelated errors. Errors correlated within a group: ch. 6 |
 | `est_groups` Estimating with groups | plan | ch. 10 |
 | `groups_pool` The best pool of pairs | plan | ch. 10 |
-| `groupEffect` Each group's own effect: Henderson's equations | plan | ch. 5 |
-| `crossed` Crossed K | plan | ch. 5 |
-| `crossed_balanced` Crossed credibility, balanced table | plan | ch. 5 |
-| `crossed_missing` A cell without data | plan | ch. 5 |
+| `groupEffect` Each group's own effect: Henderson's equations | in | the rate of a group and its error: `thm:groups`(b); any errors: `thm:linear`. Out: Henderson's equations, another way to compute the same |
+| `crossed` Crossed K | in | `def:crossed` and the text after it, with `thm:linear`. Out: Henderson's equations |
+| `crossed_balanced` Crossed credibility, balanced table | in | `thm:fulltable`. A common correlation of the errors only changes `v`: `prop:common`. Out: the loss of a blend with one factor for all three layers |
+| `crossed_missing` A cell without data | in | `prop:emptycell`; any table: "How to do it", step 5. Out: the closed formula for its error |
 | `crossed_est` Estimating the crossed variances | plan | ch. 10 |
 | `crossed_pool` The best pool within a class | plan | ch. 10 |
 
@@ -257,8 +257,8 @@ Labels are the paper's, without `sec:` or `app:`. Sections that only hold subsec
 | `estimation` Estimating the parameters | part | known-parameter part (a wrong or uncertain `κ`): ch. 1 and 4. The rest: ch. 10 to 13 |
 | `moments` Why the moments are real | part | built into the definitions of ch. 2. Given the levels: `prop:fixed`, the rest undecided. One-sided loss: undecided |
 | `beyond` Beyond second moments | plan | ch. 10, 12 and the appendix "beyond second moments" |
-| `unequal` Cohorts observed over different periods | part | uncorrelated noise: `cor:bscells`. The rest: ch. 5 |
-| `groups` Groups and shared levels | part | one shared level: after `prop:common`. The rest: ch. 5; a shared term: ch. 6 |
+| `unequal` Cohorts observed over different periods | part | uncorrelated noise: `cor:bscells`, `cor:effective`. Correlated: ch. 6; the count in the estimators: ch. 10 |
+| `groups` Groups and shared levels | part | one shared level: after `prop:common`; groups and crossed groupings: `thm:groups`, `def:crossed`, `thm:fulltable`. Correlated errors and a shared term: ch. 6; estimation: ch. 10 |
 | `cohorts` Choosing the cohorts | plan | ch. 13 |
 | `factor` Monthly data with a common factor | plan | ch. 6, 10 and 13 |
 | `vector` Several quantities per cohort | plan | ch. 7 and 8 |

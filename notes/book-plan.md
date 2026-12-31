@@ -100,6 +100,7 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 - **The learning log:** each chapter ends with a dated entry in this note: gaps found, conditions that were missing, claims that fell, new questions. An error is also logged as a Finding.
 - **Test what the reader has.** The agent that checks proofs and numbers gets the built PDF and nothing else: no data file, no source, no explanation. What the book promises
   about itself (one letter, one meaning; every number can be checked; what Lean has checked) is a claim like any other and is tested in the same pass.
+- **Try to break the prose, not only the formulas** (2026-12-31, after chapter 5). Before the reviewers see a chapter, each general sentence of its running text gets a line in the random cases of `numbers/chNN.py`, with uneven volumes, groups of one and very large groups among them. A sentence read off an upper bound says what *cannot* happen; what *does* happen needs its own proof or example.
 - **Recent work first** (2026-12-31, after the owner's question about old references): before a chapter is written, a topic search of the last ten years. The §12 list was drawn from what the book already cited, which can only lead backwards.
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
 - One chapter per chat or a few. Opus for printed proofs and new mathematics, Sonnet for the rest. A new question is logged as open first, and followed up only if we choose to.
@@ -280,11 +281,12 @@ The chapter says this as it is; the variances are not raised to make groups look
 
 ### Added while writing
 On paper only, compared by `numbers/ch05.py` with direct solutions in 300 random cases: the error is the own weight times `v_j` for any level covariances (`thm:levels` (a)); the total is right *only* for multiples of `1/v_j` ((b), converse); a bound on the price of leaving groups out, from the groups' share of the level variance and the largest group (`prop:ignore`; 1.33 where at most 1.08 occurs, so not sharp).
+After the check: whatever the group sizes the loss is at most the factor `(1 + ψ)/(1 − ψ)`, sharp for a new cohort (`prop:ignore` (c), Finding 212).
 Printed with proof and also in Lean: the full table (`thm:fulltable`) and the empty cell of a 2 × 2 table (`prop:emptycell`).
 
 ### Order of work
-1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit (done). 2. `numbers/ch05.py` (done 2026-12-31; macros `\N{v.…}`: `h` histories, `c` and `g` groups in the corner and the portfolio, `x` and `w` crossed). 3. The chapter (done 2026-12-31). 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
-5. The bar of chapter 2: a fresh `sceptic` on proofs and conditions; every number recomputed from the built PDF alone; something learned. In chapter 1 conditions failed most often, so one definition holds the whole setting of each section and every result names it.
+1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit (done). 2. `numbers/ch05.py` (done 2026-12-31; macros `\N{v.…}`: `h` histories, `c` and `g` groups in the corner and the portfolio, `x` and `w` crossed). 3. The chapter (done 2026-12-31). 4. Its lines in `notes/book-coverage.md` settled, the Lean items added to `notes/book-results.md` (items 13 to 20) (done 2026-12-31).
+5. (Done 2026-12-31, see the learning log.) The bar of chapter 2: a fresh `sceptic` on proofs and conditions; every number recomputed from the built PDF alone; something learned. In chapter 1 conditions failed most often, so one definition holds the whole setting of each section and every result names it.
 
 **Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
 
@@ -332,7 +334,13 @@ Printed with proof and also in Lean: the full table (`thm:fulltable`) and the em
 - 2026-12-30, five Part I sources read in full (`studies/literature.md` §10fk). One false credit: chapter 3 gave Goldberger "any covariance matrix"; he assumes it positive definite. A scope written from an abstract. Also gained: chapter 1's two one-cohort conditions are in Swindel,
   and the existence and uniqueness of weights for a mean with singular `K` are in Harville. The rule in the literature skill (from an abstract, report only what it states) already covers the cause.
 - 2026-12-31, planning chapter 5: unequal histories are a question about the noise variance, not about missing years. And the total comes out right for *any* covariances of the levels as long as the noise is `σ²/w`: `cor:balance` is stated for uncorrelated levels only, which is narrower than needed (not wrong).
-- 2026-12-31, writing chapter 5 (step 5 of §13 not done, so the bar is not met yet):
+- 2026-12-31, writing chapter 5 (checked the same day, next entry):
   - **With uncorrelated errors the best rule states its own error:** the weight on the own mean times that mean's error variance, whatever the levels' covariances. A check anyone can do on a finished rate.
   - **With two crossed groupings a weight can be negative although all errors are uncorrelated** (`prop:emptycell`); with one grouping it cannot.
   - The plan called result 5 "not traced" while our log had the source: again a credit that a search of the log by *result* finds.
+- 2026-12-31, chapter 5 checked. Bar point 2 met: about 300 numbers from the PDF alone, none wrong. Point 1 nearly: two fresh sceptics in turn found no false theorem and no gap in a proof, but the second still found a step in the text that no proposition covered and five sentences without their condition. Those are fixed and have had no separate reader.
+  - **`prop:effective` was too narrow for its use.** It covered combinations of the levels; the chapter then used it for `μ`, a group's level and cohorts without data. Now any target uncorrelated with the noise, with its own three-line proof.
+  - **Leaving a grouping out has a price with a ceiling:** at most `(1 + ψ)/(1 − ψ)`, however large the groups, `ψ` being the groups' share of the level variance; twice at `ψ = 1/3`. The first draft said the opposite, "in large groups it can be expensive", because the *bound* grows (Finding 212). Asking what the loss itself does gave a better theorem than the bound.
+  - **"More years are better" is false for uneven years:** with `w₀ = 30`, two years of 13 are worth 18.1, six years of 25 and five times 0.2 only 14.6. Again read off an upper bound.
+  - Also corrected after the first reviewer: `prop:ignore` (b) could be read against `MSE(G_k)`, which has a second meaning without `τ²`; the region that "pays more" (true with factor weights, not always with volumes); six dropped conditions in the prose; three letters that broke the notation table; the costs behind Table 5.1 were not in the book (Table B.3).
+  - **What let it through.** Two causes. The script tested every formula in random cases but no sentence, and two sentences took an upper bound for the thing itself. Hence "Try to break the prose" in section 7. The formulas' check found nothing wrong, and neither reviewer found a false proof.
