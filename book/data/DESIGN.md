@@ -74,9 +74,10 @@ Histories: cohort 1 is observed in years 5 and 6 only (`first` 5); every other c
 - **The table.** Cohort 3, small, has the large cohort 1 as neighbour; each region has a large and a small cohort; the corner is a 2 x 2 table with one empty cell; the tables stay connected.
 - **What it will not show,** known from the design: groups are no large gain here. A rule that ignores them (total level variance, one collective estimate) has 0.6 to 8.1 % more error, most for the small cohorts, and "each region on its own" 1.1 to 9.8 %. For a new cohort the first rule has 12 to 14 % more error than the group rate. The variances are not raised to make groups look better.
 - **Too small to estimate the group variances:** three regions and four types cannot show how well `gamma^2` is estimated.
-- **Costs can be negative.** With the new terms positive costs are no longer guaranteed. In 20,000 redraws with other random numbers (planning, not this seed) some cell was negative in 0.75 % (groups) and 0.06 % (yearly). If it happens in the file, it stays and is mentioned.
+- **Costs can be negative.** With the new terms positive costs are no longer guaranteed. In 20,000 redraws with other random numbers (planning, not this seed) some cell was negative in 0.74 % (region and type levels together), 0.19 % (region level alone) and 0.07 % (yearly). If it happens in the file, it stays and is mentioned (it does not: the smallest cells are 50.69 yearly, 85.75 groups, 81.87 crossed).
+  *Correction, 2026-12-31:* this read "0.75 % (groups) and 0.06 % (yearly)"; the first figure was that of region and type together.
 
-The numbers in this section are exact moments from the design (and, in the last point, redraws), computed while planning in a script that was not committed; `numbers/ch05.py` must compute the moments again before the book uses them.
+The numbers in this section are exact moments from the design (and, in the last point, redraws). They were first computed while planning in a script that was not committed; `numbers/ch05.py` recomputed them on 2026-12-31 (the redraws, 200,000 of them: `python3 ch05.py --redraws`).
 
 ## Random numbers
 Seed **20261229**. Each draw has its own stream, Python's `random.Random("20261229/<term>/<cohort>/<year>")` (0 where an index does not apply; `group/<region>/0`, `group2/<type>/0`, `yearly/<cohort>/<year>`),

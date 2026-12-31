@@ -5,6 +5,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 TAU2, SIGMA2, OMEGA2 = 900.0, 9000.0, 400.0
+SIGMA02, GAMMA12, GAMMA22 = 300.0, 450.0, 200.0
 
 
 def cells(cohorts=None, years=None):
@@ -13,18 +14,26 @@ def cells(cohorts=None, years=None):
     return [r for r in out if (not cohorts or r["cohort"] in cohorts) and (not years or r["year"] in years)]
 
 
-def cell_cov(cs, shock=False):
-    """Covariance of the cells: one term at a time (level, noise, shock)."""
+def cell_cov(cs, shock=False, yearly=False, group=False, group2=False):
+    """Covariance of the cells: level and noise, and the terms asked for (shock; yearly; region and type levels)."""
     j = np.array([c["cohort"] for c in cs]); t = np.array([c["year"] for c in cs])
     w = np.array([c["volume"] for c in cs]); lam = np.array([c["loading"] for c in cs])
     K = TAU2 * (j[:, None] == j) + np.diag(SIGMA2 / w)
-    return K + OMEGA2 * np.outer(lam, lam) * (t[:, None] == t) if shock else K
+    if shock:
+        K = K + OMEGA2 * np.outer(lam, lam) * (t[:, None] == t)
+    if yearly:
+        K = K + SIGMA02 * np.eye(len(cs))
+    for on, key, v in ((group, "region", GAMMA12), (group2, "type", GAMMA22)):
+        if on:
+            g = np.array([c[key] for c in cs])
+            K = K + v * (g[:, None] == g)
+    return K
 
 
-def mean_matrix(cs):
-    """Rows: cohorts; the volume-weighted mean of each cohort as a function of the cells."""
+def mean_matrix(cs, weight=lambda c: c["volume"]):
+    """Rows: cohorts; the weighted mean (by volume, unless told otherwise) of each cohort as a function of the cells."""
     js = sorted({c["cohort"] for c in cs})
-    A = np.array([[c["volume"] * (c["cohort"] == j) for c in cs] for j in js])
+    A = np.array([[weight(c) * (c["cohort"] == j) for c in cs] for j in js])
     return A / A.sum(1, keepdims=True)
 
 

@@ -198,7 +198,7 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 
 ## 13. Chapter 5: the plan (2026-12-31)
 *Unequal histories, groups and crossed levels.* Needs chapters 2 and 3; the total also chapter 4. All variances known. Nothing is written or drawn yet. The numbers below are exact mean squared errors that follow from the design,
-computed in a scratch script (not committed); `numbers/ch05.py` must compute them again.
+first computed in a scratch script (not committed) and recomputed by `numbers/ch05.py` on 2026-12-31: all agree except the share of negative redraws, corrected below.
 
 **The question.** Some cohorts have one year of data and others six, some are neighbours and others are not. How much is each history worth, and who should borrow from whom?
 **The answer in words.** First reduce each cohort to one mean and the variance of its error; that step does not ask who is related to whom. Then let the levels decide who borrows from whom. With groups the borrowing goes in two steps, cohort to group
@@ -263,7 +263,7 @@ Seven new columns, appended last, so every existing number stays. Written into `
 - **Why `γ₁² = 450`:** the corner (cohorts 1 and 3 in one region, 2 in another; own factors 0.8, 0.2, 0.5) gets group factors 1/3 and 1/5, collective weights 5/8 and 3/8, and errors 207, 675 and 1152 for cohorts 1, 2 and 3. A new cohort: 1575 in region 1, 1800 in region 2. `γ₁² = 900` would also be easy by hand but would hide a mix-up with `τ²`.
 - **Why this table:** cohort 3, small, has the large cohort 1 as neighbour; each region has a large and a small cohort; the corner is a 2 × 2 table with one empty cell; the tables stay connected.
 - **Streams:** `group/<region>/0`, `group2/<type>/0`, `yearly/<cohort>/<year>`.
-- **Can go negative.** With the new terms the design no longer guarantees positive costs. In 20,000 redraws with other random numbers some cell was negative in 0.75 % (groups) and 0.06 % (yearly). If it happens in the file, it stays and is mentioned.
+- **Can go negative.** With the new terms the design no longer guarantees positive costs. In 20,000 redraws with other random numbers some cell was negative in 0.74 % (region and type), 0.19 % (region alone) and 0.07 % (yearly) (corrected 2026-12-31: 0.75 % was given for "groups" but is that of region and type). No cell of the file is negative.
 - **Too small for chapter 10:** three regions and four types cannot show how well `γ²` is estimated. That chapter needs a larger table.
 
 **What the portfolio shows, known before the draw.** Groups are no large win here: a rule that ignores them (total level variance, one collective estimate) has 0.6 to 8.1 % more error, most for the small cohorts, and "each region on its own" 1.1 to 9.8 %.
@@ -279,7 +279,7 @@ The chapter says this as it is; the variances are not raised to make groups look
 - *Not traced:* result 5. Expected in the mixed-model literature (Henderson's equations give it in a line, our algebra); search by result before the credit section is written.
 
 ### Order of work
-1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit. 2. `numbers/ch05.py`. 3. The chapter. 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
+1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit (done). 2. `numbers/ch05.py` (done 2026-12-31; macros `\N{v.…}`: `h` histories, `c` and `g` groups in the corner and the portfolio, `x` and `w` crossed). 3. The chapter. 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
 5. The bar of chapter 2: a fresh `sceptic` on proofs and conditions; every number recomputed from the built PDF alone; something learned. In chapter 1 conditions failed most often, so one definition holds the whole setting of each section and every result names it.
 
 **Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
