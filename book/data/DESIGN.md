@@ -1,15 +1,27 @@
-# The simulated portfolio: design, version 1
+# The simulated portfolio: design, version 2
 
 Written and committed on 2026-12-29, **before** the script was run and before any observation was looked at. Only exact moments (variances, credibility
 factors), which follow from the design and not from the draw, were computed while choosing it.
+
+Version 2 (seven new columns, for chapter 5) was written and committed on 2026-12-31, **before** the script that draws them was run. When it was chosen, the draw of
+version 1 had been seen and used in chapters 1 to 4; no value of `yearly`, `group` or `group2` had been drawn with the seed. No column of version 1 changes.
 
 ## What it is
 Ten cohorts, six years. An observation is a claims cost per policy-year, in euros. Volumes are in thousands of policy-years.
 Every observation is a mean plus error terms, and every term has its own column:
 
-    Y = mean + level + noise [+ shock]
+    Y = mean + level + noise [+ shock] [+ yearly] [+ group [+ group2]]
 
 A chapter says which columns it uses. Chapters 1 and 2 use `level` and `noise`; the second half of chapter 3 and chapter 4 also use `shock`.
+Chapter 5 takes one new term at a time, never `shock`:
+
+| Part of chapter 5 | An observation |
+|---|---|
+| unequal histories | `mean + level + noise + yearly`, in the years `first` to `last` |
+| groups (regions) | `mean + level + noise + group` |
+| crossed levels (region and type) | `mean + level + noise + group + group2` |
+
+`level` keeps its variance and is then the part that a cohort has alone.
 
 | Column | Symbol | Law | Variance |
 |---|---|---|---|
@@ -17,14 +29,19 @@ A chapter says which columns it uses. Chapters 1 and 2 use `level` and `noise`; 
 | `level` | `a_j` | `tau * (G4 - 4)/2`, one draw per cohort | `tau^2 = 900` |
 | `noise` | `e_jt` | `sigma/sqrt(w) * (Gk - k)/sqrt(k)`, `k = 2w`, one draw per cell | `sigma^2/w`, `sigma^2 = 9000` |
 | `shock` | `lambda_j s_t` | `s_t = omega * (G4 - 4)/2`, one draw per year | `lambda_j^2 omega^2`, `omega^2 = 400` |
+| `region`, `type` | labels, 1 to 3 and 1 to 4 | given | |
+| `first`, `last` | the years the cohort is observed in the section on histories | given | |
+| `yearly` | second part of `e_jt` | `sigma_0 * (G4 - 4)/2`, one draw per cohort and year | `sigma_0^2 = 300` |
+| `group` | level of the region, `g^(1)_k` | `gamma_1 * (G4 - 4)/2`, one draw per region | `gamma_1^2 = 450` |
+| `group2` | level of the type, `g^(2)_m` | `gamma_2 * (G4 - 4)/2`, one draw per type | `gamma_2^2 = 200` |
 
 `Gk` is a gamma variable with integer shape `k` and scale 1, a sum of `k` exponential variables. All terms are skewed to the right and centred; all draws are independent.
-Skewness is `2/sqrt(k)`: 1 for the level and the shock, and up to 2 for the noise of the smallest cells. So `kappa = sigma^2/tau^2 = 10` (thousand policy-years).
+Skewness is `2/sqrt(k)`: 1 for the level, the shock, the yearly part and the group levels, and up to 2 for the noise of the smallest cells. So `kappa = sigma^2/tau^2 = 10` (thousand policy-years).
 
 ## Why these values
 - `kappa = 10` and the totals 40, 10 and 2.5 of cohorts 1 to 3 over years 1 to 4 give the factors 0.8, 0.5 and 0.2, so the corner (three cohorts, four years) can be done by hand.
 - Skewed terms, so that no example suggests that the theory needs normal data.
-- The noise shape grows with volume, as it does for a sum over many policies. Level plus noise is at least `200 - 60 - 134.2 > 0`.
+- The noise shape grows with volume, as it does for a sum over many policies. Level plus noise is at least `200 - 60 - 134.2 > 0` (with `yearly` or the group levels no such bound holds; see below).
 - The shock hits cohorts with different strength (`lambda_j` 0.5, 1 or 1.5) and does not shrink with volume. A standard deviation of 20 euros is a tenth of the mean.
 
 ## Volumes (thousand policy-years) and loadings
@@ -41,8 +58,28 @@ Skewness is `2/sqrt(k)`: 1 for the level and the shock, and up to 2 for the nois
 | 9 | 6 | 6 | 6.5 | 7 | 7 | 7.5 | 1.5 |
 | 10 | 1.5 | 1.5 | 1.5 | 1 | 1 | 1 | 0.5 |
 
+## Regions, types and histories (version 2)
+| | Type 1 | Type 2 | Type 3 | Type 4 |
+|---|---|---|---|---|
+| Region 1 | cohort 1 | 3 | 6 | 9 |
+| Region 2 | 2 | *empty* | 5 | 10 |
+| Region 3 | 4 | 8 | 7 | *empty* |
+
+Histories: cohort 1 is observed in years 5 and 6 only (`first` 5); every other cohort in years 1 to 6. The file has all sixty rows for every column; `first` and `last` say which rows the section on histories uses.
+
+## Why the values of version 2
+- **Histories.** Cohort 1 then has volume 26 in two years and cohort 5 has 26 in six. Without `yearly` both get the factor 0.722; with it 0.645 and 0.694, and the errors (known mean) are 320 and 275 where the formula without `yearly` says 250 for both.
+- **`sigma_0^2 = 300`** gives `w_0 = sigma^2/sigma_0^2 = 30`, so volumes 6, 7.5 and 20 count as 5, 6 and 12. No other variance has this value, nor 450 or 200, so a mix-up of two variances shows in the numbers.
+- **`gamma_1^2 = 450`.** In the corner (cohorts 1 and 3 in one region, 2 in another; own factors 0.8, 0.2, 0.5) the group factors are 1/3 and 1/5, the collective weights 5/8 and 3/8, and the errors of cohorts 1, 2, 3 are 207, 675 and 1152. A new cohort: 1575 in region 1, 1800 in region 2. `900` would also be easy by hand but would hide a mix-up with `tau^2`.
+- **The table.** Cohort 3, small, has the large cohort 1 as neighbour; each region has a large and a small cohort; the corner is a 2 x 2 table with one empty cell; the tables stay connected.
+- **What it will not show,** known from the design: groups are no large gain here. A rule that ignores them (total level variance, one collective estimate) has 0.6 to 8.1 % more error, most for the small cohorts, and "each region on its own" 1.1 to 9.8 %. For a new cohort the first rule has 12 to 14 % more error than the group rate. The variances are not raised to make groups look better.
+- **Too small to estimate the group variances:** three regions and four types cannot show how well `gamma^2` is estimated.
+- **Costs can be negative.** With the new terms positive costs are no longer guaranteed. In 20,000 redraws with other random numbers (planning, not this seed) some cell was negative in 0.75 % (groups) and 0.06 % (yearly). If it happens in the file, it stays and is mentioned.
+
+The numbers in this section are exact moments from the design (and, in the last point, redraws), computed while planning in a script that was not committed; `numbers/ch05.py` must compute the moments again before the book uses them.
+
 ## Random numbers
-Seed **20261229**. Each draw has its own stream, Python's `random.Random("20261229/<term>/<cohort>/<year>")` (0 where an index does not apply),
+Seed **20261229**. Each draw has its own stream, Python's `random.Random("20261229/<term>/<cohort>/<year>")` (0 where an index does not apply; `group/<region>/0`, `group2/<type>/0`, `yearly/<cohort>/<year>`),
 and uses only `random()` and `log`. A new term, cohort or year therefore leaves every existing number unchanged. Values are rounded to two decimals in the file,
 and the file is the data: the text is computed from the rounded numbers.
 
@@ -50,7 +87,8 @@ and the file is the data: the text is computed from the rounded numbers.
 - The seed, the laws and the parameters are never changed because of how the draw looks. A cohort that turns out misleading is part of the lesson.
 - A change made because a chapter needs a feature gets a version and a line below.
 - One draw illustrates; it never ranks methods and never supports a claim.
-- Names kept for later terms: `group`, `drift`.
+- Name kept for a later term: `drift`.
 
 ## Versions
 1. 2026-12-29: first version (level, noise, shock).
+2. 2026-12-31: regions, types, histories, `yearly`, `group`, `group2`, for chapter 5. Appended as the last columns; no earlier number changes.
