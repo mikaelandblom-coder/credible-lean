@@ -16,6 +16,10 @@ uncorrelated errors with `Var εⱼ = vⱼ > 0`. So the levels have the covarian
 * `twoStep_best`: `zⱼȲⱼ + (1 - zⱼ)G_k` is best for `μⱼ`, with error
   `τ²(1 - zⱼ) + (1 - zⱼ)² MSE(G_k)`; `blupWeight_eq_twoStep`: these are the weights `blupWeight`.
 
+A new cohort, whose own part is uncorrelated with the data (`cor:newcohort`):
+`newCohort_best` (known group: `G_k`, error `τ² + MSE(G_k)`), `newGroup_best` (new group: `μ̂`,
+error `τ² + γ² + γ²/Z•`).
+
 Every group has at least one cohort (`grp` surjective). Known: Jewell (1975), as reported by
 Taylor (1979).
 -/
@@ -350,6 +354,42 @@ theorem twoStep_best (hgrp : Function.Surjective grp) (j : J) :
   rw [hZ, ownZ]
   field_simp
   ring
+
+/-- **A new cohort in a known group** (book, `cor:newcohort` (a)): the level `μ + g_k + a₀`, with
+`a₀` uncorrelated with all data, has the covariances of the group level `μ + g_k` with the means and
+the variance `γ² + τ²`. So `G_k` stays best, with mean squared error `τ² + MSE(G_k)`. -/
+theorem newCohort_best (hgrp : Function.Surjective grp) (k : G) :
+    let ℓ : J → ℝ := fun i => γ2 * if grp i = k then 1 else 0
+    ∑ j, groupRate grp τ2 γ2 v k j = 1
+      ∧ (∀ d : J → ℝ, ∑ j, d j = 1 →
+          predMse (cov grp τ2 γ2 v) ℓ (γ2 + τ2) (groupRate grp τ2 γ2 v k)
+            ≤ predMse (cov grp τ2 γ2 v) ℓ (γ2 + τ2) d)
+      ∧ predMse (cov grp τ2 γ2 v) ℓ (γ2 + τ2) (groupRate grp τ2 γ2 v k)
+          = τ2 + predMse (cov grp τ2 γ2 v) ℓ γ2 (groupRate grp τ2 γ2 v k) := by
+  intro ℓ
+  obtain ⟨h1, hb, -⟩ := groupRate_best hτ hv hγ hgrp k
+  have hadd : ∀ d : J → ℝ, predMse (cov grp τ2 γ2 v) ℓ (γ2 + τ2) d
+      = τ2 + predMse (cov grp τ2 γ2 v) ℓ γ2 d := fun d => by unfold predMse; ring
+  refine ⟨h1, fun d hd => ?_, hadd _⟩
+  rw [hadd, hadd]
+  exact add_le_add_right (hb d hd) _
+
+/-- **A new cohort in a new group** (book, `cor:newcohort` (b)): the level `μ + g₀ + a₀`, with `g₀`
+and `a₀` uncorrelated with all data, has covariance zero with every mean and the variance
+`γ² + τ²`. So `μ̂` stays best, with mean squared error `τ² + γ² + γ²/Z•`. -/
+theorem newGroup_best (hgrp : Function.Surjective grp) [Nonempty G] :
+    ∑ j, collective grp τ2 γ2 v j = 1
+      ∧ (∀ d : J → ℝ, ∑ j, d j = 1 →
+          predMse (cov grp τ2 γ2 v) 0 (γ2 + τ2) (collective grp τ2 γ2 v)
+            ≤ predMse (cov grp τ2 γ2 v) 0 (γ2 + τ2) d)
+      ∧ predMse (cov grp τ2 γ2 v) 0 (γ2 + τ2) (collective grp τ2 γ2 v)
+          = τ2 + γ2 + γ2 / ∑ l, groupZ grp τ2 γ2 v l := by
+  obtain ⟨h1, hb, he⟩ := collective_best hτ hv hγ hgrp
+  have hadd : ∀ d : J → ℝ, predMse (cov grp τ2 γ2 v) 0 (γ2 + τ2) d
+      = (τ2 + γ2) + predMse (cov grp τ2 γ2 v) 0 0 d := fun d => by unfold predMse; ring
+  refine ⟨h1, fun d hd => ?_, by rw [hadd, he]⟩
+  rw [hadd, hadd]
+  exact add_le_add_right (hb d hd) _
 
 end
 

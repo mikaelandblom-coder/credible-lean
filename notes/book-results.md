@@ -69,7 +69,7 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 | Thm `thm:groups` (a) | `Groups.collective_best` (`Models/GroupsTwoStep.lean`); with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | the covariances are given as numbers |
 | (b) rate of a group, `eq:groupmse` | `Groups.groupRate_best` | the same |
 | (c) premium in two steps, `eq:twostepmse` | `Groups.twoStep_best`, `Groups.blupWeight_eq_twoStep` | the same |
-| Cor. `cor:newcohort` | the step from a target to target plus noise: `Target.sqErr_add_noise` | the corollary itself |
+| Cor. `cor:newcohort` | `Groups.newCohort_best` (a), `Groups.newGroup_best` (b) (`Models/GroupsTwoStep.lean`) | the covariances are given as numbers |
 | Prop. `prop:alone`, `prop:ignore` | none | all: paper |
 | Thm `thm:fulltable` | `Crossed.blup_balanced`; the errors summed over all cells: `Crossed.sum_linMse_blup` (`Models/Crossed.lean`) | the error of a single cell |
 | Prop. `prop:emptycell` | `Crossed.missing_blup`; its error, not printed in the book: `Crossed.missing_predMse` | |
@@ -95,7 +95,7 @@ In order of use to the book. Each is a known fact or a short proof that the book
 12. **Done 2026-12-30** (`Price/FullCredibility.lean`). **Full credibility at `8κ`, and the geometric mean** (back `prop:sqrt`, `cor:geo`); both known or a short step from Mahler (1986). Both statements hold as printed.
 13. **Done 2026-12-31** (`Models/GroupsTwoStep.lean`). **Groups in two steps** (backs `thm:groups`; result 3 of `notes/book-plan.md` §13). `K = diag(τ² + v) + γ² Σ_k 1_k1_kᵀ` with `τ², γ², v_j > 0`. With `z_j = τ²/(τ² + v_j)`, `Z_k = γ²/(γ² + τ²/z_(k))`: the best rule for `ℓ = γ²1_k` is `G_k`, for `ℓ = γ²1_k + τ²e_j` it is `z_jȲ_j + (1 − z_j)G_k`,
    with the errors `eq:groupmse` and `eq:twostepmse`. The printed proof checks the normal equations, so `Core.eq_blup_of_normal` should do. Known (Jewell 1975 as reported by Taylor 1979).
-14. **A new cohort** (backs `cor:newcohort`; result 4): from 13 and `Target.sqErr_add_noise`; in a known group `τ² + MSE(G_k)`, in a new one `τ² + γ² + γ²/Z•`.
+14. **Done 2026-12-31** (`Models/GroupsTwoStep.lean`). **A new cohort** (backs `cor:newcohort`; result 4): in a known group `τ² + MSE(G_k)`, in a new one `τ² + γ² + γ²/Z•`. In numbers: the new own part only adds its variance to the target, so no random variables are needed.
 15. **Done 2026-12-31** (`Core/LevelTotal.lean`). **The total for any level covariances** (backs `thm:levels` (b); result 5): `K = C + diag(v)`, `C ⪰ 0`, `v_j > 0`, `d_j` best for `ℓ = Ce_j`: `Σ u_jd_j = u` iff `u_jv_j` is constant. Generalizes `bs_balance`. Known for the hierarchical model (Gisler 1987, without proof).
 16. **Done 2026-12-31** (`Core/LevelTotal.lean`). **The error is the own weight times the own error variance** (backs `thm:levels` (a)): in the setting of 15, `MSE = d_jj v_j` and `0 < d_jj ≤ 1`. Three lines from the normal equations. 15 and 16 first: they are short and hold for every level structure.
 17. **Leaving the groups out** (backs `prop:ignore`): (a), (b) from `IsBest.sqErr_working_le` with `θ₋ = 1 − ψ`, `θ₊ = 1 + (n − 1)ψ`; (c) the cap `(1 + ψ)/(1 − ψ)` for any group sizes, from non-negative weights; its sharpness for a new cohort is a limit and can wait. Not searched for in the literature: prior-art gate first if it is to be called more than a step.

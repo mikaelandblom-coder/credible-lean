@@ -1186,3 +1186,15 @@ that of Definition~\ref{def:U_Noise} plus the group component.
   \uses{lem:Groups_cov, lem:Singular_normal, lem:eq_blupWeight_of_mulVec, thm:LevelTotal_own}
   Each covariance with the data in Lemma~\ref{lem:Groups_cov} is that of the target plus a constant, which is the first-order condition. The errors of $\hat\mu$ and $G_k$ follow from Lemma~\ref{lem:Singular_normal}, that of $P_j$ from its own weight (Theorem~\ref{thm:LevelTotal_own}).
 \end{proof}
+
+\begin{theorem}[A new cohort]\label{thm:Groups_newCohort}
+  \lean{Credibility.Groups.newCohort_best, Credibility.Groups.newGroup_best}
+  \leanok
+  \uses{def:Groups_twoStep}
+  A new cohort has the level $\mu + g + a_0$ with $a_0$ uncorrelated with all data. In a known group $k$ the best premium is $G_k$, with error $\tau^2 + \mathrm{MSE}(G_k)$; in a new group ($g = g_0$, uncorrelated with all data) it is $\hat\mu$, with error $\tau^2 + \gamma^2 + \gamma^2/Z_\bullet$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Groups_twoStep}
+  The own part changes only the variance of the target, which adds the same amount to the error of every premium.
+\end{proof}
