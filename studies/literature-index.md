@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-898 papers: 290 full text, 445 abstract only, 113 not read, 50 not stated; 182 in references.tex.
+899 papers: 290 full text, 446 abstract only, 113 not read, 50 not stated; 182 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -316,7 +316,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
 | Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af, §10cy, §10fr | abstract only | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
-| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi | full text | yes |
+| Gisler | 1987 | Einige Bemerkungen zum hierarchischen Credibility-Modell | §10fh, §10fi, §10fr | full text | yes |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10fa, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
 | Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bl | full text | yes |
@@ -738,6 +738,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Searle | 1971 | Linear Models | §10l | not read | no |
 | Searle, Casella & McCulloch | 1992 | Variance components | §10l | not read | no |
 | Searle | 1995 | An overview of variance component estimation | §10h | abstract only | no |
+| Searle, S. R. | 1997 | Built-in restrictions on best linear unbiased predictors (BLUP) of random effects in mixed models | §10fr | abstract only | no |
 | Seber & Lee | 2003 | Linear regression analysis | §10l | not read | no |
 | Seely and El-Bassiouni | 1983 |  | §10fj | full text | no |
 | Sen | 2012 | On the Interrelation Between the Sample Mean and the Sample Variance | §10dv | not read | no |

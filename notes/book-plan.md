@@ -1,6 +1,6 @@
 # Plan for the book (draft 4, 2026-12-29)
 
-*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is planned (§13, 2026-12-31), the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
+*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is written (2026-12-31) but not yet checked by a separate reader (§13, steps 4 and 5), the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
 
 ## 1. What it is for
@@ -197,7 +197,7 @@ Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 
 ## 13. Chapter 5: the plan (2026-12-31)
-*Unequal histories, groups and crossed levels.* Needs chapters 2 and 3; the total also chapter 4. All variances known. Nothing is written or drawn yet. The numbers below are exact mean squared errors that follow from the design,
+*Unequal histories, groups and crossed levels.* Needs chapters 2 and 3; the total also chapter 4. All variances known. Written 2026-12-31 (`book/chapters/ch05.tex`). The numbers below are exact mean squared errors that follow from the design,
 first computed in a scratch script (not committed) and recomputed by `numbers/ch05.py` on 2026-12-31: all agree except the share of negative redraws, corrected below.
 
 **The question.** Some cohorts have one year of data and others six, some are neighbours and others are not. How much is each history worth, and who should borrow from whom?
@@ -276,10 +276,14 @@ The chapter says this as it is; the variances are not raised to make groups look
 ### Sources
 - *Read, enough to write:* Taylor (1979) (two steps at any depth; do not use his Theorem 5 as printed), Goulet (1998) §8 (crossed model, no closed form; secondary for Dannenburg), Meyers (1985), read in part (noise that volume does not remove, factor `E/(EJ + K)`), Desjardins, Dionne and Lu (2021), Jeong (2024).
 - *Not read, cited only as such:* Jewell (1975), Norberg (1986), Dannenburg (1995), Goulet (2001), Taylor (2018); Bühlmann and Gisler (2005), chapter 6, beyond its estimation section. Result 3 is credited to Jewell as reported by Taylor. Most useful as PDF: Jewell, then Bühlmann and Gisler's chapter 6.
-- *Not traced:* result 5. Expected in the mixed-model literature (Henderson's equations give it in a line, our algebra); search by result before the credit section is written.
+- *Result 5, corrected 2026-12-31:* this line said "not traced". Our own log (§10fi) has it: Gisler (1987), read in full, states it for the hierarchical model and credits Bühlmann. The chapter credits him; any level covariances and the converse are our own few lines from the test, not claimed as new. Searches: §10fr.
+
+### Added while writing
+On paper only, compared by `numbers/ch05.py` with direct solutions in 300 random cases: the error is the own weight times `v_j` for any level covariances (`thm:levels` (a)); the total is right *only* for multiples of `1/v_j` ((b), converse); a bound on the price of leaving groups out, from the groups' share of the level variance and the largest group (`prop:ignore`; 1.33 where at most 1.08 occurs, so not sharp).
+Printed with proof and also in Lean: the full table (`thm:fulltable`) and the empty cell of a 2 × 2 table (`prop:emptycell`).
 
 ### Order of work
-1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit (done). 2. `numbers/ch05.py` (done 2026-12-31; macros `\N{v.…}`: `h` histories, `c` and `g` groups in the corner and the portfolio, `x` and `w` crossed). 3. The chapter. 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
+1. `DESIGN.md` version 2, commit; then script, file, Appendix B, commit (done). 2. `numbers/ch05.py` (done 2026-12-31; macros `\N{v.…}`: `h` histories, `c` and `g` groups in the corner and the portfolio, `x` and `w` crossed). 3. The chapter (done 2026-12-31). 4. Settle its lines in `notes/book-coverage.md` and add the Lean items (results 3, 4, 5) to `notes/book-results.md`.
 5. The bar of chapter 2: a fresh `sceptic` on proofs and conditions; every number recomputed from the built PDF alone; something learned. In chapter 1 conditions failed most often, so one definition holds the whole setting of each section and every result names it.
 
 **Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
@@ -328,3 +332,7 @@ The chapter says this as it is; the variances are not raised to make groups look
 - 2026-12-30, five Part I sources read in full (`studies/literature.md` §10fk). One false credit: chapter 3 gave Goldberger "any covariance matrix"; he assumes it positive definite. A scope written from an abstract. Also gained: chapter 1's two one-cohort conditions are in Swindel,
   and the existence and uniqueness of weights for a mean with singular `K` are in Harville. The rule in the literature skill (from an abstract, report only what it states) already covers the cause.
 - 2026-12-31, planning chapter 5: unequal histories are a question about the noise variance, not about missing years. And the total comes out right for *any* covariances of the levels as long as the noise is `σ²/w`: `cor:balance` is stated for uncorrelated levels only, which is narrower than needed (not wrong).
+- 2026-12-31, writing chapter 5 (step 5 of §13 not done, so the bar is not met yet):
+  - **With uncorrelated errors the best rule states its own error:** the weight on the own mean times that mean's error variance, whatever the levels' covariances. A check anyone can do on a finished rate.
+  - **With two crossed groupings a weight can be negative although all errors are uncorrelated** (`prop:emptycell`); with one grouping it cannot.
+  - The plan called result 5 "not traced" while our log had the source: again a credit that a search of the log by *result* finds.

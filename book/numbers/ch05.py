@@ -89,6 +89,14 @@ for t in (1, 2, 6):
     o(f"h.ceil{t}", t * W0 / (t * W0 + KAPPA), 3)
 o("h.same", 26 / (26 + KAPPA), 3); o("h.samem", TAU2 * KAPPA / (26 + KAPPA), 0)
 assert W[0] == W[4] == 26 and T[0] == 2 and T[4] == 6
+# cohort 1 by hand: its two observations
+for c in hs:
+    if c["cohort"] == 1:
+        assert c["volume"] == 13
+        o(f"h.c1.y{c['year']:.0f}", value(c, "yearly"))
+o("h.eff13", 13 * W0 / (13 + W0))
+d4 = zc[3] * I[3] + (1 - zc[3]) * bc
+o("h4.under", mse(d4, Kw, C[:, 3]) / (TAU2 * (1 - zc[3]) * (1 + (1 - zc[3]) / zc.sum())), 2)
 # the total: with effective volumes, not with real ones
 assert np.isclose(E @ P, E @ ye) and not np.isclose(W @ P, W @ yw)
 o("h.tot.eff", E @ ye, 1); o("h.tot.obs", W @ yw, 1); o("h.tot.prem", W @ P, 1); o("h.tot.gap", W @ P - W @ yw, 1)
@@ -132,6 +140,10 @@ def groups(ids, years, key):
         for r, mr in ((di, mi), (own, mo)):          # the price is the variance of the difference of the premiums
             assert np.isclose(mr - m, (r - d) @ K @ (r - d))
         q = f"{key}p{j}."
+        assert np.isclose(m, d[i] * v[i])            # the error is the own weight times the own error variance
+        if n == 3:
+            for a, ja in enumerate(js):
+                o(f"{q}d{ja}", d[a], 3)
         o(q + "z", z, 3); o(q + "y", y[i]); o(q + "P", s["P"][i]); o(q + "m", s["m"][i], 0)
         o(q + "ign.z", zi[i], 3); o(q + "ign.P", di @ y); o(q + "ign.m", mi, 0); o(q + "ign.loss", 100 * (mi / m - 1), 1)
         o(q + "own.P", own @ y); o(q + "own.m", mo, 0); o(q + "own.loss", 100 * (mo / m - 1), 1)
@@ -146,6 +158,8 @@ def groups(ids, years, key):
     return s
 
 
+for k_ in (1, 2):
+    o(f"draw.r{k_}", next(c["group"] for c in al if c["region"] == k_)); o(f"draw.t{k_}", next(c["group2"] for c in al if c["type"] == k_))
 s = groups({1, 2, 3}, {1, 2, 3, 4}, "c.")            # the corner, by hand
 assert np.allclose(s["z"], [.8, .5, .2]) and np.allclose(s["Z"], [1/3, 1/5]) and np.allclose(s["Z"] / s["Z"].sum(), [5/8, 3/8])
 assert np.allclose(s["m"], [207, 675, 1152]) and np.allclose(TAU2 + s["mG"], [1575, 1800])
@@ -196,6 +210,19 @@ for ids in ({1, 2, 3}, set(range(1, 11))):
                 seen |= {a, b_}
     assert seen == {x for e in edges for x in e}
 
+# a full table, three regions and four types, every mean with error variance 900 (by hand in the text)
+r_, t_ = np.repeat(np.arange(3), 4), np.tile(np.arange(4), 3)
+Cf = TAU2 * np.eye(12) + GAMMA12 * (r_[:, None] == r_) + GAMMA22 * (t_[:, None] == t_); Kf = Cf + 900 * np.eye(12)
+mf = rule(Kf, Cf, None, 0)[1]
+assert np.isclose(mf, 900 / 12 * (1 + 2 * .75 + 3 * .625 + 6 * .5))
+zf = 1550 / 2450; mfi = mse(zf * np.eye(12)[0] + (1 - zf) / 12, Kf, Cf[:, 0], 1550)
+o("t.m", mf, 1); o("t.ign", mfi, 1); o("t.ign.loss", 100 * (mfi / mf - 1), 1)
+# the bound for leaving groups out, share 1/3 of the level variance, at most n cohorts in a group (target included)
+bound = lambda n, r: (2 + (n - 2) * r) ** 2 / (4 * (1 - r) * (1 + (n - 1) * r))
+for n_ in (4, 5):
+    o(f"g.bound{n_}", bound(n_, 1 / 3))
+assert max(np.bincount(reg)) == 4
+
 # costs: the smallest in the file, per variant; and the bound for level and noise
 o("min.yearly", min(value(c, "yearly") for c in al)); o("min.group", min(value(c, "group") for c in al))
 o("min.crossed", min(value(c, "group", "group2") for c in al))
@@ -210,12 +237,26 @@ for _ in range(300):
     F = rng.normal(size=(n, int(rng.integers(1, n + 1)))); C = F @ F.T; K = C + np.diag(v)
     D = np.array([best(K, C[:, j])[0] for j in range(n)])
     assert np.allclose((1 / v) @ D, 1 / v)
+    # ... only those volumes do it, and the error is the own weight times the own error variance, the weight in [0, 1]
+    u = rng.uniform(.1, 10, n)
+    assert not np.allclose(u @ D, u)
+    for j in range(n):
+        assert np.isclose(mse(D[j], K, C[:, j], C[j, j]), D[j, j] * v[j]) and -1e-9 <= D[j, j] <= 1 + 1e-9
     # results 3 and 4: two steps give the best rule
     g = rng.integers(0, 3, n); t2, g2 = rng.uniform(.1, 10, 2)
     C = t2 * np.eye(n) + g2 * (g[:, None] == g); K = C + np.diag(v); s = two_steps(y, v, g, t2, g2)
     for j in range(n):
         d, m = rule(K, C, None, j)
         assert np.isclose(d @ y, s["P"][j]) and np.isclose(m, s["m"][j])
+        assert (d > -1e-9).all()                     # no negative weight
+        # each region on its own: its price
+        i = sorted(set(g)).index(g[j]); zj, zg, Zk = s["z"][j], s["zk"][i], s["Z"][i]
+        own = zj * np.eye(n)[j] + (1 - zj) * np.where(g == g[j], s["z"], 0) / zg
+        assert np.isclose(mse(own, K, C[:, j], C[j, j]) - m, (1 - zj) ** 2 * g2 * (1 - Zk) ** 2 * (1 / Zk - 1 / s["Z"].sum()))
+        # leaving the groups out: the bound
+        zi, bi = blend(v, t2 + g2); ng = max(np.bincount(g))
+        assert mse(zi[j] * np.eye(n)[j] + (1 - zi[j]) * bi, K, C[:, j], C[j, j]) <= m * bound(ng, g2 / (g2 + t2)) * (1 + 1e-9)
+        assert mse(bi, K, g2 * (g == g[j]), t2 + g2) <= (t2 + s["mG"][i]) * bound(ng + 1, g2 / (g2 + t2)) * (1 + 1e-9)
     for i, k in enumerate(sorted(set(g))):
         d, m = rule(K, C, t2 + g2, ell=g2 * (g == k))
         assert np.isclose(d @ y, s["G"][i]) and np.isclose(m, t2 + s["mG"][i])
@@ -226,6 +267,18 @@ for _ in range(300):
     d = best(C + v1 * np.eye(N), C[:, 0])[0]
     B = np.array([np.eye(N)[0] - 1 / N, (r == 0) - 1 / a, (t == 0) - 1 / b_]).T
     assert np.allclose(B @ np.linalg.lstsq(B, d - 1 / N, rcond=None)[0], d - 1 / N)
+    z1, z2, z0 = [x / (x + v1) for x in (b_ * g1 + t2, a * g3 + t2, t2)]
+    R, S, E0 = (r == 0) / b_, (t == 0) / a, np.eye(N)[0]
+    assert np.allclose(d, 1 / N + z1 * (R - 1 / N) + z2 * (S - 1 / N) + z0 * (E0 - R - S + 1 / N))
+    assert np.isclose(mse(d, C + v1 * np.eye(N), C[:, 0], C[0, 0]), v1 / N * (1 + (a - 1) * z1 + (b_ - 1) * z2 + (a - 1) * (b_ - 1) * z0))
+    # an empty cell in a 2 x 2 table: same row, same column, opposite
+    s_ = t2 + v1; K = np.array([[g1 + g3 + s_, 0, g3], [0, g1 + g3 + s_, g1], [g3, g1, g1 + g3 + s_]])
+    q = 4 * g1 * g3 + 4 * (g1 + g3) * s_ + 3 * s_ ** 2
+    d = best(K, np.array([g1, g3, 0]))[0]
+    assert np.allclose(d * q, [4 * g1 * g3 + 4 * g1 * s_ + s_ ** 2, 4 * g1 * g3 + 4 * g3 * s_ + s_ ** 2, s_ ** 2 - 4 * g1 * g3])
+    # equal volumes: the largest effective volume for a given total and number of years
+    T_ = int(rng.integers(1, 7)); w_ = rng.uniform(.1, 40, T_)
+    assert (w_ * W0 / (w_ + W0)).sum() <= w_.sum() * W0 / (w_.sum() / T_ + W0) + 1e-9
 
 if "--redraws" in sys.argv:
     n = 200_000; g_ = np.random.default_rng(1)

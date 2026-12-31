@@ -1,0 +1,550 @@
+\chapter[Unequal histories, groups and crossed levels]{Unequal histories, groups\\ and crossed levels}\label{ch:groups}
+
+\chapterbox{Chapter~\ref{ch:best}, above all Theorem~\ref{thm:linear} and Propositions~\ref{prop:targets} and~\ref{prop:means}; from Chapter~\ref{ch:factor} Theorem~\ref{thm:bs} and its corollaries; Theorems~\ref{thm:price} and~\ref{thm:wrong} for the price of simpler rules.}
+{the cohort means, covariance matrix $\Kb$. In the section on histories the means are weighted by effective volumes, elsewhere by volumes.}
+{\input{chapters/status05}}
+
+\section{The question}
+
+Some cohorts have one year of data and others six. Some are neighbours, in the same region or of the same type, and others are not. How much is each history worth, and who should borrow from whom?
+
+\section{The answer in words}
+
+\begin{itemize}
+  \item \textbf{First reduce each cohort to one mean and the variance of its error.} This step does not ask who is related to whom. If a part of the noise is new every year and does not shrink with volume, a year counts for less than its volume, and a large year for much less. Replace each volume by an \emph{effective volume}; then every formula of Chapter~\ref{ch:factor} holds as it stands. Two years with the same total volume as six are worth less than the six.
+  \item \textbf{Then let the levels decide who borrows from whom.} With groups, the borrowing goes in two steps, from the cohort to its group and from the group to the portfolio. Each step has its own credibility factor. A new cohort without data gets the rate of its group.
+  \item \textbf{With two crossed groupings,} region and type, say, we know of no such chain of factors except in special tables. One solves the linear system of Chapter~\ref{ch:best}. It also gives a rate for a combination of region and type that has no data.
+  \item \textbf{Two things hold however the levels are related,} as long as the errors of the cohort means are uncorrelated. The mean squared error of the best rate is the weight that it puts on the cohort's own mean, times the error variance of that mean. And the premiums of the whole portfolio add up to the observed cost, if they are weighted by the volumes that determine the noise. The premiums of a single region do not.
+\end{itemize}
+
+\section{What a year is worth}\label{sec:groups:years}
+
+\paragraph{Noise that volume does not remove.} So far the noise of an observation had variance $\sigma^2/w_{jt}$. A very large year then has almost no noise. Real years have weather, a change in claims handling, a single bad season: things that hit the whole cohort in one year and are gone the next. We therefore add a second part to the noise $e_{jt}$, with the same variance whatever the volume:
+\begin{equation}\label{eq:twonoise}
+  \Var(e_{jt})=\frac{\sigma^2}{w_{jt}}+\sigma_0^2 .
+\end{equation}
+The noise is still uncorrelated between years and between cohorts. (Noise that several cohorts share is the subject of Chapter~6.) Put
+\begin{equation}\label{eq:effective}
+  w_0=\frac{\sigma^2}{\sigma_0^2},\qquad \we_{jt}=\frac{w_{jt}\,w_0}{w_{jt}+w_0}.
+\end{equation}
+Then $\sigma^2/\we_{jt}=\sigma^2/w_{jt}+\sigma^2/w_0$ is exactly the variance \eqref{eq:twonoise}. So a year with volume $w_{jt}$ is as good as a year with volume $\we_{jt}$ in the old model. We call $\we_{jt}$ the \emph{effective volume}. It is smaller than $w_{jt}$, and smaller than $w_0$ however large the year is.
+
+\paragraph{Two cohorts with the same volume.} In the portfolio (Appendix~\ref{app:data}) we now use the columns mean, level, noise and \texttt{yearly}, and only the years from \texttt{first} to \texttt{last}. Here $\sigma^2=9000$ and $\sigma_0^2=300$, so $w_0=30$: volumes of 6, 7.5 and 20 count as 5, 6 and 12. As before $\tau^2=900$ and $\kappa=\sigma^2/\tau^2=10$.
+
+Cohort~1 is observed in years 5 and 6 only, with volume 13 in each. Cohort~5 has six years, with volumes 5, 5, 4.5, 4, 4 and 3.5. Both have volume 26 in total. Without the second part of the noise both get the factor $26/36=\N{v.h.same}$. With it:
+\begin{align*}
+  \text{cohort 1:}\quad& \we=2\cdot\tfrac{13\cdot30}{43}=\N{v.h1.E}, & z_1&=\frac{\N{v.h1.E}}{\N{v.h1.E}+10}=\N{v.h1.z},\\
+  \text{cohort 5:}\quad& \we=\N{v.h5.E}, & z_5&=\frac{\N{v.h5.E}}{\N{v.h5.E}+10}=\N{v.h5.z}.
+\end{align*}
+If the overall level were known, the mean squared errors would be $\tau^2(1-z)$, that is \N{v.h1.known} and \N{v.h5.known}. The formula without the second part says \N{v.h1.knownsaid} for both.
+
+The cohort's own mean must be weighted by effective volumes too. The two observations of cohort~1 are \N{v.h.c1.y5} and \N{v.h.c1.y6}, and since the volumes are equal the mean is \N{v.h1.y} either way. For the other cohorts the two means differ a little.
+
+\paragraph{All ten cohorts.} Table~\ref{tab:groups:hist} compares the best rule with the classical one, which uses the volumes, $\kappa=10$ and nothing else. The collective estimate $\hat\mu$ is \N{v.h.mu} for the best rule and \N{v.h.muc} for the classical one.
+
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r rrr rrr rrrrr@{}}
+\toprule
+ &&&& \multicolumn{3}{c}{Best rule} & \multicolumn{5}{c}{Classical rule}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-12}
+$j$ & years & $w_\dotj$ & $\we_\dotj$ & $z_j$ & prem. & MSE & $z_j$ & prem. & stated & true & loss, \%\\
+\midrule
+1 & \N{v.h1.T} & \N{v.h1.W} & \N{v.h1.E} & \N{v.h1.z} & \N{v.h1.P} & \N{v.h1.m} & \N{v.h1.zc} & \N{v.h1.Pc} & \N{v.h1.said} & \N{v.h1.mc} & \N{v.h1.loss}\\
+2 & \N{v.h2.T} & \N{v.h2.W} & \N{v.h2.E} & \N{v.h2.z} & \N{v.h2.P} & \N{v.h2.m} & \N{v.h2.zc} & \N{v.h2.Pc} & \N{v.h2.said} & \N{v.h2.mc} & \N{v.h2.loss}\\
+3 & \N{v.h3.T} & \N{v.h3.W} & \N{v.h3.E} & \N{v.h3.z} & \N{v.h3.P} & \N{v.h3.m} & \N{v.h3.zc} & \N{v.h3.Pc} & \N{v.h3.said} & \N{v.h3.mc} & \N{v.h3.loss}\\
+4 & \N{v.h4.T} & \N{v.h4.W} & \N{v.h4.E} & \N{v.h4.z} & \N{v.h4.P} & \N{v.h4.m} & \N{v.h4.zc} & \N{v.h4.Pc} & \N{v.h4.said} & \N{v.h4.mc} & \N{v.h4.loss}\\
+5 & \N{v.h5.T} & \N{v.h5.W} & \N{v.h5.E} & \N{v.h5.z} & \N{v.h5.P} & \N{v.h5.m} & \N{v.h5.zc} & \N{v.h5.Pc} & \N{v.h5.said} & \N{v.h5.mc} & \N{v.h5.loss}\\
+6 & \N{v.h6.T} & \N{v.h6.W} & \N{v.h6.E} & \N{v.h6.z} & \N{v.h6.P} & \N{v.h6.m} & \N{v.h6.zc} & \N{v.h6.Pc} & \N{v.h6.said} & \N{v.h6.mc} & \N{v.h6.loss}\\
+7 & \N{v.h7.T} & \N{v.h7.W} & \N{v.h7.E} & \N{v.h7.z} & \N{v.h7.P} & \N{v.h7.m} & \N{v.h7.zc} & \N{v.h7.Pc} & \N{v.h7.said} & \N{v.h7.mc} & \N{v.h7.loss}\\
+8 & \N{v.h8.T} & \N{v.h8.W} & \N{v.h8.E} & \N{v.h8.z} & \N{v.h8.P} & \N{v.h8.m} & \N{v.h8.zc} & \N{v.h8.Pc} & \N{v.h8.said} & \N{v.h8.mc} & \N{v.h8.loss}\\
+9 & \N{v.h9.T} & \N{v.h9.W} & \N{v.h9.E} & \N{v.h9.z} & \N{v.h9.P} & \N{v.h9.m} & \N{v.h9.zc} & \N{v.h9.Pc} & \N{v.h9.said} & \N{v.h9.mc} & \N{v.h9.loss}\\
+10 & \N{v.h10.T} & \N{v.h10.W} & \N{v.h10.E} & \N{v.h10.z} & \N{v.h10.P} & \N{v.h10.m} & \N{v.h10.zc} & \N{v.h10.Pc} & \N{v.h10.said} & \N{v.h10.mc} & \N{v.h10.loss}\\
+\bottomrule
+\end{tabular}
+\caption{Unequal histories. ``Stated'' is the mean squared error that the classical formula \eqref{eq:bsmse} gives for itself with $\kappa=10$ and volumes; ``true'' counts the yearly part of the noise. The own means, weighted by effective volumes, are \N{v.h1.y}, \N{v.h2.y}, \N{v.h3.y}, \N{v.h4.y}, \N{v.h5.y}, \N{v.h6.y}, \N{v.h7.y}, \N{v.h8.y}, \N{v.h9.y} and \N{v.h10.y}; weighted by volumes, \N{v.h1.yc}, \N{v.h2.yc}, \N{v.h3.yc}, \N{v.h4.yc}, \N{v.h5.yc}, \N{v.h6.yc}, \N{v.h7.yc}, \N{v.h8.yc}, \N{v.h9.yc} and \N{v.h10.yc}.}\label{tab:groups:hist}
+\end{table}
+
+The classical rates are nearly as good as the best ones: they lose at most \N{v.h.lossmax}\,\%. The error that the classical formula states is another matter. For cohort~4, the largest, it says \N{v.h4.said} where the true value is \N{v.h4.mc}, \N{v.h4.under} times as much. This is the pattern of Chapter~\ref{ch:stairs} again: in this portfolio the rate is robust and its stated precision is not.
+
+\paragraph{A ceiling on the factor.} Since a year never counts for more than $w_0$, a cohort with $T_j$ years has a factor below
+\begin{equation}\label{eq:ceiling}
+  \frac{T_jw_0}{T_jw_0+\kappa}=\frac{\tau^2}{\tau^2+\sigma_0^2/T_j},
+\end{equation}
+whatever its size. With the numbers here the ceiling is \N{v.h.ceil1} for one year, \N{v.h.ceil2} for two and \N{v.h.ceil6} for six. No single year, however large, earns full credibility.
+
+\section{Groups, by hand}\label{sec:groups:hand}
+
+\paragraph{The data.} We return to the corner: cohorts 1 to 3, years 1 to 4, volumes 40, 10 and 2.5. The noise is again $\sigma^2/w_{jt}$ alone, and the new term is a level that the cohorts of a region share. Cohorts 1 and 3 lie in region~1, cohort~2 in region~2. The true level of cohort $j$ in region $k$ is
+\[
+  \mu_j=\mu+g_k+a_j,\qquad \Var(g_k)=\gamma^2=450,\qquad \Var(a_j)=\tau^2=900 .
+\]
+Now $a_j$ is what cohort~$j$ has alone, and $\tau^2$ is the variance between cohorts \emph{within} a region. The whole level variance is $\gamma^2+\tau^2=1350$. We use the columns mean, level, noise and \texttt{group}. The last one adds \N{v.draw.r1} to every observation in region~1 and \N{v.draw.r2} in region~2, so the means of Chapter~\ref{ch:best} become \N{v.c.p1.y}, \N{v.c.p2.y} and \N{v.c.p3.y}.
+
+\paragraph{From the cohort to its region.} The own factors are those of Chapter~\ref{ch:factor}, with the variance within a region: $z=(0.8,\,0.5,\,0.2)$. The mean of a region weights its cohorts by these factors:
+\[
+  \text{region 1: } \frac{0.8\cdot\N{v.c.p1.y}+0.2\cdot\N{v.c.p3.y}}{0.8+0.2}=\N{v.c.k1.y},\qquad \text{region 2: }\N{v.c.k2.y}.
+\]
+
+\paragraph{From the region to the portfolio.} As an estimate of $\mu+g_k$ the region's mean has the error variance $\tau^2$ divided by the sum of its factors: $900/1.0=900$ for region~1 and $900/0.5=1800$ for region~2. So the regions have factors of their own,
+\[
+  Z_1=\frac{450}{450+900}=\frac13,\qquad Z_2=\frac{450}{450+1800}=\frac15 .
+\]
+The regions enter the collective estimate in proportion to \emph{their} factors, that is with weights $\tfrac58$ and $\tfrac38$:
+\[
+  \hat\mu=\tfrac58\cdot\N{v.c.k1.y}+\tfrac38\cdot\N{v.c.k2.y}=\N{v.c.mu}.
+\]
+The rate of a region lies between its own mean and $\hat\mu$, and the premium of a cohort between its own mean and the rate of its region:
+\begin{align*}
+  G_1&=\tfrac13\cdot\N{v.c.k1.y}+\tfrac23\cdot\N{v.c.mu}=\N{v.c.k1.G}, & G_2&=\tfrac15\cdot\N{v.c.k2.y}+\tfrac45\cdot\N{v.c.mu}=\N{v.c.k2.G},\\
+  P_3^*&=0.2\cdot\N{v.c.p3.y}+0.8\cdot\N{v.c.k1.G}=\N{v.c.p3.P}. &&
+\end{align*}
+
+\paragraph{The errors come out in the same two steps.} With $Z_1+Z_2=\tfrac8{15}$ the mean squared error of a region's rate is
+\[
+  450\cdot\tfrac23+450\cdot\tfrac49\cdot\tfrac{15}8=300+375=675\qquad\text{and}\qquad 450\cdot\tfrac45+450\cdot\tfrac{16}{25}\cdot\tfrac{15}8=360+540=900 .
+\]
+For cohort~3 it is then $900\cdot0.8+0.8^2\cdot675=720+432=1152$. For cohorts 1 and 2 it is 207 and 675. A new cohort in region~1, without any data, gets the rate $G_1$; its error is $900+675=1575$, since its own part $a_j$ is unknown. In region~2 it is $900+900=1800$.
+
+Table~\ref{tab:groups:hand} also shows the weights on the three means. Cohort~3 uses cohort~1, its large neighbour, more than its own data. The last column checks a rule that is proved below for any covariances of the levels: the mean squared error is the weight on the own mean times the error variance of that mean, $9000/w_\dotj$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}c cr rrr rrl@{}}
+\toprule
+Cohort & region & own mean & $\Yb_1$ & $\Yb_2$ & $\Yb_3$ & premium & MSE & own weight $\times\ v_j$\\
+\midrule
+1 & 1 & \N{v.c.p1.y} & \N{v.c.p1.d1} & \N{v.c.p1.d2} & \N{v.c.p1.d3} & \N{v.c.p1.P} & \N{v.c.p1.m} & $\N{v.c.p1.d1}\cdot225$\\
+2 & 2 & \N{v.c.p2.y} & \N{v.c.p2.d1} & \N{v.c.p2.d2} & \N{v.c.p2.d3} & \N{v.c.p2.P} & \N{v.c.p2.m} & $\N{v.c.p2.d2}\cdot900$\\
+3 & 1 & \N{v.c.p3.y} & \N{v.c.p3.d1} & \N{v.c.p3.d2} & \N{v.c.p3.d3} & \N{v.c.p3.P} & \N{v.c.p3.m} & $\N{v.c.p3.d3}\cdot3600$\\
+\bottomrule
+\end{tabular}
+\caption{The best rule with groups in the corner: weights on the three cohort means, premiums and errors.}\label{tab:groups:hand}
+\end{table}
+
+\paragraph{Two simpler rules.} \emph{Leave the regions out}: use the whole level variance 1350 for every cohort and one collective estimate. In the corner this costs \N{v.c.ign.lo} to \N{v.c.ign.hi}\,\%. \emph{Treat each region on its own}: use $\Yb_{(k)}$, the region's mean, in the place of $G_k$. This costs from \N{v.c.own.lo}\,\% to \N{v.c.own.hi}\,\%. The largest loss is that of cohort~2. It is alone in its region, so the rule leaves it with its own mean and an error of 900 instead of 675.
+
+\paragraph{The total.} Weighted by the volumes 40, 10 and 2.5 the three premiums add up to \N{v.c.obs}, the observed cost. Within a region they do not. Region~1 has the observed cost \N{v.c.k1.tot.obs} and premiums of \N{v.c.k1.tot.prem}; region~2 has \N{v.c.k2.tot.obs} and \N{v.c.k2.tot.prem}. The regions are moved towards each other, and what one gives the other receives.
+
+\section{Crossed levels, by hand}\label{sec:groups:crossed}
+
+Now let the cohorts also have a type. Cohorts 1 and 2 are of type~1, cohort~3 of type~2, so the corner is a table of two regions and two types with one empty cell:
+\begin{center}\small
+\begin{tabular}{@{}l cc@{}}
+\toprule
+ & Type 1 & Type 2\\
+\midrule
+Region 1 & cohort 1 & cohort 3\\
+Region 2 & cohort 2 & no data\\
+\bottomrule
+\end{tabular}
+\end{center}
+The true level is $\mu_j=\mu+g^{(1)}+g^{(2)}+a_j$ with the level $g^{(1)}$ of the cohort's region, variance $\gamma_1^2=450$, and the level $g^{(2)}$ of its type, variance $\gamma_2^2=200$. We add the column \texttt{group2}, which holds \N{v.draw.t1} for type~1 and \N{v.draw.t2} for type~2. The means are now \N{v.x.p1.y}, \N{v.x.p2.y} and \N{v.x.p3.y}.
+
+\paragraph{The covariances.} Each level has variance $900+450+200=1550$. Two cohorts in the same region have covariance 450, two of the same type 200, and cohorts 2 and 3 share nothing. With the error variances 225, 900 and 3600,
+\[
+  \Kb=\begin{pmatrix}1775&200&450\\200&2450&0\\450&0&5150\end{pmatrix}.
+\]
+The target decides $\ell$. For the level of cohort~3 it is $(450,0,1550)\T$. For the empty cell, region~2 and type~2, it is $(0,450,200)\T$: cohort~2 shares the region, cohort~3 the type, and cohort~1 nothing. We solve the system $\Kb d-\lambda\one=\ell$, $\one\T d=1$ of Section~\ref{sec:best:how} once for each target (Table~\ref{tab:groups:crossed}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l rrr rr r@{}}
+\toprule
+Rate for & $\Yb_1$ & $\Yb_2$ & $\Yb_3$ & premium & MSE & groupings left out, loss in \%\\
+\midrule
+cohort 1 & \N{v.x.p1.d1} & \N{v.x.p1.d2} & \N{v.x.p1.d3} & \N{v.x.p1.P} & \N{v.x.p1.m} & \N{v.x.p1.ign.loss}\\
+cohort 2 & \N{v.x.p2.d1} & \N{v.x.p2.d2} & \N{v.x.p2.d3} & \N{v.x.p2.P} & \N{v.x.p2.m} & \N{v.x.p2.ign.loss}\\
+cohort 3 & \N{v.x.p3.d1} & \N{v.x.p3.d2} & \N{v.x.p3.d3} & \N{v.x.p3.P} & \N{v.x.p3.m} & \N{v.x.p3.ign.loss}\\
+empty cell & \N{v.x.e22.d1} & \N{v.x.e22.d2} & \N{v.x.e22.d3} & \N{v.x.e22.P} & \N{v.x.e22.m} & \N{v.x.e22.ign.loss}\\
+\bottomrule
+\end{tabular}
+\caption{Crossed levels in the corner. The last column is the extra error of the rule that uses the level variance 1550 for every cohort and one collective estimate.}\label{tab:groups:crossed}
+\end{table}
+
+Cohort~1 shares nothing with the empty cell and still has a weight of \N{v.x.e22.d1} there. It says most about the overall level, because it has most data.
+
+\section{How to do it}\label{sec:groups:how}
+
+\begin{howto}
+\begin{enumerate}
+  \item \textbf{Reduce each cohort to one mean.} If the noise has a part that volume does not remove, replace each volume by the effective volume $\we_{jt}=w_{jt}w_0/(w_{jt}+w_0)$ with $w_0=\sigma^2/\sigma_0^2$. More generally, for any known noise variances, put $\we_{jt}=\sigma^2/\Var(e_{jt})$. Weight the cohort's years by effective volume. The error variance of the mean is $v_j=\sigma^2/\we_\dotj$. Without a second part, $\we_{jt}=w_{jt}$.
+  \item \textbf{No groups:} use the rule of Section~\ref{sec:factor:how} with $c=0$ and these $v_j$.
+  \item \textbf{One grouping.} Let $\tau^2$ be the level variance within a group and $\gamma^2$ the variance of the group levels. Go up:
+    \[
+      z_j=\frac{\tau^2}{\tau^2+v_j},\qquad z_{(k)}=\sum_{j\text{ in }k}z_j,\qquad \Yb_{(k)}=\sum_{j\text{ in }k}\frac{z_j}{z_{(k)}}\Yb_j,\qquad Z_k=\frac{\gamma^2}{\gamma^2+\tau^2/z_{(k)}},
+    \]
+    and with $Z_\bullet=\sum_kZ_k$ come down again:
+    \[
+      \hat\mu=\sum_k\frac{Z_k}{Z_\bullet}\Yb_{(k)},\qquad G_k=Z_k\Yb_{(k)}+(1-Z_k)\hat\mu,\qquad P_j^*=z_j\Yb_j+(1-z_j)G_k .
+    \]
+    The errors are $\MSE(G_k)=\gamma^2(1-Z_k)+\gamma^2(1-Z_k)^2/Z_\bullet$ and $\MSE(P_j^*)=\tau^2(1-z_j)+(1-z_j)^2\MSE(G_k)$.
+  \item \textbf{A cohort without data} gets $G_k$, with error $\tau^2+\MSE(G_k)$. If its whole group has no data, it gets $\hat\mu$, with error $\tau^2+\gamma^2+\gamma^2/Z_\bullet$.
+  \item \textbf{Anything else,} two crossed groupings for instance: fill the table $\Kb$. The covariance of two means is the sum of the variances of the levels that the two cohorts share; on the diagonal add $\tau^2$ and $v_j$. Fill $\ell$ in the same way for the target, which may be a cohort without data, and solve the system of Section~\ref{sec:best:how}. If a cohort has data, check that the error is the own weight times $v_j$.
+\end{enumerate}
+\end{howto}
+
+\paragraph{The whole portfolio: groups.} Table~\ref{tab:groups:all} gives the design of all ten cohorts over six years, with the regions of Appendix~\ref{app:data}, $\tau^2=900$, $\gamma^2=450$ and $v_j=9000/w_\dotj$. No observed cost enters.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cc rrr rr@{}}
+\toprule
+ &&&&& \multicolumn{2}{c}{Extra error, \%}\\
+\cmidrule(l){6-7}
+Region & $j$ & $w_\dotj$ & $z_j$ & MSE, best & regions left out & region on its own\\
+\midrule
+1 & 1 & \N{vol.1.sum} & \N{v.g.p1.z} & \N{v.g.p1.m} & \N{v.g.p1.ign.loss} & \N{v.g.p1.own.loss}\\
+ & 3 & \N{vol.3.sum} & \N{v.g.p3.z} & \N{v.g.p3.m} & \N{v.g.p3.ign.loss} & \N{v.g.p3.own.loss}\\
+ & 6 & \N{vol.6.sum} & \N{v.g.p6.z} & \N{v.g.p6.m} & \N{v.g.p6.ign.loss} & \N{v.g.p6.own.loss}\\
+ & 9 & \N{vol.9.sum} & \N{v.g.p9.z} & \N{v.g.p9.m} & \N{v.g.p9.ign.loss} & \N{v.g.p9.own.loss}\\
+ & \multicolumn{3}{l}{new cohort \hfill ($Z_1=\N{v.g.k1.Z}$)} & \N{v.g.k1.new} & \N{v.g.k1.ign.loss} & \\
+\midrule
+2 & 2 & \N{vol.2.sum} & \N{v.g.p2.z} & \N{v.g.p2.m} & \N{v.g.p2.ign.loss} & \N{v.g.p2.own.loss}\\
+ & 5 & \N{vol.5.sum} & \N{v.g.p5.z} & \N{v.g.p5.m} & \N{v.g.p5.ign.loss} & \N{v.g.p5.own.loss}\\
+ & 10 & \N{vol.10.sum} & \N{v.g.p10.z} & \N{v.g.p10.m} & \N{v.g.p10.ign.loss} & \N{v.g.p10.own.loss}\\
+ & \multicolumn{3}{l}{new cohort \hfill ($Z_2=\N{v.g.k2.Z}$)} & \N{v.g.k2.new} & \N{v.g.k2.ign.loss} & \\
+\midrule
+3 & 4 & \N{vol.4.sum} & \N{v.g.p4.z} & \N{v.g.p4.m} & \N{v.g.p4.ign.loss} & \N{v.g.p4.own.loss}\\
+ & 7 & \N{vol.7.sum} & \N{v.g.p7.z} & \N{v.g.p7.m} & \N{v.g.p7.ign.loss} & \N{v.g.p7.own.loss}\\
+ & 8 & \N{vol.8.sum} & \N{v.g.p8.z} & \N{v.g.p8.m} & \N{v.g.p8.ign.loss} & \N{v.g.p8.own.loss}\\
+ & \multicolumn{3}{l}{new cohort \hfill ($Z_3=\N{v.g.k3.Z}$)} & \N{v.g.k3.new} & \N{v.g.k3.ign.loss} & \\
+\bottomrule
+\end{tabular}
+\caption{Groups in the whole portfolio, exact from the design. ``Regions left out'' uses the level variance $\tau^2+\gamma^2=1350$ and one collective estimate; for a new cohort it charges that estimate.}\label{tab:groups:all}
+\end{table}
+
+Groups are no large gain here, although a third of the level variance belongs to the regions. Leaving them out costs \N{v.g.ign.lo} to \N{v.g.ign.hi}\,\%, most for the small cohorts, which borrow most. For a new cohort, which has nothing but its region, it costs \N{v.g.new.lo} to \N{v.g.new.hi}\,\%. Proposition~\ref{prop:ignore} gives an upper limit for such losses from two numbers only, the regions' share of the level variance and the size of the largest region. Here it allows \N{v.g.bound4} times the best error for a cohort with data and \N{v.g.bound5} times for a new one.
+
+\paragraph{The whole portfolio: crossed levels.} With region and type together, $\gamma_1^2=450$ and $\gamma_2^2=200$, leaving both out costs between \N{v.w.ign.lo} and \N{v.w.ign.hi}\,\% for the ten cohorts. The two combinations without a cohort gain more. For region~2 and type~2 the best error is \N{v.w.e22.m}, and the collective estimate alone has \N{v.w.e22.ign.loss}\,\% more. For region~3 and type~4 the figures are \N{v.w.e34.m} and \N{v.w.e34.ign.loss}\,\%.
+
+\paragraph{Before you trust the answer.}
+\begin{itemize}
+  \item \textbf{Two level variances.} The $\tau^2$ in $z_j$ is the variance within a group. A variance estimated from all cohorts without regard to the groups is closer to $\gamma^2+\tau^2$. Put in the place of $\tau^2$, it makes the own factors too high.
+  \item \textbf{A group helps through its neighbours' data.} A group with one small cohort has a small $Z_k$, and its rate is then mostly $\hat\mu$. Dividing the portfolio into more groups does not create information.
+  \item \textbf{Groups chosen by looking at the same data} are not covered. The covariances then no longer describe the levels, because cohorts were put together for having similar means. This is a question for Chapter~13.
+  \item \textbf{A few regions say little about $\gamma^2$.} Here it is known. With three regions its estimate would rest on three numbers (Chapter~10).
+  \item \textbf{The noise must be uncorrelated between cohorts.} A bad year for a whole region is not a region level: it is gone the next year, and it belongs to the errors. Then the means may no longer be enough, and neither the total nor the check in step~5 need hold (Chapter~6).
+  \item \textbf{Noise that depends on the level.} If the noise variance depends on the cohort's random level, use its average, as explained after Proposition~\ref{prop:add}. If it depends on the unknown $\mu$, see Question~\ref{q:variance}.
+\end{itemize}
+
+\section{Theorems and proofs}\label{sec:groups:theory}
+
+\subsection{Histories}
+
+\begin{definition}[Histories]\label{def:hist}
+There are $J\ge2$ cohorts. Cohort $j$ is observed in $T_j\ge1$ years, not necessarily the same years as the others:
+\[
+  Y_{jt}=\mu_j+e_{jt}.
+\]
+The levels $\mu_1,\dots,\mu_J$ have the same unknown mean $\mu$, finite variances and any covariances. The noise terms $e_{jt}$ have mean zero, finite positive variances, and are uncorrelated with each other and with all levels. The variances and covariances are known and do not depend on $\mu$. Let $\sigma^2>0$ be a fixed number. The \emph{effective volume} of an observation is $\we_{jt}=\sigma^2/\Var(e_{jt})$; we write $\we_\dotj=\sum_t\we_{jt}$ and
+\[
+  \Yb^{\mathrm e}_j=\sum_t\frac{\we_{jt}}{\we_\dotj}Y_{jt}.
+\]
+\end{definition}
+
+The number $\sigma^2$ only sets the unit in which volume is counted. With the variance \eqref{eq:twonoise} the definition gives \eqref{eq:effective}.
+
+\begin{proposition}[Means weighted by effective volume are enough]\label{prop:effective}
+In the setting of Definition~\ref{def:hist} let the target be a linear combination of $\mu_1,\dots,\mu_J$. The best unbiased linear premium computed from $\Yb^{\mathrm e}_1,\dots,\Yb^{\mathrm e}_J$ is best among all unbiased linear premiums computed from the single observations. The errors $\Yb^{\mathrm e}_j-\mu_j$ are uncorrelated with each other and with all levels, and have variances $\sigma^2/\we_\dotj$.
+\end{proposition}
+\status{proved below; also checked in Lean (as Proposition~\ref{prop:means}, which allows any positive volumes), with the covariance matrix of the single observations written down as numbers.}
+\begin{proof}
+By definition $\Var(e_{jt})=\sigma^2/\we_{jt}$ with $\we_{jt}>0$. So the setting is that of Proposition~\ref{prop:means}, with $\we_{jt}$ in the place of $w_{jt}$ and $a_j=\mu_j-\mu$. That proposition allows any positive volumes, any covariances of the levels, and does not ask the cohorts to have the same years. This is the first statement. The error of $\Yb_j^{\mathrm e}$ is $\sum_t\we_{jt}e_{jt}/\we_\dotj$, with variance $\sum_t(\we_{jt})^2(\sigma^2/\we_{jt})/(\we_\dotj)^2=\sigma^2/\we_\dotj$; errors of different cohorts contain different noise terms.
+\end{proof}
+
+\begin{corollary}[What a history is worth]\label{cor:effective}
+In the setting of Definition~\ref{def:hist} let the levels be uncorrelated with each other, with variance $\tau^2>0$, and let $\kappa=\sigma^2/\tau^2$.
+\begin{enumerate}[label=(\alph*)]
+  \item The rule of Theorem~\ref{thm:bs}, computed from the means $\Yb^{\mathrm e}_j$ with $z_j=\we_\dotj/(\we_\dotj+\kappa)$, is best among all unbiased linear premiums for $\mu_j$ computed from the single observations. Its mean squared error is \eqref{eq:bsmse}, and $\sum_j\we_\dotj P_j^*=\sum_j\we_\dotj\Yb_j^{\mathrm e}$.
+  \item Let $\Var(e_{jt})=\sigma^2/w_{jt}+\sigma_0^2$ with $w_{jt}>0$ and $\sigma_0^2>0$, and $w_0=\sigma^2/\sigma_0^2$. Then $\we_{jt}=w_{jt}w_0/(w_{jt}+w_0)$, which is smaller than both $w_{jt}$ and $w_0$, and $z_j$ is smaller than \eqref{eq:ceiling}.
+  \item In (b), a cohort with $T$ years and total volume $W$ has $\we_\dotj\le Ww_0/(W/T+w_0)$, with equality if and only if all its years have the same volume. The bound increases with $T$ and tends to $W$.
+\end{enumerate}
+\end{corollary}
+\status{proved below; (a) also checked in Lean, as Corollaries~\ref{cor:bscells} and~\ref{cor:balance} for any positive volumes; (b) and (c) on paper only.}
+\begin{proof}
+\emph{(a)} These are Corollaries~\ref{cor:bscells} and~\ref{cor:balance} and Theorem~\ref{thm:bs}, with $\we_{jt}$ in the place of $w_{jt}$.
+
+\emph{(b)} $\sigma^2/\we_{jt}=\sigma^2/w_{jt}+\sigma^2/w_0$, so $1/\we_{jt}=1/w_{jt}+1/w_0$. This is the formula, and it is larger than $1/w_{jt}$ and than $1/w_0$. Hence $\we_\dotj<T_jw_0$, and $x/(x+\kappa)$ increases with $x$. Dividing numerator and denominator of $T_jw_0/(T_jw_0+\kappa)$ by $T_jw_0/\tau^2$ gives the second form in \eqref{eq:ceiling}, since $\kappa\tau^2/(T_jw_0)=\sigma^2/(T_jw_0)=\sigma_0^2/T_j$.
+
+\emph{(c)} The function $f(x)=xw_0/(x+w_0)$ has second derivative $-2w_0^2/(x+w_0)^3<0$ for $x>0$, so it is strictly concave. By Jensen's inequality $\sum_tf(w_{jt})\le T\,f(W/T)=Ww_0/(W/T+w_0)$, with equality only if all $w_{jt}$ are equal. The last statement is seen from the formula.
+\end{proof}
+
+So for a given total volume, more years are better, and even years are better than uneven ones. In the model without $\sigma_0^2$ neither matters.
+
+\subsection{Any relation between the levels}
+
+By Proposition~\ref{prop:effective} the rest of the chapter can start from the means.
+
+\begin{definition}[Means with related levels]\label{def:levels}
+There are $J\ge2$ cohorts with means $\Yb_j=\mu_j+\varepsilon_j$. The levels $\mu_1,\dots,\mu_J$ have the same unknown mean $\mu$, finite variances and any covariances. The errors $\varepsilon_j$ have mean zero and variances $v_j>0$, and are uncorrelated with each other and with all levels. The variances and covariances do not depend on $\mu$.
+\end{definition}
+
+``Best'' now means best among the unbiased linear premiums computed from the means. The matrix $\Kb$ is positive definite, because $h\T\Kb h\ge\sum_jh_j^2v_j$. So the best weights are unique, and an equality between linear combinations of the means that holds with probability one is an equality between their weights: it holds for all data. The \emph{test} of Chapter~\ref{ch:factor} is unchanged: by Theorem~\ref{thm:linear}(b), weights that sum to one are best for a target with mean $\mu$ if and only if the error of the premium has the same covariance with each of $\Yb_1,\dots,\Yb_J$. If it passes, the error is uncorrelated with every contrast.
+
+\begin{theorem}[Error and total for any level covariances]\label{thm:levels}
+In the setting of Definition~\ref{def:levels} let $P_j^*$ be the best premium for $\mu_j$, $j=1,\dots,J$.
+\begin{enumerate}[label=(\alph*)]
+  \item Let $d_{jj}$ be the weight of $P_j^*$ on $\Yb_j$. Then
+  \[
+    \MSE(P_j^*)=d_{jj}\,v_j\qquad\text{and}\qquad 0<d_{jj}\le1 .
+  \]
+  \item Let $u_1,\dots,u_J$ be real numbers. Then $\sum_ju_jP_j^*=\sum_ju_j\Yb_j$ for all data if and only if $u_jv_j$ is the same for all $j$. In particular, if $v_j=\sigma^2/w_j$ with $\sigma^2>0$, then $\sum_jw_jP_j^*=\sum_jw_j\Yb_j$.
+\end{enumerate}
+\end{theorem}
+\status{proved below, on paper only; (b) for uncorrelated levels of equal variance is Corollary~\ref{cor:balance}, checked in Lean.}
+\begin{proof}
+\emph{(a)} $\Yb_j-P_j^*$ is a contrast, so by the test it is uncorrelated with the error $P_j^*-\mu_j$. And $\Yb_j-P_j^*=\varepsilon_j-(P_j^*-\mu_j)$. Hence
+\[
+  \MSE(P_j^*)=\Var(P_j^*-\mu_j)=\Cov(P_j^*-\mu_j,\varepsilon_j)=\Cov(P_j^*,\varepsilon_j)=d_{jj}v_j ,
+\]
+because $\varepsilon_j$ is uncorrelated with all levels and with the other errors. The own mean $\Yb_j$ is one of the premiums allowed and has mean squared error $v_j$, so $d_{jj}\le1$. The error of $P_j^*$ contains $\sum_id_{ji}\varepsilon_i$, where $d_{ji}$ is its weight on $\Yb_i$, and the rest of it depends on the levels only. So $\MSE(P_j^*)\ge\sum_id_{ji}^2v_i$. This is positive, because the weights sum to one and are therefore not all zero. Hence $d_{jj}>0$.
+
+\emph{(b)} Let $\lambda_j$ be the common value of $\Cov(P_j^*-\mu_j,\Yb_i)$ over $i$, which exists by the test. Since $\Cov(\Yb_j-\mu_j,\Yb_i)=\Cov(\varepsilon_j,\Yb_i)$ is $v_j$ for $i=j$ and 0 otherwise, the difference $Q=\sum_ju_j(\Yb_j-P_j^*)$ has
+\begin{equation}\label{eq:totalcov}
+  \Cov(Q,\Yb_i)=u_iv_i-\sum_ju_j\lambda_j .
+\end{equation}
+Suppose that $u_iv_i$ is the same for all $i$. Then so is $\Cov(Q,\Yb_i)$. $Q$ is a contrast, $Q=\sum_ih_i\Yb_i$ with $\sum_ih_i=0$, and therefore $\Var(Q)=\sum_ih_i\Cov(Q,\Yb_i)=0$. As $\Kb$ is positive definite, $h=0$, so $Q=0$ for all data. Conversely, if $Q=0$ for all data, the left side of \eqref{eq:totalcov} is zero for all $i$, and $u_iv_i=\sum_ju_j\lambda_j$ does not depend on $i$.
+\end{proof}
+
+Part (b) says three things about practice. The premiums reproduce the observed total for \emph{any} grouping, right or wrong, as long as the rule is computed as the best one for some level covariances and the assumed error variances are inversely proportional to the volumes: the proof uses only the covariances with which the rule was computed. They do not reproduce the cost of a single region, because $u_j=w_j$ in the region and $u_j=0$ outside it does not make $u_jv_j$ constant. And with a yearly part in the noise they reproduce the total with effective volumes, not with real ones. In Table~\ref{tab:groups:hist} both sides are \N{v.h.tot.eff} with effective volumes (and the means that belong to them). With real volumes the best premiums give \N{v.h.tot.prem} and the observed cost is \N{v.h.tot.obs}. Theorem~\ref{thm:total} says what it costs to force an equality.
+
+Part (a) needs uncorrelated errors. With correlated ones the own weight can exceed one (Section~\ref{sec:factor:example}).
+
+\subsection{Groups}
+
+\begin{definition}[Groups]\label{def:groups}
+In the setting of Definition~\ref{def:levels} let every cohort belong to one of a number of given groups, each with at least one cohort, and let
+\[
+  \mu_j=\mu+g_k+a_j\qquad\text{for cohort $j$ in group $k$}.
+\]
+The group levels $g_k$ and the own parts $a_j$ have mean zero and are uncorrelated with each other and with all errors, $\Var(g_k)=\gamma^2>0$ and $\Var(a_j)=\tau^2>0$. Put
+\[
+  z_j=\frac{\tau^2}{\tau^2+v_j},\qquad z_{(k)}=\sum_{j\text{ in }k}z_j,\qquad \Yb_{(k)}=\sum_{j\text{ in }k}\frac{z_j}{z_{(k)}}\Yb_j,\]
+\[
+  Z_k=\frac{\gamma^2}{\gamma^2+\tau^2/z_{(k)}},\qquad Z_\bullet=\sum_kZ_k .
+\]
+\end{definition}
+
+An index in brackets always names a group.
+
+\begin{theorem}[Groups in two steps]\label{thm:groups}
+In the setting of Definition~\ref{def:groups}:
+\begin{enumerate}[label=(\alph*)]
+  \item $\hat\mu=\sum_k\frac{Z_k}{Z_\bullet}\Yb_{(k)}$ is the best premium for $\mu$, with mean squared error $\gamma^2/Z_\bullet$.
+  \item $G_k=Z_k\Yb_{(k)}+(1-Z_k)\hat\mu$ is the best premium for the group level $\mu+g_k$, with
+  \begin{equation}\label{eq:groupmse}
+    \MSE(G_k)=\gamma^2(1-Z_k)+\frac{\gamma^2(1-Z_k)^2}{Z_\bullet}.
+  \end{equation}
+  \item For cohort $j$ in group $k$, $P_j^*=z_j\Yb_j+(1-z_j)G_k$ is the best premium for $\mu_j$, with
+  \begin{equation}\label{eq:twostepmse}
+    \MSE(P_j^*)=\tau^2(1-z_j)+(1-z_j)^2\,\MSE(G_k).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\status{proved below, on paper only; the weights of $\hat\mu$ in (a) also checked in Lean.}
+\begin{proof}
+All weights sum to one. Write $1_{i\in k}$ for the number that is 1 if cohort $i$ is in group $k$ and 0 otherwise. Since $\tau^2+v_i=\tau^2/z_i$, two means have
+\[
+  \Cov(\Yb_i,\Yb_{i'})=\gamma^2\text{ if they are different and in the same group,}\qquad \Var(\Yb_i)=\gamma^2+\frac{\tau^2}{z_i},
+\]
+and covariance zero if they are in different groups. For $i$ in group $k$ this gives $\Cov(\Yb_{(k)},\Yb_i)=\gamma^2+\frac{z_i}{z_{(k)}}\cdot\frac{\tau^2}{z_i}=\gamma^2+\frac{\tau^2}{z_{(k)}}=\frac{\gamma^2}{Z_k}$. So
+\begin{equation}\label{eq:groupcov}
+  \Cov(\Yb_{(k)},\Yb_i)=\frac{\gamma^2}{Z_k}\,1_{i\in k}\qquad\text{for all }i .
+\end{equation}
+
+\emph{(a)} If $i$ is in group $k$, only the term of that group counts: $\Cov(\hat\mu-\mu,\Yb_i)=\frac{Z_k}{Z_\bullet}\cdot\frac{\gamma^2}{Z_k}=\frac{\gamma^2}{Z_\bullet}$. This is the same for all $i$, so the test is passed. The error $\hat\mu-\mu$ is a constant plus $\hat\mu$, a weighted average of the $\Yb_i$, so its variance is the same average of these covariances, $\gamma^2/Z_\bullet$.
+
+\emph{(b)} The target has $\Cov(\mu+g_k,\Yb_i)=\gamma^2\,1_{i\in k}$. By \eqref{eq:groupcov} and (a),
+\[
+  \Cov(G_k-\mu-g_k,\Yb_i)=Z_k\frac{\gamma^2}{Z_k}1_{i\in k}+(1-Z_k)\frac{\gamma^2}{Z_\bullet}-\gamma^21_{i\in k}=(1-Z_k)\frac{\gamma^2}{Z_\bullet},
+\]
+the same for all $i$. The test is passed with $\lambda=(1-Z_k)\gamma^2/Z_\bullet$. The weights of $G_k$ on the cohorts of group $k$ add up to $Z_k+(1-Z_k)Z_k/Z_\bullet$. So \eqref{eq:msebest} gives
+\[
+  \MSE(G_k)=\gamma^2-\gamma^2\Bigl(Z_k+\frac{(1-Z_k)Z_k}{Z_\bullet}\Bigr)+\frac{(1-Z_k)\gamma^2}{Z_\bullet}=\gamma^2(1-Z_k)+\frac{\gamma^2(1-Z_k)^2}{Z_\bullet}.
+\]
+
+\emph{(c)} The error splits into a part for the cohort and a part for its group:
+\begin{equation}\label{eq:split}
+  P_j^*-\mu_j=A_j+(1-z_j)(G_k-\mu-g_k),\qquad A_j=z_j\varepsilon_j-(1-z_j)a_j .
+\end{equation}
+$A_j$ is uncorrelated with every mean and with $g_k$. For $\Yb_i$ with $i\ne j$ and for $g_k$ this is clear, since they contain neither $a_j$ nor $\varepsilon_j$. For $\Yb_j$ the covariance is $z_jv_j-(1-z_j)\tau^2$, which is zero because $z_j(\tau^2+v_j)=\tau^2$. So the error has the same covariances with the data as $(1-z_j)(G_k-\mu-g_k)$. By (b) these are equal, and the test is passed. Moreover $A_j$ is uncorrelated with $G_k-\mu-g_k$, so the variances of the two parts in \eqref{eq:split} add. The second is $(1-z_j)^2\MSE(G_k)$. The first is $z_j^2v_j+(1-z_j)^2\tau^2=z_j(1-z_j)\tau^2+(1-z_j)^2\tau^2=\tau^2(1-z_j)$.
+\end{proof}
+
+All factors lie between 0 and 1, so all weights are non-negative: with one grouping and uncorrelated errors, no rate goes down because another cohort's cost goes up. If there is only one group, $Z_\bullet=Z_1$ and $G_1=\hat\mu=\Yb_{(1)}$, and the theorem gives back Theorem~\ref{thm:bs}, as Proposition~\ref{prop:common} says it must.
+
+The split \eqref{eq:split} is the reason why the steps can be taken one at a time. The own factor removes everything in the cohort's own part that the data can say, whatever is then put in the place of the group level. If groups are themselves grouped, districts in regions in countries, say, the same step can be repeated. This is Theorem~4 of Taylor (1979) for a tree of any depth, there with known overall mean; we do not write it out.
+
+How far a region's premiums are from its observed cost can also be read off. Let $v_j=\sigma^2/w_j$ and $\kappa=\sigma^2/\tau^2$. Then $w_j(1-z_j)=\kappa z_j$, and for group $k$
+\[
+  \sum_{j\text{ in }k}w_j(P_j^*-\Yb_j)=\kappa\sum_{j\text{ in }k}z_j(G_k-\Yb_j)=\kappa z_{(k)}(G_k-\Yb_{(k)})=\kappa z_{(k)}(1-Z_k)(\hat\mu-\Yb_{(k)}).
+\]
+A region with experience better than the portfolio pays more than its observed cost.
+
+\begin{corollary}[A cohort without data]\label{cor:newcohort}
+In the setting of Definition~\ref{def:groups} let $a_0$ have mean zero, variance $\tau^2$ and covariance zero with all levels and errors, and let $g_0$ have mean zero, variance $\gamma^2$ and covariance zero with all levels, all errors and $a_0$.
+\begin{enumerate}[label=(\alph*)]
+  \item For a new cohort in group $k$, with level $\mu+g_k+a_0$, the best premium is $G_k$, with mean squared error $\tau^2+\MSE(G_k)$.
+  \item For a new cohort in a new group, with level $\mu+g_0+a_0$, the best premium is $\hat\mu$, with mean squared error $\tau^2+\gamma^2+\gamma^2/Z_\bullet$.
+\end{enumerate}
+\end{corollary}
+\SP
+\begin{proof}
+Use Proposition~\ref{prop:targets}(b): in (a) with the target $\mu+g_k$ and $e=a_0$, in (b) with the target $\mu$ and $e=g_0+a_0$. (Covariance zero with all levels includes the separate parts $g_k$ and $a_j$.)
+\end{proof}
+
+\begin{proposition}[Each group on its own]\label{prop:alone}
+In the setting of Definition~\ref{def:groups} let cohort $j$ be in group $k$, and let $\cP$ consist of the linear premiums whose weights add up to one over the cohorts of group $k$ and to zero over the cohorts of every other group. These are the linear premiums that would be unbiased for $\mu_j$ if the group levels $\mu+g_1,\mu+g_2,\dots$ were unknown numbers. The best premium in $\cP$ is $z_j\Yb_j+(1-z_j)\Yb_{(k)}$. Its mean squared error is $\tau^2(1-z_j)+(1-z_j)^2\tau^2/z_{(k)}$, which exceeds that of $P_j^*$ by
+\[
+  (1-z_j)^2\,\gamma^2(1-Z_k)^2\Bigl(\frac1{Z_k}-\frac1{Z_\bullet}\Bigr).
+\]
+\end{proposition}
+\SP
+\begin{proof}
+$\cP$ is closed under mixing, and the stated premium is in it. As in \eqref{eq:split} its error is $A_j+(1-z_j)(\Yb_{(k)}-\mu-g_k)$, and $A_j$ is uncorrelated with all the data and with $g_k$. By \eqref{eq:groupcov}, $\Cov(\Yb_{(k)}-\mu-g_k,\Yb_i)=(\gamma^2/Z_k-\gamma^2)1_{i\in k}$. So the covariance of the error with $\Yb_i$ is the same for all $i$ in a group. The difference of two members of $\cP$ has weights that sum to zero in every group, and is therefore uncorrelated with the error. All members of $\cP$ have mean $\mu$, so Theorem~\ref{thm:price} applies and the premium is best in $\cP$.
+The error of $\Yb_{(k)}$ as an estimate of $\mu+g_k$ is a weighted average of the $a_i+\varepsilon_i$ in the group, with variance $\sum_{i\text{ in }k}(z_i/z_{(k)})^2\,\tau^2/z_i=\tau^2/z_{(k)}$. This gives the mean squared error. For the last formula, $\tau^2/z_{(k)}=\gamma^2(1-Z_k)/Z_k$ by the definition of $Z_k$, and
+\[
+  \frac{\gamma^2(1-Z_k)}{Z_k}-\gamma^2(1-Z_k)-\frac{\gamma^2(1-Z_k)^2}{Z_\bullet}=\gamma^2(1-Z_k)^2\Bigl(\frac1{Z_k}-\frac1{Z_\bullet}\Bigr).\qedhere
+\]
+\end{proof}
+
+So this rule is a step of the staircase (Theorem~\ref{thm:stairs}): its class lies inside the unbiased linear premiums. It does not contain $\gamma^2$, and it is what the best rule tends to when $\gamma^2$ grows without limit, since then $Z_k\to1$. For cohort~2 in the corner the price is $0.25\cdot450\cdot0.64\cdot(5-\tfrac{15}8)=225$, the difference between 900 and 675.
+
+\begin{proposition}[Leaving the groups out]\label{prop:ignore}
+In the setting of Definition~\ref{def:groups} let $\psi=\gamma^2/(\gamma^2+\tau^2)$ be the groups' share of the level variance, and let $n$ be the number of cohorts in the largest group. Consider the rule of Theorem~\ref{thm:bs} computed with $\tau^2+\gamma^2$ in the place of $\tau^2$, as if the levels were uncorrelated, and put
+\[
+  B(n)=\frac{(2+(n-2)\psi)^2}{4(1-\psi)(1+(n-1)\psi)} .
+\]
+\begin{enumerate}[label=(\alph*)]
+  \item For each cohort its mean squared error is at most $B(n)$ times that of $P_j^*$.
+  \item For a new cohort in group $k$, as in Corollary~\ref{cor:newcohort}(a), its collective estimate has at most $B(n+1)$ times the mean squared error of $G_k$.
+\end{enumerate}
+\end{proposition}
+\SP
+\begin{proof}
+\emph{(a)} Let $d$ be weights that sum to one, and let $h_i=d_i$ for $i\ne j$ and $h_j=d_j-1$. The error of the premium with weights $d$ is $\sum_ih_i(\mu_i-\mu)+\sum_id_i\varepsilon_i$. Its variance is
+\[
+  \gamma^2\sum_k\Bigl(\sum_{i\text{ in }k}h_i\Bigr)^2+\tau^2\sum_ih_i^2+\sum_id_i^2v_i
+  \qquad\text{in truth, and}\qquad
+  (\tau^2+\gamma^2)\sum_ih_i^2+\sum_id_i^2v_i
+\]
+if the levels are believed to be uncorrelated with variance $\tau^2+\gamma^2$. By the Cauchy--Schwarz inequality $0\le(\sum_{i\text{ in }k}h_i)^2\le n\sum_{i\text{ in }k}h_i^2$. So the true level part is at least $\tau^2\sum_ih_i^2$ and at most $(\tau^2+n\gamma^2)\sum_ih_i^2$, which is $1-\psi$ and $1+(n-1)\psi$ times the believed one. The noise parts are equal, and 1 lies between these two factors. Hence the true mean squared error of every unbiased linear premium lies between $\theta_-=1-\psi$ and $\theta_+=1+(n-1)\psi$ times the believed one. The rule is best under the belief, so Theorem~\ref{thm:wrong}(b) applies, with $\theta_-+\theta_+=2+(n-2)\psi$.
+
+\emph{(b)} The error is now $\sum_id_i(\mu_i-\mu)-(g_k+a_0)+\sum_id_i\varepsilon_i$. This is the same expression with one more level, the new cohort's, which has coefficient $-1$ and belongs to group $k$; no group has more than $n+1$ levels. Under the belief the new level is uncorrelated with the data, so the best premium for it is the collective estimate, by Theorem~\ref{thm:bs}(a) and Proposition~\ref{prop:targets}(b). The rest is as in (a).
+\end{proof}
+
+This is the bound of Corollary~\ref{cor:wrong}(a) for equal correlations, with the size of the largest group in the place of the number of cohorts. It grows without limit when $n$ grows: in large groups, leaving out a shared level can be expensive.
+
+\subsection{Crossed levels}
+
+\begin{definition}[Two groupings]\label{def:crossed}
+In the setting of Definition~\ref{def:levels} let every cohort belong to one group in each of two groupings, group $k$ of the first and group $l$ of the second, and let
+\[
+  \mu_j=\mu+g^{(1)}_k+g^{(2)}_l+a_j .
+\]
+All $g^{(1)}_k$, $g^{(2)}_l$ and $a_j$ have mean zero and are uncorrelated with each other and with all errors. Their variances are $\gamma_1^2\ge0$, $\gamma_2^2\ge0$ and $\tau^2>0$.
+\end{definition}
+
+By Proposition~\ref{prop:add} the covariance of $\Yb_i$ and $\Yb_j$, $i\neq j$, is $\gamma_1^2$ if the cohorts share the first group, plus $\gamma_2^2$ if they share the second, and $\Var(\Yb_j)=\gamma_1^2+\gamma_2^2+\tau^2+v_j$. For a cohort without data, in group $k$ and group $l$, the target is $m=\mu+g^{(1)}_k+g^{(2)}_l+a_0$ with a new own part $a_0$ of mean zero and variance $\tau^2$, uncorrelated with all levels and errors. If $g_k^{(1)}$ or $g_l^{(2)}$ occurs nowhere in the data, that is no obstacle: its covariances with the data are zero. Theorem~\ref{thm:linear} gives the best rate in all these cases, and Theorem~\ref{thm:levels} its error and the total for the cohorts with data. If one grouping is finer than the other, the levels form a tree and the factors come in a chain, as described after Theorem~\ref{thm:groups}. If the table is full and all means are equally precise, there are three factors:
+
+\begin{theorem}[A full table with equal errors]\label{thm:fulltable}
+In the setting of Definition~\ref{def:crossed} let there be $A\ge2$ groups in the first grouping (rows) and $B\ge2$ in the second (columns), exactly one cohort in each of the $AB$ cells, and $v_j=v$ for all cohorts. Write $\Yb_{kl}$ for the mean in row $k$ and column $l$, $R_k$ for the plain average of row $k$, $C_l$ for that of column $l$, and $M$ for that of all cells. The best premium for the level $\mu_{kl}$ is
+\[
+  P_{kl}^*=M+z_{\mathrm r}(R_k-M)+z_{\mathrm c}(C_l-M)+z_{\mathrm i}(\Yb_{kl}-R_k-C_l+M),
+\]
+\[
+  z_{\mathrm r}=\frac{B\gamma_1^2+\tau^2}{B\gamma_1^2+\tau^2+v},\qquad z_{\mathrm c}=\frac{A\gamma_2^2+\tau^2}{A\gamma_2^2+\tau^2+v},\qquad z_{\mathrm i}=\frac{\tau^2}{\tau^2+v},
+\]
+and its mean squared error is
+\[
+  \frac{v}{AB}\Bigl(1+(A-1)z_{\mathrm r}+(B-1)z_{\mathrm c}+(A-1)(B-1)z_{\mathrm i}\Bigr).
+\]
+\end{theorem}
+\status{proved below; also checked in Lean, the mean squared error there as the sum over all cells.}
+\begin{proof}
+Let $R_k^\mu$, $C_l^\mu$ and $M^\mu$ be the same averages computed from the true levels $\mu_{kl}$ instead of the means. Let $1_{k=k'}$ be 1 if $k=k'$ and 0 otherwise. For the means,
+\[
+  \Cov(\Yb_{kl},\Yb_{k'l'})=\gamma_1^2\,1_{k=k'}+\gamma_2^2\,1_{l=l'}+(\tau^2+v)\,1_{k=k'}1_{l=l'} .
+\]
+Averaging over a row, a column, and all cells,
+\begin{align*}
+  \Cov(R_k,\Yb_{k'l'})&=\Bigl(\gamma_1^2+\tfrac{\tau^2+v}B\Bigr)1_{k=k'}+\tfrac{\gamma_2^2}B,\\
+  \Cov(C_l,\Yb_{k'l'})=\tfrac{\gamma_1^2}A+\Bigl(\gamma_2^2+\tfrac{\tau^2+v}A\Bigr)1_{l=l'},\\
+  \Cov(M,\Yb_{k'l'})&=\tfrac{\gamma_1^2}A+\tfrac{\gamma_2^2}B+\tfrac{\tau^2+v}{AB}.
+\end{align*}
+Subtracting,
+\begin{align*}
+  \Cov(R_k-M,\Yb_{k'l'})&=\tfrac1B\bigl(B\gamma_1^2+\tau^2+v\bigr)\bigl(1_{k=k'}-\tfrac1A\bigr),\\
+  \Cov(C_l-M,\Yb_{k'l'})&=\tfrac1A\bigl(A\gamma_2^2+\tau^2+v\bigr)\bigl(1_{l=l'}-\tfrac1B\bigr),\\
+  \Cov(\Yb_{kl}-R_k-C_l+M,\Yb_{k'l'})&=(\tau^2+v)\bigl(1_{k=k'}-\tfrac1A\bigr)\bigl(1_{l=l'}-\tfrac1B\bigr).
+\end{align*}
+In the last line the terms with $\gamma_1^2$ and $\gamma_2^2$ cancel. The errors are uncorrelated with the levels, so the same formulas with $v=0$ give the covariances of $R_k^\mu-M^\mu$, $C_l^\mu-M^\mu$ and $\mu_{kl}-R_k^\mu-C_l^\mu+M^\mu$ with $\Yb_{k'l'}$. Each is therefore the matching factor times the covariance of the observed counterpart: $z_{\mathrm r}$ in the first line, $z_{\mathrm c}$ in the second and $z_{\mathrm i}$ in the third. In other words, the three differences
+\[
+  z_{\mathrm r}(R_k-M)-(R_k^\mu-M^\mu),\ \ z_{\mathrm c}(C_l-M)-(C_l^\mu-M^\mu),\ \  z_{\mathrm i}(\Yb_{kl}-R_k-C_l+M)-(\mu_{kl}-R_k^\mu-C_l^\mu+M^\mu)
+\]
+are uncorrelated with all the data. The error $P^*_{kl}-\mu_{kl}$ is their sum plus $M-M^\mu$, which is the average of all errors $\varepsilon$ and has covariance $v/(AB)$ with every $\Yb_{k'l'}$. So the error of $P^*_{kl}$ has covariance $v/(AB)$ with all the data. The weights of $P_{kl}^*$ sum to one, because those of $M$ do and those of the three brackets sum to zero. The test is passed.
+
+By Theorem~\ref{thm:levels}(a) the mean squared error is $v$ times the weight on $\Yb_{kl}$. That weight is $\frac1{AB}$ in $M$, $\frac1B$ in $R_k$ and $\frac1A$ in $C_l$, in total
+\[
+  \tfrac1{AB}+z_{\mathrm r}\tfrac{A-1}{AB}+z_{\mathrm c}\tfrac{B-1}{AB}+z_{\mathrm i}\tfrac{(A-1)(B-1)}{AB}.\qedhere
+\]
+\end{proof}
+
+So a row's difference from the average is trusted with one factor, a column's with another, and what is left of the cell with a third. With three regions, four types, the variances of this chapter and $v=900$ the factors are $z_{\mathrm r}=2700/3600=0.75$, $z_{\mathrm c}=1500/2400=0.625$ and $z_{\mathrm i}=0.5$, and the mean squared error is $75\,(1+1.5+1.875+3)=\N{v.t.m}$. The rule that leaves both groupings out has \N{v.t.ign}, \N{v.t.ign.loss}\,\% more.
+
+\begin{proposition}[An empty cell in a table of two by two]\label{prop:emptycell}
+In the setting of Definition~\ref{def:crossed} let there be two rows and two columns, one cohort with data in each of three cells and none in the fourth, and $v_j=v$ for the three. Put $q=\tau^2+v$ and $D=4\gamma_1^2\gamma_2^2+4(\gamma_1^2+\gamma_2^2)q+3q^2$. The best premium for a cohort in the empty cell has the weights
+\[
+  \frac{4\gamma_1^2\gamma_2^2+4\gamma_1^2q+q^2}{D},\qquad \frac{4\gamma_1^2\gamma_2^2+4\gamma_2^2q+q^2}{D},\qquad \frac{q^2-4\gamma_1^2\gamma_2^2}{D}
+\]
+on the cell in the same row, the cell in the same column and the opposite cell.
+\end{proposition}
+\status{proved below; also checked in Lean.}
+\begin{proof}
+Write $\alpha=\gamma_1^2$ and $\beta=\gamma_2^2$, and $d_1,d_2,d_3$ for the three weights. The numerators add up to $4\alpha\beta+4(\alpha+\beta)q+3q^2=D$, so the weights sum to one. The first and the third cell share a column, the second and the third a row, and the first and the second nothing. The target has covariance $\alpha$ with the first, $\beta$ with the second and 0 with the third. The covariances of the error with the three means are
+\[
+  (\alpha+\beta+q)d_1+\beta d_3-\alpha,\qquad (\alpha+\beta+q)d_2+\alpha d_3-\beta,\qquad (\alpha+\beta+q)d_3+\beta d_1+\alpha d_2 .
+\]
+Multiplied by $D$, each of them is $q(2\alpha+q)(2\beta+q)=4\alpha\beta q+2(\alpha+\beta)q^2+q^3$. For the first,
+\begin{align*}
+  &(\alpha+\beta+q)(4\alpha\beta+4\alpha q+q^2)+\beta(q^2-4\alpha\beta)-\alpha\bigl(4\alpha\beta+4(\alpha+\beta)q+3q^2\bigr)\\
+  &\qquad=4\alpha\beta q+(2\alpha+2\beta)q^2+q^3 ,
+\end{align*}
+since the terms $4\alpha^2\beta$, $4\alpha\beta^2$ and $4\alpha^2q$ cancel. The second follows by exchanging $\alpha$ and $\beta$. For the third,
+\[
+  (\alpha+\beta+q)(q^2-4\alpha\beta)+\beta(4\alpha\beta+4\alpha q+q^2)+\alpha(4\alpha\beta+4\beta q+q^2)=4\alpha\beta q+2(\alpha+\beta)q^2+q^3 .
+\]
+So the test is passed.
+\end{proof}
+
+When $q$ is small compared with the group variances, the weights are close to $1$, $1$ and $-1$. That is the additive tariff: same row plus same column minus the opposite cell. Credibility shrinks it. The opposite cell has a negative weight as soon as $q<2\gamma_1\gamma_2$. So with two groupings, unlike with one, a rate \emph{can} go down when another cohort's cost goes up, although all errors are uncorrelated. With the variances of this chapter it does not happen in such a table, because $2\gamma_1\gamma_2=600$ and $q$ is larger than $\tau^2=900$.
+
+\section{What is open}\label{sec:groups:open}
+
+\begin{question}[When can a crossed table be solved in steps?]\label{q:steps}
+\emph{What is known.} If one of the groupings is finer than the other, the steps are those of a tree. In a full table with equal errors there are three factors (Theorem~\ref{thm:fulltable}). For other tables we know only the linear system.
+
+\emph{What would settle it.} A condition on the table and on the volumes that is necessary and sufficient for the best rates to be built from averages of rows, columns and cells with one factor each; or a simple rule in steps together with a bound on its price.
+\end{question}
+
+\begin{question}[What does a wrong grouping cost?]\label{q:wronggroup}
+\emph{What is known.} Leaving a grouping out costs at most the factor in Proposition~\ref{prop:ignore}. For a grouping that is wrong but was \emph{not} chosen from the same data, Theorem~\ref{thm:wrong} gives a bound once the smallest and largest ratios of true to believed error are found. In the whole portfolio the bound for leaving the regions out is \N{v.g.bound4}, while the largest factor that occurs for a cohort with data is about 1.08. So it is far from sharp there.
+
+\emph{What would settle it.} The largest possible loss, as a function of $\psi$, the sizes of the groups and the own factors. For groups that were chosen from the same data the question is a different one and belongs to Chapter~13.
+\end{question}
+
+\begin{question}[How large is the noise that volume does not remove?]\label{q:sigma0}
+The ceiling \eqref{eq:ceiling} depends on $\sigma_0^2/\tau^2$ alone.
+
+\emph{What is known.} With known variances, everything in Section~\ref{sec:groups:years}. That such a part exists in real experience has been argued for a long time (see the sources), and it matters more for the stated precision than for the rates in the example here.
+
+\emph{What would settle it.} Estimates of $\sigma_0^2$ next to $\sigma^2$ and $\tau^2$ from real portfolios with large cohorts, with their uncertainty. They would answer for those portfolios only.
+\end{question}
+
+\section{Sources and credit}\label{sec:groups:sources}
+
+Nothing in this chapter is claimed as new.
+\begin{itemize}
+  \item \emph{Noise that volume does not remove.} Meyers (1985, Sections 3 to 5 and Appendix~B read) has it for one insured with a known mean: the variance of the experience falls more slowly than in proportion to its size $E$, and the factor becomes $E/(EJ+K)$, which stays below $1/J$ (his $J$ is not our number of cohorts). Effective volumes are only another way of writing known unequal variances, and Proposition~\ref{prop:effective} is Proposition~\ref{prop:means}, whose sources are given in Chapter~\ref{ch:best}. We have not traced who first wrote the ceiling \eqref{eq:ceiling} for several years.
+  \item \emph{Groups in two steps.} The model is the hierarchical model of Jewell (1975, not read). Taylor (1979, read) derives the estimator for a tree of any depth as a chain of one-step credibility estimators, by repeated projection, and gives Jewell's factors as a special case. His argument is for a known overall mean. For the unknown mean he prints a formula that, as we read it, cannot be meant literally; the version here is proved directly. Bühlmann and Gisler (2005, Chapter~6, not read except for the part on estimation) treat the model in a textbook, and Norberg (1986, not read) is often cited for it. Where the mean squared errors \eqref{eq:groupmse} and \eqref{eq:twostepmse} were first given was not traced. A recent use with two levels, vehicles in a fleet, is Desjardins, Dionne and Lu (2021, read), with claim counts and a rule that is not linear.
+  \item \emph{The total (Theorem~\ref{thm:levels}(b)).} Gisler (1987, read) states for the hierarchical model that the premiums, weighted by the volumes, add up to the observed cost whatever the variances of the levels are, says that he learned it from Bühlmann, and notes that the corresponding statement at higher levels fails in general. He prints no proof. That the property holds for any covariances of the levels, and for no other volumes, is a few lines of our own from the test. In mixed models for the analysis of variance, Searle (1997, seen only as an abstract) shows that certain sums of best predictors are zero, which is a relative of this result. For estimates of small areas Bell, Datta and Ghosh (2013, read) give a necessary and sufficient condition for an extended regression to keep given totals by itself.
+  \item \emph{The error as the own weight times the own error variance (Theorem~\ref{thm:levels}(a))} has the form of a familiar fact about linear smoothers, where the variance of a fitted value is the noise variance times an element of the matrix that maps data to fitted values. We did not trace it for unknown $\mu$ and unequal variances.
+  \item \emph{Leaving the groups out (Proposition~\ref{prop:ignore})} is a short step from Theorem~\ref{thm:wrong}, with the sources given there. We have not searched for this case in the literature. Proposition~\ref{prop:alone} is Theorem~\ref{thm:bs} used within one group, with its price added.
+  \item \emph{Crossed levels.} The model is the crossed classification credibility model of Dannenburg (1995, not read), as reported by Goulet (1998, Section~8 read). Goulet gives the premium as the solution of a linear system for the effects. For a full table with equal errors, splitting the data into average, rows, columns and rest is the classical analysis of variance with two factors; the three-factor formula was worked out for this project, and whether Dannenburg states it is not known to us. The empty cell in a table of two by two was not traced.
+\end{itemize}

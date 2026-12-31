@@ -1,7 +1,7 @@
 \chapter{Notation}\label{app:notation}
 
 Random quantities that we observe are written $Y$; $\mu$ is used only for true levels. A star marks what is best. A bar marks a volume-weighted mean (in $\Kb$, the covariance matrix of the means).
-The letters in this table keep their meaning throughout, and letters reserved for later parts are listed so that they are not reused. Three have a second, local use, where it is said: $s$ and $t$ as real numbers, $c$ as a constant, and $e$ without an index as an added error. Letters that are not in the table are introduced where they are used and may mean something else elsewhere.
+The letters in these tables keep their meaning throughout, and letters reserved for later parts are listed so that they are not reused. Three have a second, local use, where it is said: $s$ and $t$ as real numbers, $c$ as a constant, and $e$ without an index as an added error. Letters that are not in the tables are introduced where they are used and may mean something else elsewhere.
 
 \begin{center}\small
 \begin{tabular}{@{}l p{7.6cm} p{3.6cm}@{}}
@@ -10,13 +10,14 @@ Symbol & Meaning & Bühlmann and Gisler (2005)\\
 \midrule
 $j\le J$; $t\le T$ & cohort (a rate to set); year & $i$, contract; $j$, year\\
 $Y_{jt}$, $w_{jt}$ & observed cost per unit of volume; volume & $X_{ij}$, $w_{ij}$\\
+$\we_{jt}$, $\we_\dotj$; $w_0$ & effective volume $\sigma^2/\Var(e_{jt})$, its sum over the years; its upper limit $\sigma^2/\sigma_0^2$ & \\
 $w_\dotj$, $w_\dotall$ & total volume of cohort $j$; of all cohorts & $w_{i\bullet}$, $w_{\bullet\bullet}$\\
 $\Yb_j$ & cohort mean $\sum_t w_{jt}Y_{jt}/w_\dotj$ & $X_i$\\
 $\mu$; $\mu_j=\mu+a_j$ & overall level; true level of cohort $j$ & $\mu_0$; $\mu(\Theta_i)$\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Error terms, all with mean zero}}\\
 $a_j$ & level of cohort $j$, variance $\tau^2$ & $\mu(\Theta_i)-\mu_0$\\
-$e_{jt}$ & noise, variance $\sigma^2/w_{jt}$ & $X_{ij}-\mu(\Theta_i)$\\
+$e_{jt}$ & noise, variance $\sigma^2/w_{jt}$, in Chapter~\ref{ch:groups} also $\sigma^2/w_{jt}+\sigma_0^2$ & $X_{ij}-\mu(\Theta_i)$\\
 $\varepsilon_j$ & error of the cohort mean, $\Yb_j-\mu_j$ (without index in Chapter~\ref{ch:one}) & $X_i-\mu(\Theta_i)$\\
 $\lambda_j s_t$ & year shock $s_t$, variance $\omega^2$, with loading $\lambda_j$ & \\
 $\kappa=\sigma^2/\tau^2$ & the volume at which own data get half the weight & $\kappa$\\
@@ -35,15 +36,27 @@ $h$, $h\T y$ & weights and value of a contrast, a rule with mean zero for every 
 $\xi_k$; $\xi_\bullet$ & given numbers that weight several targets or rates; their sum & \\
 $P^*$, $d^*$ & best premium of a class; its weights & \\
 $\cP$, $\cU$ & a class of premiums; the unbiased linear premiums & \\
+\bottomrule
+\end{tabular}
+
+\begin{tabular}{@{}l p{7.6cm} p{3.6cm}@{}}
+\toprule
+Symbol & Meaning & Bühlmann and Gisler (2005)\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Rules}}\\
 $b_j$; $\hat\mu$ & portfolio weights, sum one; collective estimate $\sum_jb_j\Yb_j$ & $\alpha_i/\alpha_\bullet$\\
 $z_j$ & credibility factor in $z_j\Yb_j+(1-z_j)\hat\mu$ & $\alpha_i$\\
 \midrule
-\multicolumn{3}{@{}l}{\emph{Reserved for Parts II and III}}\\
+\multicolumn{3}{@{}l}{\emph{Groups (Chapter~\ref{ch:groups})}}\\
 $g_k$, $\gamma^2$ & level shared within group $k$ and its variance; $g$ without an index is shared by all cohorts & \\
+$g^{(1)}_k$, $g^{(2)}_l$; $\gamma_1^2$, $\gamma_2^2$ & the same for two crossed groupings & \\
+$z_{(k)}$, $\Yb_{(k)}$ & sum of the factors $z_j$ in group $k$; mean of the group with these weights & \\
+$Z_k$, $G_k$ & credibility factor and rate of group $k$ & \\
+$\psi$ & share of the level variance that is common to a group & \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Reserved for later parts}}\\
 $\zeta_{jt}$, $\delta^2$ & drift and the variance of its yearly step & \\
-$\phi$; $\psi$ & dispersion in a variance function; share of the level variance that is common to a group & \\
+$\phi$ & dispersion in a variance function & \\
 $\kappa_3,\kappa_4$ & not used: cumulants are written $\operatorname{cum}_3$, $\operatorname{cum}_4$ & \\
 hat & on a parameter: estimated from data & \\
 $\hat P$ & a premium computed with estimated parameters & \\
@@ -63,7 +76,7 @@ An observation is the mean plus the columns that a chapter uses, for example
 \[
   Y_{jt}=\texttt{mean}+\texttt{level}+\texttt{noise}.
 \]
-The last seven columns are for Chapter~5.
+The last seven columns are for Chapter~\ref{ch:groups}.
 \begin{itemize}
   \item \texttt{region} (1 to 3) and \texttt{type} (1 to 4) are labels, given in Table~\ref{tab:data:groups}.
   \item \texttt{first} and \texttt{last} are the years in which a cohort counts as observed when unequal histories are studied: cohort~1 in years 5 and 6, every other cohort in years 1 to 6.
