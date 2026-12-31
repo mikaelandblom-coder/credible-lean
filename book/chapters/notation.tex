@@ -57,14 +57,23 @@ Lagrange multiplier of Chapter~\ref{ch:best} (the letter $\nu_k$ is used when th
 \chapter{The simulated portfolio}\label{app:data}
 
 The file \texttt{portfolio.csv} has one row for each of ten cohorts and six years. An observation is a claims cost per policy-year in euros; volumes are in thousands of policy-years.
-The columns are \texttt{cohort}, \texttt{year}, \texttt{volume}, \texttt{loading} ($\lambda_j$), \texttt{mean} ($\mu$), \texttt{level} ($a_j$), \texttt{noise} ($e_{jt}$) and
-\texttt{shock} ($\lambda_js_t$, already multiplied by the loading). An observation is the mean plus the columns that a chapter uses, for example
+The columns are \texttt{cohort}, \texttt{year}, \texttt{volume}, \texttt{loading} ($\lambda_j$), \texttt{mean} ($\mu$), \texttt{level} ($a_j$), \texttt{noise} ($e_{jt}$),
+\texttt{shock} ($\lambda_js_t$, already multiplied by the loading), \texttt{region}, \texttt{type}, \texttt{first}, \texttt{last}, \texttt{yearly}, \texttt{group} and \texttt{group2}.
+An observation is the mean plus the columns that a chapter uses, for example
 \[
   Y_{jt}=\texttt{mean}+\texttt{level}+\texttt{noise}.
 \]
-The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$ and $\omega^2=400$, so $\kappa=10$. All terms are independent draws from centred gamma distributions and are skewed to the right: shape 4 for the levels and the shocks, shape $2w_{jt}$ for the noise.
-Table~\ref{tab:data:volumes} gives the volumes and loadings. With the parameters they determine every mean squared error that the text gives for this portfolio; the observed costs that the text uses are printed in the chapters.
-The file, the script and the full design, with laws, seed and reasons, are in the folder \texttt{book/data} of \url{https://github.com/mikaelandblom-coder/credible-lean}. The design was written before the portfolio was drawn. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
+The last seven columns are for Chapter~5.
+\begin{itemize}
+  \item \texttt{region} (1 to 3) and \texttt{type} (1 to 4) are labels, given in Table~\ref{tab:data:groups}.
+  \item \texttt{first} and \texttt{last} are the years in which a cohort counts as observed when unequal histories are studied: cohort~1 in years 5 and 6, every other cohort in years 1 to 6.
+  \item \texttt{yearly} is a second part of the noise, one draw per cohort and year, with variance $\sigma_0^2$ whatever the volume. The noise is then \texttt{noise}${}+{}$\texttt{yearly}, with variance $\sigma^2/w_{jt}+\sigma_0^2$.
+  \item \texttt{group} is a level shared by the cohorts of a region, with variance $\gamma_1^2$, and \texttt{group2} a level shared by the cohorts of a type, with variance $\gamma_2^2$. The column \texttt{level} is then the part that a cohort has alone.
+\end{itemize}
+The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$, $\sigma_0^2=300$, $\gamma_1^2=450$ and $\gamma_2^2=200$; without the new terms $\kappa=\sigma^2/\tau^2=10$. All terms are independent draws from centred gamma distributions and are skewed to the right: shape $2w_{jt}$ for the noise, shape 4 for all others.
+A cost made of \texttt{mean}, \texttt{level} and \texttt{noise} is positive by construction. With \texttt{shock}, \texttt{yearly}, \texttt{group} or \texttt{group2} added, it can in principle be negative. In the file as drawn, every cost is positive with \texttt{shock} added, with \texttt{yearly} added, with \texttt{group} added, and with \texttt{group} and \texttt{group2} added.
+Table~\ref{tab:data:volumes} gives the volumes and loadings. With the parameters, Table~\ref{tab:data:groups} and the years of observation they determine every mean squared error that the text gives for this portfolio; the observed costs that the text uses are printed in the chapters.
+The file, the script and the full design, with laws, seed and reasons, are in the folder \texttt{book/data} of \url{https://github.com/mikaelandblom-coder/credible-lean}. Each version of the design was written before the columns that it added were drawn; the last seven columns were chosen after the others had been seen, and adding them changed no earlier number. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}r rrrrrr r r@{}}
@@ -84,6 +93,19 @@ Cohort $j$ & Year 1 & Year 2 & Year 3 & Year 4 & Year 5 & Year 6 & $w_\dotj$ & $
 \bottomrule
 \end{tabular}
 \caption{The volumes $w_{jt}$ in thousands of policy-years, and the loadings of the year shock.}\label{tab:data:volumes}
+\end{table}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l cccc@{}}
+\toprule
+ & Type 1 & Type 2 & Type 3 & Type 4\\
+\midrule
+Region 1 & 1 & 3 & 6 & 9\\
+Region 2 & 2 & --- & 5 & 10\\
+Region 3 & 4 & 8 & 7 & ---\\
+\bottomrule
+\end{tabular}
+\caption{The cohort in each combination of region and type; two combinations are empty.}\label{tab:data:groups}
 \end{table}
 
 All numbers about this portfolio are computed without intermediate rounding from the values in the file and are then rounded for print.
