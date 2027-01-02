@@ -178,7 +178,7 @@ Results against Lean, and what Lean should prove: `notes/book-results.md`.
 **Proposals for the owner (steering files, not touched)**
 - CI: done 2026-12-30 (owner agreed). The step "Build the book" checks the data and numbers and builds the PDF, at `/latest/?book`.
 - `CLAUDE.md` and the skills name the book and say what is no longer maintained: done 2026-12-30 (`CLAUDE.md`, "Book only").
-- Papers wanted as PDF: Mowbray (1914) for chapter 1. (Bühlmann and Straub 1970 read in the German original 2026-12-30, §10fm.) (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
+- (Mowbray 1914 read 2027-01-02, §10fs.) (Bühlmann and Straub 1970 read in the German original 2026-12-30, §10fm.) (De Vylder 1976, Wen, Wu and Zhou 2009, Bates and Granger 1969 and Whitney 1918 read 2026-12-30, `studies/literature.md` §10fg.)
 
 ## 11. How it looks (owner, 2026-12-30)
 - **Figures only where they help.** A figure must show something that is hard to see in the text or a table; "a chapter should have a chart" is no reason. Part I has six, and each has a job:

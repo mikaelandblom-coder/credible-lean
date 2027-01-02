@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-899 papers: 290 full text, 446 abstract only, 113 not read, 50 not stated; 182 in references.tex.
+900 papers: 291 full text, 446 abstract only, 113 not read, 50 not stated; 182 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -602,6 +602,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Morris and Tang | 2011 | Estimating random effects via adjustment for density maximization | §10cz | full text | no |
 | Morris and Lysy | 2012 | Shrinkage estimation in multilevel Normal models | §10cz | full text | no |
 | Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au, §10cf, §10cz, §10dz, §10fr | full text | yes |
+| Mowbray, A. H. | 1914 | How extensive a payroll exposure is necessary to give a dependable pure premium | §10fs | full text | no |
 | Murphy | 1994 | Unbiased loss development factors | §10bk, §10bm | full text | yes |
 | NAAJ, and Pitselis | 2024 |  | §10fa | abstract only | no |
 | Nahi & Weiss | 1978 | Bounding filter: a simple solution to lack of exact a priori statistics | §10cs | abstract only | no |
