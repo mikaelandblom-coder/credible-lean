@@ -16,8 +16,8 @@ covariance `Shock.K a` (`cohortAgg_transpose_mul_cellCov_mul_cohortAgg`).
   predictor on the cohort means is the best one from the cells (`Core.blup_cells_eq_cohortAgg_mulVec`).
 * `blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`: and only then, if it is to hold for every
   target (Finding 120).
-* `volumeMeans_best_iff`: for one shock with loadings and volume-weighted means this says: iff every
-  cohort that is hit has constant volumes (book, `prop:shockmeans`).
+* `volumeMeans_best_iff`: for volume-weighted means this says: iff every cohort whose
+  shock has positive variance has constant volumes (book, `prop:shockmeans`).
 * `blup_cellCov_add_perDesign`: with one mean per period, a further shared period term (any `G`) moves
   no weight (Finding 124).
 
@@ -178,19 +178,19 @@ theorem blup_cells_eq_cohortAgg_mulVec_blupWeight_iff [Nonempty T] [Nonempty J] 
   rw [Core.blup_cells_eq_cohortAgg_mulVec_forall_iff M.cellCov_posDef ha M.τ2_pos.ne',
     M.cellCov_mul_cohortAgg_const_iff ha]
 
-/-- **Means under a shock with loadings** (book, `prop:shockmeans`): one shock a year with variance
-`ω² > 0` and loadings `λⱼ`, volume-weighted cohort means, all cohorts observed in the same years. For
+/-- **Means under a shock** (book, `prop:shockmeans`): volume-weighted cohort means, all cohorts
+observed in the same years, any shock covariance `C` between the cohorts, new in every year. For
 every cohort the best premium from the means is best among all premiums from the single observations
-iff every cohort with `λⱼ ≠ 0` has the same volume in every year. Noise per unit of volume may
-differ between cohorts, as in the book. -/
-theorem volumeMeans_best_iff [Nonempty T] [Nonempty J] {lam : J → ℝ} {ω2 : ℝ} (hω : 0 < ω2)
-    (hC : M.C = ω2 • vecMulVec lam lam) :
+iff every cohort whose shock has positive variance `Cⱼⱼ` has the same volume in every year. One
+shock with loadings `λⱼ` is `C = ω²λλᵀ`, where `Cⱼⱼ > 0` says `λⱼ ≠ 0`. Noise per unit of volume
+may differ between cohorts, as in the book. -/
+theorem volumeMeans_best_iff [Nonempty T] [Nonempty J] :
     let a : J → T → ℝ := fun j t => M.w j t / ∑ s, M.w j s
     (∀ k, ∀ d : J × T → ℝ, ∑ x, d x = 1 →
         Core.predMse M.cellCov (Core.cohortTarget M.τ2 k) M.τ2
             (Core.cohortAgg a *ᵥ Core.blupWeight (M.K a) (M.τ2 • 1) k)
           ≤ Core.predMse M.cellCov (Core.cohortTarget M.τ2 k) M.τ2 d)
-      ↔ ∀ j, lam j ≠ 0 → ∀ t s, M.w j t = M.w j s := by
+      ↔ ∀ j, 0 < M.C j j → ∀ t s, M.w j t = M.w j s := by
   intro a
   have hW : ∀ j, 0 < ∑ s, M.w j s := fun j => sum_pos (fun s _ => M.w_pos j s) univ_nonempty
   have ha : ∀ j, ∑ t, a j t = 1 := fun j => by
@@ -206,26 +206,31 @@ theorem volumeMeans_best_iff [Nonempty T] [Nonempty J] {lam : J → ℝ} {ω2 : 
     simp [Core.cohortAgg, mulVec, dotProduct, ← sum_mul, ha]
   simp only [Core.forall_predMse_le_iff_blup_eq M.cellCov_posDef _ M.τ2 (hsum _)]
   rw [M.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff ha]
-  have hCe : ∀ i j, M.C i j = ω2 * (lam i * lam j) := fun i j => by
-    simp [hC, vecMulVec_apply]
-  -- `aⱼₜ(ω²λⱼ² + σⱼ²/wⱼₜ) = (ω²λⱼ²wⱼₜ + σⱼ²)/wⱼ•`
+  -- a cohort whose shock has no variance shares no shock
+  have hpos : ∀ j, M.C j j = 0 → ∀ i, M.C i j = 0 := fun j hj i => by
+    have h0 : M.C *ᵥ Pi.single j 1 = 0 :=
+      M.C_posSemidef.dotProduct_mulVec_zero_iff.1 (by simpa using hj)
+    simpa using congrFun h0 i
+  have hnn : ∀ j, M.C j j ≠ 0 → 0 < M.C j j := fun j hj =>
+    (M.C_posSemidef.diag_nonneg (i := j)).lt_of_ne' hj
+  -- `aⱼₜ(Cⱼⱼ + σⱼ²/wⱼₜ) = (Cⱼⱼwⱼₜ + σⱼ²)/wⱼ•`
   have hv : ∀ j t, a j t * (M.C j j + M.s2 j / M.w j t)
-      = (ω2 * (lam j * lam j) * M.w j t + M.s2 j) / ∑ s, M.w j s := fun j t => by
+      = (M.C j j * M.w j t + M.s2 j) / ∑ s, M.w j s := fun j t => by
     have := (M.w_pos j t).ne'
-    simp only [a, hCe]
+    simp only [a]
     field_simp
   simp only [hv]
   constructor
   · rintro ⟨h, -⟩ j hj t s
     have := (div_left_inj₀ (hW j).ne').1 (h j t s)
-    exact mul_left_cancel₀ (mul_ne_zero hω.ne' (mul_ne_zero hj hj)) (add_right_cancel this)
+    exact mul_left_cancel₀ hj.ne' (add_right_cancel this)
   · intro h
     refine ⟨fun j t s => ?_, fun i j _ hij t s => ?_⟩
-    · by_cases hj : lam j = 0
+    · by_cases hj : M.C j j = 0
       · simp [hj]
-      · rw [h j hj t s]
-    · have hj : lam j ≠ 0 := fun h0 => hij (by rw [hCe, h0]; ring)
-      simp only [a, h j hj t s]
+      · rw [h j (hnn j hj) t s]
+    · have hj : M.C j j ≠ 0 := fun h0 => hij (hpos j h0 i)
+      simp only [a, h j (hnn j hj) t s]
 
 /-- …so then the best predictor on the cohort means has the error of the best one from the
 cells. -/

@@ -424,26 +424,28 @@ One difficulty remains: the covariances contain the unknown $\mu$. The best weig
 Without a shock the volume-weighted means of the cohorts contain all that is needed (Proposition~\ref{prop:means}). With a shock this is true only in a special case.
 
 \begin{proposition}[Means under a shock]\label{prop:shockmeans}
-In the classical case of Definition~\ref{def:shock}, with any loadings, let all $J\ge2$ cohorts be observed in the same $T$ years. The noise variance may here differ between the cohorts: $\Var(e_{jt})=\sigma_j^2/w_{jt}$ with $\sigma_j^2>0$. The following are equivalent.
+Take the classical case of Definition~\ref{def:shock}, let all $J\ge2$ cohorts be observed in the same $T$ years, and allow more than it does in two ways. The noise variance may differ between the cohorts: $\Var(e_{jt})=\sigma_j^2/w_{jt}$ with $\sigma_j^2>0$. And in the place of $\lambda_js_t$ cohort $j$ may be hit by any shock $s_{jt}$ of mean zero, with $\Cov(s_{it},s_{jt})=C_{ij}$ the same in every year, and shocks of different years uncorrelated. As before they are uncorrelated with all $Y^0_{jt}$ and with the target. The following are equivalent.
 \begin{enumerate}[label=(\roman*)]
   \item For every cohort $j$, the best premium for $\mu_j$ computed from the means $\Yb_1,\dots,\Yb_J$ is best among all premiums computed from the single observations.
-  \item Every cohort with $\lambda_j\neq0$ has the same volume in every year.
+  \item Every cohort whose shock has a positive variance $C_{jj}$ has the same volume in every year.
 \end{enumerate}
 \end{proposition}
 \Lyes
 \begin{proof}
 Let $D_{jk}$ be the weight on $\Yb_k$ of the best premium for $\mu_j$ from the means. As a premium from the single observations it has the weight $D_{jk}w_{kt}/w_{k\bullet}$ on $Y_{kt}$. By Theorem~\ref{thm:linear}(b) it is best there if and only if the numbers
 \begin{equation}\label{eq:shockmeanstest}
-  \tau^2(D_{ji}-1_{i=j})+\frac{\sigma_i^2D_{ji}}{w_{i\bullet}}+\omega^2\lambda_iq_{jt},\qquad q_{jt}=\sum_k\lambda_kD_{jk}\frac{w_{kt}}{w_{k\bullet}},
+  \tau^2(D_{ji}-1_{i=j})+\frac{\sigma_i^2D_{ji}}{w_{i\bullet}}+q_{ijt},\qquad q_{ijt}=\sum_kC_{ik}D_{jk}\frac{w_{kt}}{w_{k\bullet}},
 \end{equation}
-are the same for all $i$ and $t$. (Here $1_{i=j}$ is one if $i=j$ and zero otherwise.) Averaged over $t$ with the weights $w_{it}/w_{i\bullet}$, they are the same for all $i$, because the premium is best from the means; call this common value $\nu_j$. So the premium is best from the single observations if and only if, for every $i$, \eqref{eq:shockmeanstest} does not depend on $t$. If all loadings are zero, both (i) and (ii) hold. Otherwise (i) says that $q_{jt}$ is the same in all years, for every $j$.
+are the same for all $i$ and $t$. (Here $1_{i=j}$ is one if $i=j$ and zero otherwise.) Averaged over $t$ with the weights $w_{it}/w_{i\bullet}$, they are the same for all $i$, because the premium is best from the means; call this common value $\nu_j$. So the premium is best from the single observations if and only if, for every $i$, \eqref{eq:shockmeanstest} does not depend on $t$. Hence (i) says that $q_{ijt}$ is the same in all years, for every $i$ and $j$.
 
-If (ii) holds, $q_{jt}=\sum_k\lambda_kD_{jk}/T$, and (i) follows. Conversely let (i) hold. Since $\sum_tq_{jt}=\sum_k\lambda_kD_{jk}$, we have for every $j$ and $t$
+If (ii) holds and $C_{ik}\neq0$, then $C_{kk}>0$, because $C_{ik}^2\le C_{ii}C_{kk}$. So $w_{kt}/w_{k\bullet}=1/T$, hence $q_{ijt}=\sum_kC_{ik}D_{jk}/T$, and (i) follows. Conversely let (i) hold. Since $\sum_tq_{ijt}=\sum_kC_{ik}D_{jk}$, we have for every $i$, $j$ and $t$
 \[
-  \sum_kD_{jk}\,\lambda_k\Bigl(\frac{w_{kt}}{w_{k\bullet}}-\frac1T\Bigr)=0 .
+  \sum_kD_{jk}\,C_{ik}\Bigl(\frac{w_{kt}}{w_{k\bullet}}-\frac1T\Bigr)=0 .
 \]
-The matrix $D$ is invertible. To see this, let $\sum_jx_jD_{jk}=0$ for all $k$. The condition of Theorem~\ref{thm:linear}(b), with the means as data, says $\Kb d_j=\tau^2\mathbf e_j+\nu_j\one$, where $d_j$ is row $j$ of $D$ as a column and $\mathbf e_j$ is the vector with a one in place $j$ and zeros elsewhere. Multiply by $x_j$ and sum: $0=\tau^2x+\bigl(\sum_jx_j\nu_j\bigr)\one$, so all $x_j$ are equal. Every row of $D$ sums to one, so $\sum_jx_j=\sum_k\sum_jx_jD_{jk}=0$. Hence $x=0$. So $\lambda_k(w_{kt}/w_{k\bullet}-1/T)=0$ for all $k$ and $t$, which is (ii).
+The matrix $D$ is invertible. To see this, let $\sum_jx_jD_{jk}=0$ for all $k$. The condition of Theorem~\ref{thm:linear}(b), with the means as data, says $\Kb d_j=\tau^2\mathbf e_j+\nu_j\one$, where $d_j$ is row $j$ of $D$ as a column and $\mathbf e_j$ is the vector with a one in place $j$ and zeros elsewhere. Multiply by $x_j$ and sum: $0=\tau^2x+\bigl(\sum_jx_j\nu_j\bigr)\one$, so all $x_j$ are equal. Every row of $D$ sums to one, so $\sum_jx_j=\sum_k\sum_jx_jD_{jk}=0$. Hence $x=0$. So $C_{ik}(w_{kt}/w_{k\bullet}-1/T)=0$ for all $i$, $k$ and $t$, and $i=k$ gives (ii).
 \end{proof}
+
+\paragraph{One shock or several.} With one shock and its loadings, $s_{jt}=\lambda_js_t$, we have $C_{ij}=\omega^2\lambda_i\lambda_j$, and (ii) says that every cohort with $\lambda_j\neq0$ has the same volume in every year. Several shocks at once, say one from the weather and one from inflation, each with its own loadings, only change $C$: if they are uncorrelated, their matrices add up.
 
 \paragraph{In words.} As soon as the volume of one cohort that is hit changes over the years, the means lose something for at least one cohort. Equal growth for all is not enough: the best rule wants to weigh the years anew, and in the means they are already mixed. How much is lost is another matter. With $\omega^2=400$ and the same six years for all it is less than one per cent in our portfolio (Table~\ref{tab:shock:load}). If the years are not the same for all, it can be much more: for cohort~1 with two years (Table~\ref{tab:shock:short}) it is \N{q.h.ml}\,\%. Chapter~\ref{ch:factor}, in ``Before you trust the answer'', has an example with very uneven volumes.
 

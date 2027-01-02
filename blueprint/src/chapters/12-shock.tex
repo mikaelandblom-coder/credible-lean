@@ -112,16 +112,16 @@ $\tau^2$. Only these second moments are assumed.
   Theorem~\ref{thm:cohortMeans_test} with Lemma~\ref{lem:Shock_cellCov}.
 \end{proof}
 
-\begin{corollary}[Volume-weighted means under a shock with loadings]\label{cor:Shock_volumeMeans}
+\begin{corollary}[Volume-weighted means under a shock]\label{cor:Shock_volumeMeans}
   \lean{Credibility.Core.forall_predMse_le_iff_blup_eq, Credibility.Shock.volumeMeans_best_iff}
   \leanok
   \uses{lem:Shock_cellCov}
-  Let $C = \omega^2\lambda\lambda^T$ with $\omega^2 > 0$, and $a_{jt} = w_{jt}/\sum_s w_{js}$. For every $k$ the best premium for $\mu_k$ from the cohort means is best among all unbiased premiums from the cells, iff $w_{jt}$ is constant in $t$ for every $j$ with $\lambda_j \ne 0$.
+  Let $a_{jt} = w_{jt}/\sum_s w_{js}$. For every $k$ the best premium for $\mu_k$ from the cohort means is best among all unbiased premiums from the cells, iff $w_{jt}$ is constant in $t$ for every $j$ with $C_{jj} > 0$.
 \end{corollary}
 \begin{proof}
   \leanok
   \uses{thm:Shock_cohortMeans_free, lem:Blup_foc, thm:Blup_optimal, lem:Core_blupWeight_eq_blup, thm:Shock_K}
-  $a_{jt}(C_{jj} + s_j^2/w_{jt}) = (\omega^2\lambda_j^2w_{jt} + s_j^2)/\sum_sw_{js}$ in Theorem~\ref{thm:Shock_cohortMeans_free}; the best weights are unique.
+  $a_{jt}(C_{jj} + s_j^2/w_{jt}) = (C_{jj}w_{jt} + s_j^2)/\sum_sw_{js}$, and $C_{jj} = 0$ forces $C_{ij} = 0$, in Theorem~\ref{thm:Shock_cohortMeans_free}; the best weights are unique.
 \end{proof}
 
 \begin{corollary}[A mean per period absorbs a further shared term]\label{cor:Shock_per_period}
