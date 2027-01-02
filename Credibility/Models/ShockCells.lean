@@ -16,6 +16,8 @@ covariance `Shock.K a` (`cohortAgg_transpose_mul_cellCov_mul_cohortAgg`).
   predictor on the cohort means is the best one from the cells (`Core.blup_cells_eq_cohortAgg_mulVec`).
 * `blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`: and only then, if it is to hold for every
   target (Finding 120).
+* `volumeMeans_best_iff`: for one shock with loadings and volume-weighted means this says: iff every
+  cohort that is hit has constant volumes (book, `prop:shockmeans`).
 * `blup_cellCov_add_perDesign`: with one mean per period, a further shared period term (any `G`) moves
   no weight (Finding 124).
 
@@ -26,7 +28,25 @@ are not enough here (S179).
 
 open Finset Matrix
 
-namespace Credibility.Shock
+namespace Credibility
+
+/-- Weights with sum one have the smallest error among all such weights iff they are `blup` at the
+design `1`. -/
+theorem Core.forall_predMse_le_iff_blup_eq {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
+    {K : Matrix n n ℝ} (hK : K.PosDef) (ℓ : n → ℝ) (v : ℝ) {e : n → ℝ} (he : ∑ i, e i = 1) :
+    (∀ d : n → ℝ, ∑ i, d i = 1 → Core.predMse K ℓ v e ≤ Core.predMse K ℓ v d)
+      ↔ Core.blup K (replicateCol Unit (1 : n → ℝ)) ℓ 1 = e := by
+  have hone : ∀ d : n → ℝ, (replicateCol Unit (1 : n → ℝ))ᵀ *ᵥ d = 1 ↔ ∑ i, d i = 1 := fun d => by
+    rw [Core.replicateCol_one_transpose_mulVec]
+    exact ⟨fun h => congrFun h (), fun h => funext fun _ => h⟩
+  constructor
+  · intro h
+    exact (Core.blup_unique hK Core.replicateCol_one_mulVec_injective ℓ v 1 ((hone e).2 he)
+      (h _ ((hone _).1 (Core.transpose_mulVec_blup hK Core.replicateCol_one_mulVec_injective ℓ 1)))).symm
+  · rintro rfl d hd
+    exact Core.blup_optimal hK Core.replicateCol_one_mulVec_injective ℓ v 1 ((hone d).2 hd)
+
+namespace Shock
 
 variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
 variable (M : Shock J T)
@@ -158,6 +178,55 @@ theorem blup_cells_eq_cohortAgg_mulVec_blupWeight_iff [Nonempty T] [Nonempty J] 
   rw [Core.blup_cells_eq_cohortAgg_mulVec_forall_iff M.cellCov_posDef ha M.τ2_pos.ne',
     M.cellCov_mul_cohortAgg_const_iff ha]
 
+/-- **Means under a shock with loadings** (book, `prop:shockmeans`): one shock a year with variance
+`ω² > 0` and loadings `λⱼ`, volume-weighted cohort means, all cohorts observed in the same years. For
+every cohort the best premium from the means is best among all premiums from the single observations
+iff every cohort with `λⱼ ≠ 0` has the same volume in every year. Noise per unit of volume may
+differ between cohorts; the book has one `σ²`. -/
+theorem volumeMeans_best_iff [Nonempty T] [Nonempty J] {lam : J → ℝ} {ω2 : ℝ} (hω : 0 < ω2)
+    (hC : M.C = ω2 • vecMulVec lam lam) :
+    let a : J → T → ℝ := fun j t => M.w j t / ∑ s, M.w j s
+    (∀ k, ∀ d : J × T → ℝ, ∑ x, d x = 1 →
+        Core.predMse M.cellCov (Core.cohortTarget M.τ2 k) M.τ2
+            (Core.cohortAgg a *ᵥ Core.blupWeight (M.K a) (M.τ2 • 1) k)
+          ≤ Core.predMse M.cellCov (Core.cohortTarget M.τ2 k) M.τ2 d)
+      ↔ ∀ j, lam j ≠ 0 → ∀ t s, M.w j t = M.w j s := by
+  intro a
+  have hW : ∀ j, 0 < ∑ s, M.w j s := fun j => sum_pos (fun s _ => M.w_pos j s) univ_nonempty
+  have ha : ∀ j, ∑ t, a j t = 1 := fun j => by
+    simp only [a, ← sum_div]; exact div_self (hW j).ne'
+  have hsum : ∀ k, ∑ x, (Core.cohortAgg a *ᵥ Core.blupWeight (M.K a) (M.τ2 • 1) k) x = 1 := by
+    intro k
+    have h1 := Core.transpose_mulVec_blup (M.K_posDef ha) Core.replicateCol_one_mulVec_injective
+      ((M.τ2 • (1 : Matrix J J ℝ)) k) 1
+    rw [← Core.blupWeight_eq_blup (M.K_posDef ha), Core.replicateCol_one_transpose_mulVec] at h1
+    have h2 : ∑ j, Core.blupWeight (M.K a) (M.τ2 • 1) k j = 1 := congrFun h1 ()
+    rw [Fintype.sum_prod_type, ← h2]
+    refine sum_congr rfl fun j _ => ?_
+    simp [Core.cohortAgg, mulVec, dotProduct, ← sum_mul, ha]
+  simp only [Core.forall_predMse_le_iff_blup_eq M.cellCov_posDef _ M.τ2 (hsum _)]
+  rw [M.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff ha]
+  have hCe : ∀ i j, M.C i j = ω2 * (lam i * lam j) := fun i j => by
+    simp [hC, vecMulVec_apply]
+  -- `aⱼₜ(ω²λⱼ² + σⱼ²/wⱼₜ) = (ω²λⱼ²wⱼₜ + σⱼ²)/wⱼ•`
+  have hv : ∀ j t, a j t * (M.C j j + M.s2 j / M.w j t)
+      = (ω2 * (lam j * lam j) * M.w j t + M.s2 j) / ∑ s, M.w j s := fun j t => by
+    have := (M.w_pos j t).ne'
+    simp only [a, hCe]
+    field_simp
+  simp only [hv]
+  constructor
+  · rintro ⟨h, -⟩ j hj t s
+    have := (div_left_inj₀ (hW j).ne').1 (h j t s)
+    exact mul_left_cancel₀ (mul_ne_zero hω.ne' (mul_ne_zero hj hj)) (add_right_cancel this)
+  · intro h
+    refine ⟨fun j t s => ?_, fun i j _ hij t s => ?_⟩
+    · by_cases hj : lam j = 0
+      · simp [hj]
+      · rw [h j hj t s]
+    · have hj : lam j ≠ 0 := fun h0 => hij (by rw [hCe, h0]; ring)
+      simp only [a, h j hj t s]
+
 /-- …so then the best predictor on the cohort means has the error of the best one from the
 cells. -/
 theorem predMse_blupWeight_eq_cells [Nonempty T] {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
@@ -188,4 +257,6 @@ theorem blup_cellCov_add_perDesign [Nonempty J] {G : Matrix T T ℝ}
           + x₀ ⬝ᵥ (G *ᵥ x₀) :=
   PooledPattern.blup_add_perMat Prod.snd_surjective M.cellCov_posDef hK' ℓ v x₀
 
-end Credibility.Shock
+end Shock
+
+end Credibility

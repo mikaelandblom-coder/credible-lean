@@ -85,9 +85,9 @@ Names built and their statements compared with the book 2027-01-02. Everywhere t
 | Cor. `cor:yearfigures` | none | all: paper |
 | Cor. `cor:border` | `EqualShock.ignored_lt_yearOut_iff`, `EqualShock.border_pos`, `EqualShock.ignored_eq_yearOut_at_border`; equal year totals: `EqualShock.yearOut_eq_ignored` with `EqualShock.best_eq_ignored_iff` | |
 | Thm `thm:growth`, volumes in proportion | (a) `EqualShock.ignored_eq`, `EqualShock.yearTotal_ignored`, `EqualShock.best_eq`, `EqualShock.yearOut_eq`, `EqualShock.yearTotal_add_yearShift`, as premiums `EqualShock.yearShift_dotProduct`; (b) `EqualShock.predMse_ignored`, `EqualShock.predMse_best`, `EqualShock.predMse_yearOut_eq`; (c) `EqualShock.border_eq` (`Models/ProportionalVolumes.lean`) | |
-| Prop. `prop:loadings` | (a) `Core.predMse_add_sandwich` | (b), (c) |
+| Prop. `prop:loadings` | (a) `EqualShock.predMse_loadCov`; (b) `EqualShock.loadCov_const`: the covariances are those of an equal shock with variance `λ²ω²`, so every theorem about `shockCov` applies; (c) `EqualShock.exists_unreached_iff`, and "no shock can reach" as an unchanged error: `EqualShock.unreached_iff` (`Models/ShockLoadings.lean`) | |
 | Prop. `prop:multiply` | none | all: paper |
-| Prop. `prop:shockmeans`, means under a shock | `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (`Models/ShockCells.lean`), the exact condition for any weights, same years for all | the last step: with `aⱼₜ = wⱼₜ/wⱼ•` and `C = ω²λλᵀ` its first condition is `ω²λⱼ²wⱼₜ` constant in `t`, which is (ii) and implies its second (by hand) |
+| Prop. `prop:shockmeans`, means under a shock | `Shock.volumeMeans_best_iff` (`Models/ShockCells.lean`), also for one cohort and for a noise variance per cohort; for any weights and any shock covariance: `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` | |
 | Thm `thm:regionshock`, an error shared within regions | (a) `RegionShock.overall_best`, (b) `RegionShock.premium_best` (`Models/RegionShock.lean`); (a) with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | |
 | Cor. `cor:both` | `RegionShock.both_best` | |
 
@@ -123,4 +123,4 @@ In order of use to the book. Each is a known fact or a short proof that the book
 22. **Done 2027-01-02** (`Models/YearTotals.lean`). **The limit of the best rule as `ω² → ∞`** (rest of `thm:yearout` (c)). Holds as printed. The Lean proof is not the printed one by compactness: completing the square bounds both the loss and `(d* − dᶠ)ᵀK₀(d* − dᶠ)` by `Σc_t²/ω²`, `c_t` the value of `K₀dᶠ − ℓ` in year `t`. So the loss falls at least as fast as `1/ω²`, which the book does not say.
 23. **Done 2027-01-02** (`Models/RegionShock.lean`). **An error shared within regions** (backs `thm:regionshock`, `cor:both`): `K̄ = diag(τ² + v_j − c_k) + c_k` in blocks, `ℓ = τ²e_j`; by the test. Close to item 13 with `ℓ` changed.
 24. **Done 2027-01-02** (`Models/ProportionalVolumes.lean`). **Volumes in proportion** (backs `thm:growth`), holds as printed: the common correction, the three errors, the border as a weighted average.
-25. **Loadings: when the shock can be removed; means for all cohorts at once** (back `prop:loadings` (c), `prop:shockmeans`).
+25. **Done 2027-01-02** (`Models/ShockLoadings.lean`, `Models/ShockCells.lean`). **Loadings: when the shock can be removed; means for all cohorts at once** (back `prop:loadings` (b), (c), `prop:shockmeans`). All hold as printed.

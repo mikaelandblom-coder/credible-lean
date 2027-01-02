@@ -112,6 +112,18 @@ $\tau^2$. Only these second moments are assumed.
   Theorem~\ref{thm:cohortMeans_test} with Lemma~\ref{lem:Shock_cellCov}.
 \end{proof}
 
+\begin{corollary}[Volume-weighted means under a shock with loadings]\label{cor:Shock_volumeMeans}
+  \lean{Credibility.Core.forall_predMse_le_iff_blup_eq, Credibility.Shock.volumeMeans_best_iff}
+  \leanok
+  \uses{lem:Shock_cellCov}
+  Let $C = \omega^2\lambda\lambda^T$ with $\omega^2 > 0$, and $a_{jt} = w_{jt}/\sum_s w_{js}$. For every $k$ the best premium for $\mu_k$ from the cohort means is best among all unbiased premiums from the cells, iff $w_{jt}$ is constant in $t$ for every $j$ with $\lambda_j \ne 0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Shock_cohortMeans_free, lem:Blup_foc, thm:Blup_optimal, lem:Core_blupWeight_eq_blup, thm:Shock_K}
+  $a_{jt}(C_{jj} + s_j^2/w_{jt}) = (\omega^2\lambda_j^2w_{jt} + s_j^2)/\sum_sw_{js}$ in Theorem~\ref{thm:Shock_cohortMeans_free}; the best weights are unique.
+\end{proof}
+
 \begin{corollary}[A mean per period absorbs a further shared term]\label{cor:Shock_per_period}
   \lean{Credibility.Shock.blup_cellCov_add_perDesign, Credibility.Shock.perDesign}
   \leanok
@@ -517,6 +529,22 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   \leanok
   \uses{thm:EqualShock_totals, thm:EqualShock_ignored, thm:EqualShock_yearOut, lem:Core_imbalanceCov_price, lem:Blup_foc}
   With $x_t = p^*_t - \frac1T$ and $h = d^* - d^F$ the loss is $-2\sum_t x_tc_t - h^TK_0h - \omega^2\sum_t x_t^2 \ge 0$; complete the square in $x_t$. Then Cauchy--Schwarz for $K_0$ bounds each $h_i$.
+\end{proof}
+
+\section*{A shock with loadings on any histories}
+% Lean: Credibility/Models/ShockLoadings.lean
+
+\begin{theorem}[Loadings: an equal shock, or one that can be removed]\label{thm:EqualShock_loadings}
+  \lean{Credibility.EqualShock.loadCov, Credibility.EqualShock.predMse_loadCov, Credibility.EqualShock.loadCov_const, Credibility.EqualShock.unreached_iff, Credibility.EqualShock.exists_unreached_iff}
+  \leanok
+  \uses{def:EqualShock}
+  Let observation $i$ be hit by $\lambda_i$ times the shock of its year: $K = K_0 + \omega^2\lambda_i\lambda_j[\mathrm{yr}(i) = \mathrm{yr}(j)]$. Then $\mathrm{MSE}(d) = M_0(d) + \omega^2\sum_t(\sum_{\mathrm{yr}(i)=t}\lambda_id_i)^2$. If all $\lambda_i = \lambda$, this is the equal shock with variance $\lambda^2\omega^2$.
+  Weights with sum one and $\sum_{\mathrm{yr}(i)=t}\lambda_id_i = 0$ for all $t$ exist iff some $\lambda_i = 0$ or $\lambda_i \ne \lambda_j$ for two observations of the same year; for $\omega^2 > 0$ these are the weights with $\mathrm{MSE}(d) = M_0(d)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_shared_price_any}
+  A shared term with the loadings in the year columns. Two different loadings in a year get the weights $\lambda_j/(\lambda_j-\lambda_i)$ and $-\lambda_i/(\lambda_j-\lambda_i)$; with one nonzero loading per year all year totals would be zero.
 \end{proof}
 
 \section*{An equal shock when the cohorts grow together}

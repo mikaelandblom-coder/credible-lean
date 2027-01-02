@@ -242,6 +242,7 @@ import Credibility.Core.EffectiveVolume
 import Credibility.Core.LevelTotal
 import Credibility.Models.GroupsTwoStep
 import Credibility.Models.YearTotals
+import Credibility.Models.ShockLoadings
 import Credibility.Models.ProportionalVolumes
 import Credibility.Models.RegionShock
 import Credibility.Moments.BestPremium
