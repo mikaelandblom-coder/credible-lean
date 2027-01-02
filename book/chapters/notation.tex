@@ -54,6 +54,16 @@ $z_{(k)}$, $\Yb_{(k)}$ & sum of the factors $z_j$ in group $k$; mean of the grou
 $Z_k$, $G_k$ & credibility factor and rate of group $k$ & \\
 $\psi$ & share of the level variance that is common to a group & \\
 \midrule
+\multicolumn{3}{@{}l}{\emph{Common shocks (Chapter~\ref{ch:shocks})}}\\
+$T$ & with cohorts that have different years: the number of years in which anybody is observed & \\
+$p_t$ & year total of a rule: the sum of its weights in year $t$ over all cohorts & \\
+$M_0(P)$ & mean squared error of the rule with the weights of $P$ if there were no shock & \\
+$P^0$; $p^0_t$ & best premium for the covariances without the shock; its year totals & \\
+$P^{\mathrm F}$ & best premium among those with the same year total in every year & \\
+$W_j$, $W$, $u_t$ & in $w_{jt}=W_ju_t$: size of cohort $j$, of the portfolio, and share of year $t$ & \\
+$s_{kt}$, $\omega_{\mathrm r}^2$ & shock of region $k$ in year $t$; its variance & \\
+$c_k$ & error covariance of two cohort means in region $k$ & \\
+\midrule
 \multicolumn{3}{@{}l}{\emph{Reserved for later parts}}\\
 $\zeta_{jt}$, $\delta^2$ & drift and the variance of its yearly step & \\
 $\phi$ & dispersion in a variance function & \\
@@ -71,22 +81,23 @@ Lagrange multiplier of Chapter~\ref{ch:best} (the letter $\nu_k$ is used when th
 
 The file \texttt{portfolio.csv} has one row for each of ten cohorts and six years. An observation is a claims cost per policy-year in euros; volumes are in thousands of policy-years.
 The columns are \texttt{cohort}, \texttt{year}, \texttt{volume}, \texttt{loading} ($\lambda_j$), \texttt{mean} ($\mu$), \texttt{level} ($a_j$), \texttt{noise} ($e_{jt}$),
-\texttt{shock} ($\lambda_js_t$, already multiplied by the loading), \texttt{region}, \texttt{type}, \texttt{first}, \texttt{last}, \texttt{yearly}, \texttt{group} and \texttt{group2}.
+\texttt{shock} ($\lambda_js_t$, already multiplied by the loading), \texttt{region}, \texttt{type}, \texttt{first}, \texttt{last}, \texttt{yearly}, \texttt{group}, \texttt{group2} and \texttt{rshock}.
 An observation is the mean plus the columns that a chapter uses, for example
 \[
   Y_{jt}=\texttt{mean}+\texttt{level}+\texttt{noise}.
 \]
-The last seven columns are for Chapter~\ref{ch:groups}.
+The seven columns from \texttt{region} to \texttt{group2} are for Chapter~\ref{ch:groups}, and \texttt{rshock} is for Chapter~\ref{ch:shocks}.
 \begin{itemize}
   \item \texttt{region} (1 to 3) and \texttt{type} (1 to 4) are labels, given in Table~\ref{tab:data:groups}.
   \item \texttt{first} and \texttt{last} are the years in which a cohort counts as observed when unequal histories are studied: cohort~1 in years 5 and 6, every other cohort in years 1 to 6.
   \item \texttt{yearly} is a second part of the noise, one draw per cohort and year, with variance $\sigma_0^2$ whatever the volume. The noise is then \texttt{noise}${}+{}$\texttt{yearly}, with variance $\sigma^2/w_{jt}+\sigma_0^2$.
   \item \texttt{group} is a level shared by the cohorts of a region, with variance $\gamma_1^2$ (written $\gamma^2$ where there is only one grouping), and \texttt{group2} a level shared by the cohorts of a type, with variance $\gamma_2^2$. The column \texttt{level} is then the part that a cohort has alone.
+  \item \texttt{rshock} is a shock shared by the cohorts of a region in one year, $s_{kt}$, with variance $\omega_{\mathrm r}^2$ and a new draw for every region and year.
 \end{itemize}
-The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$, $\sigma_0^2=300$, $\gamma_1^2=450$ and $\gamma_2^2=200$; without the new terms $\kappa=\sigma^2/\tau^2=10$. All terms are independent draws from centred gamma distributions and are skewed to the right: shape $2w_{jt}$ for the noise, shape 4 for all others.
-A cost made of \texttt{mean}, \texttt{level} and \texttt{noise} is positive by construction. With \texttt{shock}, \texttt{yearly}, \texttt{group} or \texttt{group2} added, it can in principle be negative. In the file as drawn, every cost is positive with \texttt{shock} added, with \texttt{yearly} added, with \texttt{group} added, and with \texttt{group} and \texttt{group2} added.
+The parameters are $\mu=200$, $\tau^2=900$, $\sigma^2=9000$, $\omega^2=400$, $\sigma_0^2=300$, $\gamma_1^2=450$, $\gamma_2^2=200$ and $\omega_{\mathrm r}^2=600$; without the new terms $\kappa=\sigma^2/\tau^2=10$. All terms are independent draws from centred gamma distributions and are skewed to the right: shape $2w_{jt}$ for the noise, shape 4 for all others.
+A cost made of \texttt{mean}, \texttt{level} and \texttt{noise} is positive by construction. With any other column added, it can in principle be negative. In the file as drawn, every cost is positive with \texttt{shock} added, with \texttt{yearly} added, with \texttt{group} added, with \texttt{group} and \texttt{group2} added, and with \texttt{rshock} added.
 Table~\ref{tab:data:volumes} gives the volumes and loadings. With the parameters, Table~\ref{tab:data:groups} and the years of observation they determine every mean squared error that the text gives for this portfolio; the observed costs that the text uses, or the cohort means made from them, are printed in the chapters and in Table~\ref{tab:data:yearly}.
-The file, the script and the full design, with laws, seed and reasons, are in the folder \texttt{book/data} of \url{https://github.com/mikaelandblom-coder/credible-lean}. Each version of the design was written before the columns that it added were drawn; the last seven columns were chosen after the others had been seen, and adding them changed no earlier number. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
+The file, the script and the full design, with laws, seed and reasons, are in the folder \texttt{book/data} of \url{https://github.com/mikaelandblom-coder/credible-lean}. Each version of the design was written before the columns that it added were drawn; the columns from \texttt{region} on were chosen after earlier ones had been seen, and adding them changed no earlier number. The \emph{corner}, used for examples by hand, is cohorts 1 to 3 in years 1 to 4.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}r rrrrrr r r@{}}

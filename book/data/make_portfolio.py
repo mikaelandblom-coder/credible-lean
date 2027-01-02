@@ -12,6 +12,7 @@ from credible import Data, Gamma, Level, Noise, Shock, Tariff  # noqa: E402
 SEED = 20261229
 MU, TAU2, SIGMA2, OMEGA2 = 200.0, 900.0, 9000.0, 400.0
 SIGMA02, GAMMA12, GAMMA22 = 300.0, 450.0, 200.0
+OMEGAR2 = 600.0
 # (region, type) of each cohort, and the first and last year used in the section on histories
 PLACE = {1: (1, 1), 2: (2, 1), 3: (1, 2), 4: (3, 1), 5: (2, 3), 6: (1, 3), 7: (3, 3), 8: (3, 2), 9: (1, 4), 10: (2, 4)}
 FIRST = {1: 5}
@@ -24,7 +25,8 @@ LOADING = {1: 1, 2: .5, 3: 1.5, 4: 1, 5: 1.5, 6: 1, 7: .5, 8: 1, 9: 1.5, 10: .5}
 
 TRUTH = (Tariff(MU) + Level(TAU2) + Noise(SIGMA2) + Shock(OMEGA2, loading="loading")
          + Noise(SIGMA02, per=None, name="yearly")
-         + Level(GAMMA12, by="region", name="group") + Level(GAMMA22, by="type", name="group2"))
+         + Level(GAMMA12, by="region", name="group") + Level(GAMMA22, by="type", name="group2")
+         + Shock(OMEGAR2, by=("region", "year"), name="rshock"))
 # every term is a gamma variable with shape 4, but for the noise, whose shape is twice the volume
 SHAPE, SHAPES = Gamma(4), {"noise": Gamma(2, per="volume")}
 
@@ -38,8 +40,8 @@ def portfolio():
 def rows():
     d = TRUTH.simulate(portfolio(), seed=SEED, shape=SHAPE, shapes=SHAPES)
     columns = ("cohort", "year", "volume", "loading", "mean", "level", "noise", "shock",
-               "region", "type", "first", "last", "yearly", "group", "group2")
-    form = dict.fromkeys(("mean", "level", "noise", "shock", "yearly", "group", "group2"), "{:.2f}")
+               "region", "type", "first", "last", "yearly", "group", "group2", "rshock")
+    form = dict.fromkeys(("mean", "level", "noise", "shock", "yearly", "group", "group2", "rshock"), "{:.2f}")
     yield columns
     yield from zip(*([form.get(c, "{:g}").format(x) for x in d[c].tolist()] for c in columns))
 

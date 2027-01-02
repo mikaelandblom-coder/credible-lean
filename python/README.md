@@ -30,6 +30,7 @@ because a premium with a constant in it can then be wrong by any amount.
 | `Level(900)` | how a cohort differs from the mean; part of what is estimated | all rows of a cohort; `by="region"`: of a region |
 | `Noise(9000)` | chance, variance 9000 / volume; `per=None`: the same at every volume | nothing |
 | `Shock(400, loading="loading")` | a bad or a good year | all rows of a year, times the column `loading` |
+| `Shock(600, by=("region", "year"))` | a bad or a good year in one region | all rows of a region in a year |
 
 **To ask what a wrong model costs,** fit it and price it under the right one:
 

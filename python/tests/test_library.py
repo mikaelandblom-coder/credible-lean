@@ -26,7 +26,8 @@ def models(rng):
     a, b, c, s, y = rng.uniform(1, 50, 5)
     base = Level(a) + Noise(20 * s)
     for mean in (Mean(), Tariff(200), Tariff("rate"), Tariff("rate") + Mean()):
-        for more in ((), (Noise(y, per=None),), (Shock(b, loading="loading"),), (Level(b, by="region"),), (Level(b, by="region"), Level(c, by="kind"), Shock(y))):
+        for more in ((), (Noise(y, per=None),), (Shock(b, loading="loading"),), (Level(b, by="region"),), (Level(b, by="region"), Level(c, by="kind"), Shock(y)),
+                     (Shock(b, loading="loading", by=("region", "year")),)):
             yield mean + Model(base.parts + more)
 
 
@@ -40,11 +41,12 @@ def by_hand(model, data):
                 K[i, i] += t.size / (1 if t.per is None else data["volume"][i])
                 continue
             load = data[t.loading] if t.loading else np.ones(n)
+            same = lambda i, k: all(data[b][i] == data[b][k] for b in ([t.by] if isinstance(t.by, str) else t.by))
             for k in range(n):
-                K[i, k] += t.variance * load[i] * load[k] * (data[t.by][i] == data[t.by][k])
+                K[i, k] += t.variance * load[i] * load[k] * same(i, k)
             if isinstance(t, Level):
                 for q, f in enumerate(first):
-                    L[i, q] += t.variance * (data[t.by][i] == data[t.by][f])
+                    L[i, q] += t.variance * same(i, f)
         if isinstance(t, Level):
             var += t.variance
     known = sum((data["rate"] if p.rate == "rate" else np.full(n, 200.) for p in model.parts if isinstance(p, Tariff)), np.zeros(n))
@@ -128,7 +130,7 @@ class Calls(unittest.TestCase):
 
     def test_repr(self):
         model = (Tariff("rate") + Level(900) + Level(450, by="region", name="group") + Shock(400, loading="load")
-                 + Noise(300, per=None, name="yearly"))
+                 + Noise(300, per=None, name="yearly") + Shock(600, by=("region", "year"), name="rshock"))
         self.assertEqual(eval(repr(model)), model)
         self.assertIn("cohort", repr((Mean() + Level(900) + Noise(9000)).fit(self.data)))
 
@@ -156,7 +158,7 @@ class Simulation(unittest.TestCase):
     portfolio = Data(cohort=[1, 1, 1, 2, 2, 3, 3, 3], year=[1, 2, 2, 1, 2, 1, 2, 3], volume=[2, 3, .5, 5, 1, 1.5, 4, 2],
                      loading=[1, 1, 1, .5, .5, 1.5, 1.5, 1.5], region=[1, 1, 1, 1, 1, 2, 2, 2], cost=[1] * 8)
     model = (Tariff(200) + Level(900) + Noise(9000) + Shock(400, loading="loading") + Noise(300, per=None, name="yearly")
-             + Level(450, by="region", name="group"))
+             + Level(450, by="region", name="group") + Shock(600, by=("region", "year"), name="rshock"))
 
     def test_adding_changes_no_earlier_draw(self):
         small = (Tariff(200) + Level(900) + Noise(9000)).simulate(self.portfolio, seed=7, **self.shapes)
@@ -165,12 +167,16 @@ class Simulation(unittest.TestCase):
         new = dict(cohort=[1, 0], year=[4, 1], volume=[7, 7], loading=[1, 1], region=[1, 0], cost=[0, 0])
         bigger = Data({k: np.append(v, new[k]) for k, v in self.portfolio.columns.items()})     # a new year, and a new cohort that sorts first
         grown = self.model.simulate(bigger, seed=7, **self.shapes)
-        for column in ("level", "noise", "shock", "yearly", "group", "cost"):
+        for column in ("level", "noise", "shock", "yearly", "group", "rshock", "cost"):
             close(grown[column][:8], more[column], rtol=0)
 
     def test_data(self):
         d = self.model.simulate(self.portfolio, seed=7, **self.shapes)
-        close(d["cost"], d["mean"] + d["level"] + d["noise"] + d["shock"] + d["yearly"] + d["group"])
+        close(d["cost"], d["mean"] + d["level"] + d["noise"] + d["shock"] + d["yearly"] + d["group"] + d["rshock"])
+        for i in range(8):
+            for k in range(8):
+                same = d["region"][i] == d["region"][k] and d["year"][i] == d["year"][k]
+                self.assertEqual(d["rshock"][i] == d["rshock"][k], same)
         self.assertEqual(len(self.model.fit(d).premium), 3)
         again = self.model.simulate(Data({**self.portfolio.columns, "cost": np.arange(8.), "cohort": self.portfolio["cohort"] * 1.0}),
                                     seed=7, **self.shapes)

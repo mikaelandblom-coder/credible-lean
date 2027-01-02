@@ -94,6 +94,18 @@ class Data:
         return self.combine(weight / weight.sum(1, keepdims=True), cohort=names, volume=weight.sum(1))
 
 
+def text(value):
+    """A label as text: 1 and 1.0 are the same cohort (a csv file gives the second)."""
+    return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
+
+
+def labels(rows, by):
+    """The column `by`. For several columns, `("region", "year")`, one label for each combination: "1/3"."""
+    if isinstance(by, str):
+        return rows[by]
+    return np.array(["/".join(map(text, values)) for values in zip(*(rows[b].tolist() for b in by))])
+
+
 class Cohorts:
     """The cohorts of the data, sorted. A column has one value for each, and must not vary within a cohort."""
 

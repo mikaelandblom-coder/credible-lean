@@ -14,6 +14,7 @@ and `column`, the name its values have in drawn data (`simulate.py`), which `nam
 """
 from dataclasses import dataclass
 import numpy as np
+from .data import labels
 from .solve import Pick
 
 
@@ -78,32 +79,33 @@ class ErrorTerm(Part):
 
 
 class SharedTerm(ErrorTerm):
-    """One draw for each value of the column `by`, multiplied by the row's loading if there is one."""
+    """One draw for each value of the column `by` (or each combination, if `by` names several), times the row's loading if there is one."""
     loading = None
 
     def _load(self, rows):
         return np.ones(len(rows)) if self.loading is None else np.asarray(rows[self.loading], float)
 
     def cov(self, rows, others):
-        same = rows[self.by][:, None] == others[self.by]
+        same = labels(rows, self.by)[:, None] == labels(others, self.by)
         return self.variance * same * self._load(rows)[:, None] * self._load(others)
 
     def shared(self, rows):
-        return [rows[self.by]] if self.loading is None else [rows[self.by], rows[self.loading]]
+        return [labels(rows, self.by)] + ([] if self.loading is None else [rows[self.loading]])
 
     def variances(self, rows):
         return self.variance * self._load(rows) ** 2
 
     def alone(self, rows):
-        return self.variances(rows) if len(np.unique(rows[self.by])) == len(rows) else None
+        return self.variances(rows) if len(np.unique(labels(rows, self.by))) == len(rows) else None
 
     def pick(self, rows, others):
         """`cov(rows, others)` when `alone(rows)`: then each of the others meets at most one row."""
-        order = np.argsort(rows[self.by])
-        label = rows[self.by][order]
-        at = np.minimum(np.searchsorted(label, others[self.by]), len(rows) - 1)
+        label, other = labels(rows, self.by), labels(others, self.by)
+        order = np.argsort(label)
+        label = label[order]
+        at = np.minimum(np.searchsorted(label, other), len(rows) - 1)
         row = order[at]
-        return Pick(len(rows), row, self.variance * (label[at] == others[self.by]) * self._load(rows)[row] * self._load(others))
+        return Pick(len(rows), row, self.variance * (label[at] == other) * self._load(rows)[row] * self._load(others))
 
 
 @dataclass(frozen=True)
@@ -128,10 +130,11 @@ class Level(SharedTerm):
 
 @dataclass(frozen=True)
 class Shock(SharedTerm):
-    """An error that hits all cohorts in the same year, each as strongly as the column `loading` says (equally, if not given)."""
+    """An error that hits all cohorts in the same year, each as strongly as the column `loading` says (equally, if not given).
+    With `by=("region", "year")`: one for each region and year, shared by the cohorts of the region."""
     variance: float
     loading: str | None = None
-    by: str = "year"
+    by: str | tuple = "year"
     name: str | None = None
 
     def __post_init__(self):
@@ -139,7 +142,7 @@ class Shock(SharedTerm):
 
     @property
     def column(self):
-        return self.name or ("shock" if self.by == "year" else f"shock_{self.by}")
+        return self.name or ("shock" if self.by == "year" else "_".join(("shock", self.by) if isinstance(self.by, str) else ("shock", *self.by)))
 
     def __repr__(self):
         more = (f", loading={self.loading!r}" if self.loading else "") + (f", by={self.by!r}" if self.by != "year" else "")

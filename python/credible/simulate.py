@@ -8,7 +8,7 @@ import math
 import random
 from dataclasses import dataclass
 import numpy as np
-from .data import Data, as_data
+from .data import Data, as_data, labels, text as _text
 from .terms import ErrorTerm, Mean, SharedTerm, Tariff
 
 
@@ -62,15 +62,12 @@ class Normal:
 
 
 # ---------- who shares a draw ----------
-def _text(value):
-    """A label as part of a stream's name: 1 and 1.0 are the same cohort (a csv file gives the second)."""
-    return str(int(value)) if isinstance(value, float) and value.is_integer() else str(value)
-
-
 def _shared_draws(term, rows):
     """The names of the draws of a shared term, the first row of each, and which draw every row gets."""
-    values, first, of = np.unique(rows[term.by], return_index=True, return_inverse=True)
+    values, first, of = np.unique(labels(rows, term.by), return_index=True, return_inverse=True)
     names = [_text(v) for v in values.tolist()]
+    if not isinstance(term.by, str):
+        return names, first, of
     return [f"0/{v}" if term.by == "year" else f"{v}/0" for v in names], first, of
 
 
@@ -105,7 +102,8 @@ def _plan(model, exposure, shape, shapes, mean):
     columns = [t.column for t in model.terms]
     read = {"cohort", "year", "volume", "cost", "mean"}
     for p in model.parts:
-        read |= {getattr(p, a, None) for a in ("rate", "by", "loading", "per")}
+        by = getattr(p, "by", None)
+        read |= {getattr(p, a, None) for a in ("rate", "loading", "per")} | ({by} if isinstance(by, str) or by is None else set(by))
     for name in columns:
         if columns.count(name) > 1:
             raise ValueError(f"two terms have the column {name!r}: give one of them another with name=")
