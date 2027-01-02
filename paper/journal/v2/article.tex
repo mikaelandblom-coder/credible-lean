@@ -68,7 +68,7 @@ We give the exact price of the blend against the best linear unbiased predictor.
 Away from the singularity it is zero if and only if the cohort has the same covariance with every other cohort. In an example it adds a third to one cohort's mean squared error.
 
 Under correlation, the best blends may reproduce the portfolio's total claims for no measure of exposure.
-Adding one amount to every rate restores the total; we bound its extra volume-weighted error over the best such correction.
+Adding one amount to every rate restores the total; we bound its extra volume-weighted error over the best correction that restores it.
 
 This is an introduction to one framework; its pieces are mostly known.
 % novelty: N1 2026-12-28; novelty: N3 2026-12-29; novelty: N5 2026-12-30; novelty: N91 2026-12-29
@@ -125,7 +125,7 @@ $\hmu = \sum_ib_i\hmu_i$ is the most precise unbiased average of the cohort esti
 weights $b$, the generalized least squares (GLS) weights, come from $K$ and are not the exposure weights.
 
 \paragraph{The main results.}
-All are exact for a known $K$ and need no distribution.
+All are exact for known $K$ and $\tau^2$ and need no distribution.
 \begin{enumerate}
   \item \emph{The factor.} If $\hmu$ is not $\hmu_j$ itself, the best factor is
     \begin{equation}\label{eq:z}
@@ -240,7 +240,7 @@ particular covariance (Frees, Young and Luo 1999).
 % novelty: N6 2026-12-29b
   Andronov (2022) &
   Two regressions with only some observation times shared: the unbiased divisor for their error covariance, for any overlap &
-  Nothing new in the count: with the data scaled by $\sqrt w$ it is his divisor; here written in volumes, with a condition for it to be positive \\
+  Nothing new in the divisor: with the data scaled by $\sqrt w$ it is his, up to a known factor; here written in volumes, with a condition for it to be positive \\
   Cai and Zhang (2016) &
   Covariances from incomplete data, equal volumes: each mean over all of its own observations, products over the shared ones, and the factor of the bias &
   Volumes (by scaling, see Andronov) \\
@@ -250,7 +250,7 @@ particular covariance (Frees, Young and Luo 1999).
   The blend located in that identity, and when its price is zero (a few lines); its size in examples \\
   Neuhaus (1995, 1996); Wang, Fuller and Qu (2008); Datta et al.\ (2011); Bell, Datta and Ghosh (2013) &
   The best estimator that keeps given totals: the best predictor plus a correction that depends only on the loss weights and the totals, a common shift
-  when both are the volumes (Neuhaus: credibility and Bayes estimators, any known moments, the mean included; Bell et al.: the BLUP, for any covariance matrices) &
+  when both are the volumes (Neuhaus 1996: credibility and Bayes estimators, any known moments; Neuhaus 1995: also with the mean estimated, for any noise and level covariances; Bell et al.: the BLUP, for any covariance matrices) &
   For the blend, which under correlation is in general not the BLUP: the shift's loss is
   at most the blend's price (a few lines from Bell et al.) \\
   \bottomrule
@@ -391,7 +391,7 @@ cohort estimates,
 \end{tabular}
 \caption{One framework, several models. Each gives a matrix $K = L + N$, with $L = \tau^2I$ except in the last row, where $\tau_G^2$ is the variance of the level that a group shares.
   In the last row the weights, the factor, the balance condition of Theorem~\ref{thm:balance} and the BLUP with $Le_j$ in place of $\tau^2e_j$ hold; the bounds of Theorem~\ref{thm:c} need not.
-  The estimators of Section~\ref{sec:estimation} are for (M2), and for a common shock at constant volumes.}
+  The estimators of Section~\ref{sec:estimation} are for (M2) with $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$, and for a common shock at constant volumes.}
 \label{tab:models}
 \end{table}
 
@@ -1070,8 +1070,6 @@ The identity behind the next theorem, the excess error of an unbiased rule as a 
   price $\pi_j = \pi_j(z_j)$ is $0$ if and only if $K_{ij}$ takes the same value $\gamma$ for all $i \ne j$.
   In that case $\gamma \ne K_{jj}$, $z_j = \tau^2/(K_{jj} - \gamma)$ and the best blend is the BLUP.
 \end{theorem}
-The BLUP here is the one from the cohort means. Against the BLUP from the period data, the excess error of the blend is the price plus the excess of the cohort means in
-Section~\ref{sec:weights}, so a price of zero does not by itself mean that nothing is lost against the period data.
 \begin{proof}
   Since $\sum_i\omega_i(z) = 1$, \eqref{eq:price} is eq.~\eqref{eq:pyth} with $d = \omega(z)$. Since
   $\mse_j(d^*)$ does not depend on $z$, the best factor minimizes $\pi_j$, and $\pi_j(z) = 0$ if and
@@ -1088,6 +1086,9 @@ Section~\ref{sec:weights}, so a price of zero does not by itself mean that nothi
   Lemma~\ref{lem:constant}. So $E_j(z) = \mse_j(d^*)$ is the least error of any weights summing to
   one, $z$ is a best factor, and $z = z_j$ by uniqueness (Theorem~\ref{thm:z}(ii)).
 \end{proof}
+
+The BLUP here is the one from the cohort means. Against the BLUP from the period data, the excess error of the blend is the price plus the excess of the cohort means in
+Section~\ref{sec:weights}, so a price of zero does not by itself mean that nothing is lost against the period data.
 
 \begin{remark}[When is the price zero?]\label{rem:pricezero}
   The condition concerns row $j$ of $K$ only: cohort $j$ must covary equally with every other cohort.
@@ -1121,7 +1122,7 @@ Section~\ref{sec:weights}, so a price of zero does not by itself mean that nothi
   Apply \eqref{eq:pyth} to $d = \omega + \theta(d^* - \omega)$, for which $d - d^* = (1 - \theta)(\omega - d^*)$.
 \end{proof}
 
-All of this is for known $K$. With an estimated $K$ the BLUP reads every estimated covariance, the blend only $\hat b$ and $\hat z_j$.
+All of this is for known $K$ and $\tau^2$. With an estimated $K$ the BLUP reads every estimated covariance, the blend only $\hat b$ and $\hat z_j$.
 Both then carry estimation error, and the BLUP's advantage may not survive it. The price of the blend form is a gain on offer,
 not a gain guaranteed by fitting the BLUP; we do not compare fitted rules here.
 
@@ -1366,8 +1367,8 @@ Put $w_{**} = \sum_jw_{j*}$, $q_i = w_{i*}/w_{**}$, $\bar\mu = \sum_iq_i\hmu_i$ 
 with $\hat N_{ij} = 0$ if $T_{ij} = \emptyset$. For equal histories, $T_j = \{1, \dots, T\}$, this is
 the estimator of the thesis (eqs.~(37)--(41)): $n_{ij} = T - 2$, and on the diagonal
 $\hat N_{jj} = \hat\sigma_j^2/w_{j*}$ with the B\"uhlmann--Straub
-$\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. For equal histories the pair estimators are also in Poon (2013) and Poon and Lu (2015); for unequal ones the count is, after scaling the
-data by $\sqrt w$, the divisor of Andronov (2022). The count $n_{ij}$ is the
+$\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. For equal histories the pair estimators are also in Poon (2013) and Poon and Lu (2015); for unequal ones the divisor $D_{ij}$ is, after scaling the
+data by $\sqrt w$ and up to the known factor $S_{ij}/(w_{i*}w_{j*})$, that of Andronov (2022). The count $n_{ij}$ is the
 number of periods the two cohorts share, less the two cohorts' shares of their own volume in
 them; replacing it by $|T_{ij}| - 2$ biases the estimator unless $T_i = T_j$.
 
@@ -1511,7 +1512,7 @@ shock hits unequally (Remark~\ref{rem:shock}).
 
 \section{Conclusion}\label{sec:conclusion}
 
-Given the covariance matrix $K$ of the cohort estimates, the credibility blend of a cohort with the portfolio has a factor in closed form,
+Given the covariance matrix $K$ of the cohort estimates and the variance $\tau^2$ of the true levels, the credibility blend of a cohort with the portfolio has a factor in closed form,
 an exact price and an exact condition for balance, with no distributional assumption and for any number of cohorts. The practical points are four.
 \begin{enumerate}
   \item \emph{Compute the factor from $K$ and report the own-data weight.} The best factor is
@@ -1520,7 +1521,7 @@ an exact price and an exact condition for balance, with no distributional assump
     The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$.
     With known portfolio weights, clipping a fixed factor to $[0, 1]$ is guaranteed not to hurt exactly when the best factor lies in $[0, 1]$, as it does
     for independent cohorts and for a shock that hits all cohorts alike at constant volumes; where the best factor lies outside, clipping can
-    raise the error, and reporting $c_j$ is the better remedy for an odd-looking factor. The guarantee does not carry over to a factor estimated from the same data.
+    raise the error, and reporting $c_j$ is the better remedy for an odd-looking factor. Proposition~\ref{prop:clip} gives no such guarantee for a factor estimated from the same data.
   \item \emph{Know the price of the blend form.} It is $(\omega - d^*)^\top K(\omega - d^*)$, zero exactly when the cohort covaries equally with every
     other (away from the singularity $b = e_j$), and it can be large for strongly correlated cohorts with unequal covariances. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
@@ -1528,16 +1529,15 @@ an exact price and an exact condition for balance, with no distributional assump
     exposures in B\"uhlmann--Straub; if balance is demanded, the best correction gives each rate its own multiple of the imbalance, computed from $K$.
     The common shift is the simple alternative that needs nothing beyond the imbalance: its excess volume-weighted loss over the best
     correction is at most the volume-weighted price of the blend form (the loss of balancing itself can be larger).
-  \item \emph{Estimate with the unbiased estimators, and repair.} Under (M2) the estimators of $\tau^2$ and the noise
+  \item \emph{Estimate with the unbiased estimators, and repair.} Under (M2), with noise variances inversely proportional to volume within each cohort, the estimators of $\tau^2$ and the noise
     covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; before inverting, repair an indefinite noise table (clip negative eigenvalues), truncate $\hat\tau^2$ at zero and damp.
 \end{enumerate}
-The results are exact for known $K$. With estimated parameters the weights are random. One thing can be said in general when levels and noise are jointly normal.
+The results are exact for known $K$ and $\tau^2$. With estimated parameters the weights are random. One thing can be said in general when levels and noise are jointly normal.
 Take a fitted rate whose weights sum to one and depend on the data only through differences between observations, and compare it with the best linear unbiased predictor from the same observations: the period data, if the fit
 reads them. The fitted rate has the larger error, by the mean square of the difference between the two rates. The reason is that the error of the predictor is uncorrelated with every difference between observations, hence
 independent of them all. For mixed linear models, fitted with variance estimators that do not change when the fixed effects are shifted, this is known
 (Kackar and Harville 1984, Section~2.1). For other data, and against other rules than the best one, we claim no order.
-What fitting costs is the subject of the companion paper (Andblom 2026) and of a second article in this series, in preparation: \emph{what fitting costs, and why not to test first}. A third, also in
-preparation, treats the step from period data to cohort means: \emph{what the cohort mean costs, and immature years as pricing data}. Whether modelling the correlation improves the rates of a real portfolio
+What fitting costs is treated in the companion paper (Andblom 2026). Whether modelling the correlation improves the rates of a real portfolio
 is open; the four public data sets of the companion paper do not show that it does.
 
 % ===========================================================================
@@ -1553,8 +1553,8 @@ No theorem, proposition, lemma or corollary has changed, except that Theorem~\re
     are equal needs $b \ne e_j$. The theorems said so.
   \item Version 1 presented the factor and its range as not in earlier work. Both are a few lines from the best weight between two estimates with correlated errors (Boor 1992), now cited.
   \item Version 1 presented the condition for the price of the blend form to be zero as not in earlier work. It follows in two lines from the best linear unbiased predictor.
-  \item Version 1 presented two more results as not in earlier work: that the common shift loses at most the price of the blend form, and the per-pair count for cohorts observed over different periods. The first takes a few lines from Bell, Datta and Ghosh (2013),
-    the second is in print: after scaling the data by the root of the volume, it is the divisor of Andronov (2022). It is also a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
+  \item Version 1 presented two more results as not in earlier work: that the common shift loses at most the price of the blend form, and the per-pair divisor for cohorts observed over different periods. The first takes a few lines from Bell, Datta and Ghosh (2013),
+    the second is in print: after scaling the data by the root of the volume, it is, up to a known factor, the divisor of Andronov (2022). It is also a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
   \item Version 1 presented the own-data weight as its own. For independent estimates it is used in meta-analysis (R\"over and Friede 2021); what is added is the bound under correlation, a few lines. Version 1 also credited balanced correction only to small-area estimation;
     Neuhaus (1995, 1996) had it in credibility earlier.
   \item Version 1 did not cite Parodi and Bonche (2010), who have the best factor of a client against a market that contains it, and whose model the author's thesis started from.
@@ -1562,6 +1562,9 @@ No theorem, proposition, lemma or corollary has changed, except that Theorem~\re
     for $\tau^2 = 1$ and noise covariances $\bigl(\begin{smallmatrix}1 & 1 & 0\\ 1 & 2 & 6\\ 0 & 6 & 47\end{smallmatrix}\bigr)$, $b = (66, 36, -1)/101$ and $z_1 = 35/34$, although no noise covariance of cohort~1 exceeds its own noise variance.
   \item Remark~\ref{rem:shock} said that under (M2) unequal volumes are enough for a factor above one or a positive price of the blend form, and that equal covariances need nearly equal volumes. For two cohorts of constant volume the first needs a
     volume ratio above $1/\rho^2$, and the price is zero away from the singularity.
+  \item The same remark said that under a shock that hits all cohorts alike, a positive price of the blend form needs volume profiles that differ over time. Volumes that change over time can be enough, even in fixed proportion, because the best
+    weights $a_{jt}$ then depend on the cohort's size: with $\tau^2 = 1$, noise covariance $1 + \delta_{ij}/w_{jt}$ in each of two periods and volumes $(0.1, 1)$, $(1, 10)$ and $(10, 100)$, the covariances $K_{12}$, $K_{13}$, $K_{23}$ are
+    $0.60$, $0.51$, $0.51$, and the price for the second cohort is $0.3\%$ of the BLUP's error.
   \item The introduction said that the article settles for every positive definite $K$ when the factor leaves $[0, 1]$. It does so for two cohorts.
   \item It said that for independent cohorts the exposures balance the blend. The balancing volumes are the precisions $1/v_j$, which are the exposures when all cohorts have the same noise variance per unit of volume, as in B\"uhlmann--Straub.
   \item It said that the common shift is not the best correction under correlation. It need not be, but it can be, for instance when every blend is the BLUP (Theorem~\ref{thm:shift}).
@@ -1573,6 +1576,7 @@ No theorem, proposition, lemma or corollary has changed, except that Theorem~\re
 \end{itemize}
 Version 1 also advised damping over nonnegative weights with only simulations behind the comparison (Section~\ref{sec:range}); that is now stated as open. It said of four data sets that correlation matters more for a total than for each rate, which had been
 measured on one of them; the sentence is removed. Statements about what most insurers and pricing systems do, given without a source, are removed too. The abstract and the introduction are rewritten, now as an introduction to the framework, and Figure~\ref{fig:main} and Table~\ref{tab:models} are new.
+The two companion articles that version~1 announced are no longer planned.
 
 % ===========================================================================
 \section*{Statement on the use of AI}
@@ -1595,7 +1599,7 @@ different.
     variance estimator when noise is shared), and the numbers of the examples were recomputed independently, those new in version~2 by a second AI agent (of Figure~\ref{fig:main}, at selected points).
   \item \emph{AI review} by systems from other vendors (ChatGPT from OpenAI;
     Gemini and Deep Review from Google) read version~1 of this article and the companion
-    paper and found real errors. ChatGPT also read a draft of version~2, which was corrected after it. They read the prose, not the Lean, share
+    paper and found real errors. ChatGPT and Deep Review also read drafts of version~2, which were corrected after each. They read the prose, not the Lean, share
     blind spots, and are not peer review.
 \end{itemize}
 AI reviewers also compared the wording of each numbered result with its Lean

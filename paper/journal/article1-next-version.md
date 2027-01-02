@@ -65,7 +65,7 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] The per-pair count is in print (2026-12-29, §10fb): Andronov (2022, eq. (10)), read in full after the item above. Draft: own table row, changes list, references.
 - [x] Results that had no register row (2026-12-29, `studies/literature.md` §10fd): the own-data weight is known in meta-analysis for independent estimates (Röver and Friede 2021), its bound a short step (N91); the balancing volumes are two lines (N92);
   the best balanced correction was in credibility before small areas (Neuhaus 1995, 1996). Draft: abstract, introduction, table, Sections 5 and 7, changes list, references. The other results are not claimed as new.
-- [x] **The literature for article 1 is done**, with one gap: Neuhaus (1995) is closed and not read; his 1996 paper, read in full, restates its result. It does not hold version 2 up.
+- [x] **The literature for article 1 is done**, with one gap: Neuhaus (1995) is closed and not read; his 1996 paper, read in full, restates its result. It does not hold version 2 up. *Gap closed 2026-12-30:* read in full, `studies/literature.md` §10fi.
 - [x] After this every contribution of article 1 that was checked is a short step from a named source, or in print. Its score of 21 (N 4) predates that. Scored again 2026-12-29: 18 with N 2 (`SERIES.md`), below the gate on N; version 2 is exempt (below).
 - [x] As an introduction to the framework (owner's idea, 2026-12-29: "maybe it could serve as an intro article"): paragraph "What this article is for", one sentence in the abstract, and Table `tab:models` (five models as `K = L + N`, and what applies to each). No new result.
 - [x] Version 2 need not pass the score gate (owner, 2026-12-29): it corrects a posted article that claims too much. The score is still taken and recorded.
@@ -75,7 +75,11 @@ from the list of claims, every sentence checked against its theorem *and* the mo
   (those give `K ⪰ τ²I`, so the general bound would say nothing more than `+1`; the bound is algebra and holds for every `K ≻ 0`). Version date and commit: at upload, step 2 below.
 - [x] Deep Review of the draft, sent by the owner (2027-01-02), applied: the `b ≥ 0` example (`K − τ²I` was indefinite), `b ≠ eⱼ` in the same paragraph, clipping an estimated factor, and a note after Theorem 6.2 on the loss against period data. Not applied: the date of version 1 (19 December 2026 is right);
   the draft line (goes at upload, step 2 below); advice on choosing `θ` (Section 8 already refers it to the companion paper, and we have no proved rule to give). The other example matrices were checked for `K − τ²I ⪰ 0` the same day: all pass.
-- [ ] One `sceptic` round on the text changed since 2026-12-29.
+- [x] One `sceptic` round on the text changed since 2026-12-29 (2027-01-02): no false theorem, no wrong number. **Model check of every example and remark:** `K − τ²I ⪰ 0` in all of them (smallest eigenvalue 0.019, the `b ≥ 0` example), recomputed twice;
+  Remark 6.6 (smaller `ρ`), the "all −1" estimated table and the group row of Table 2 say themselves that they leave it. Ten points on the text, all applied, one of them only in part: Neuhaus (1995) has the mean *estimated*; the retired articles 2 and 3 are no longer announced;
+  Deep Review read a draft too; "over the best correction that restores it" (abstract); Andronov's divisor is `D_ij` up to a known factor, not the count `n_ij`; `τ²` named as known beside `K`; the estimators need `σ²_jt = σ²_j/w_jt`; clipping an estimated factor is "not covered", not "fails";
+  the note after Theorem 6.2 moved behind its proof; and a missing line in the changes list: version 1's Remark 2.4 said that under a shock hitting all alike a positive price needs volume profiles that differ. In part: the agent also had a factor above one there; a search of 60 000 random
+  three-cohort worlds with volumes in fixed proportion (exploration) found none, so the line claims only the price. The text this round led to has not been through another round.
 - [ ] The owner's read.
 - [ ] (at upload) `concordance.md`: name version 2, and drop or mark the rows "equal covariances need nearly equal volumes" and "the plug-in BLUP can lose to the plug-in blend": version 2 no longer says either. Version line and header comments of the article.
 
