@@ -105,9 +105,9 @@ its part's folder and a blueprint chapter.
 
 ### 2f. Publication
 - **Release v4.0.0** (2026-12-19, [`release-v4.md`](release-v4.md)): done; article 1 cites it.
-- **Article 1** (*factor, efficiency and balance*): posted on SSRN 2026-12-19, frozen. SSRN's review was not finished on 2026-12-23
-  and no SSRN link is in `series.json`. Version 2 is drafted (2026-12-27, `paper/journal/v2/`) and
-  goes up after approval (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
+- **Article 1** (*factor, efficiency and balance*): posted on SSRN 2026-12-19, frozen. Approved by SSRN (owner, 2027-01-02),
+  DOI 10.2139/ssrn.7843078. Version 2 is drafted (2026-12-27, `paper/journal/v2/`) and
+  goes up after the owner's read (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
 - **Article 3** (*the cohort mean, immature years*): draft, next to post, around 2027-01-19 (about one a month), on alphaXiv's AI Track
   unless the owner reads it properly (`paper/journal/ALPHAXIV.md`, checklist in §3). Audited and corrected 2026-12-26
   (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. No further study of volume `w` against `w·p` (owner, 2026-12-28).

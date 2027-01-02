@@ -132,6 +132,8 @@ review email. Form answers, to reuse for later articles and arXiv:
 - **Licence:** CC BY (matches the repository's Apache-2.0 for the source and `paper/ARXIV.md` §3;
   practitioners at commercial insurers may reuse it).
 
+**Approved:** the owner reported it on 2027-01-02. DOI 10.2139/ssrn.7843078 (resolves, checked the same day). Abstract page: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7843078. A revision can now be uploaded (§4).
+
 ## 4. Revisions
 
 **SSRN's rules**, read 2026-12-27 ("How do I revise a submission?", SSRN Support Center, page dated 6 Nov 2026; two related help pages were gone, 404):

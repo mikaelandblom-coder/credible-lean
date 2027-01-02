@@ -15,7 +15,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   and Isotalo's dissertation (`trepo.tuni.fi/bitstream/10024/67741/1/978-951-44-7018-9.pdf`).
   *Later the same day:* the owner attached all five; read in full (`studies/literature.md` §10ee), files not kept. The owner then attached the 2010 book; the parts of chapter 4 that matter are read, file not kept. None of the four Findings is in either. Then Sundt (1987), two papers: the repair in Finding 138 is in his ASTIN paper, so 138 is no longer ours to claim (N81); 139, 151 and 160 stand. ~~Next step: claim sheet and score.~~
   *Done the same day at the owner's request:* `paper/journal/next/tariff-claims.md`. **Score 16, below the gate (18).** The bus data were fetched (CASdatasets, S258) but do not show the underpricing. Waits for the new math (decided below).
-- SSRN had not answered about article 1 on 2026-12-28 (owner).
+- SSRN had not answered about article 1 on 2026-12-28 (owner). **Approved, reported by the owner 2027-01-02** (abstract 7843078). Version 2 now waits only for the owner's read and the upload steps (`paper/journal/article1-next-version.md`, "How").
 - 2026-12-27: **The theory of roadmap 2q after Finding 202:** park it? (asked in the chat "Next work priorities"; the study asked about at the same time is decided, below)
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
