@@ -14,9 +14,9 @@ no pointers, no shrinking, only corrections of errors. When a document has no li
 
 | | in | part | plan | out | else | undecided | all |
 |---|---|---|---|---|---|---|---|
-| Handbook results | 21 | 19 | 117 | 3 | 0 | 2 | 162 |
-| Paper sections | 2 | 13 | 11 | 2 | 1 | 0 | 29 |
-| Articles 2 and 3 | 4 | 3 | 16 | 1 | 0 | 0 | 24 |
+| Handbook results | 28 | 16 | 112 | 3 | 0 | 3 | 162 |
+| Paper sections | 2 | 14 | 10 | 2 | 1 | 0 | 29 |
+| Articles 2 and 3 | 6 | 1 | 16 | 1 | 0 | 0 | 24 |
 
 ## 1. Handbook
 Labels are the handbook's, without `res:`.
@@ -61,17 +61,17 @@ Labels are the handbook's, without `res:`.
 | `givenLevelRatio` Given the level: the error as a multiple of the average error, and the interval's coverage | part | the ratio follows from `prop:fixed`. Coverage under normal noise: appendix "beyond second moments" |
 | `linex` Exponential (LINEX) loss: the loading on the blend | undecided | ch. 2 says only that another loss gives another rule |
 | `linexTail` Exponential (LINEX) loss: heavy-tailed levels, and gamma levels with Poisson noise | undecided | ch. 2 says only that another loss gives another rule |
-| `totalVar` The variance of a total | plan | ch. 6 |
+| `totalVar` The variance of a total | part | the error of the observed total and of the total of the best rates, in the example of ch. 4; why volume and cohorts do not remove a shock: `thm:yeartotals`. The formula for the variance of any total is not printed |
 
 ### Beyond the blend: the best linear predictor
 | Result | Status | Where, or why |
 |---|---|---|
-| `blup` The best linear unbiased predictor | part | `thm:linear`, `cor:formula`; when it is a blend: `thm:blend`; cohort means: `prop:means`. When means lose nothing under a shock (Findings 92, 119, 120): ch. 6 |
+| `blup` The best linear unbiased predictor | in | `thm:linear`, `cor:formula`; when it is a blend: `thm:blend`; cohort means: `prop:means`. When means lose nothing under a shock: `prop:shockmeans` |
 | `affineClass` Restricted classes: what a rule with fewer degrees of freedom costs | in | `thm:stairs`, `thm:price` |
 | `blupUnits` Change of units, and linearity in the target | part | linear in the target: `prop:targets`(a). Change of units: ch. 14 |
 | `blup_residual` GLS mean plus predicted residuals | in | `cor:formula`, last line; going part of the way: `thm:price` |
 | `blup_gauge` Which residual row to report | out | a reporting choice for residual weights, which the book does not use |
-| `blup_equicorr` One common correlation: three means | plan | ch. 6 |
+| `blup_equicorr` One common correlation: three means | undecided | not taken in ch. 6: equal *correlations* with unequal volumes are not an equal shock (`thm:equal` is about covariances) |
 | `tariffThenExperience` Tariff first, then experience | plan | ch. 14 |
 | `ratioUnits` A multiplicative tariff: ratios with effective volumes | plan | ch. 14 |
 | `ratioCorr` Correlated noise on the ratios | plan | ch. 14 |
@@ -79,9 +79,9 @@ Labels are the handbook's, without `res:`.
 | `tariffLoop` The loop between a Poisson GLM and credibility | plan | ch. 14 |
 | `tariffLoopPow` The loop with a Tweedie or gamma GLM | plan | ch. 14 |
 | `blupRankOne` A common loading in the range of the design | part | `prop:common`. Out: unequal loadings, `u1ᵀ + 1uᵀ` |
-| `sharedPrice` The price of ignoring a shared term | plan | ch. 6 |
+| `sharedPrice` The price of ignoring a shared term | in | equal shock: `thm:shockfree` (bound, zero price), `thm:growth` (exact). A lasting shared term: `prop:common` |
 | `sharedFree` When a shared term leaves the weights alone, and a pooled pattern | part | a term along the design: `prop:common`. A pooled pattern: ch. 9 |
-| `threeChoices` A shared term: left out, estimated freely, or given credibility | plan | ch. 6 |
+| `threeChoices` A shared term: left out, estimated freely, or given credibility | in | ignored, year taken out, best: `thm:shockfree`, `thm:yearout`, `cor:border`, `thm:growth` |
 
 ### Estimating the parameters
 | Result | Status | Where, or why |
@@ -142,15 +142,15 @@ Labels are the handbook's, without `res:`.
 ### Cohorts observed over different periods
 | Result | Status | Where, or why |
 |---|---|---|
-| `unequal` Unequal lengths: the recipe still works | part | uncorrelated noise: `cor:bscells`, and with a yearly part `cor:effective`. Correlated, with the condition year by year: ch. 6 (ch. 5 has uncorrelated noise only) |
+| `unequal` Unequal lengths: the recipe still works | in | uncorrelated noise: `cor:bscells`, and with a yearly part `cor:effective`. A shock and any histories: `thm:yeartotals` to `cor:border` |
 | `unequal_est` Unequal lengths: estimation | plan | ch. 10 |
 
 ### A shared level within groups
 | Result | Status | Where, or why |
 |---|---|---|
 | `phi` One shared level drops out | part | the rates: text after `prop:common`. What the estimators see: ch. 10 |
-| `groups` Several groups | part | `thm:groups`, for uncorrelated errors. Correlated errors: ch. 6. Out: the best factor when there is one collective figure for all (the best rule replaces it) |
-| `twostage` Two-stage weights | part | `thm:groups`(a), for uncorrelated errors. Errors correlated within a group: ch. 6 |
+| `groups` Several groups | in | `thm:groups`, for uncorrelated errors. Correlated errors: `thm:regionshock`, `cor:both`. Out: the best factor when there is one collective figure for all (the best rule replaces it) |
+| `twostage` Two-stage weights | in | `thm:groups`(a), for uncorrelated errors. Errors correlated within a group: `thm:regionshock`(a), `cor:both` |
 | `est_groups` Estimating with groups | plan | ch. 10 |
 | `groups_pool` The best pool of pairs | plan | ch. 10 |
 | `groupEffect` Each group's own effect: Henderson's equations | in | the rate of a group and its error: `thm:groups`(b); any errors: `thm:linear`. Out: Henderson's equations, another way to compute the same |
@@ -175,17 +175,17 @@ Labels are the handbook's, without `res:`.
 ### Monthly data
 | Result | Status | Where, or why |
 |---|---|---|
-| `shock` Shock plus process noise | plan | ch. 6 |
+| `shock` Shock plus process noise | in | `def:shock`, `prop:loadings`; the yearly part `σ₀²` by the remark after the definition |
 | `shock_est` Estimating shock and process noise | plan | ch. 10 |
 | `patternExact` A pooled pattern error: exact moments | plan | ch. 9 |
-| `season` When the season drops out | plan | ch. 6 |
-| `factor` The factor model | plan | ch. 6 |
-| `factorL` Loadings per cell | plan | ch. 6 |
-| `factorScale` The scale is automatic | plan | ch. 6 |
+| `season` When the season drops out | plan | ch. 7 (monthly data, owner 2027-01-02) |
+| `factor` The factor model | plan | ch. 7 (monthly data, owner 2027-01-02) |
+| `factorL` Loadings per cell | plan | ch. 7 (monthly data, owner 2027-01-02) |
+| `factorScale` The scale is automatic | plan | ch. 7 (monthly data, owner 2027-01-02) |
 | `factor_est` Estimating the factor | plan | ch. 10 |
 | `valid_tables` Constrained tables | plan | ch. 11 |
-| `factor_extra` What the factor adds to any statistic | plan | ch. 6 |
-| `relativity_factor` Relativities that need no factor model | plan | ch. 6 |
+| `factor_extra` What the factor adds to any statistic | plan | ch. 7 (monthly data, owner 2027-01-02) |
+| `relativity_factor` Relativities that need no factor model | plan | ch. 7 (monthly data, owner 2027-01-02) |
 | `kalman` The Kalman recursion is the best linear predictor | plan | ch. 7 |
 | `kalmanMean` Unknown mean | plan | ch. 7 |
 
@@ -252,18 +252,18 @@ Labels are the paper's, without `sec:` or `app:`. Sections that only hold subsec
 | `weights` The weights | part | ch. 2 and 3. Negative weights: open questions `q:sign`, `q:convex`. Out: the finance connection |
 | `z` The credibility factor | part | ch. 3 and `prop:line`. Out: the singularity. The client inside its market: undecided |
 | `special` Special cases | part | `thm:bs`, `thm:equal`, `cor:wrong`. How to read a cost: undecided |
-| `blup` Beyond the blend: the best linear predictor | part | ch. 2 and 4. A term the model leaves out: ch. 6. The price of a total: ch. 12 |
+| `blup` Beyond the blend: the best linear predictor | part | ch. 2 and 4. A term the model leaves out: `thm:shockfree`. The price of a total: ch. 12 |
 | `balance` Balance | part | `cor:balance`, `thm:total`. Out: general balance weights and the best balanced blend |
 | `estimation` Estimating the parameters | part | known-parameter part (a wrong or uncertain `κ`): ch. 1 and 4. The rest: ch. 10 to 13 |
 | `moments` Why the moments are real | part | built into the definitions of ch. 2. Given the levels: `prop:fixed`, the rest undecided. One-sided loss: undecided |
 | `beyond` Beyond second moments | plan | ch. 10, 12 and the appendix "beyond second moments" |
-| `unequal` Cohorts observed over different periods | part | uncorrelated noise: `cor:bscells`, `cor:effective`. Correlated: ch. 6; the count in the estimators: ch. 10 |
-| `groups` Groups and shared levels | part | one shared level: after `prop:common`; groups and crossed groupings: `thm:groups`, `def:crossed`, `thm:fulltable`. Correlated errors and a shared term: ch. 6; estimation: ch. 10 |
+| `unequal` Cohorts observed over different periods | part | uncorrelated noise: `cor:bscells`, `cor:effective`. Correlated: `thm:yearout`; the count in the estimators: ch. 10 |
+| `groups` Groups and shared levels | part | one shared level: after `prop:common`; groups and crossed groupings: `thm:groups`, `def:crossed`, `thm:fulltable`. Correlated errors and a shared term: `thm:regionshock`, `cor:both`; estimation: ch. 10 |
 | `cohorts` Choosing the cohorts | plan | ch. 13 |
-| `factor` Monthly data with a common factor | plan | ch. 6, 10 and 13 |
+| `factor` Monthly data with a common factor | plan | ch. 7, 10 and 13 |
 | `vector` Several quantities per cohort | plan | ch. 7 and 8 |
 | `reserving` Reserving: chain ladder and Bornhuetter–Ferguson as one blend | plan | ch. 9 |
-| `totals` Totals over correlated cohorts, and one common covariance | plan | ch. 6; one common covariance: ch. 10. An honest error for a total: undecided |
+| `totals` Totals over correlated cohorts, and one common covariance | part | with a shock the best rates do not add up to the observed cost: after `thm:growth`, and `thm:total`; one common covariance: ch. 10. An honest error for a total: undecided |
 | `kalman` A persistent shock over many years: the Kalman form | plan | ch. 7 |
 | `ratio` A multiplicative tariff as a change of units | plan | ch. 14 |
 | `data` Four public data sets (with its four subsections: Hachemeister's states, Workers' compensation, The Wisconsin property fund, US crop insurance) | plan | ch. 15 |
@@ -293,8 +293,8 @@ Labels are the paper's, without `sec:` or `app:`. Sections that only hold subsec
 | 3 | `lem:vertex` Vertex form | in | `prop:line` |
 | 3 | `lem:invvar` Inverse-variance weights | in | `prop:means`, `thm:linear` |
 | 3 | `thm:price` The price of a restricted rule | in | `thm:price`, `thm:stairs`, `eq:pricequad` |
-| 3 | `cor:free` When cohort means are free | part | uncorrelated noise: `prop:means`. The exact condition: ch. 6 |
-| 3 | `rem:shock` Proportional volumes are not enough under a shock | part | that means can lose: ch. 3, "Before you trust the answer". The condition: ch. 6 |
+| 3 | `cor:free` When cohort means are free | in | uncorrelated noise: `prop:means`; with a shock: `prop:shockmeans` |
+| 3 | `rem:shock` Proportional volumes are not enough under a shock | in | `prop:shockmeans`; the example where much is lost: ch. 3, "Before you trust the answer" |
 | 3 | `ex:table` What the price is in numbers | out | the book has its own examples |
 | 3 | `ex:hach` Hachemeister's states | plan | ch. 15 |
 | 3 | `prop:cl` Chain-ladder ultimates lose nothing | plan | ch. 9 |

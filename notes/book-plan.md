@@ -92,7 +92,7 @@ Owner: the data grow with the chapters; replace a feature rather than stack it w
 | Part | Chapters | Main sources (blueprint chapter) |
 |---|---|---|
 | I. The core | 1 One rate, too little data · 2 **Error terms and the best rule (pilot)** · 3 Where the credibility factor comes from: Bühlmann–Straub, and what correlation changes · 4 The staircase: simpler rules, their price and the total | 01–05, 07, 10 |
-| II. More error terms | 5 Unequal histories, groups and crossed levels · 6 Common shocks and monthly data · 7 Trends and drifting levels · 8 Several quantities and large claims · 9 Reserving | 09, 11–14, 17, 18, 22, 23 |
+| II. More error terms | 5 Unequal histories, groups and crossed levels · 6 Common shocks · 7 Trends, drifting levels and monthly data · 8 Several quantities and large claims · 9 Reserving | 09, 11–14, 17, 18, 22, 23 |
 | III. Not knowing the parameters | 10 Estimating variances and correlations · 11 Covariance tables that are valid · 12 What estimation costs · 13 Choosing: merging, cohorts, which model | 06, 08, 15, 16, 19, 21, 24, 25 |
 | IV. In use | 14 Credibility on top of a tariff · 15 Real portfolios from start to finish | 15; paper, "Four public data sets" |
 | Appendices | Matrix tools · beyond second moments (cumulants, normal noise) · notation | 10, 20 |
@@ -304,12 +304,12 @@ Printed with proof and also in Lean: the full table (`thm:fulltable`) and the em
 **Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
 
 ## 14. Chapter 6: the plan (2027-01-02)
-*Common shocks: a noise term shared by cohorts in the same year.* Needs chapters 2 to 4, and chapter 5 for the region shock. All variances and loadings known. Not written. The numbers below are exact mean squared errors that follow from the design,
+*Common shocks: a noise term shared by cohorts in the same year.* Needs chapters 2 to 4, and chapter 5 for the region shock. All variances and loadings known. **Written 2027-01-02; the outcome stands at the end of this section.** The numbers below are exact mean squared errors that follow from the design,
 computed in a scratch script (not committed); `numbers/ch06.py` must recompute them, and where they differ the script is right.
 
 **The question.** A bad winter, a claims index or a court ruling moves many cohorts in the same year. Should the rates change, should the year be taken out first, and how sure are we afterwards?
 **The answer in words.** If a year hits everybody equally, a rule pays for it only through the weight it gives to each year. So a shock hardly changes who gets which rate, unless a cohort has few or uneven years; what it changes is how wrong the whole level can be, and more cohorts do not help, only more years.
-Taking the year out first is the best rule among those that give all years the same weight. It is safe when the shock is large and a small waste when it is small. If a shock hits cohorts differently, or only one region, neither ignoring it nor subtracting the year's average is right, and one solves the system of chapter 2.
+Taking the year out first is the best rule among those that give all years the same weight. It is safe when the shock is large and a small waste when it is small *(the second half is false in general, see the outcome)*. If a shock hits cohorts differently, or only one region, neither ignoring it nor subtracting the year's average is right, and one solves the system of chapter 2.
 
 ### Settled: what is in the chapter and what is not
 **One kind of term: noise that several cohorts share in one year, new each year, added to the cost.** The data are single observations (`K`), not means; the means get their own result.
@@ -326,8 +326,8 @@ Taking the year out first is the best rule among those that give all years the s
 
 - **Rates are for the true level.** A year's shock is an error and not part of the target. Next year's *cost* has its own shock on top (result 9).
 - **The order of §4 since 2026-12-31**, subject by subject: equal shock, loadings, region.
-- **To be decided by the owner: monthly data.** §5 has "common shocks *and monthly data*" here. Proposal: leave months out. Nothing in the results needs a period to be a year. What is special about months is a season (a mean with several parameters) and a factor that lasts from month to month, which belongs with drift in chapter 7.
-  Until that is decided §5 stays, and so do the lines for `season`, `factor`, `factorL`, `factorScale`, `factor_extra` and `relativity_factor` in `notes/book-coverage.md`, which now say ch. 6.
+- **Decided by the owner 2027-01-02: monthly data goes to chapter 7** (§5 is changed). Nothing in the results needs a period to be a year. What is special about months is a season (a mean with several parameters) and a factor that lasts from month to month, which belongs with drift in chapter 7.
+  The lines for `season`, `factor`, `factorL`, `factorScale`, `factor_extra` and `relativity_factor` in `notes/book-coverage.md` now say ch. 7.
 
 ### Sections
 1. **The question. 2. Introduction:** the setting in one definition (the shock, its loadings, who shares it), why volume does not remove a shock, and the year totals of a rule (how much weight it gives to each year, all cohorts together).
@@ -372,7 +372,7 @@ Results 2 to 4 need that the rule ignored is the best one without the shock, wit
 |---|---|---|---|
 | `rshock` | shock of the region in that year, loading 1 | `ω_r (G4 − 4)/2`, one draw per region and year, stream `rshock/<region>/<year>` | `ω_r² = 600` |
 
-- **Why 600:** no other variance has this value, so a mix-up shows. In the corner (cohorts 1 and 3 in one region) the shared variance of the two means is `c = 156`, and the own factors stay at 0.802 and 0.199, near the 0.8 and 0.2 of before: what changes is what is done with them. Cohort 3's weight on its neighbour, cohort 1, is 0.427 without a shared term, 0.408 if the 156 is a shared error and 0.469 if the same 156 is a shared level.
+- **Why 600:** no other variance has this value, so a mix-up shows. In the corner (cohorts 1 and 3 in one region) the shared variance of the two means is `c = 156`, and the own factors stay at 0.802 and 0.199, near the 0.8 and 0.2 of before: what changes is what is done with them. Cohort 3's weight on its neighbour, cohort 1, is 0.427 without a shared term, 0.408 if the 156 is a shared error and 0.449 if the same 156 is a shared level. *(Corrected 2027-01-02: this line said 0.469, which was wrong.)*
 - **The corner is exact for result 7, the whole portfolio is not:** with uneven volumes the covariances within a region differ a little. The chapter computes the portfolio with the system and says so.
 - **Costs can be negative** with the new column, as in version 2: count the share in redraws with other random numbers before the draw, and write it down. A negative cost in the file stays.
 - **Too small for chapter 10:** six years and three regions cannot show how well `ω²` is estimated.
@@ -406,6 +406,13 @@ Results 2 to 4 need that the rule ignored is the best one without the shock, wit
 ### Order of work
 1. The owner's answer on monthly data. 2. `DESIGN.md` version 3, commit; then script, file, Appendix B, commit. 3. `numbers/ch06.py`, with each general sentence of the prose as a line in its random cases (§7), cohorts with one year and very uneven volumes among them. 4. The chapter, in the new order. 5. `notes/book-coverage.md` (`totalVar`, `blup`, `blup_equicorr`, `sharedPrice`, `threeChoices`, `unequal`, `groups`, `twostage`, `shock`, `totals`, `cor:free`, `rem:shock`) and the Lean items in `notes/book-results.md`.
 6. The bar of chapter 2, and a newcomer first (§7).
+
+### Outcome, 2027-01-02
+- **Results 1 to 10 are proved in print as stated in the table; none of them was false.** Two *sentences* of ours were:
+  - "It is safe when the shock is large and a small waste when it is small" (taking the year out, in the answer above). **False in general.** Each year gets weight `1/T`, also one with almost no data: two cohorts with volumes 10, 10 and 0.05, `ω² = 100`, best 424, ignoring 424, year taken out 10,283. The bound in result 3 is right; it can be large.
+  - The weight 0.469 (above) was 0.449.
+- **Sharper than planned.** The price of ignoring never decreases in `ω²` and that of taking the year out never increases (results 2, 3). With volumes in proportion the border of result 4 is a *weighted average of the noise variances of the yearly averages* (result 5). A region with both a level and a shock divides its difference in the proportion of the two variances (`cor:both`). The year figures have a form that can be done by hand (`cor:yearfigures`).
+- Added to the data: nothing beyond `rshock`. 200,000 redraws with other random numbers: a negative cost in 0.41 % of portfolios with the region shock, none in the file.
 
 **Model:** Opus for the proofs of 2 to 5 and 7; Sonnet can do step 2, the script and the bookkeeping. **Lean later:** 1 to 4 are short and hold for every history, so they come first; then 7, then 5.
 

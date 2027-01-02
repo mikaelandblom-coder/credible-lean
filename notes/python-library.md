@@ -19,7 +19,7 @@ If 2 or 3 fails, the design is changed before chapter 3 is moved over.
 3. *Met for what was tried* (`python/tests/`, `LaterChapters`): the year shock in chapters 3 and 4, unequal histories, groups and crossed levels for existing cohorts, and the rules that ignore them. **Not tried, needs new code:** a new cohort (`target=`), "each region on its own" (one unknown mean per
    region), errors of the means with any covariances, the best mixture of two rules, and the total.
 4. *Met.* Fast, slow and a third calculation written out by hand agree on 300 random cases (15 portfolios, 20 models). 100,000 cohorts with six years each: about 0.15 s. Only one `Level` plus `Noise` is that fast: groups with 3,000 cohorts took 0.9 s, a year shock with 6,000 rows 2.0 s
-   (premiums only). **Next step for speed:** solve through the shared terms (a few years or regions) instead of the full matrix; in `solve.py`, no call changes. Worth doing when chapter 6 brings monthly data.
+   (premiums only). **Next step for speed:** solve through the shared terms (a few years or regions) instead of the full matrix; in `solve.py`, no call changes. Worth doing when chapter 7 brings monthly data (moved there from chapter 6 by the owner, 2027-01-02).
 5. *Met.* `make -C book check` runs the box (`book/python/run.py`) and the library's tests, so CI does too.
 
 ## The calls, written first
