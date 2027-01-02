@@ -1,0 +1,709 @@
+\chapter{Common shocks}\label{ch:shocks}
+
+\needs{Chapter~\ref{ch:best}, above all Theorem~\ref{thm:linear} and Proposition~\ref{prop:targets}; from Chapter~\ref{ch:factor} Theorem~\ref{thm:bs}, Corollary~\ref{cor:bscells} and, for the section on regions, Definition~\ref{def:means}. That section ends with a comparison with Theorem~\ref{thm:groups}. The mark after a result says how much of it is also checked in Lean (see the preface).}
+
+\section{The question}
+
+A bad winter, a wrong claims index or a court ruling moves the costs of many cohorts in the same year, and is gone the year after. Should the rates change because of it? Should the bad year be corrected first? And how sure are we of the rates afterwards?
+
+\section{Introduction}\label{sec:shock:intro}
+
+\paragraph{A shock.} In Chapter~\ref{ch:factor} the noise of one cohort had nothing to do with the noise of another. Now we add an error that several cohorts share in the same year, with a new draw every year:
+\[
+  Y_{jt}=\mu+a_j+e_{jt}+\lambda_js_t .
+\]
+The \emph{shock} $s_t$ is zero on average and has variance $\omega^2$. The \emph{loading} $\lambda_j$ is a known number that says how hard cohort $j$ is hit. If all loadings are one we speak of an \emph{equal shock}.
+
+\paragraph{Why volume does not help.} The noise $e_{jt}$ has variance $\sigma^2/w_{jt}$ and fades when the volume grows. The shock does not: a bad winter is as bad for a cohort with a million cars as for one with a thousand. Nor does it fade when more cohorts are averaged, if all of them are hit. Only more years help.
+
+\paragraph{What we estimate.} A rate is meant for the true level $\mu_j=\mu+a_j$. The shock of a past year is an error in the data and not a part of the target. Next year's cost will have a shock of its own, which nobody can foresee. Proposition~\ref{prop:targets}(b) says what that means: the best rate for the level is also the best forecast of next year's cost. If that cost is $\mu_j+\lambda_js_{T+1}+e_{j,T+1}$, with a new shock and new noise that are uncorrelated with the data and the level, the mean squared error is larger by $\lambda_j^2\omega^2+\sigma^2/w_{j,T+1}$ for every unbiased linear premium.
+
+\paragraph{Years instead of cohorts.} A premium puts a weight $d_{jt}$ on every observation. So far we have mostly added up the weights of each cohort. For a shock the other sum matters, the one over all cohorts in the same year:
+\[
+  p_t=\sum_jd_{jt} .
+\]
+We call it the \emph{year total} of the premium. An equal shock enters the premium as $\sum_tp_ts_t$ and in no other way.
+
+\paragraph{The setting.} Most results need very little about the rest of the model, so the definition leaves it open. Histories may be uneven: not every cohort has to be observed every year.
+
+\begin{definition}[Data with a shared shock]\label{def:shock}
+There are $T\ge1$ years, and in each of them at least one cohort is observed. The observations are
+\[
+  Y_{jt}=Y^0_{jt}+\lambda_js_t ,
+\]
+where $Y^0_{jt}$ is the observation as it would be without the shock. All $Y^0_{jt}$ have the same unknown mean $\mu$, and their covariance matrix $K^0$ is positive definite. The loadings $\lambda_j$ are known numbers. The shocks $s_1,\dots,s_T$ have mean zero and variance $\omega^2>0$, and are uncorrelated with each other and with all $Y^0_{jt}$. The target $m$ has mean $\mu$ and finite variance and is uncorrelated with all shocks. No variance or covariance depends on $\mu$.
+
+A \emph{premium} in this chapter is an unbiased linear one, $P=\sum_{j,t}d_{jt}Y_{jt}$ with $\sum_{j,t}d_{jt}=1$. Its year totals are $p_t=\sum_jd_{jt}$. We write $M_0(P)$ for the mean squared error that the premium with the same weights would have without the shock, $M_0(P)=\E\bigl(\sum_{j,t}d_{jt}Y^0_{jt}-m\bigr)^2$.
+
+An \emph{equal shock} has $\lambda_j=1$ for all $j$. The \emph{classical case} has $Y^0_{jt}=\mu+a_j+e_{jt}$ as in Corollary~\ref{cor:bscells} and $m=\mu_j=\mu+a_j$ for one of the cohorts.
+\end{definition}
+
+With $y^0$ the vector of the observations without the shock, and $K^0=\Cov(y^0)$, $\ell=\Cov(y^0,m)$, this is the setting of Definition~\ref{def:model}. The shock adds $\lambda_i\lambda_j\omega^2$ to the covariance of two observations of the same year and changes neither $\ell$ nor $\Var(m)$. The results use only that $K^0$ is positive definite. They therefore also hold with the yearly part $\sigma_0^2$ and the groups of Chapter~\ref{ch:groups}, if those are put into $Y^0_{jt}$.
+
+\paragraph{Three rules.} The chapter compares three premiums for the same target.
+\begin{itemize}
+  \item $P^*$, the best premium when the shock is counted.
+  \item $P^0$, the premium that is best without the shock. In the classical case this is the rule of Theorem~\ref{thm:bs}. Using it means that the shock is \emph{ignored}.
+  \item $P^{\mathrm F}$, the best premium after \emph{the year has been taken out}: every year is first given a level of its own. Theorem~\ref{thm:yearout} makes this exact.
+\end{itemize}
+The variances are taken as known, as in all of Parts~I and~II.
+
+\section{A shock that is the same for all}\label{sec:shock:equal}
+
+\subsection{Only the year totals count}
+
+\begin{theorem}[The year totals]\label{thm:yeartotals}
+In the setting of Definition~\ref{def:shock} let the shock be equal. For every premium $P$
+\begin{equation}\label{eq:yeartotals}
+  \MSE(P)=M_0(P)+\omega^2\sum_{t=1}^Tp_t^2 ,\qquad \sum_tp_t^2=\frac1T+\sum_t\Bigl(p_t-\frac1T\Bigr)^2 .
+\end{equation}
+In particular $\MSE(P)\ge\omega^2/T$ for every premium $P$.
+\end{theorem}
+\Lpart
+\begin{proof}
+The error of $P$ is $\bigl(\sum_{j,t}d_{jt}Y^0_{jt}-m\bigr)+\sum_tp_ts_t$. The two terms are uncorrelated and have mean zero, so their variances add, and the shocks are uncorrelated with each other. This is the first formula. The second follows from $\sum_tp_t=1$ when the square is expanded. Since $M_0(P)\ge0$, the last statement follows.
+\end{proof}
+
+\paragraph{In words.} A shock that hits all cohorts equally does not care how a premium divides its weight among the cohorts. It cares only how the weight is divided among the years. The best one can do about the shock itself is to put the same weight on every year, and then $\omega^2/T$ remains.
+That floor does not become lower with more volume or more cohorts. With $\omega^2=400$, a typical shock of 20 euros, and four years of data, every rate has a mean squared error of at least 100, a typical error of 10 euros, even if the portfolio is as large as we like.
+
+\subsection{When can the shock be ignored?}
+
+\begin{theorem}[Ignoring an equal shock]\label{thm:shockfree}
+In the setting of Definition~\ref{def:shock} let the shock be equal, and let $p^0_1,\dots,p^0_T$ be the year totals of $P^0$.
+\begin{enumerate}[label=(\alph*)]
+  \item $P^0$ is also best with the shock if and only if $p^0_t=1/T$ for all $t$.
+  \item In all cases
+  \[
+    0\le\MSE(P^0)-\MSE(P^*)\le\omega^2\sum_t\Bigl(p^0_t-\frac1T\Bigr)^2 .
+  \]
+  \item The difference $\MSE(P^0)-\MSE(P^*)$, as a function of $\omega^2$, never decreases.
+\end{enumerate}
+\end{theorem}
+\Lno
+\begin{proof}
+(a) Let $d^0$ be the weights of $P^0$. By Theorem~\ref{thm:linear}(b), $K^0d^0-\ell$ has the same value $\lambda^0$ for every observation. With the shock the covariance matrix is $K=K^0+\omega^2N$, where $N$ has a one for each pair of observations of the same year and zeros elsewhere. The element of $Kd^0-\ell$ that belongs to an observation of year $t$ is therefore $\lambda^0+\omega^2p^0_t$. By the same theorem $P^0$ is best if and only if this does not depend on the observation, that is, if all $p^0_t$ are equal. Their sum is one.
+
+(b) $P^0$ has the smallest $M_0$, so \eqref{eq:yeartotals} gives $\MSE(P^*)\ge M_0(P^0)+\omega^2/T$. Subtract this from $\MSE(P^0)=M_0(P^0)+\omega^2\sum_t(p^0_t)^2$.
+
+(c) Write $p_t$ for the year totals of a premium $P$. By \eqref{eq:yeartotals} the difference is the largest value, over all premiums $P$, of
+\[
+  \MSE(P^0)-\MSE(P)=M_0(P^0)-M_0(P)+\omega^2\Bigl(\sum_t(p^0_t)^2-\sum_tp_t^2\Bigr).
+\]
+For each $P$ this is a straight line in $\omega^2$, so the largest value is a convex function of $\omega^2$. It is never negative, and it is zero for $\omega^2=0$. Such a function does not decrease.
+\end{proof}
+
+\paragraph{In words.} In the classical case $P^0$ puts the weight $d_jw_{jt}/w_\dotj$ on each observation, where $d_j$ is its weight on the mean of cohort $j$. So if every cohort is observed in every year and its volume does not change from year to year, all year totals are $1/T$, and ignoring the shock costs the rate nothing at all. This holds however large the shock is and however different the cohorts are in size.
+Otherwise the loss is at most the shock's variance times a number that says how uneven the year totals are. With volumes that grow slowly that number is small. It is large if the rate rests mainly on a few of the years.
+
+It is only the \emph{rate} that is unharmed. The mean squared error is still larger by $\omega^2\sum_t(p_t^0)^2$, at least $\omega^2/T$, and the classical formula \eqref{eq:bsmse} does not know that.
+
+The theorem compares with the rule that is best without the shock, with the right $\tau^2$ and $\sigma^2$. If these are estimated from data that contain a shock, one gets other values and another rule, and the theorem does not say what that rule loses (Chapters~10 and~12).
+
+\subsection{Taking the year out}
+
+Many actuaries would first correct every year for its general level, and then compare the cohorts. The next theorem says what that is as a premium, and what it costs.
+
+\begin{theorem}[Taking the year out]\label{thm:yearout}
+In the setting of Definition~\ref{def:shock} let the shock be equal, and let $\cP_{\mathrm F}$ consist of the premiums with $p_t=1/T$ for every $t$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\cP_{\mathrm F}$ has exactly one best premium $P^{\mathrm F}$. Its weights are the same for every $\omega^2$, and
+  \[
+    \MSE(P^{\mathrm F})=M_0(P^{\mathrm F})+\frac{\omega^2}T .
+  \]
+  \item The weights of $P^{\mathrm F}$ are those of the best unbiased linear premium in a model without a shock, in which the observations of year $t$ have an unknown mean $\beta_t$ of their own, the target has mean $\frac1T\sum_t\beta_t$, and the covariances are $K^0$, $\ell$ and $\Var(m)$.
+  \item For every $\omega^2>0$
+  \[
+    0\le\MSE(P^{\mathrm F})-\MSE(P^*)\le M_0(P^{\mathrm F})-M_0(P^0) .
+  \]
+  As a function of $\omega^2$ the difference $\MSE(P^{\mathrm F})-\MSE(P^*)$ never increases, and it tends to zero as $\omega^2\to\infty$. The weights of $P^*$ then tend to those of $P^{\mathrm F}$.
+\end{enumerate}
+\end{theorem}
+\Lpart
+\begin{proof}
+(a), (b) In the model of (b) a linear premium with weights $d_{jt}$ is unbiased if and only if $\sum_t\bigl(\sum_jd_{jt}-\frac1T\bigr)\beta_t=0$ for all $\beta_1,\dots,\beta_T$, that is, if and only if all its year totals are $1/T$. Its error there has the same variance as $\sum d_{jt}Y^0_{jt}-m$, so its mean squared error is $M_0$. There is at least one such premium, since every year has an observation. By Theorem~\ref{thm:linear}(c) there is a best one, and its weights are unique because $K^0$ is positive definite. In the setting with the shock, all premiums in $\cP_{\mathrm F}$ have by \eqref{eq:yeartotals} the mean squared error $M_0(P)+\omega^2/T$. So the same weights are best there, whatever $\omega^2$ is.
+
+(c) As $P^*$ is best, the difference is not negative. By \eqref{eq:yeartotals} it is the largest value, over all premiums $P$, of
+\[
+  M_0(P^{\mathrm F})-M_0(P)-\omega^2\sum_t\Bigl(p_t-\frac1T\Bigr)^2 .
+\]
+For each $P$ this is at most $M_0(P^{\mathrm F})-M_0(P^0)$ and does not increase in $\omega^2$. So the same is true of the largest value.
+
+For the limit, let $p^*_t$ be the year totals of $P^*$. The largest value is attained at $P=P^*$, and it is not negative, so
+\[
+  \omega^2\sum_t\Bigl(p^*_t-\frac1T\Bigr)^2\le M_0(P^{\mathrm F})-M_0(P^*)\le M_0(P^{\mathrm F})-M_0(P^0).
+\]
+Hence $p^*_t\to1/T$ as $\omega^2\to\infty$, and $M_0(P^*)\le M_0(P^{\mathrm F})$ all the time. Because $K^0$ is positive definite, the weights with $M_0$ below a given number form a bounded set. So every sequence of values $\omega^2\to\infty$ has a subsequence along which the weights of $P^*$ converge. The limit has all year totals equal to $1/T$ and a value of $M_0$ that is at most $M_0(P^{\mathrm F})$. By (a) it is $P^{\mathrm F}$. As this is the only possible limit, the weights converge to those of $P^{\mathrm F}$. Then $M_0(P^*)\to M_0(P^{\mathrm F})$, and the difference, which is at most $M_0(P^{\mathrm F})-M_0(P^*)$, tends to zero.
+\end{proof}
+
+In the classical case $P^{\mathrm F}$ has a form that is easy to recognise.
+
+\begin{corollary}[Year figures]\label{cor:yearfigures}
+In the classical case of Definition~\ref{def:shock} with an equal shock, let $z_i=w_{i\bullet}/(w_{i\bullet}+\kappa)$ for every cohort $i$. There is exactly one set of numbers $\hat\beta_1,\dots,\hat\beta_T$ such that, with
+\[
+  r_i=\sum_t\frac{w_{it}}{w_{i\bullet}}\bigl(Y_{it}-\hat\beta_t\bigr)\quad\text{for every cohort }i,
+  \qquad
+  \hat\beta_t=\frac{\sum_iw_{it}\,(Y_{it}-z_ir_i)}{\sum_iw_{it}}\quad\text{for every year }t,
+\]
+all sums being over the observations that exist. For cohort $j$
+\[
+  P^{\mathrm F}_j=\frac1T\sum_t\hat\beta_t+z_j\,r_j .
+\]
+\end{corollary}
+\Lno
+\begin{proof}
+By Theorem~\ref{thm:yearout}(b) we can use Corollary~\ref{cor:formula}, with one column of $X$ for each year. (The columns are linearly independent, since every year has an observation.) The observations of different cohorts are uncorrelated in $K^0$. For numbers $x_{it}$, one for each observation, put $\bar x_i=\sum_tw_{it}x_{it}/w_{i\bullet}$. Then $(K^0)^{-1}x$ has the elements $w_{it}(x_{it}-z_i\bar x_i)/\sigma^2$: if $K^0$ is applied to these, the observation in year $t$ gets
+\[
+  \frac{\tau^2}{\sigma^2}\,w_{i\bullet}(1-z_i)\bar x_i+x_{it}-z_i\bar x_i=x_{it},
+\]
+because $w_{i\bullet}(1-z_i)=\kappa z_i$. Hence the condition $X\T(K^0)^{-1}(y-X\hat\beta)=0$, which has exactly one solution and defines $\hat\beta$ in Corollary~\ref{cor:formula}, says that $\sum_iw_{it}(Y_{it}-\hat\beta_t-z_ir_i)=0$ for every $t$. That is the formula for $\hat\beta_t$. In the same way $(K^0)^{-1}\ell$ has the element $z_jw_{jt}/w_\dotj$ for the observations of cohort $j$ and zero for the others, so $\ell\T(K^0)^{-1}(y-X\hat\beta)=z_jr_j$. The corollary then gives the premium.
+\end{proof}
+
+\paragraph{In words.} Give every year a figure $\hat\beta_t$ of its own, subtract it, apply the usual credibility factor to what is left of the cohort's own experience, and add the \emph{plain} average of the year figures. The year figure is the volume-weighted average of the year, but after each cohort's estimated difference from the others has been removed. That correction matters when not all cohorts are present every year: otherwise a year in which an expensive cohort happens to be missing would look cheap. The two lines of the corollary can be repeated until the numbers no longer change, or solved as a linear system.
+
+Theorem~\ref{thm:yearout} says when this is a good idea. If the shock is large, it loses almost nothing. Moreover, one need not know $\omega^2$ to use it. And it never costs more than what it costs without any shock, $M_0(P^{\mathrm F})-M_0(P^0)$.
+
+That last amount, however, can be large. One would think that giving each year its own level wastes a little information at worst, but every year gets the weight $1/T$, also a year with hardly any data. Take the classical case with $\tau^2=900$, $\sigma^2=9000$ and two cohorts, both with the volumes 10, 10 and 0.05 in three years, and a shock with variance $\omega^2=100$. The best premium has mean squared error \N{q.thin.b} and the one that ignores the shock has \N{q.thin.i}. With the year taken out it is \N{q.thin.f}.
+
+\subsection{Ignore it or take it out?}
+
+\begin{corollary}[The border]\label{cor:border}
+In the setting of Definition~\ref{def:shock} let the shock be equal. If all $p^0_t=1/T$, then $P^{\mathrm F}$, $P^0$ and $P^*$ have the same weights. Otherwise ignoring the shock is better than taking the year out, that is $\MSE(P^0)<\MSE(P^{\mathrm F})$, if and only if
+\[
+  \omega^2<\omega^2_{\mathrm b}=\frac{M_0(P^{\mathrm F})-M_0(P^0)}{\sum_t(p^0_t)^2-1/T} .
+\]
+The border $\omega_{\mathrm b}^2$ is positive, and at $\omega^2=\omega^2_{\mathrm b}$ the two are equally good.
+\end{corollary}
+\Lno
+\begin{proof}
+If all $p^0_t=1/T$, then $P^0$ is in $\cP_{\mathrm F}$. It has the smallest $M_0$ of all premiums and so also in $\cP_{\mathrm F}$; the weights of the best one are unique. By Theorem~\ref{thm:shockfree}(a) it also has the weights of $P^*$. Otherwise the denominator is positive by \eqref{eq:yeartotals}, and $P^{\mathrm F}\neq P^0$. As $K^0$ is positive definite, only the weights of $P^0$ give the smallest $M_0$, so the numerator is positive too. By Theorems~\ref{thm:yeartotals} and~\ref{thm:yearout}(a)
+\[
+  \MSE(P^0)-\MSE(P^{\mathrm F})=\omega^2\Bigl(\sum_t(p^0_t)^2-\frac1T\Bigr)-\bigl(M_0(P^{\mathrm F})-M_0(P^0)\bigr),
+\]
+which is negative exactly below the border.
+\end{proof}
+
+\subsection{When the cohorts grow together}
+
+If all cohorts are observed every year and their volumes grow at the same pace, everything can be written out. The result shows what the best rule does about a shock, and how large the border is.
+
+\begin{theorem}[Volumes in proportion]\label{thm:growth}
+In the classical case of Definition~\ref{def:shock} with an equal shock, let every cohort be observed in all $T$ years with volumes $w_{jt}=W_ju_t$, where $W_j>0$, $u_t>0$ and $\sum_tu_t=1$. Put $W=\sum_jW_j$, and let $\Yb_{\bullet t}=\sum_jW_jY_{jt}/W$ be the volume-weighted average of year $t$. Let
+\[
+  p_t=\frac{\bigl(\omega^2+\sigma^2/(Wu_t)\bigr)^{-1}}{\sum_s\bigl(\omega^2+\sigma^2/(Wu_s)\bigr)^{-1}} .
+\]
+For every cohort $j$:
+\begin{enumerate}[label=(\alph*)]
+  \item The classical premium $P^0_j$ has the year totals $u_t$. The best premium and the one with the year taken out are
+  \[
+    P^*_j=P^0_j+\sum_t(p_t-u_t)\,\Yb_{\bullet t},\qquad P^{\mathrm F}_j=P^0_j+\sum_t\Bigl(\frac1T-u_t\Bigr)\Yb_{\bullet t} ,
+  \]
+  with year totals $p_t$ and $1/T$.
+  \item Let $M_j$ be the mean squared error \eqref{eq:bsmse} of the classical model, with $v_j=\sigma^2/W_j$. Then
+  \[
+    \MSE(P^0_j)=M_j+\omega^2\sum_tu_t^2,\qquad
+    \MSE(P^*_j)=M_j+\frac1{\sum_t\bigl(\omega^2+\sigma^2/(Wu_t)\bigr)^{-1}}-\frac{\sigma^2}W ,
+  \]
+  \[
+    \MSE(P^{\mathrm F}_j)=M_j+\frac{\omega^2}T+\frac{\sigma^2}W\sum_t\frac{(u_t-1/T)^2}{u_t}.
+  \]
+  \item If the $u_t$ are not all equal, the border of Corollary~\ref{cor:border} is the same for all cohorts. It is a weighted average of the numbers $\sigma^2/(Wu_t)$, the noise variances of the yearly averages $\Yb_{\bullet t}$, with weights proportional to $(u_t-1/T)^2$.
+\end{enumerate}
+\end{theorem}
+\Lno
+\begin{proof}
+Write $d_i$ for the weight of $P^0_j$ on the mean of cohort $i$. Its weight on $Y_{it}$ is $d_iu_t$, since $w_{it}/w_{i\bullet}=u_t$, and its year totals are $u_t\sum_id_i=u_t$. Let $\lambda^0$ be the constant value of $K^0d^0-\ell$.
+
+Let $q_1,\dots,q_T$ be numbers with sum one, and add $(q_t-u_t)W_i/W$ to the weight on $Y_{it}$. This adds $\sum_t(q_t-u_t)\Yb_{\bullet t}$ to the premium and changes the year totals to $q_t$. The added weights of each cohort sum to zero over the years, so the level $a_i$ contributes nothing when $K^0$ is applied to them. The noise contributes $\frac{\sigma^2}{W_iu_t}\cdot\frac{W_i}W(q_t-u_t)=\frac{\sigma^2q_t}{Wu_t}-\frac{\sigma^2}W$. So for the new weights $d$ the element of $K^0d-\ell$ that belongs to $Y_{it}$ is
+\begin{equation}\label{eq:growthtest}
+  \lambda^0+\frac{\sigma^2q_t}{Wu_t}-\frac{\sigma^2}W .
+\end{equation}
+
+(a) With the shock, $\omega^2q_t$ is added to \eqref{eq:growthtest}. For $q_t=p_t$ the sum is $\lambda^0+H-\sigma^2/W$ with $H=1/\sum_s(\omega^2+\sigma^2/(Wu_s))^{-1}$, the same for all observations. By Theorem~\ref{thm:linear}(b) the premium is $P_j^*$. For $q_t=1/T$, \eqref{eq:growthtest} depends on the year only. That is the condition of the same theorem in the model of Theorem~\ref{thm:yearout}(b), where $X$ has one column for each year. So this premium is $P^{\mathrm F}_j$.
+
+(b) The first formula is \eqref{eq:yeartotals}. For the second use \eqref{eq:msebest}: the added weights on cohort $j$ sum to zero, so $\ell\T d$ is the same for $P^*_j$ as for $P^0_j$, and the mean squared error differs from $M_j$ by the difference $H-\sigma^2/W$ of the two constants. For the third, $P^0_j$ is best without the shock, so by \eqref{eq:pricevar}, in the model without the shock, $M_0(P^{\mathrm F}_j)-M_j$ is the variance of $\sum_t(\frac1T-u_t)\Yb_{\bullet t}$. In it the levels cancel, as $\sum_t(\frac1T-u_t)=0$, and the noise of $\Yb_{\bullet t}$ has variance $\sigma^2/(Wu_t)$ and is uncorrelated between years. Add $\omega^2/T$ by Theorem~\ref{thm:yearout}(a).
+
+(c) The numerator of the border is $\sum_t(u_t-\frac1T)^2\sigma^2/(Wu_t)$ by (b), and the denominator is $\sum_t(u_t-\frac1T)^2$ by \eqref{eq:yeartotals}.
+\end{proof}
+
+\paragraph{In words.} Three things can be seen here.
+\begin{itemize}
+  \item \emph{All rates are moved by the same amount.} The differences between the cohorts' rates are exactly the classical ones. The shock changes only the general level of the rates.
+  \item \emph{The general level weighs the years anew.} The classical rule weighs them by volume. Taking the year out weighs them equally. The best rule gives each year a weight of its own, one over the variance of the year's average, where that variance now has two parts: the shock $\omega^2$, which is the same in every year, and the noise $\sigma^2/(Wu_t)$. So its weights lie in between.
+  \item \emph{The border is the noise of a whole year.} If the shock's variance is smaller than the noise variance of the portfolio's average in every single year, ignore it. If it is larger in every year, take the year out. In a large portfolio that noise is small, and then even a modest shock is above the border.
+\end{itemize}
+Both simple rules can be close to the best one all the same. In (b) the difference between them is often small compared with $M_j$, which contains the uncertainty about the cohort's own level.
+
+\paragraph{The total.} In the classical model the rates, weighted by volume, add up to the observed cost (Corollary~\ref{cor:balance}). With the shock counted this is in general no longer so. In Theorem~\ref{thm:growth} the best rates give the total $\sum_jW_jP^*_j=\sum_{j,t}w_{jt}Y_{jt}+W\sum_t(p_t-u_t)\Yb_{\bullet t}=W\sum_tp_t\Yb_{\bullet t}$. That is as it should be: if the year with the largest volume was a bad one for everybody, the observed cost is too high as an estimate of the true level. If the total must be the observed one, Theorem~\ref{thm:total} gives the cheapest correction and its price.
+
+\subsection{Example}\label{sec:shock:equalexample}
+
+\paragraph{The corner.} We take cohorts 1 to 3 in years 1 to 4, with the same volumes, levels and noise as in Chapter~\ref{ch:best}. What is new is a shock that is the same for all three. Its variance is $\omega^2=400$; the others are $\tau^2=900$ and $\sigma^2=9000$ as before. Table~\ref{tab:shock:corner} has the data. The simulation knows the four shocks: \N{q.c.s1}, \N{q.c.s2}, \N{q.c.s3} and \N{q.c.s4} euros. No method may use them.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l rrrr r rrrr r@{}}
+\toprule
+ & \multicolumn{4}{c}{Volume $w_{jt}$} && \multicolumn{4}{c}{Observed cost $Y_{jt}$} & own\\
+\cmidrule(lr){2-5}\cmidrule(lr){7-10}
+Year & 1 & 2 & 3 & 4 && 1 & 2 & 3 & 4 & mean\\
+\midrule
+Cohort 1 & \N{vol.1.1} & \N{vol.1.2} & \N{vol.1.3} & \N{vol.1.4} && \N{q.c.y11} & \N{q.c.y12} & \N{q.c.y13} & \N{q.c.y14} & \N{q.c.p1.y}\\
+Cohort 2 & \N{vol.2.1} & \N{vol.2.2} & \N{vol.2.3} & \N{vol.2.4} && \N{q.c.y21} & \N{q.c.y22} & \N{q.c.y23} & \N{q.c.y24} & \N{q.c.p2.y}\\
+Cohort 3 & \N{vol.3.1} & \N{vol.3.2} & \N{vol.3.3} & \N{vol.3.4} && \N{q.c.y31} & \N{q.c.y32} & \N{q.c.y33} & \N{q.c.y34} & \N{q.c.p3.y}\\
+\midrule
+Year figure $\hat\beta_t$ & & & & && \N{q.c.b1} & \N{q.c.b2} & \N{q.c.b3} & \N{q.c.b4} & \\
+\bottomrule
+\end{tabular}
+\caption{The corner with an equal shock: mean, level, noise and shock. Volumes in thousands of policy-years, costs in euros per policy-year. The year figures are those of Corollary~\ref{cor:yearfigures}.}\label{tab:shock:corner}
+\end{table}
+
+Take cohort~2. The classical rule has the weights $\tfrac4{15}$, $\tfrac23$ and $\tfrac1{15}$ on the three cohort means (Chapter~\ref{ch:best}). Within a cohort the weight is spread by volume: cohort~1 has $\tfrac8{40}$ of its volume in year~1, cohort~2 has $\tfrac2{10}$ and cohort~3 has $\tfrac{0.5}{2.5}$. So the year total of year~1 is
+\[
+  p^0_1=\tfrac4{15}\cdot\tfrac8{40}+\tfrac23\cdot\tfrac2{10}+\tfrac1{15}\cdot\tfrac{0.5}{2.5}=\N{q.c.p2.it1},
+\]
+and the other three are \N{q.c.p2.it2}, \N{q.c.p2.it3} and \N{q.c.p2.it4}. Equal totals would be 0.25, so these are nearly even. The sum of their squares is \N{q.c.p2.sq}. By Theorem~\ref{thm:yeartotals} the true mean squared error of the classical rate is
+\[
+  600+400\cdot\N{q.c.p2.sq}=\N{q.c.p2.im},
+\]
+and by Theorem~\ref{thm:shockfree}(b) no premium can be better by more than $400\,(\N{q.c.p2.sq}-0.25)=\N{q.c.p2.bound}$. The best one in fact has \N{q.c.p2.bm}.
+
+To take the year out, use the year figures in the last row of the table. Their plain average is \N{q.c.bm}. What is left of cohort~2's costs after subtracting them has the volume-weighted mean $r_2=\N{q.c.r2}$, and with $z_2=\tfrac12$
+\[
+  P^{\mathrm F}_2=\N{q.c.bm}+\tfrac12\cdot\N{q.c.r2}=\N{q.c.p2.fP}.
+\]
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l rrr r rrrr r@{}}
+\toprule
+ & \multicolumn{3}{c}{Premium} && \multicolumn{4}{c}{Mean squared error} & border\\
+\cmidrule(lr){2-4}\cmidrule(lr){6-9}
+ & best & ignored & year out && best & ignored & year out & stated & $\omega^2_{\mathrm b}$\\
+\midrule
+Cohort 1 & \N{q.c.p1.bP} & \N{q.c.p1.iP} & \N{q.c.p1.fP} && \N{q.c.p1.bm} & \N{q.c.p1.im} & \N{q.c.p1.fm} & \N{q.c.p1.i0} & \N{q.c.p1.border}\\
+Cohort 2 & \N{q.c.p2.bP} & \N{q.c.p2.iP} & \N{q.c.p2.fP} && \N{q.c.p2.bm} & \N{q.c.p2.im} & \N{q.c.p2.fm} & \N{q.c.p2.i0} & \N{q.c.p2.border}\\
+Cohort 3 & \N{q.c.p3.bP} & \N{q.c.p3.iP} & \N{q.c.p3.fP} && \N{q.c.p3.bm} & \N{q.c.p3.im} & \N{q.c.p3.fm} & \N{q.c.p3.i0} & \N{q.c.p3.border}\\
+\bottomrule
+\end{tabular}
+\caption{The three rules in the corner. ``Stated'' is what the classical formula \eqref{eq:bsmse} says about the rule that ignores the shock.}\label{tab:shock:rules}
+\end{table}
+
+Table~\ref{tab:shock:rules} has all three cohorts. The three rates of each cohort lie within a few euros of each other, and their errors within one per cent. The border is well above 400, so here ignoring the shock is a little better than taking the year out: three cohorts are too few to measure a year's level well. The stated error is the real problem. It is about 100 too small for every cohort, which is the floor $\omega^2/T=400/4$ and a little more.
+
+\paragraph{The whole portfolio.} Table~\ref{tab:shock:all} does the same for all ten cohorts and six years of Appendix~\ref{app:data}. It needs the volumes and the variances only, no costs. Ignoring the shock costs at most \N{q.g.i.hi}\,\% and taking the year out at most \N{q.g.f.hi}\,\%. Now the shock is above the border, which is between \N{q.g.bd.lo} and \N{q.g.bd.hi} for all ten. These volumes do not grow in exact proportion, but the picture is that of Theorem~\ref{thm:growth}: the noise variance of a yearly average, $\sigma^2$ over the year's volume, lies between \N{q.g.yv.lo} and \N{q.g.yv.hi}.
+
+The stated errors are again too small. For cohort~4 the formula says \N{q.g.p4.said} and the truth is \N{q.g.p4.i}, twice as much. The floor alone is $400/6=\N{q.g.floor}$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r r rrr r rr r@{}}
+\toprule
+ & & \multicolumn{3}{c}{Mean squared error} && \multicolumn{2}{c}{Loss in \%} & border\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-8}
+Cohort & $w_\dotj$ & stated & ignored & best && ignored & year out & $\omega^2_{\mathrm b}$\\
+\midrule
+1 & \N{vol.1.sum} & \N{q.g.p1.said} & \N{q.g.p1.i} & \N{q.g.p1.b} &   & \N{q.g.p1.il} & \N{q.g.p1.fl} & \N{q.g.p1.border}\\
+2 & \N{vol.2.sum} & \N{q.g.p2.said} & \N{q.g.p2.i} & \N{q.g.p2.b} &   & \N{q.g.p2.il} & \N{q.g.p2.fl} & \N{q.g.p2.border}\\
+3 & \N{vol.3.sum} & \N{q.g.p3.said} & \N{q.g.p3.i} & \N{q.g.p3.b} &   & \N{q.g.p3.il} & \N{q.g.p3.fl} & \N{q.g.p3.border}\\
+4 & \N{vol.4.sum} & \N{q.g.p4.said} & \N{q.g.p4.i} & \N{q.g.p4.b} &   & \N{q.g.p4.il} & \N{q.g.p4.fl} & \N{q.g.p4.border}\\
+5 & \N{vol.5.sum} & \N{q.g.p5.said} & \N{q.g.p5.i} & \N{q.g.p5.b} &   & \N{q.g.p5.il} & \N{q.g.p5.fl} & \N{q.g.p5.border}\\
+6 & \N{vol.6.sum} & \N{q.g.p6.said} & \N{q.g.p6.i} & \N{q.g.p6.b} &   & \N{q.g.p6.il} & \N{q.g.p6.fl} & \N{q.g.p6.border}\\
+7 & \N{vol.7.sum} & \N{q.g.p7.said} & \N{q.g.p7.i} & \N{q.g.p7.b} &   & \N{q.g.p7.il} & \N{q.g.p7.fl} & \N{q.g.p7.border}\\
+8 & \N{vol.8.sum} & \N{q.g.p8.said} & \N{q.g.p8.i} & \N{q.g.p8.b} &   & \N{q.g.p8.il} & \N{q.g.p8.fl} & \N{q.g.p8.border}\\
+9 & \N{vol.9.sum} & \N{q.g.p9.said} & \N{q.g.p9.i} & \N{q.g.p9.b} &   & \N{q.g.p9.il} & \N{q.g.p9.fl} & \N{q.g.p9.border}\\
+10 & \N{vol.10.sum} & \N{q.g.p10.said} & \N{q.g.p10.i} & \N{q.g.p10.b} &   & \N{q.g.p10.il} & \N{q.g.p10.fl} & \N{q.g.p10.border}\\
+\bottomrule
+\end{tabular}
+\caption{An equal shock in the whole portfolio, $\omega^2=400$. The loss is the mean squared error divided by the best one, minus one.}\label{tab:shock:all}
+\end{table}
+
+\paragraph{A short history.} In the examples so far all cohorts had the same years. Now let cohort~1 be observed in years 5 and 6 only, as in Chapter~\ref{ch:groups}, and the other nine in all six years. Cohort~1 is large, and its classical rate rests mostly on its own two years. Table~\ref{tab:shock:short} shows the year totals.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l rrrrrr r rrr@{}}
+\toprule
+ & \multicolumn{6}{c}{Year total $p_t$} && from the & mean sq. & loss\\
+\cmidrule(lr){2-7}
+Rule & 1 & 2 & 3 & 4 & 5 & 6 && shock & error & in \%\\
+\midrule
+Shock ignored & \N{q.h.it1} & \N{q.h.it2} & \N{q.h.it3} & \N{q.h.it4} & \N{q.h.it5} & \N{q.h.it6} && \N{q.h.is} & \N{q.h.im} & \N{q.h.il}\\
+Year taken out & \N{q.h.ft1} & \N{q.h.ft2} & \N{q.h.ft3} & \N{q.h.ft4} & \N{q.h.ft5} & \N{q.h.ft6} && \N{q.h.fs} & \N{q.h.fm} & \N{q.h.fl}\\
+Best & \N{q.h.bt1} & \N{q.h.bt2} & \N{q.h.bt3} & \N{q.h.bt4} & \N{q.h.bt5} & \N{q.h.bt6} && \N{q.h.bs} & \N{q.h.bm} & \N{q.h.bl}\\
+\bottomrule
+\end{tabular}
+\caption{Cohort~1 with two years of data, $\omega^2=400$. ``From the shock'' is $\omega^2\sum_tp_t^2$, a part of the mean squared error.}\label{tab:shock:short}
+\end{table}
+
+If years 5 and 6 were bad for everybody, the classical rule takes that for the level of cohort~1. The other cohorts, which were seen in all years, could have told that these two years were unusual. Here ignoring the shock costs \N{q.h.il}\,\%. The best rule keeps nearly the same weight on cohort~1's own data, \N{q.h.bown} against \N{q.h.iown}. It spreads the \emph{year totals} by giving the other cohorts more weight in years 1 to 4 and less, even negative in sum, in years 5 and 6. In other words, it compares cohort~1 with the others in the same years.
+For the other nine cohorts ignoring the shock costs at most \N{q.h.others}\,\%.
+
+Figure~\ref{fig:shock:uneven} shows the losses for other sizes of the shock. They cross at the border, $\omega^2=\N{q.h.border}$. For a small shock it is better to ignore it, and for a large one taking the year out is nearly free, as Theorem~\ref{thm:yearout}(c) says.
+
+\begin{figure}[ht]\centering
+\input{figures/shock-uneven}
+\caption{What the two simple rules lose against the best one for cohort~1 with two years of data, as the shock grows.}\label{fig:shock:uneven}
+\end{figure}
+
+\paragraph{In Python.} The corner again. The term \texttt{Shock(400)} adds an equal shock to the model. The rates of the classical model are then judged by the model with the shock.
+
+\inpython{ch06}
+
+\noindent The answers are for cohorts 1, 2 and 3 in turn. The line \texttt{rates.mse} is what the classical model states about itself, and \texttt{model.mse(rates)} is what is true if there is a shock.
+
+\section{A shock that hits some harder}\label{sec:shock:load}
+
+\subsection{With loadings}
+
+If the loadings differ, the sum that matters in each year is no longer the year total but the same sum with every weight multiplied by its loading.
+
+\begin{proposition}[Loadings]\label{prop:loadings}
+In the setting of Definition~\ref{def:shock}:
+\begin{enumerate}[label=(\alph*)]
+  \item For every premium $P$ we have $\displaystyle\MSE(P)=M_0(P)+\omega^2\sum_t\Bigl(\sum_j\lambda_jd_{jt}\Bigr)^2$.
+  \item If all observed cohorts have the same loading $\lambda\ne0$, every result of Section~\ref{sec:shock:equal} about an equal shock holds with $\lambda^2\omega^2$ in the place of $\omega^2$.
+  \item There is a premium with $\sum_j\lambda_jd_{jt}=0$ in every year, which no shock can reach, if and only if in at least one year there is an observed cohort with loading zero, or there are two observed cohorts with different loadings.
+\end{enumerate}
+\end{proposition}
+\Lpart
+\begin{proof}
+(a) The error is $\bigl(\sum d_{jt}Y^0_{jt}-m\bigr)+\sum_t\bigl(\sum_j\lambda_jd_{jt}\bigr)s_t$, with uncorrelated terms. (b) $\lambda s_t$ is an equal shock with variance $\lambda^2\omega^2$. (c) If $\lambda_j=0$ for a cohort observed in year $t$, put the weight one on that observation. If $\lambda_i\neq\lambda_j$ for two cohorts observed in year $t$, give them the weights $\lambda_j/(\lambda_j-\lambda_i)$ and $-\lambda_i/(\lambda_j-\lambda_i)$, which sum to one and satisfy $\lambda_id_{it}+\lambda_jd_{jt}=0$. If neither is the case in any year, the observed cohorts of year $t$ share one loading that is not zero. Then $\sum_j\lambda_jd_{jt}=0$ means that the year total is zero. If that holds in every year, the weights do not sum to one.
+\end{proof}
+
+\paragraph{In words.} With equal loadings nothing can go below the floor $\omega^2/T$. With unequal ones the shock can, in principle, be removed completely: if cohort $i$ is hit twice as hard as cohort $j$, then twice $Y_{jt}$ minus $Y_{it}$ is free of it. The price is paid in noise, because such a premium must use large weights of both signs. The best rule, which is the linear system of Theorem~\ref{thm:linear}, removes as much as is worth the noise.
+
+\emph{Subtracting the year's average does not remove an unequal shock.} If $\bar\lambda_t$ is the average loading of the cohorts observed in year $t$, weighted like the costs, then the cost of cohort $j$ minus the year's average still contains $(\lambda_j-\bar\lambda_t)s_t$. That is right only for the cohorts with an average loading.
+
+\subsection{A shock that multiplies}
+
+Where would unequal loadings come from? A natural thought is that a shock works in per cent. Repair costs rise by five per cent, and that is more euros for an expensive cohort than for a cheap one. Are the loadings then as unequal as the levels?
+
+\begin{proposition}[A shock in per cent]\label{prop:multiply}
+Let $Y_{jt}=\mu_j(1+s_t)+e_{jt}$. Let the levels $\mu_j$ be uncorrelated with mean $\mu$ and variance $\tau^2$. Let the shocks $s_t$ have mean zero and variance $\tilde\omega^2$, be uncorrelated with each other, and be independent of the levels. Let the noise terms $e_{jt}$ have mean zero and variances $\sigma^2/w_{jt}$, and be uncorrelated with each other, with all $\mu_i$ and with all products $\mu_is_t$. Then $\E Y_{jt}=\mu$, $\Cov(Y_{jt},\mu_j)=\tau^2$, $\Cov(Y_{jt},\mu_i)=0$ for $i\neq j$, and
+\[
+  \Cov(Y_{is},Y_{jt})=\begin{cases}
+    \tau^2+\mu^2\tilde\omega^2+\tau^2\tilde\omega^2+\sigma^2/w_{jt}&\text{if }i=j,\ s=t,\\
+    \tau^2&\text{if }i=j,\ s\ne t,\\
+    \mu^2\tilde\omega^2&\text{if }i\neq j,\ s=t,\\
+    0&\text{if }i\ne j,\ s\neq t.
+  \end{cases}
+\]
+\end{proposition}
+\Lno
+\begin{proof}
+By independence $\E[\mu_i(1+s_s)\,\mu_j(1+s_t)]=\E[\mu_i\mu_j]\,\E[(1+s_s)(1+s_t)]$. The first factor is $\mu^2+\tau^2$ if $i=j$ and $\mu^2$ otherwise. The second is $1+\tilde\omega^2$ if $s=t$ and 1 otherwise. Subtract $\mu^2$, and add $\sigma^2/w_{jt}$ for an observation with itself. The covariances with $\mu_i$ follow in the same way, from $\E[\mu_i\mu_j]\,\E(1+s_t)-\mu^2$.
+\end{proof}
+
+\paragraph{In words.} In the covariances this is an \emph{equal} shock with variance $\mu^2\tilde\omega^2$. In addition each cohort has $\tau^2\tilde\omega^2$ of noise of its own every year, which volume does not remove, like $\sigma_0^2$ in Chapter~\ref{ch:groups}. So the answer is no. An expensive cohort is hit harder in euros, but which cohorts are expensive is what we do not know, and on average over the unknown levels all are hit alike. Example: with $\mu=200$, $\tau^2=900$ and a shock of typically ten per cent, $\tilde\omega^2=0.01$, the shared part is 400 and the own part 9.
+
+It is different if the means themselves differ in a known way, as with a tariff that gives every cohort its own figure. Then a shock in per cent does have unequal and known loadings, in proportion to those figures. Loadings can also differ because some cohorts are more exposed to weather, say, than others.
+
+One difficulty remains: the covariances contain the unknown $\mu$. The best weights therefore depend on $\mu$, as they do when the noise variance depends on the mean (see the open questions of Chapter~\ref{ch:best}). The results of this chapter apply if $\mu^2\tilde\omega^2$ is replaced by a given number.
+
+\subsection{When are the cohort means enough?}
+
+Without a shock the volume-weighted means of the cohorts contain all that is needed (Proposition~\ref{prop:means}). With a shock this is true only in a special case.
+
+\begin{proposition}[Means under a shock]\label{prop:shockmeans}
+In the classical case of Definition~\ref{def:shock}, with any loadings, let all $J\ge2$ cohorts be observed in the same $T$ years. The following are equivalent.
+\begin{enumerate}[label=(\roman*)]
+  \item For every cohort $j$, the best premium for $\mu_j$ computed from the means $\Yb_1,\dots,\Yb_J$ is best among all premiums computed from the single observations.
+  \item Every cohort with $\lambda_j\neq0$ has the same volume in every year.
+\end{enumerate}
+\end{proposition}
+\Lpart
+\begin{proof}
+Let $D_{jk}$ be the weight on $\Yb_k$ of the best premium for $\mu_j$ from the means. As a premium from the single observations it has the weight $D_{jk}w_{kt}/w_{k\bullet}$ on $Y_{kt}$. By Theorem~\ref{thm:linear}(b) it is best there if and only if the numbers
+\begin{equation}\label{eq:shockmeanstest}
+  \tau^2(D_{ji}-1_{i=j})+\frac{\sigma^2D_{ji}}{w_{i\bullet}}+\omega^2\lambda_iq_{jt},\qquad q_{jt}=\sum_k\lambda_kD_{jk}\frac{w_{kt}}{w_{k\bullet}},
+\end{equation}
+are the same for all $i$ and $t$. (Here $1_{i=j}$ is one if $i=j$ and zero otherwise.) Averaged over $t$ with the weights $w_{it}/w_{i\bullet}$, they are the same for all $i$, because the premium is best from the means; call this common value $\nu_j$. So the premium is best from the single observations if and only if, for every $i$, \eqref{eq:shockmeanstest} does not depend on $t$. If all loadings are zero, both (i) and (ii) hold. Otherwise (i) says that $q_{jt}$ is the same in all years, for every $j$.
+
+If (ii) holds, $q_{jt}=\sum_k\lambda_kD_{jk}/T$, and (i) follows. Conversely let (i) hold. Since $\sum_tq_{jt}=\sum_k\lambda_kD_{jk}$, we have for every $j$ and $t$
+\[
+  \sum_kD_{jk}\,\lambda_k\Bigl(\frac{w_{kt}}{w_{k\bullet}}-\frac1T\Bigr)=0 .
+\]
+The matrix $D$ is invertible. To see this, let $\sum_jx_jD_{jk}=0$ for all $k$. The test for the means says $\Kb d_j=\tau^2\mathbf e_j+\nu_j\one$, where $d_j$ is row $j$ of $D$ as a column and $\mathbf e_j$ is the $j$th unit vector. Multiply by $x_j$ and sum: $0=\tau^2x+\bigl(\sum_jx_j\nu_j\bigr)\one$, so all $x_j$ are equal. Every row of $D$ sums to one, so $\sum_jx_j=\sum_k\sum_jx_jD_{jk}=0$. Hence $x=0$. So $\lambda_k(w_{kt}/w_{k\bullet}-1/T)=0$ for all $k$ and $t$, which is (ii).
+\end{proof}
+
+\paragraph{In words.} As soon as the volume of one cohort that is hit changes over the years, the means lose something for at least one cohort. Equal growth for all is not enough: the best rule wants to weigh the years anew, and in the means they are already mixed. How much is lost is another matter. In the examples of this chapter it is less than one per cent. Chapter~\ref{ch:factor}, in ``Before you trust the answer'', has one with very uneven volumes where it is large.
+
+\subsection{Example}
+
+\paragraph{The portfolio with its loadings.} Now every cohort gets the loading of Table~\ref{tab:data:volumes}: 0.5, 1 or 1.5. The variance is still $\omega^2=400$. Table~\ref{tab:shock:load} gives the best mean squared error and what simpler rules lose. ``Ignored'' is the classical rule, and ``year out'' is $P^{\mathrm F}$, which is made for an equal shock. ``Means'' is the best premium from the ten cohort means with the right covariances. ``Removed'' is the best among the premiums of Proposition~\ref{prop:loadings}(c), which no shock can reach.
+
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}r r r rrrr r r rrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Loadings, $\omega^2=400$} && \multicolumn{4}{c}{Regions, $\omega_{\mathrm r}^2=600$}\\
+\cmidrule(lr){3-7}\cmidrule(l){9-12}
+ & & & \multicolumn{4}{c}{loss in \%} && & \multicolumn{3}{c}{loss in \%}\\
+\cmidrule(lr){4-7}\cmidrule(l){10-12}
+Cohort & $\lambda_j$ & best & ignored & year out & means & removed && best & ignored & year out & means\\
+\midrule
+1 & \N{q.l.p1.lam} & \N{q.l.p1.b} & \N{q.l.p1.il} & \N{q.l.p1.fl} & \N{q.l.p1.ml} & \N{q.l.p1.rl} &   & \N{q.rg.p1.b} & \N{q.rg.p1.il} & \N{q.rg.p1.fl} & \N{q.rg.p1.ml}\\
+2 & \N{q.l.p2.lam} & \N{q.l.p2.b} & \N{q.l.p2.il} & \N{q.l.p2.fl} & \N{q.l.p2.ml} & \N{q.l.p2.rl} &   & \N{q.rg.p2.b} & \N{q.rg.p2.il} & \N{q.rg.p2.fl} & \N{q.rg.p2.ml}\\
+3 & \N{q.l.p3.lam} & \N{q.l.p3.b} & \N{q.l.p3.il} & \N{q.l.p3.fl} & \N{q.l.p3.ml} & \N{q.l.p3.rl} &   & \N{q.rg.p3.b} & \N{q.rg.p3.il} & \N{q.rg.p3.fl} & \N{q.rg.p3.ml}\\
+4 & \N{q.l.p4.lam} & \N{q.l.p4.b} & \N{q.l.p4.il} & \N{q.l.p4.fl} & \N{q.l.p4.ml} & \N{q.l.p4.rl} &   & \N{q.rg.p4.b} & \N{q.rg.p4.il} & \N{q.rg.p4.fl} & \N{q.rg.p4.ml}\\
+5 & \N{q.l.p5.lam} & \N{q.l.p5.b} & \N{q.l.p5.il} & \N{q.l.p5.fl} & \N{q.l.p5.ml} & \N{q.l.p5.rl} &   & \N{q.rg.p5.b} & \N{q.rg.p5.il} & \N{q.rg.p5.fl} & \N{q.rg.p5.ml}\\
+6 & \N{q.l.p6.lam} & \N{q.l.p6.b} & \N{q.l.p6.il} & \N{q.l.p6.fl} & \N{q.l.p6.ml} & \N{q.l.p6.rl} &   & \N{q.rg.p6.b} & \N{q.rg.p6.il} & \N{q.rg.p6.fl} & \N{q.rg.p6.ml}\\
+7 & \N{q.l.p7.lam} & \N{q.l.p7.b} & \N{q.l.p7.il} & \N{q.l.p7.fl} & \N{q.l.p7.ml} & \N{q.l.p7.rl} &   & \N{q.rg.p7.b} & \N{q.rg.p7.il} & \N{q.rg.p7.fl} & \N{q.rg.p7.ml}\\
+8 & \N{q.l.p8.lam} & \N{q.l.p8.b} & \N{q.l.p8.il} & \N{q.l.p8.fl} & \N{q.l.p8.ml} & \N{q.l.p8.rl} &   & \N{q.rg.p8.b} & \N{q.rg.p8.il} & \N{q.rg.p8.fl} & \N{q.rg.p8.ml}\\
+9 & \N{q.l.p9.lam} & \N{q.l.p9.b} & \N{q.l.p9.il} & \N{q.l.p9.fl} & \N{q.l.p9.ml} & \N{q.l.p9.rl} &   & \N{q.rg.p9.b} & \N{q.rg.p9.il} & \N{q.rg.p9.fl} & \N{q.rg.p9.ml}\\
+10 & \N{q.l.p10.lam} & \N{q.l.p10.b} & \N{q.l.p10.il} & \N{q.l.p10.fl} & \N{q.l.p10.ml} & \N{q.l.p10.rl} &   & \N{q.rg.p10.b} & \N{q.rg.p10.il} & \N{q.rg.p10.fl} & \N{q.rg.p10.ml}\\
+\bottomrule
+\end{tabular}
+\caption{The whole portfolio with unequal shocks. Left: one shock with loadings. Right: a shock of its own in each region, for Section~\ref{sec:shock:region}. ``Best'' is the smallest mean squared error.}\label{tab:shock:load}
+\end{table}
+
+Ignoring the shock now costs up to \N{q.s400.li.hi}\,\%. Taking the year out is no remedy: it costs about the same. Removing the shock completely is a very bad idea, since ten cohorts cannot pay for it in noise. The errors stated by the classical formula are those of Table~\ref{tab:shock:all}, and again too small.
+
+\paragraph{Larger shocks.} Table~\ref{tab:shock:omega} lets the variance of the shock grow. A shock of 6400 is typically 80 euros, 40 per cent of the mean. With an equal shock and the same six years for all, even that does little harm to the rates. With loadings it does, and no rule that treats the loadings as equal helps: the best rule for an \emph{equal} shock of the same variance loses up to \N{q.l.e6400.hi}\,\% too. Now even complete removal is better, for every cohort.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}r rr r rr r rrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Equal shock} && \multicolumn{2}{c}{Cohort 1, two years} && \multicolumn{3}{c}{With loadings}\\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){8-10}
+$\omega^2$ & ignored & year out && ignored & year out && ignored & year out & removed\\
+\midrule
+100 & \N{q.s100.ei.lo}--\N{q.s100.ei.hi} & \N{q.s100.ef.lo}--\N{q.s100.ef.hi} &   & \N{q.s100.hi1} & \N{q.s100.hf1} &   & \N{q.s100.li.lo}--\N{q.s100.li.hi} & \N{q.s100.lf.lo}--\N{q.s100.lf.hi} & \N{q.s100.lr.lo}--\N{q.s100.lr.hi}\\
+400 & \N{q.s400.ei.lo}--\N{q.s400.ei.hi} & \N{q.s400.ef.lo}--\N{q.s400.ef.hi} &   & \N{q.s400.hi1} & \N{q.s400.hf1} &   & \N{q.s400.li.lo}--\N{q.s400.li.hi} & \N{q.s400.lf.lo}--\N{q.s400.lf.hi} & \N{q.s400.lr.lo}--\N{q.s400.lr.hi}\\
+1600 & \N{q.s1600.ei.lo}--\N{q.s1600.ei.hi} & \N{q.s1600.ef.lo}--\N{q.s1600.ef.hi} &   & \N{q.s1600.hi1} & \N{q.s1600.hf1} &   & \N{q.s1600.li.lo}--\N{q.s1600.li.hi} & \N{q.s1600.lf.lo}--\N{q.s1600.lf.hi} & \N{q.s1600.lr.lo}--\N{q.s1600.lr.hi}\\
+6400 & \N{q.s6400.ei.lo}--\N{q.s6400.ei.hi} & \N{q.s6400.ef.lo}--\N{q.s6400.ef.hi} &   & \N{q.s6400.hi1} & \N{q.s6400.hf1} &   & \N{q.s6400.li.lo}--\N{q.s6400.li.hi} & \N{q.s6400.lf.lo}--\N{q.s6400.lf.hi} & \N{q.s6400.lr.lo}--\N{q.s6400.lr.hi}\\
+\bottomrule
+\end{tabular}
+\caption{Losses in per cent for other variances of the shock. ``Equal shock'' and ``with loadings'': smallest and largest loss among the ten cohorts, six years each. ``Cohort 1, two years'': the equal shock of Table~\ref{tab:shock:short}.}\label{tab:shock:omega}
+\end{table}
+
+\section{A shock in one region}\label{sec:shock:region}
+
+\subsection{A shared error is subtracted}
+
+A storm hits one region and not the others. Two cohorts of the same region then share an error, and two cohorts of different regions do not. We work with the cohort means, as in Definition~\ref{def:means}. The setting covers any error that is shared within groups of cohorts and has the same covariance for all pairs of the same group.
+
+\begin{definition}[Errors shared within regions]\label{def:regionshock}
+In the setting of Definition~\ref{def:means} let every cohort belong to one of a number of given regions, each with at least one cohort. For $i\ne j$ let $c_{ij}=c_k\ge0$ if $i$ and $j$ are both in region $k$, and $c_{ij}=0$ if they are in different regions. Suppose that $\tau^2+v_j>c_k$ for every cohort $j$ in region $k$. For a region with only one cohort, $c_k$ may be any number with $0\le c_k<\tau^2+v_j$. Put
+\[
+  z_j=\frac{\tau^2}{\tau^2+v_j-c_k},\qquad z_{(k)}=\sum_{j\text{ in }k}z_j,\qquad \Yb_{(k)}=\sum_{j\text{ in }k}\frac{z_j}{z_{(k)}}\Yb_j,
+\]
+\[
+  S_k=c_k+\frac{\tau^2}{z_{(k)}},\qquad Z_k=\frac{c_k}{S_k},\qquad V=\frac1{\sum_k1/S_k},
+\]
+\[
+  \hat\mu=V\sum_k\frac{\Yb_{(k)}}{S_k},\qquad G_k=Z_k\Yb_{(k)}+(1-Z_k)\hat\mu .
+\]
+\end{definition}
+
+If region $k$ has a shock $s_{kt}$ with variance $\omega_{\mathrm r}^2$ in each year, added to the classical model, then $v_j=\sigma^2/w_\dotj+\omega_{\mathrm r}^2\sum_t(w_{jt}/w_\dotj)^2$, and two cohorts $i$ and $j$ of the region have $c_{ij}=\omega_{\mathrm r}^2\sum_t(w_{it}/w_{i\bullet})(w_{jt}/w_\dotj)$. These are the same for all pairs of a region if, for example, the region's cohorts grow in proportion. Then $v_j-c_k=\sigma^2/w_\dotj$, and $z_j$ is the classical factor.
+
+\begin{theorem}[An error shared within regions]\label{thm:regionshock}
+In the setting of Definition~\ref{def:regionshock}:
+\begin{enumerate}[label=(\alph*)]
+  \item $\hat\mu$ is the best premium for $\mu$ from the means, with mean squared error $V$.
+  \item For cohort $j$ in region $k$ the best premium for $\mu_j$ from the means is
+  \[
+    P_j^*=\hat\mu+z_j\,(\Yb_j-G_k),
+  \]
+  with
+  \[
+    \MSE(P_j^*)=\tau^2(1-z_j)+z_j^2c_k(1-Z_k)+V\bigl(1-z_j(1-Z_k)\bigr)^2 .
+  \]
+\end{enumerate}
+\end{theorem}
+\Lpart
+\begin{proof}
+For cohorts $i$ and $j$ in the same region $k$, $\Cov(\Yb_j,\Yb_i)=c_k+(\tau^2/z_j)1_{i=j}$; in different regions it is zero. Hence
+\[
+  \Cov(\Yb_{(k)},\Yb_i)=c_k+\frac{z_i}{z_{(k)}}\cdot\frac{\tau^2}{z_i}=S_k
+\]
+if $i$ is in region $k$, and zero if not. We write $1_{i\in k}$ for one or zero accordingly.
+
+(a) $\hat\mu$ is a weighted average of the means with $\Cov(\hat\mu,\Yb_i)=V$ for all $i$. The target $\mu$ is a fixed number, so this is the condition of Theorem~\ref{thm:linear}(b) with $\ell=0$ and $\lambda=V$, and by \eqref{eq:msebest} the mean squared error is $V$.
+
+(b) From the above $\Cov(G_k,\Yb_i)=Z_kS_k1_{i\in k}+(1-Z_k)V=c_k1_{i\in k}+(1-Z_k)V$. So
+\begin{align*}
+  \Cov(P_j^*,\Yb_i)&=V+z_j\Bigl(c_k1_{i\in k}+\frac{\tau^2}{z_j}1_{i=j}-c_k1_{i\in k}-(1-Z_k)V\Bigr)\\
+  &=\tau^21_{i=j}+V\bigl(1-z_j(1-Z_k)\bigr).
+\end{align*}
+The weights of $P_j^*$ sum to one, and $\Cov(\Yb_i,\mu_j)=\tau^21_{i=j}$. So the condition of Theorem~\ref{thm:linear}(b) holds with $\lambda=Vq$, where $q=1-z_j(1-Z_k)$.
+
+For the mean squared error we need the weight $d_{jj}$ of $P_j^*$ on $\Yb_j$. The weight of $\Yb_j$ in $\Yb_{(k)}$ is $z_j/z_{(k)}$, and in $\hat\mu$ it is $Vz_j/(z_{(k)}S_k)$. Since $Z_k=c_k/S_k$,
+\[
+  d_{jj}=z_j+\frac{z_j}{z_{(k)}S_k}\bigl(V-z_jc_k-z_j(1-Z_k)V\bigr)=z_j+\frac{z_j}{z_{(k)}S_k}\,(Vq-z_jc_k).
+\]
+As $\tau^2/(z_{(k)}S_k)=1-Z_k$, equation \eqref{eq:msebest} gives
+\[
+  \MSE(P_j^*)=\tau^2-\tau^2d_{jj}+Vq=\tau^2(1-z_j)+z_j^2c_k(1-Z_k)+Vq\bigl(1-z_j(1-Z_k)\bigr).\qedhere
+\]
+\end{proof}
+
+\paragraph{In words.} $G_k$ is the region's own figure, drawn towards the overall figure $\hat\mu$. Since the levels have nothing to do with the region, $G_k-\hat\mu$ estimates the \emph{error} that the region's cohorts share. The rule subtracts it: a cohort's own mean is compared with its region, and the difference is added to the overall figure. If the whole region looks expensive, no cohort in it is charged for that more than the data on the overall level justify.
+
+With $c_k=0$ in every region this is the rule of Theorem~\ref{thm:bs}. With a single region, $G_k=\Yb_{(k)}=\hat\mu$, and it is the blend of Theorem~\ref{thm:equal}.
+
+\subsection{Error or level?}
+
+In Chapter~\ref{ch:groups} a region had a \emph{level} of its own, which lasts. A shock lasts one year. Averaged over the years, both make the means of the region's cohorts move together, and the covariance matrix of the means can be exactly the same. The premiums are not.
+
+\begin{corollary}[A region with both]\label{cor:both}
+In the setting of Definition~\ref{def:regionshock}, add to the level of every cohort in region $k$ a region level $g_k$, so that $\mu_j=\mu+g_k+a_j$ and $\Yb_j=\mu_j+\varepsilon_j$. Let the $g_k$ have mean zero and variances $\gamma_k^2\ge0$ that do not depend on $\mu$, and be uncorrelated with each other and with all $a_j$ and $\varepsilon_j$. Keep $z_j$, and compute $S_k$, $Z_k$, $\hat\mu$ and $G_k$ with $c_k+\gamma_k^2$ in the place of $c_k$. Then the best premium for $\mu_j$ from the means is
+\[
+  P_j^*=\hat\mu+\frac{\gamma_k^2}{\gamma_k^2+c_k}\,(G_k-\hat\mu)+z_j\,(\Yb_j-G_k),
+\]
+where the middle term is zero if $\gamma_k^2+c_k=0$.
+\end{corollary}
+\Lno
+\begin{proof}
+The means have the covariances of Definition~\ref{def:regionshock} with $c_k+\gamma_k^2$ for $c_k$ and $v_j+\gamma_k^2$ for $v_j$. This does not change $z_j$. The proof of Theorem~\ref{thm:regionshock} uses the covariances of the means with each other and with the target only. So $\hat\mu+z_j(\Yb_j-G_k)$ is best for the target $\mu+a_j$, which has covariance $\tau^21_{i=j}$ with $\Yb_i$. If $\gamma_k^2+c_k>0$, then
+\[
+  \frac{\gamma_k^2}{\gamma_k^2+c_k}\,\Cov(G_k-\hat\mu,\Yb_i)=\gamma_k^21_{i\in k}-\frac{\gamma_k^2}{\gamma_k^2+c_k}\,Z_kV ,
+\]
+and the weights of $G_k-\hat\mu$ sum to zero. So the middle term satisfies the condition of Theorem~\ref{thm:linear}(b) for the target $g_k$, which has mean zero and covariance $\gamma_k^21_{i\in k}$ with $\Yb_i$. Proposition~\ref{prop:targets}(a) adds the two. If $\gamma_k^2=0$, the target $g_k$ is zero.
+\end{proof}
+
+\paragraph{In words.} \emph{What the region shares is kept if it lasts, and subtracted if it does not.} If everything shared is a level ($c_k=0$), the rate is $G_k+z_j(\Yb_j-G_k)$, which is the two-step rule of Theorem~\ref{thm:groups}. If everything shared is a shock ($\gamma_k^2=0$), it is $\hat\mu+z_j(\Yb_j-G_k)$. If both are there, the region's difference $G_k-\hat\mu$ is divided in the proportion of the two variances.
+
+The covariances of the means cannot tell the two cases apart. The years can: a shock moves the region's cohorts in one year and not in the next, a level moves them in all years. With few years it is hard to see, and one has to ask \emph{why} the region is expensive.
+
+\subsection{Example}
+
+\paragraph{The corner.} Cohorts 1 and 3 are in region~1 and cohort~2 is in region~2. The data now contain the region shock instead of the equal one, with $\omega_{\mathrm r}^2=600$, and no region level (Table~\ref{tab:shock:regiondata}). The mean of cohort~1 has the error variance $v_1=225+600\cdot\frac{8^2+9^2+11^2+12^2}{40^2}=\N{q.r.p1.v}$, and cohort~3 has $v_3=\N{q.r.p3.v}$. Their errors have the covariance
+\[
+  c_1=600\cdot\bigl(0.2\cdot0.2+0.225\cdot0.2+0.275\cdot0.2+0.3\cdot0.4\bigr)=156 .
+\]
+Cohort~2 is alone in its region, with $v_2=\N{q.r.p2.v}$. We take $c_2=0$, so $G_2=\hat\mu$.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l c rrrr r r@{}}
+\toprule
+ & & \multicolumn{4}{c}{Observed cost $Y_{jt}$} & own & \\
+\cmidrule(lr){3-6}
+ & Region & Year 1 & Year 2 & Year 3 & Year 4 & mean & $z_j$\\
+\midrule
+Cohort 1 & 1 & \N{q.r.y11} & \N{q.r.y12} & \N{q.r.y13} & \N{q.r.y14} & \N{q.r.p1.y} & \N{q.r.p1.z}\\
+Cohort 2 & 2 & \N{q.r.y21} & \N{q.r.y22} & \N{q.r.y23} & \N{q.r.y24} & \N{q.r.p2.y} & \N{q.r.p2.z}\\
+Cohort 3 & 1 & \N{q.r.y31} & \N{q.r.y32} & \N{q.r.y33} & \N{q.r.y34} & \N{q.r.p3.y} & \N{q.r.p3.z}\\
+\bottomrule
+\end{tabular}
+\caption{The corner with a shock in each region: mean, level, noise and region shock. The volumes are those of Table~\ref{tab:shock:corner}.}\label{tab:shock:regiondata}
+\end{table}
+
+Step by step:
+\begin{itemize}
+  \item Region~1: $z_{(1)}=\N{q.r.k1.zs}$ and $\Yb_{(1)}=\N{q.r.k1.y}$; $S_1=156+900/\N{q.r.k1.zs}=\N{q.r.k1.S}$ and $Z_1=156/\N{q.r.k1.S}=\N{q.r.k1.Z}$. Region~2: $\Yb_{(2)}=\N{q.r.k2.y}$, $S_2=\N{q.r.k2.S}$.
+  \item The overall figure weights the regions by $1/S_k$, which gives \N{q.r.k1.w} and \N{q.r.k2.w}, so $\hat\mu=\N{q.r.mu}$.
+  \item The region's figure is $G_1=\N{q.r.k1.Z}\cdot\N{q.r.k1.y}+\N{q.r.one}\cdot\N{q.r.mu}=\N{q.r.k1.G}$.
+  \item The rate of cohort~3 is $\N{q.r.mu}+\N{q.r.p3.z}\cdot(\N{q.r.p3.y}-\N{q.r.k1.G})=\N{q.r.p3.P}$.
+\end{itemize}
+If the same covariance 156 came from a region \emph{level}, with error variances that are 156 smaller, the rate of cohort~3 would be $G_1+z_3(\Yb_3-G_1)=\N{q.r.p3.lP}$. The difference is $G_1-\hat\mu=\N{q.r.gap}$ euros, small here, because only 15\,\% of what region~1 shows is believed.
+
+Table~\ref{tab:shock:regionweights} compares the weights. Cohort~3 leans on its neighbour, cohort~1, more if they share a level than if nothing is shared, and less if they share an error.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l rrr r rr@{}}
+\toprule
+ & \multicolumn{3}{c}{Weight for cohort 3 on} && & mean squared\\
+\cmidrule(lr){2-4}
+The 156 is & cohort 1 & cohort 2 & cohort 3 && premium & error\\
+\midrule
+a shared error, counted & \N{q.r.p3.d1} & \N{q.r.p3.d2} & \N{q.r.p3.d3} && \N{q.r.p3.P} & \N{q.r.p3.m}\\
+a shared error, ignored & \N{q.r.p3.i1} & \N{q.r.p3.i2} & \N{q.r.p3.i3} && \N{q.r.p3.iP} & \N{q.r.p3.im}\\
+a shared level, counted & \N{q.r.p3.l1} & \N{q.r.p3.l2} & \N{q.r.p3.l3} && \N{q.r.p3.lP} & \N{q.r.p3.lm}\\
+\bottomrule
+\end{tabular}
+\caption{The rate of cohort~3 if what cohorts 1 and 3 share is an error, and if it is a level. The second line is the classical rule, and its error counts the shock. The error in the last line is that of the last line's own model, where the target contains the region's level, so it cannot be compared with the other two.}\label{tab:shock:regionweights}
+\end{table}
+
+\paragraph{The whole portfolio.} The right half of Table~\ref{tab:shock:load} has the shock of each region for all ten cohorts. Ignoring it costs between \N{q.rg.i.lo} and \N{q.rg.i.hi}\,\%. Taking out the year for the whole portfolio does not help, since the regions do not have the same shock. The large cohorts lose most: for them the shock is the largest part of the error.
+
+Here the volumes of a region do not grow in exact proportion, and the covariances within a region differ a little, between \N{q.rg.c.lo} and \N{q.rg.c.hi}. So Theorem~\ref{thm:regionshock} does not apply exactly. If its formulas are used all the same, with the average covariance of each region as $c_k$, the loss against the best premium from the single observations is at most \N{q.rg.r.hi}\,\%.
+
+\section{Summary}\label{sec:shock:summary}
+
+A shock that hits everybody alike is hard on the \emph{precision} of the rates and easy on the rates themselves, as long as all cohorts have been observed in the same years with fairly stable volumes. It matters for a rate that rests on few years. It also matters if some cohorts are hit harder than others, or only some at all: then the best rule uses what it knows about who shares what.
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Quantity & Formula & Result\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Equal shock, any histories}}\\
+Year total of a premium & $p_t=\sum_jd_{jt}$ & Definition~\ref{def:shock}\\[2pt]
+Error of any premium & $M_0(P)+\omega^2\sum_tp_t^2$ & Theorem~\ref{thm:yeartotals}\\[2pt]
+No premium has an error below & $\omega^2/T$ & Theorem~\ref{thm:yeartotals}\\[2pt]
+Loss if the shock is ignored & at most $\omega^2\bigl(\sum_t(p_t^0)^2-1/T\bigr)$ & Theorem~\ref{thm:shockfree}\\[2pt]
+Rate with the year taken out & $\frac1T\sum_t\hat\beta_t+z_jr_j$ & Corollary~\ref{cor:yearfigures}\\[2pt]
+Ignoring is better than taking out if & $\omega^2<\omega_{\mathrm b}^2$ & Corollary~\ref{cor:border}\\[2pt]
+\midrule
+\multicolumn{3}{@{}l}{\emph{Equal shock, volumes in proportion}}\\
+Best rate & classical $+\sum_t(p_t-u_t)\Yb_{\bullet t}$ & Theorem~\ref{thm:growth}\\[2pt]
+The border $\omega_{\mathrm b}^2$ is between & smallest and largest $\sigma^2/(Wu_t)$ & Theorem~\ref{thm:growth}\\[2pt]
+\midrule
+\multicolumn{3}{@{}l}{\emph{Other shocks}}\\
+Error with loadings & $M_0(P)+\omega^2\sum_t(\sum_j\lambda_jd_{jt})^2$ & Proposition~\ref{prop:loadings}\\[2pt]
+Shock in a region (from the means) & $\hat\mu+z_j(\Yb_j-G_k)$ & Theorem~\ref{thm:regionshock}\\[2pt]
+Level of a region (from the means) & $G_k+z_j(\Yb_j-G_k)$ & Theorem~\ref{thm:groups}\\[2pt]
+Extra error for next year's cost & $\lambda_j^2\omega^2+\sigma^2/w_{j,T+1}$ & Proposition~\ref{prop:targets}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{How to do it}
+
+\begin{howto}
+\begin{enumerate}
+  \item \textbf{Ask who shares the shock.} All cohorts alike? Some harder than others? Only one region? And is it gone the year after? If it lasts, it is a level (Chapter~\ref{ch:groups}).
+  \item \textbf{Put a number on it.} $\omega$ is the typical size of the shock in euros. If you cannot estimate it, try a low and a high value in the steps below.
+  \item \textbf{The same for all.} Compute the classical weights and their year totals $p^0_t$.
+    \begin{itemize}
+      \item If $\omega^2\bigl(\sum_t(p_t^0)^2-1/T\bigr)$ is small compared with the mean squared error, keep the classical rate. Nothing can be much better.
+      \item If it is not, solve the linear system of Theorem~\ref{thm:linear} on the single observations. Its matrix has $\omega^2$ added for every pair of observations of the same year.
+      \item If you do not know $\omega^2$ but believe that it is well above the noise variance $\sigma^2/\sum_jw_{jt}$ of a whole year's average, take the year out (Corollary~\ref{cor:yearfigures}). That border is proved for volumes in proportion and is a rule of thumb otherwise. Do not do it if some year has very little volume.
+    \end{itemize}
+  \item \textbf{Harder for some.} Solve the linear system with $\lambda_i\lambda_j\omega^2$ for every pair of the same year. Do not subtract yearly averages and believe that the shock is gone.
+  \item \textbf{In a region.} Use Theorem~\ref{thm:regionshock} on the means, or the linear system.
+  \item \textbf{Correct the stated error,} whatever rule you use. Add $\omega^2\sum_tp_t^2$ to the classical mean squared error (with loadings $\omega^2\sum_t(\sum_j\lambda_jd_{jt})^2$).
+\end{enumerate}
+\end{howto}
+
+\subsection*{Before you trust the answer}
+
+\begin{itemize}
+  \item \textbf{The classical error is too small.} With an equal shock it leaves out at least $\omega^2/T$. That part does not shrink with volume or with the number of cohorts.
+  \item \textbf{An estimate of $\sigma^2$ contains the shock.} If $\sigma^2$ is estimated from how each cohort's years spread around their mean, as in Chapter~\ref{ch:one}, the shock is part of the spread. The classical rule with that estimate is then another rule than the one studied here (Chapter~10).
+  \item \textbf{Equal means equal loadings,} in euros per policy-year, and not equal correlations. A large cohort has less noise, so the same shock gives it a higher correlation with the others.
+  \item \textbf{Taking the year out is right for equal loadings only.} And it is expensive if one of the years has little volume.
+  \item \textbf{The total of the best rates is in general not the observed cost.} If it must be, use Theorem~\ref{thm:total}.
+  \item \textbf{A few years say little about $\omega^2$.} Six years are six draws of the shock, however many policies there are.
+  \item \textbf{The shocks of different years are taken as uncorrelated.} A shock that fades slowly, or a cycle, is the subject of Chapter~7.
+\end{itemize}
+
+\section{What is open}
+
+\begin{question}[What does it cost to treat loadings as equal?]
+In practice the loadings are seldom known. \emph{What is known.} If they are equal, the shock can be ignored at the price of Theorem~\ref{thm:shockfree}. If they are not, Theorem~\ref{thm:wrong} gives a bound for the best rule for an equal shock, from the smallest and largest ratio of the two mean squared errors, but we expect that bound to be rough. In our portfolio with loadings 0.5, 1 and 1.5, that rule loses between \N{q.l.e400.lo} and \N{q.l.e400.hi}\,\% for $\omega^2=400$, and between \N{q.l.e6400.lo} and \N{q.l.e6400.hi}\,\% for $\omega^2=6400$.
+\emph{What would settle it.} The largest loss for given volumes and $\omega^2$ when the loadings are only known to lie in an interval around one.
+\end{question}
+
+\begin{question}[Is the border always the noise of a year?]
+\emph{What is known.} With volumes in proportion the border between ignoring the shock and taking the year out is the same for all cohorts, and it lies between the smallest and the largest noise variance of a yearly average (Theorem~\ref{thm:growth}(c)). In our portfolio the volumes are not in proportion, and still the ten borders lie between \N{q.g.bd.lo} and \N{q.g.bd.hi}, where the noise variances go from \N{q.g.yv.lo} to \N{q.g.yv.hi}. For cohort~1 with two years it is \N{q.h.border}.
+\emph{What would settle it.} Bounds for the border of Corollary~\ref{cor:border} in terms of the yearly volumes, for any histories, or an example in which it is far away from all the noise variances.
+\end{question}
+
+\begin{question}[How equal are real shocks?]
+\emph{What is known.} By Proposition~\ref{prop:multiply} a shock in per cent acts as an equal one when the means of the cohorts are the same. The examples say that equality is what decides whether a shock matters for the rates. They do not say how equal real shocks are.
+\emph{What would settle it.} Estimated loadings in real portfolios with many years, with their uncertainty, as planned for Chapter~15. They would answer for those portfolios only.
+\end{question}
+
+\section{Sources and credit}
+
+Nothing in this chapter is claimed as new. Where we write that we have not searched, a result may well be known.
+\begin{itemize}
+  \item \emph{Credibility with dependence between risks.} Poon and Lu (2015, read) derive the best premium when the noise is correlated between risks within a year, which is the nearest model to this chapter that we know in credibility theory. Yeo and Valdez (2006, read as the preprint of 2004) and Wen, Wu and Zhou (2009, read) have a common effect that lasts, as in Proposition~\ref{prop:common}, and not one that is new each year. Zhang, Cui and Chen (2017, Section~2 and Lemma~2.1 read) combine such a lasting common effect with effects of time, but the latter belong to each risk.
+  \item \emph{An additive shock in each calendar year.} Bühlmann and Moriconi (2015, read except the appendices) have the covariances of Definition~\ref{def:shock} with equal loadings in claims reserving: accident years are the cohorts and calendar years the years. They compute the best estimate for each accident year from all data.
+  \item \emph{Taking the year out.} Bühlmann and Gisler (2005, Section~9.3 read) remark that the independence of risks fails when law, economy or weather moves all of them, and name as ways out a multivariate model (their Chapter~10, not read) or to filter out the overall development first. They give no formula for the second.
+  \item \emph{The same problem in field trials.} There, years are blocks and cohorts are treatments. Taking the year out corresponds to the analysis within blocks, and giving the year a variance to the \emph{recovery of inter-block information}. Shah (1964, read) and Brown and Cohen (1974, read) treat it for normal data when the variances are estimated, and Piepho, Williams and Ogutu (2013, read) show how to get the best predictors in two stages. In that field the block variance and the noise variance are weighed against each other as in Theorem~\ref{thm:growth}. It is the first place to look for the results of Section~\ref{sec:shock:equal}.
+  \item \emph{Theorems~\ref{thm:yeartotals} to~\ref{thm:growth} with their corollaries.} The proofs are short steps from Theorem~\ref{thm:linear}. We have not searched for these statements as such. When the best predictor for one covariance matrix is also best for another has been studied in general by Haslett and Puntanen (2010 and 2011, seen only as abstracts); Theorem~\ref{thm:shockfree}(a) is a special case of that question.
+  \item \emph{A shock in per cent (Proposition~\ref{prop:multiply})} is a direct calculation; we have not searched for it. Taylor and Vu (2021, read except the numerical part and the appendices) construct common shocks whose share of the mean is the same in every cell of a claims array.
+  \item \emph{Means under a shock (Proposition~\ref{prop:shockmeans})} is a case of linear prediction sufficiency (Isotalo and Puntanen 2006, read). The condition was found while formalizing Andblom (2023).
+  \item \emph{An error shared within regions (Theorem~\ref{thm:regionshock}, Corollary~\ref{cor:both}).} The covariance matrix and the collective weights are those of the hierarchical model (Jewell 1975; Bühlmann and Gisler 2005, Chapter~6, Sections~6.4 to~6.6 read), see Chapter~\ref{ch:groups}. Using them for a shared error is a short step; we have not searched for it.
+  \item \emph{The total.} That the best rates need not add up to the observed cost when risks share more than one level is noted for higher levels of the hierarchical model by Gisler (1987, read). Theorem~\ref{thm:total} has its own credit in Chapter~\ref{ch:stairs}.
+\end{itemize}

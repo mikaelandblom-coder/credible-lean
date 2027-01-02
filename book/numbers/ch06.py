@@ -64,6 +64,9 @@ class Case:
         V = np.linalg.inv(self.K0); B = np.linalg.solve(self.Y.T @ V @ self.Y, self.Y.T @ V)
         own = self.w * (self.c == j) / self.w[self.c == j].sum(); W = self.w[self.c == j].sum()
         assert np.allclose(d, B.mean(0) + W / (W + KAPPA) * (own - own @ self.Y @ B)); self.figures = B
+        R = np.array([(self.w * (self.c == i) / self.w[self.c == i].sum()) @ (np.eye(self.n) - self.Y @ B) for i in self.c])     # cor:yearfigures
+        part = np.eye(self.n) - (np.array([self.w[self.c == i].sum() for i in self.c]) ** -1 * KAPPA + 1)[:, None] ** -1 * R
+        assert np.allclose(B, (self.Y * self.w[:, None]).T @ part / (self.Y.T @ self.w)[:, None])
         return d
 
     def means(self, j):
@@ -165,6 +168,7 @@ for om in (100, 400, 1600, 6400):
             rows[k].append(x)
     for k, x in rows.items():
         pct(f"s{om}.{k}.lo", min(x), 0 if k == "lr" else 1 if k[0] == "l" else 2); pct(f"s{om}.{k}.hi", max(x), 0 if k == "lr" else 1)
+    assert {bool(L.err(remove(L, j), j) < L.err(L.ignore(j), j)) for j in range(1, 11)} == {om == 6400}   # for every cohort, or for none
     m = H.err(H.best(1), 1); pct(f"s{om}.hi1", H.err(H.ignore(1), 1) / m); pct(f"s{om}.hf1", H.err(H.out(1), 1) / m)
 P.at(OMEGA2); H.at(OMEGA2); L.at(OMEGA2)
 for j in range(1, 11):
@@ -175,6 +179,9 @@ for j in range(1, 11):
     pct(k + "rl", L.err(r, j) / m, 0); pct(k + "ml", L.err(L.means(j), j) / m, 1)
     hit = lambda d: (L.Y.T @ (L.lam * d))
     o(k + "hit", np.sqrt(OMEGA2 * (hit(b) ** 2).sum()), 1); o(k + "hiti", np.sqrt(OMEGA2 * (hit(i) ** 2).sum()), 1)
+for om in (400, 6400):                                   # the best rule for an equal shock, used although the loadings differ
+    P.at(om); L.at(om); x = [L.err(P.best(j), j) / L.err(L.best(j), j) for j in range(1, 11)]; pct(f"l.e{om}.lo", min(x)); pct(f"l.e{om}.hi", max(x))
+P.at(OMEGA2); L.at(OMEGA2)
 best4 = L.best(4); o("l.b4.s", OMEGA2 * ((L.Y.T @ (L.lam * best4)) ** 2).sum(), 1); assert OMEGA2 * ((L.Y.T @ (L.lam * best4)) ** 2).sum() < 400 / 6
 o("l.w4.half", best4[(L.lam == .5)].sum(), 3); o("l.w4.halfi", L.ignore(4)[(L.lam == .5)].sum(), 3)
 
@@ -212,7 +219,7 @@ for j in range(3):
 for k in (0, 1):
     o(f"r.k{k+1}.y", s["M"][k] @ ybar); o(f"r.k{k+1}.Z", s["Z"][k], 3); o(f"r.k{k+1}.G", s["G"][k] @ ybar); o(f"r.k{k+1}.S", s["S"][k], 1); o(f"r.k{k+1}.zs", s["zk"][k], 3)
     o(f"r.k{k+1}.w", s["V"] / s["S"][k], 3)
-o("r.mu", s["mu"] @ ybar); o("r.gap", (s["G"][0] - s["mu"]) @ ybar); assert np.allclose(lev["D"][2] - s["D"][2], s["G"][0] - s["mu"])
+o("r.mu", s["mu"] @ ybar); o("r.one", 1 - s["Z"][0], 3); o("r.gap", (s["G"][0] - s["mu"]) @ ybar); assert np.allclose(lev["D"][2] - s["D"][2], s["G"][0] - s["mu"])
 # the whole portfolio, by the system; and the recipe with an average covariance in each region
 Q = Case(al, omega2=OMEGAR2, region=True); Kq = Q.A @ Q.K @ Q.A.T; gq = np.array([al[6 * j]["region"] for j in range(10)]).astype(int)
 cov = {k: Kq[np.ix_(gq == k, gq == k)][~np.eye((gq == k).sum(), dtype=bool)] for k in (1, 2, 3)}

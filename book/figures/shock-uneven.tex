@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[bookaxis,width=0.86\textwidth,height=6.2cm,xmin=0,xmax=800,ymin=0,ymax=32,xlabel={Variance $\omega^2$ of the shock},ylabel={Loss in \%},clip=true]
+\draw[gridgray,line width=0.6pt] (axis cs:\N{q.fig.bx},0) -- (axis cs:\N{q.fig.bx},32);
+\edef\shockignore{\noexpand\addplot[own,line width=1.3pt] coordinates {\N{q.fig.i}};}\shockignore
+\edef\shockout{\noexpand\addplot[cred,line width=1.6pt] coordinates {\N{q.fig.f}};}\shockout
+\addplot[only marks,mark=*,mark size=2.2pt,ink] coordinates {(\N{q.fig.bx},\N{q.fig.by})};
+\node[onplot,anchor=south east] at (axis cs:560,23) {shock ignored};
+\node[onplot,anchor=south west] at (axis cs:560,3.2) {year taken out};
+\node[onplot,anchor=west] at (axis cs:205,28) {border, $\omega^2=\N{q.h.border}$};
+\end{axis}
+\end{tikzpicture}
