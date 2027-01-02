@@ -214,7 +214,7 @@ what generalizes lands here, and later articles must not bring it back.
 ### ChatGPT's comparison of two versions of article 2 (2026-12-27)
 
 - **Say what is correlated.** "Correlated cohorts" is the noise; the true levels are uncorrelated. The abstract and introduction of every article in the series say so (the title does not).
-- **A condition that holds everywhere in the article is the easiest to leave out of the summary.** The sentence check looked at each theorem's own conditions and missed one from the model section. Check summaries against the model section too.
+- **A condition that holds everywhere in the article is the easiest to leave out of the summary.** The sentence check looked at each theorem's own conditions and missed one from the model section. Check summaries against the model section too, and likewise examples and remarks: an example must be a case the model allows, not only one where the arithmetic works (article 1's `b ≥ 0` example had `K ≻ 0` but `K − τ²I` indefinite; Deep Review, 2027-01-02).
 - **A threshold for a true parameter is not a rule for its estimate.** Say so where the number first appears.
 - **Prose for the reader, a short list for the referee.** The contribution list came back, three items at the end of the closest work, and replaced the novelty sentences there.
 

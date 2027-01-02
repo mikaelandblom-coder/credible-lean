@@ -137,7 +137,7 @@ All are exact for a known $K$ and need no distribution.
     (Theorem~\ref{thm:two}). Figure~\ref{fig:main}(a) shows an example. The factor behaves badly because the portfolio
     figure contains the cohort itself. The \emph{own-data weight} $c_j = b_j + z_j(1 - b_j)$, the total weight of $\hmu_j$ in
     the rate, is bounded in terms of the weight $b_j$ that the portfolio estimate gives the cohort: $b_j \le c_j \le b_j + 1$ for any number of cohorts (Theorem~\ref{thm:c}). Meta-analysis already reports this weight for independent
-    estimates (R\"over and Friede 2021). We propose to report it next to the factor. Clipping a factor to $[0, 1]$ cannot raise the error if the best factor lies there; otherwise it can
+    estimates (R\"over and Friede 2021). We propose to report it next to the factor. Clipping a fixed factor to $[0, 1]$ cannot raise the error if the best factor lies there; otherwise it can
     (Proposition~\ref{prop:clip}).
   \item \emph{The price of the blend form.} The best linear unbiased predictor (BLUP; Goldberger 1962) gives every cohort a
     weight of its own. We give the blend's extra error exactly (Theorem~\ref{thm:price}). Away from the singularity it is
@@ -1028,11 +1028,12 @@ Forcing the portfolio weights to be nonnegative, a tempting cure for negative fa
 them. Let $b$ be the minimum-variance weights subject to $b \ge 0$. Formula \eqref{eq:zj} no longer
 applies, since it rests on $Kb = s^2\one$; the optimality (Karush--Kuhn--Tucker) conditions give instead
 $Kb = s^2\one + \lambda$ with $\lambda \ge 0$ and $\lambda_jb_j = 0$. So $\cov(\hmu_j - \hmu, \hmu) = \lambda_j$, and
-Lemma~\ref{lem:vertex} gives $z_j = \bigl(\tau^2(1 - b_j) - \lambda_j\bigr)/\Var(\hmu_j - \hmu)$. The factor is therefore
-nonnegative for every cohort that keeps a positive weight, and negative exactly for a cohort set to zero
+Lemma~\ref{lem:vertex} gives $z_j = \bigl(\tau^2(1 - b_j) - \lambda_j\bigr)/\Var(\hmu_j - \hmu)$. Here $b \ne e_j$;
+if the constraint gives $b = e_j$, as it does for two cohorts when $\rho \ge \rho^*$, the factor is undefined. The factor is therefore
+nonnegative for every cohort with $0 < b_j < 1$, and negative exactly for a cohort set to zero
 with $\lambda_j > \tau^2$. For example, $\tau^2 = 1$ and
-$K = \bigl(\begin{smallmatrix} 2 & 0 & 5\\ 0 & 2 & 5\\ 5 & 5 & 30\end{smallmatrix}\bigr)$ give $b = (\frac12, \frac12, 0)$,
-$Kb = (1, 1, 5)$, $\lambda_3 = 4$ and $z_3 = (1 - 4)/21 = -\frac17$. If a nearly
+$K = \bigl(\begin{smallmatrix} 2 & 0 & 5\\ 0 & 2 & 5\\ 5 & 5 & 52\end{smallmatrix}\bigr)$ give $b = (\frac12, \frac12, 0)$,
+$Kb = (1, 1, 5)$, $\lambda_3 = 4$ and $z_3 = (1 - 4)/43 = -\frac3{43}$; the noise covariance matrix $K - \tau^2I$ is positive definite, so the model allows this $K$. If a nearly
 singular estimated $K$ is the problem, damping (Section~\ref{sec:estimation}) makes it invertible if the noise table is positive semidefinite, and clipping puts the factor in $[0, 1]$; the
 constraint $b \ge 0$ guarantees neither. Which of them gives the smaller error we do not know in general.
 
@@ -1069,6 +1070,8 @@ The identity behind the next theorem, the excess error of an unbiased rule as a 
   price $\pi_j = \pi_j(z_j)$ is $0$ if and only if $K_{ij}$ takes the same value $\gamma$ for all $i \ne j$.
   In that case $\gamma \ne K_{jj}$, $z_j = \tau^2/(K_{jj} - \gamma)$ and the best blend is the BLUP.
 \end{theorem}
+The BLUP here is the one from the cohort means. Against the BLUP from the period data, the excess error of the blend is the price plus the excess of the cohort means in
+Section~\ref{sec:weights}, so a price of zero does not by itself mean that nothing is lost against the period data.
 \begin{proof}
   Since $\sum_i\omega_i(z) = 1$, \eqref{eq:price} is eq.~\eqref{eq:pyth} with $d = \omega(z)$. Since
   $\mse_j(d^*)$ does not depend on $z$, the best factor minimizes $\pi_j$, and $\pi_j(z) = 0$ if and
@@ -1515,9 +1518,9 @@ an exact price and an exact condition for balance, with no distributional assump
     $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one, and is then right. With two cohorts this happens exactly when their noise covariance is larger than
     the first cohort's own noise variance, below the singularity (Theorem~\ref{thm:two}). With three or more it can happen although no noise covariance of the cohort exceeds its own noise variance. The factor is negative when the portfolio estimate puts more than the whole weight on the cohort.
     The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$.
-    Clipping an estimated factor to $[0, 1]$ is guaranteed not to hurt exactly when the best factor lies in $[0, 1]$, as it does
+    With known portfolio weights, clipping a fixed factor to $[0, 1]$ is guaranteed not to hurt exactly when the best factor lies in $[0, 1]$, as it does
     for independent cohorts and for a shock that hits all cohorts alike at constant volumes; where the best factor lies outside, clipping can
-    raise the error, and reporting $c_j$ is the better remedy for an odd-looking factor.
+    raise the error, and reporting $c_j$ is the better remedy for an odd-looking factor. The guarantee does not carry over to a factor estimated from the same data.
   \item \emph{Know the price of the blend form.} It is $(\omega - d^*)^\top K(\omega - d^*)$, zero exactly when the cohort covaries equally with every
     other (away from the singularity $b = e_j$), and it can be large for strongly correlated cohorts with unequal covariances. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
@@ -1563,6 +1566,9 @@ No theorem, proposition, lemma or corollary has changed, except that Theorem~\re
   \item It said that for independent cohorts the exposures balance the blend. The balancing volumes are the precisions $1/v_j$, which are the exposures when all cohorts have the same noise variance per unit of volume, as in B\"uhlmann--Straub.
   \item It said that the common shift is not the best correction under correlation. It need not be, but it can be, for instance when every blend is the BLUP (Theorem~\ref{thm:shift}).
   \item The conclusion said that estimated parameters make the error larger than the formulas state. That is now limited to normal data and the best rule on the same data. That the plug-in BLUP can lose to the plug-in blend rested on simulated examples, and is now left open.
+  \item The introduction and the conclusion said that clipping an \emph{estimated} factor cannot raise the error when the best factor lies in $[0, 1]$. Proposition~\ref{prop:clip} says this for a fixed factor and known portfolio weights only.
+  \item The example of a negative factor under nonnegative portfolio weights (Section~\ref{sec:range}) had $K_{33} = 30$. That $K$ is positive definite, but $K - \tau^2I$ is not positive semidefinite, so the model does not allow it.
+    With $K_{33} = 52$ it does, and the conclusion stands. The text also left out the condition $b \ne e_j$.
   \item The price of the blend form ``is'' large under strong correlation and unequal covariances: it can be, but not for every cohort.
 \end{itemize}
 Version 1 also advised damping over nonnegative weights with only simulations behind the comparison (Section~\ref{sec:range}); that is now stated as open. It said of four data sets that correlation matters more for a total than for each rate, which had been

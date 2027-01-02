@@ -73,6 +73,8 @@ from the list of claims, every sentence checked against its theorem *and* the mo
   (Remark 2.4 on unequal volumes; "settles for every K"; exposures for all independent cohorts; the shift "not under correlation"). The text it led to has not been through another round.
 - [x] ChatGPT's review of the draft, sent by the owner (2027-01-02), applied: conclusion on a factor above one, Parodi and Bonche (2010) cited (read in full 2026-12-19, see §10cb), Theorem 5.5 names its factor, table placement. Not applied: its wording "under the assumptions of Theorem 4.2" for Theorem 5.5
   (those give `K ⪰ τ²I`, so the general bound would say nothing more than `+1`; the bound is algebra and holds for every `K ≻ 0`). Version date and commit: at upload, step 2 below.
+- [x] Deep Review of the draft, sent by the owner (2027-01-02), applied: the `b ≥ 0` example (`K − τ²I` was indefinite), `b ≠ eⱼ` in the same paragraph, clipping an estimated factor, and a note after Theorem 6.2 on the loss against period data. Not applied: the date of version 1 (19 December 2026 is right);
+  the draft line (goes at upload, step 2 below); advice on choosing `θ` (Section 8 already refers it to the companion paper, and we have no proved rule to give). The other example matrices were checked for `K − τ²I ⪰ 0` the same day: all pass.
 - [ ] One `sceptic` round on the text changed since 2026-12-29.
 - [ ] The owner's read.
 - [ ] (at upload) `concordance.md`: name version 2, and drop or mark the rows "equal covariances need nearly equal volumes" and "the plug-in BLUP can lose to the plug-in blend": version 2 no longer says either. Version line and header comments of the article.
