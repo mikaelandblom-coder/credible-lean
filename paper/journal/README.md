@@ -30,7 +30,7 @@ PDF links to on `main` (e.g. `concordance.md`) disappears. Do not move or rename
    every Finding in scope listed, printed numbers recomputed by a script in `studies/runs/`).
    Fragments already written wait in `next/` (e.g. `next/immature-years.tex` for article 3).
 3. CI builds `a<n>/article.tex` alone, as arXiv would; draft PDF at `/latest/?article-<n>`.
-4. Review, statement check, post (`SSRN.md` or `ALPHAXIV.md`), put the SSRN link in `series.json` (`"ssrn"`), set
+4. Review, statement check, a look at every page of the built PDF, the reference list against the sources that the thesis and the Findings used build on; post (`SSRN.md` or `ALPHAXIV.md`), put the SSRN link in `series.json` (`"ssrn"`), set
    `"status": "posted"` via `--refreeze <n>`.
 
 ## Links

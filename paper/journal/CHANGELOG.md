@@ -11,7 +11,8 @@ One line per change a reader would notice (a corrected claim, a new result, a ch
 statement on checks); typo fixes are not listed.
 
 ## Version 2 (draft in `v2/article.tex`, not posted)
-No theorem, proposition, lemma or corollary changed; the numbering is the same.
+No theorem, proposition, lemma or corollary changed, except that Theorem 5.5 now names the factor and weights it is about; the numbering is the same.
+- ChatGPT's review of the draft (2027-01-02): the conclusion repeated the two-cohort condition for a factor above one that the introduction had already corrected; Parodi and Bonche (2010), the thesis's starting point, was not cited; Theorem 5.5 did not say which `zⱼ` it means; both tables had floated to the last pages.
 - Credit: benchmarking from the BLUP under any covariance matrices is in Bell, Datta and Ghosh (2013); balanced credibility estimators are in Neuhaus (1995, 1996); the own-data weight is in Röver and Friede (2021) for independent estimates.
 - **Corrected:** Remark 4.10, the two-cohort bound `1/(1 − ρ²)` is for the estimate of `τ²` at its expected value, not for "the fitted rule" (short proof added; a three-cohort example above the bound of part (a)).
 - **Corrected:** Section 3, cohort means lose nothing for constant volume shares or uncorrelated cohorts under (M2); under a common shock the volumes must be constant. Reason added.

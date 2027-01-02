@@ -71,6 +71,9 @@ from the list of claims, every sentence checked against its theorem *and* the mo
 - [x] Version 2 need not pass the score gate (owner, 2026-12-29): it corrects a posted article that claims too much. The score is still taken and recorded.
 - [x] One `sceptic` round on the text changed since 2026-12-27 (2026-12-29): no false theorem, no wrong number; 12 points on the text, all applied, its counterexamples recomputed. The main one: four corrected statements of version 1 were missing from the changes list
   (Remark 2.4 on unequal volumes; "settles for every K"; exposures for all independent cohorts; the shift "not under correlation"). The text it led to has not been through another round.
+- [x] ChatGPT's review of the draft, sent by the owner (2027-01-02), applied: conclusion on a factor above one, Parodi and Bonche (2010) cited (read in full 2026-12-19, see §10cb), Theorem 5.5 names its factor, table placement. Not applied: its wording "under the assumptions of Theorem 4.2" for Theorem 5.5
+  (those give `K ⪰ τ²I`, so the general bound would say nothing more than `+1`; the bound is algebra and holds for every `K ≻ 0`). Version date and commit: at upload, step 2 below.
+- [ ] One `sceptic` round on the text changed since 2026-12-29.
 - [ ] The owner's read.
 - [ ] (at upload) `concordance.md`: name version 2, and drop or mark the rows "equal covariances need nearly equal volumes" and "the plug-in BLUP can lose to the plug-in blend": version 2 no longer says either. Version line and header comments of the article.
 
@@ -82,3 +85,4 @@ SSRN does not take a revision while a submission is under review (`SSRN.md` §4)
 3. `CHANGELOG.md`: "Version 2" gets its date. `concordance.md`: the correction note at Remark 4.10 becomes ordinary text, and its header names version 2.
 4. In `series.json` remove `"next"`; delete `v2/`; `python3 scripts/journal_check.py --refreeze 1`.
 5. Upload the PDF that CI builds, and paste the new abstract in the form (`SSRN.md` §§3-4).
+6. Then cite it in the book (owner's question, 2027-01-02): DOI 10.2139/ssrn.7843078, version 2, in `book/chapters/sources.tex` and where chapter 3 credits a result that was first printed there. Not before: version 1 claims too much.

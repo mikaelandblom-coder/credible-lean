@@ -42,7 +42,7 @@ true, but it needs rule 3 below to be readable.
    one example with numbers, and an example of what fails without its main condition. More than two or three remarks after a theorem means
    a new subsection or an appendix. Before a long proof, its idea in a sentence or two; the proof runs forward. (Halmos §11; Tsitsiklis §5, items 5–12)
 7. **At least one figure for the main result**, with a caption that can be read alone. (Tsitsiklis §5, item 13)
-8. **Rewrite, do not patch.** After a round of review, write the abstract and introduction again from the list of claims, on a blank page.
+8. **Rewrite, do not patch.** After a round of review, write the abstract, introduction and conclusion again from the list of claims, on a blank page.
    Then check each sentence against its theorem, condition by condition. Stop when a round finds only wording. (Halmos §§7, 20)
 
 ## Sentence by sentence (last pass)

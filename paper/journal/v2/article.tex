@@ -203,12 +203,15 @@ when the rate keeps that form: its factor, its price and its balance. The excess
 in Goldberger (1962) and Harville (1976); our price of the blend is an instance of it, when it is zero follows in two lines from the predictor, and we add its size in examples.
 Matching rates to a total is called balancing in credibility, where Neuhaus (1995, 1996) gives the best linear credibility estimator under linear constraints, and benchmarking in small-area estimation (Wang, Fuller and Qu 2008). Adding one amount to all rates is one way to do it, and the base in these works is the best predictor. Neuhaus (1996) also shows that the same correction gives the balanced rates nearest to any given ones. Our base is the blend, which under correlation is in general not the BLUP, and we ask what the correction then costs in error. Table~\ref{tab:novelty} sums this up.
 
+That the portfolio figure contains the cohort itself, so that the two estimates have correlated errors, is the starting point of Parodi and Bonche (2010).
+They give the best factor of one client against its market. We have many cohorts whose noise is correlated between them as well.
+
 Dependence in credibility has mostly been modelled through effects shared by all risks in every period, or through
 correlation of one risk's claims over time (Huang and Wu 2015 survey both strands). Outside credibility the same noise
 structure is the seemingly unrelated regressions model (Zellner 1962), and credibility estimators are BLUPs under a
 particular covariance (Frees, Young and Luo 1999).
 
-\begin{table}[t]
+\begin{table}[!tp]
 \centering\small
 \begin{tabular}{@{}>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
   \toprule
@@ -218,6 +221,9 @@ particular covariance (Frees, Young and Luo 1999).
   The best weight between any two estimates with correlated errors, negative included &
   Applied with the portfolio figure, built from the same data, as the second estimate: the factor in $b$ and $s^2$,
   and its range in the noise covariances; a few lines \\
+  Parodi and Bonche (2010) &
+  The best factor of one client against a market estimate that contains it, for any correlation between the two errors; the correlation is worked out for independent clients &
+  Noise that is correlated between the cohorts, the most precise portfolio figure, and the share $b_j$ of the cohort's own true level in it \\
   B\"uhlmann and Straub (1970); B\"uhlmann and Gisler (2005) &
   Independent cohorts; factor in $(0, 1)$; balance for the exposures &
   The factor for any $K \succ 0$, with B\"uhlmann--Straub as diagonal $K$;
@@ -261,7 +267,7 @@ Lean guarantees each proof only for its formal statement; whether that statement
 check, discussed in the statement on the use of AI at the end.
 
 \paragraph{Relation to earlier work by the author.}
-The model and the factor \eqref{eq:z} for one cohort structure come from the author's master thesis (Andblom 2023).
+The model and the factor \eqref{eq:z} for one cohort structure come from the author's master thesis (Andblom 2023), which took the model of Parodi and Bonche (2010) as its foundation.
 Formalizing it showed that it needs two cohorts, a positive definite rather than semidefinite $K$, and two periods for its
 estimators. The thesis left open when the factor leaves $[0, 1]$. This article settles it for two cohorts, and bounds the own-data weight for
 any number. A longer companion paper
@@ -370,7 +376,7 @@ cohort estimates,
   in the factor and the BLUP (Proposition~\ref{prop:zL}).
 \end{remark}
 
-\begin{table}[t]
+\begin{table}[!tp]
 \centering\small
 \begin{tabular}{@{}>{\raggedright}p{0.27\textwidth}>{\raggedright}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
   \toprule
@@ -942,7 +948,7 @@ Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ (at $b = e_j$ by the conven
 
 \begin{theorem}[The own-data weight is bounded]\label{thm:c}
   Let $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, $\tau^2 > 0$, and let $\lambda_{\min}(K)$ be its
-  smallest eigenvalue. For every cohort $j$,
+  smallest eigenvalue. Let $b$ be the GLS weights of $K$, $z_j$ the factor \eqref{eq:zj} and $c_j = b_j + z_j(1 - b_j)$. For every cohort $j$,
   \[
     |z_j|\,\lVert e_j - b\rVert \le \frac{\tau^2}{\lambda_{\min}(K)}
     \qquad\text{and}\qquad
@@ -952,7 +958,7 @@ Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ (at $b = e_j$ by the conven
   $b_j \le c_j \le b_j + 1$.
 \end{theorem}
 \begin{proof}
-  If $b = e_j$ the factor is undefined, the first claim is void and the second reads $0 \le 0$. Otherwise, by Theorem~\ref{thm:z},
+  If $b = e_j$ the factor is undefined, the first claim is void and the second reads $0 \le 0$. Otherwise, by \eqref{eq:zj} and Theorem~\ref{thm:z}(i),
   $z_j = (1 - b_j)\tau^2/g_j$ with $g_j = (e_j - b)^\top K(e_j - b)$. Put $n = \lVert e_j - b\rVert > 0$. Two facts:
   $g_j \ge \lambda_{\min}(K)\,n^2$ (Rayleigh quotient) and $|1 - b_j| = |(e_j - b)_j| \le n$. Hence
   \[
@@ -1506,8 +1512,8 @@ Given the covariance matrix $K$ of the cohort estimates, the credibility blend o
 an exact price and an exact condition for balance, with no distributional assumption and for any number of cohorts. The practical points are four.
 \begin{enumerate}
   \item \emph{Compute the factor from $K$ and report the own-data weight.} The best factor is
-    $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one when the cohort's own noise is smaller than the noise it shares with the cohorts it is measured
-    against (for two cohorts, $\sigma_1 < \rho\,\sigma_2$), and is then right; it is negative when the portfolio estimate puts more than the whole weight on the cohort.
+    $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one, and is then right. With two cohorts this happens exactly when their noise covariance is larger than
+    the first cohort's own noise variance, below the singularity (Theorem~\ref{thm:two}). With three or more it can happen although no noise covariance of the cohort exceeds its own noise variance. The factor is negative when the portfolio estimate puts more than the whole weight on the cohort.
     The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$.
     Clipping an estimated factor to $[0, 1]$ is guaranteed not to hurt exactly when the best factor lies in $[0, 1]$, as it does
     for independent cohorts and for a shock that hits all cohorts alike at constant volumes; where the best factor lies outside, clipping can
@@ -1533,7 +1539,7 @@ is open; the four public data sets of the companion paper do not show that it do
 
 % ===========================================================================
 \section*{Changes from version 1}
-No theorem, proposition, lemma or corollary has changed. These statements in the text of version 1 (19 December 2026) were wrong or too strong:
+No theorem, proposition, lemma or corollary has changed, except that Theorem~\ref{thm:c} now says which factor and weights it is about. These statements in the text of version 1 (19 December 2026) were wrong or too strong:
 \begin{itemize}
   \item Remark~\ref{rem:ignore} said that for two cohorts ``the fitted rule'' costs at most $1/(1 - \rho^2)$ times the best. That holds with the estimate of $\tau^2$ replaced by its
     expected value, not for the random estimate.
@@ -1548,7 +1554,8 @@ No theorem, proposition, lemma or corollary has changed. These statements in the
     the second is in print: after scaling the data by the root of the volume, it is the divisor of Andronov (2022). It is also a few lines from Poon and Lu (2015), and for equal volumes its factor is in a proof of Cai and Zhang (2016).
   \item Version 1 presented the own-data weight as its own. For independent estimates it is used in meta-analysis (R\"over and Friede 2021); what is added is the bound under correlation, a few lines. Version 1 also credited balanced correction only to small-area estimation;
     Neuhaus (1995, 1996) had it in credibility earlier.
-  \item The introduction said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise:
+  \item Version 1 did not cite Parodi and Bonche (2010), who have the best factor of a client against a market that contains it, and whose model the author's thesis started from.
+  \item The introduction and the conclusion said that a factor above one takes a cohort with less noise than it shares with the others. That is true for two cohorts; with three it can happen otherwise:
     for $\tau^2 = 1$ and noise covariances $\bigl(\begin{smallmatrix}1 & 1 & 0\\ 1 & 2 & 6\\ 0 & 6 & 47\end{smallmatrix}\bigr)$, $b = (66, 36, -1)/101$ and $z_1 = 35/34$, although no noise covariance of cohort~1 exceeds its own noise variance.
   \item Remark~\ref{rem:shock} said that under (M2) unequal volumes are enough for a factor above one or a positive price of the blend form, and that equal covariances need nearly equal volumes. For two cohorts of constant volume the first needs a
     volume ratio above $1/\rho^2$, and the price is zero away from the singularity.
@@ -1616,6 +1623,7 @@ Issues of the repository named on the title page.
 \bib{Kackar, R. N. and Harville, D. A. (1984). Approximations for standard errors of estimators of fixed and random effects in mixed linear models. \emph{J. Am.\ Stat.\ Assoc.} 79(388), 853--862.}
 \bib{Neuhaus, W. (1995). Balanced credibility estimation. \emph{Appl.\ Stoch.\ Models Data Anal.} 11(3), 217--230.}
 \bib{Neuhaus, W. (1996). Optimal estimation under linear constraints. \emph{ASTIN Bull.} 26(2), 233--245.}
+\bib{Parodi, P. and Bonche, S. (2010). Uncertainty-based credibility and its applications. \emph{Variance} 4(1), 18--29.}
 \bib{Poon, J. (2013). Spatial cross-sectional credibility models with general dependence structure among risks. MSc project, Simon Fraser University.}
 \bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
 \bib{R\"over, C. and Friede, T. (2021). Bounds for the weight of external data in shrinkage estimation. \emph{Biom.\ J.} 63(5), 1131--1143.}
