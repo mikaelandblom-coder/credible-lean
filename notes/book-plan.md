@@ -80,6 +80,14 @@ A simulated portfolio, published with its script, used in every chapter. The tru
   version and a line in the log. The numbers in the text come from a script, so a change updates them all.
 - **Limits.** It is one draw: a method may win or lose on it by luck, so it illustrates and never ranks methods. It also cannot show that the model fits reality; that is what the real portfolios in chapter 15 are for.
 
+### Data, chapter by chapter (2027-01-02)
+Owner: the data grow with the chapters; replace a feature rather than stack it where that is easier; perhaps many features at once in a late chapter. The rest is Claude's proposal.
+- **The base stays, the feature changes.** Every example has level and noise. A chapter or section adds *one* feature to that base, and the next one puts its own in its place. So the examples can be done by hand, and every difference from the base has one cause.
+- **The portfolio grows in size first:** one cohort (ch. 1), three (ch. 2 and 3), ten (ch. 4). Then features: shock (ch. 3, 4, 6), a yearly part of the noise, groups, two crossed groupings (ch. 5, one at a time), drift (ch. 7).
+- **Each chapter prints its data** and says in one sentence what is the same as before and what is new. Appendix B is reference only.
+- **Everything at once, twice.** (a) At the end of Part II, variances known: a model with all the terms that fit together, by computer and not by hand. Leave out one term at a time and print its price; that says which features matter in this portfolio.
+  (b) In Part IV, variances estimated, on real data (ch. 15). Ten cohorts, three regions and four types are too few to estimate that many variances (`book/data/DESIGN.md`), so a simulated example of (b) needs a larger portfolio, drawn with the library's `simulate`.
+
 ## 5. Chapters (rough)
 | Part | Chapters | Main sources (blueprint chapter) |
 |---|---|---|

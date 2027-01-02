@@ -7,8 +7,6 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 
 ## Open: waiting for the owner
 - 2027-01-02: **Does the new order work?** The Introduction and chapter 1 are rewritten as a pilot; chapters 2 to 5 wait for the owner's reading.
-- 2027-01-02: **Data that grow with the chapters** (the owner's idea). Claude agrees and proposes: the same portfolio, but each chapter prints the data it uses and adds one thing at a time, with the appendix as
-  reference only. Chapter 1 already prints its data; nothing else changed.
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
   Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
@@ -24,6 +22,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2027-01-02 (owner): **The book's data grow with the chapters,** and each chapter prints what it uses. The owner adds: sometimes replace a feature rather than stack it, and perhaps fit many at the same time in a late chapter.
+  Worked out in `notes/book-plan.md` §4, "Data, chapter by chapter" (the details there are Claude's proposal).
 - 2027-01-02 (owner, "I like step 1"): **The library gets `simulate` with a seed,** and it must reproduce the book's data set. What it is for beyond that (owner): a practitioner who has fitted a model can simulate from it to study
   parameter uncertainty. Simulated results in the book are limited as much as possible. How the second use should look needs more thought (`notes/python-library.md`, "Simulation").
 - 2027-01-02 (owner, "Yes start the new chat"): **A Python library is built alongside the book,** first for chapters 1 and 2, with an "In Python" box in chapter 1's example. What the owner asked of it: every call neat and easy to read;
