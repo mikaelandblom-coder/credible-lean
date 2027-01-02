@@ -1,6 +1,6 @@
 # Plan for the book (draft 4, 2026-12-29)
 
-*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is written (2026-12-31) but not yet checked by a separate reader (§13, steps 4 and 5), chapter 6 is planned (2027-01-02, §14) and not written, the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
+*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is written (2026-12-31) but not yet checked by a separate reader (§13, steps 4 and 5), chapter 6 is written and was read by three separate AI reviewers (2027-01-02, §14; their corrections have had no separate reader), the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
 
 ## 1. What it is for
@@ -115,7 +115,7 @@ Owner: the data grow with the chapters; replace a feature rather than stack it w
   about itself (one letter, one meaning; every number can be checked; what Lean has checked) is a claim like any other and is tested in the same pass.
 - **A newcomer reads first** (2026-12-31). A fresh agent with only the built pages, told to know first-year mathematics and no insurance, reads front to back and lists every word or symbol used before it is explained and every place where it had to jump.
   Reason: the bar tested proofs and numbers only, so an order that no newcomer could follow passed every check until the owner read it. It does not replace a human reader.
-- **Try to break the prose, not only the formulas** (2026-12-31, after chapter 5). Before the reviewers see a chapter, each general sentence of its running text gets a line in the random cases of `numbers/chNN.py`, with uneven volumes, groups of one and very large groups among them. A sentence read off an upper bound says what *cannot* happen; what *does* happen needs its own proof or example.
+- **Try to break the prose, not only the formulas** (2026-12-31, after chapter 5). Before the reviewers see a chapter, each general sentence of its running text gets a line in the random cases of `numbers/chNN.py`, with uneven volumes, groups of one, very large groups and cohorts that share no year among them. That includes each step of "How to do it", carried out as written, and each open question: try to answer it with two cohorts first (chapter 6). A sentence read off an upper bound says what *cannot* happen; what *does* happen needs its own proof or example.
 - **Recent work first** (2026-12-31, after the owner's question about old references): before a chapter is written, a topic search of the last ten years. The §12 list was drawn from what the book already cited, which can only lead backwards.
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
 - One chapter per chat or a few. Opus for printed proofs and new mathematics, Sonnet for the rest. A new question is logged as open first, and followed up only if we choose to.
@@ -414,6 +414,9 @@ Results 2 to 4 need that the rule ignored is the best one without the shock, wit
 - **Sharper than planned.** The price of ignoring never decreases in `ω²` and that of taking the year out never increases (results 2, 3). With volumes in proportion the border of result 4 is a *weighted average of the noise variances of the yearly averages* (result 5). A region with both a level and a shock divides its difference in the proportion of the two variances (`cor:both`). The year figures have a form that can be done by hand (`cor:yearfigures`).
 - Added to the data: nothing beyond `rshock`. 200,000 redraws with other random numbers: a negative cost in 0.41 % of portfolios with the region shock, none in the file.
 
+- **The bar.** A newcomer, then a `sceptic` and a separate recalculation, each with the built PDF only. No false theorem and no gap in a proof; about 440 numbers, none wrong. The running text had five false or misleading sentences; see the learning log. All corrected; the corrections have had no separate reader.
+- **Lean next:** items 21 to 25 in `notes/book-results.md`.
+
 **Model:** Opus for the proofs of 2 to 5 and 7; Sonnet can do step 2, the script and the bookkeeping. **Lean later:** 1 to 4 are short and hold for every history, so they come first; then 7, then 5.
 
 ## Learning log
@@ -480,3 +483,9 @@ Results 2 to 4 need that the rule ignored is the best one without the shock, wit
   - **A short history is where a shock costs something for the rate** (15 % for cohort 1 with two years, at most 0.7 % with six). In the portfolio examples of chapters 3 and 4 all cohorts have the same years, so this did not show.
   - **A shared level is kept and a shared error is subtracted, with the same figures** (`G_k + z(Ȳ − G_k)` against `μ̂ + z(Ȳ − G_k)`): chapters 5 and 6 are one table read in two ways.
   - Chapter 3's open question on shocks proportional to the cost level points the wrong way (§14, result 8).
+- 2027-01-02, chapter 6 written and checked (results 1 to 10 of §14 proved in print, none false; the outcome is in §14):
+  - **"Taking the year out is a small waste when the shock is small" is false,** our own sentence in the plan. It is dear when a year has little volume (10,283 against 424), and, found by the `sceptic`, when the years are not linked by common cohorts: with two cohorts seen in one different year each, the border is exactly `τ² + σ²/w`, however large the volume (`ex:unlinked`).
+    That also answered a question the chapter had called open ("is the border always the noise of a year?"): no. What is open now is how well the years must be linked.
+  - **False in the first draft, found by the reviewers:** step 6 told the reader to add `ω²Σp_t²` to the *classical* error for any rule (right only for the classical weights); the best year weights "lie in between" volume and equal weights (not for every year); "the loss from using means is below one per cent" (13.3 % for the short history); "equality decides whether a shock matters" (the short history again); the rule of thumb for the border in the how-to. Also six dropped conditions.
+  - **What let it through.** The theorems were tested in random cases and the how-to was not; two sentences generalized from the even tables and forgot the chapter's own uneven example. Section 7, "Try to break the prose", now names the how-to steps, histories without a common year, and open questions.
+  - **New to us:** in volumes that grow together the border is a weighted average of the noise variances of the yearly averages; the price of ignoring never falls with `ω²`, that of taking the year out never rises; a region with both a level and a shock splits its difference in the proportion of the two variances. Not searched for, not claimed as new.

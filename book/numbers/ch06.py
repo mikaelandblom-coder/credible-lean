@@ -148,7 +148,8 @@ for n_, d in (("b", b), ("i", i), ("f", f)):
     for t in range(6):
         o(f"h.{n_}t{t+1}", H.totals(d)[t], 3)
     o(f"h.{n_}own", d[H.c == 1].sum(), 3)
-o("h.border", H.border(1), 0); pi = H.totals(i); o("h.bound", OMEGA2 * (pi @ pi - 1 / 6), 1)
+o("h.border", H.border(1), 0); pct("h.ml", H.err(H.means(1), 1) / H.err(b, 1)); hv = [SIGMA2 / H.w[H.t == t].sum() for t in H.ts]; o("h.yv.lo", min(hv), 0); o("h.yv.hi", max(hv), 0)
+hb = [H.border(j) for j in range(1, 11)]; o("h.bd.lo", min(hb), 0); o("h.bd.hi", max(hb), 0); pi = H.totals(i); o("h.bound", OMEGA2 * (pi @ pi - 1 / 6), 1)
 o("h.six", P.err(P.best(1), 1), 1)
 oth = [H.err(H.ignore(j), j) / H.err(H.best(j), j) for j in range(2, 11)]; pct("h.others", max(oth), 2)
 # the figure: losses of the two rules for cohort 1 as the shock grows
@@ -252,6 +253,14 @@ few = [dict(cohort=j, year=t, volume=w, region=1, loading=1) for j in (1, 2) for
 F = Case(few, omega2=100.)
 for n_, d in (("b", F.best(1)), ("i", F.ignore(1)), ("f", F.out(1))):
     o(f"thin.{n_}", F.err(d, 1), 0)
+
+# ex:unlinked: two cohorts, each seen in a year of its own; the border is tau^2 + sigma^2/w
+for w in (.1, 1000., 10.):
+    U_ = Case([dict(cohort=j, year=j, volume=w, region=1, loading=1) for j in (1, 2)]); assert np.isclose(U_.border(1), TAU2 + SIGMA2 / w)
+U_ = Case([dict(cohort=j, year=j, volume=1000., region=1, loading=1) for j in (1, 2)])
+for n_, d in (("b", U_.best(1)), ("i", U_.ignore(1)), ("f", U_.out(1))):
+    o(f"un.{n_}", U_.err(d, 1), 0)
+o("un.border", U_.border(1), 0); o("un.v", SIGMA2 / 1000, 0)
 
 # ---------- The results and the general sentences on random cases (a check, not a proof) ----------
 rng = np.random.default_rng(6)
