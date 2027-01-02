@@ -24,6 +24,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2027-01-02 (owner, "I like step 1"): **The library gets `simulate` with a seed,** and it must reproduce the book's data set. What it is for beyond that (owner): a practitioner who has fitted a model can simulate from it to study
+  parameter uncertainty. Simulated results in the book are limited as much as possible. How the second use should look needs more thought (`notes/python-library.md`, "Simulation").
 - 2027-01-02 (owner, "Yes start the new chat"): **A Python library is built alongside the book,** first for chapters 1 and 2, with an "In Python" box in chapter 1's example. What the owner asked of it: every call neat and easy to read;
   built for speed and modularity; code reused to a large degree, for maintenance; a long-run project, so early investment pays. Replaces "Later: the Python library" (`notes/book-plan.md` §7).
 - 2026-12-31 (owner, "Yes please"): **New order of a chapter in the book**: question, introduction with definitions and notation, theorems and proofs, example, summary with key formulas; status messages outside the book; an Introduction for newcomers. Pilot: chapter 1 (`notes/book-plan.md` §4).

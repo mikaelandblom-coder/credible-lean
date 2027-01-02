@@ -72,5 +72,15 @@ formulas per chapter to maintain. `fit(data, fast=False)` skips it and solves th
 | 10 to 13 | estimated variances | terms are plain values: an `estimate(data)` returns a new model with the numbers filled in, and everything else is unchanged |
 | 14 | a tariff as mean | `Tariff("rate")`, a column: the known part of the mean; `Mean()` may be added to it |
 
+## Simulation (owner's idea, 2027-01-02)
+**Step 1, agreed, not built:** a model draws data with a seed. Test: it gives `book/data/portfolio.csv` exactly (design and seeds: `book/data/DESIGN.md`; today's script: `book/data/make_portfolio.py`).
+- A model states variances only, so the shape of each term's randomness must be given by the user and be visible in the call. Nothing else in the library may come to depend on a shape.
+- A model has no cohorts, years or volumes, so those are given too. Real data should do: then a practitioner can redraw their own portfolio.
+- What comes out is ordinary `Data`, which `fit` and a later `estimate` accept.
+
+**Step 2, to think about, not agreed:** a practitioner fits a model, simulates from the fit, fits again, many times, and looks at the spread of the variances, the factors and the premiums. It needs `estimate` (Part III).
+Open: whether plain `simulate` and `estimate` are enough or a helper is wanted; how to show that the answer depends on the assumed shape; what happens when an estimated level variance is zero (simulating from it then shows no
+differences between cohorts at all). An interval of this kind is right on average over cohorts, not for each one (Finding 105, S159). This is a tool for users; the book prints as few simulated results as possible.
+
 ## Not decided
 - **The name.** `credible` is taken on PyPI by somebody else. It is fine inside the repo; before anything is posted there it has to change.
