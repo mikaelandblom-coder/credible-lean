@@ -109,6 +109,20 @@ for j in (1, 2, 3):
 for t in range(4):
     o(f"c.b{t+1}", (C.figures @ y)[t])
 o("c.bm", (C.figures @ y).mean())
+V = np.array([[c["volume"] for c in cs if c["cohort"] == j] for j in (1, 2, 3)]); U = y.reshape(3, 4); share = V / V.sum(1, keepdims=True); zz = V.sum(1) / (V.sum(1) + KAPPA)
+beta = (V * U).sum(0) / V.sum(0); rounds = 0                 # cor:yearfigures by repetition, starting from the yearly averages
+for t in range(4):
+    o(f"c.a{t+1}", beta[t])
+while True:
+    r = (share * (U - beta)).sum(1); new = (V * (U - (zz * r)[:, None])).sum(0) / V.sum(0); rounds += 1
+    if rounds == 1:
+        for k in range(4):
+            o(f"c.a{k+1}new", new[k])
+        for j in range(3):
+            o(f"c.r{j+1}new", r[j])
+    step = abs(new - beta).max(); beta = new
+    if step < .001: break
+r = (share * (U - beta)).sum(1); o("c.rounds", rounds, 0); assert all(f"{beta.mean() + zz[j] * r[j]:.1f}" == f"{C.out(j + 1) @ y:.1f}" for j in range(3)); print("error left", abs(beta - C.figures @ y).max())
 i2 = C.ignore(2); assert np.isclose(C.err(i2, 2, False), 600) and np.allclose(C.totals(i2), [.2, .24, 19 / 75, 23 / 75])
 own2 = C.w * (C.c == 2) / 10; B = C.figures; o("c.r2", own2 @ (y - C.Y @ B @ y)); assert np.isclose(C.out(2) @ y, (B @ y).mean() + .5 * (own2 @ (y - C.Y @ B @ y)))
 
@@ -287,7 +301,8 @@ for _ in range(300):
     n, T = int(rng.integers(2, 6)), int(rng.integers(2, 7)); Wj = 10 ** rng.uniform(-1, 2, n); u = 10 ** rng.uniform(-1, 1, T); u /= u.sum(); W = Wj.sum()
     c, t = np.repeat(np.arange(n), T), np.tile(np.arange(T), n); w = Wj[c] * u[t]; t2, s2_, om = 10 ** rng.uniform(-1, 1, 3)
     K0 = t2 * (c[:, None] == c) + np.diag(s2_ / w); K = K0 + om * (t[:, None] == t); Y = (t[:, None] == np.arange(T)).astype(float)
-    p = 1 / (om + s2_ / (W * u)); hm = 1 / p.sum(); p *= hm; z = Wj / (Wj + s2_ / t2); D = []
+    p = 1 / (om + s2_ / (W * u)); q = np.argsort(u); assert (np.diff(p[q]) >= -1e-12).all() and (np.diff((p / u)[q]) <= 1e-9 * (p / u).max()).all()   # less uneven than u
+    hm = 1 / p.sum(); p *= hm; z = Wj / (Wj + s2_ / t2); D = []
     for j in range(n):
         ell = t2 * (c == j); d0 = best(K0, ell)[0]; db = best(K, ell)[0]; avg = Wj[c] / W; df = best(K0, ell, Y, np.ones(T) / T)[0]
         assert np.allclose(db, d0 + avg * (p - u)[t], atol=1e-7) and np.allclose(df, d0 + avg * (1 / T - u)[t], atol=1e-7) and np.allclose(Y.T @ d0, u)
