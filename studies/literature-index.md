@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-900 papers: 291 full text, 446 abstract only, 113 not read, 50 not stated; 182 in references.tex.
+903 papers: 291 full text, 450 abstract only, 112 not read, 50 not stated; 183 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Atkins | 2024 |  | §10fa | abstract only | no |
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
 | Avanzi, Taylor & Wong | 2016 | Correlations between insurance lines of business: an illusion or a real phenomenon? | §10bd, §10bi, §10au | full text | yes |
-| Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn, §10fp, §10fq, §10fr | full text | no |
+| Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn, §10fp, §10fq, §10fr, §10fu | full text | no |
 | Bahadur and Savage | 1956 | The nonexistence of certain statistical procedures in nonparametric problems | §10dj, §10fj | full text | yes |
 | Bai & Ng | 2002 | Determining the number of factors in approximate factor models | §10h | not read | no |
 | Bai | 2003 | Inferential theory for factor models of large dimensions | §10h | not read | no |
@@ -125,7 +125,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann | 1985 |  | §10cw | full text | no |
 | Bühlmann & Gisler | 1997 | Credibility in the regression case revisited | §7, §7a, §10e | full text | no |
 | Bühlmann and Bühlmann | 1999 | Selection of credibility regression models | §10cz | full text | no |
-| Bühlmann and Gisler | 2005 | A Course in Credibility Theory | §3, §7a, §8, §10c, §10h, §10q, §10y, §10ab, §10an, §10bf, §10ee | full text | yes |
+| Bühlmann and Gisler | 2005 | A Course in Credibility Theory | §3, §7a, §8, §10c, §10h, §10q, §10y, §10ab, §10an, §10bf, §10ee, §10fu | full text | yes |
 | Bühlmann–Merz–Wüthrich et al. | 2006 | Final remark | §10bm | full text | yes |
 | Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson reserving method with repricing | §10ax | abstract only | no |
 | Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be, §10ci | full text | yes |
@@ -185,7 +185,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dai, Rigollet & Zhang | 2012 | Deviation optimal learning using greedy Q-aggregation | §10cl | abstract only | no |
 | Dalalyan & Salmon | 2012 | Sharp oracle inequalities for aggregation of affine estimators | §10cl | abstract only | no |
 | Dannenburg | 1994 | Some results on the estimation of the credibility factor in the classical Bühlmann model | §10ct, §10cz | full text | no |
-| Dannenburg | 1995 | Crossed classification credibility models | §8, §10t | abstract only | no |
+| Dannenburg | 1995 | Crossed classification credibility models | §8, §10t, §10fu | abstract only | no |
 | Dannenburg, Kaas & Goovaerts | 1996 | Practical actuarial credibility models | §5, §8, §10ab | abstract only | yes |
 | Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg, §10ds, §10fg | full text | yes |
 | Dass, Maiti, Ren & Sinha | 2012 | Confidence interval estimation of small area parameters shrinking both means and variances | §10an, §10do | abstract only | no |
@@ -197,7 +197,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Davidian & Carroll | 1986 | Variance function estimation | §10h | not read | no |
 | de Chaisemartin & D'Haultfœuille | 2020 |  | §10fa | abstract only | no |
 | de Frutos | 1999 |  | §10fa | abstract only | no |
-| De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
+| De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h, §10fu | abstract only | no |
 | de Jong and Ferris | 2006 | Adverse Selection Spirals | §10fa | full text | no |
 | De Vylder | 1976 | Geometrical credibility | §10ff, §10fg | full text | no |
 | De Vylder & Ballegeer | 1979 | A numerical illustration of optimal semilinear credibility | §10ff | not stated | no |
@@ -238,7 +238,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | E-Forum, Dhliwayo et al. | 2026 |  | §10fa | abstract only | no |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2012 | Unbiased estimation of structural parameters in credibility models with dependence induced by common effects | §3, §10q | full text | yes |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2013 | Claim dependence with common effects in credibility models with error uniform dependence | §10q, §10ac, §10ao | full text | yes |
-| Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di, §10ee | full text | yes |
+| Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di, §10ee, §10fu | full text | yes |
 | Efron & Morris | 1972 | Limiting the risk of Bayes and empirical Bayes estimators, Part II: the empirical Bayes case | §10de, §10ee | full text | yes |
 | Efron and Morris | 1973 | Stein's estimation rule and its competitors | §10cz, §10da, §10dh, §10ds, §10ee | full text | yes |
 | Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp, §10dy | abstract only | no |
@@ -256,7 +256,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Elton & Gruber | 1973 | , constant-correlation model; | §10aj | abstract only | no |
 | Engelman & Hartigan | 1969 | Percentage Points of a Test for Clusters | §10bp, §10bq | abstract only | no |
 | Englund, Guillén, Gustafsson, Nielsen & Nielsen | 2008 | Multivariate latent risk: a credibility approach | §7a, §10bn | full text | no |
-| Englund, Gustafsson, Nielsen & Thuring | 2009 | Multidimensional credibility with time effects | §10c | not read | no |
+| Englund, Gustafsson, Nielsen & Thuring | 2009 | Multidimensional credibility with time effects | §10c, §10fu | abstract only | no |
 | Eubank | 1988 | Optimal grouping, spacing, stratification, and piecewise constant approximation | §10ew | abstract only | no |
 | Fabrizi, Salvati & Pratesi | 2012 | Constrained small area estimators based on M-quantile methods | §10di | abstract only | no |
 | Fakoor et al. | 2023 | Flexible Model Aggregation for Quantile Regression | §10fa | full text | no |
@@ -333,7 +333,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Goldburd, Khare, Tevet & Guller | 2025 | Generalized Linear Models for Insurance Rating | §10dx | not read | no |
 | Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
 | Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | yes |
-| Goulet | 2001 | A generalized crossed classification credibility model | §8 | abstract only | no |
+| Goulet | 2001 | A generalized crossed classification credibility model | §8, §10fu | abstract only | no |
 | Goulet, Forgues and Lu | 2006 | Credibility for severity revisited | §7, §10ca, §10ez | full text | no |
 | Grace | 2023 | Loss ratio dynamics | §10bc | abstract only | no |
 | Granger & Ramanathan | 1984 | Improved methods of combining forecasts | §10u | not read | no |
@@ -431,6 +431,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Johnston, Boylan, Shale and Meadows | 1999 | A robust forecasting system, based on the combination of two simple moving averages | §10fa | full text | no |
+| Jones & Gerber | 1975 |  | §10fu | abstract only | yes |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
 | Jones & Copas | 1987 | Empirical assessment of the applicability of shrinkage predictors in regression when past and future data differ | §10dk, §10dm | abstract only | no |
 | Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct, §10ec | abstract only | no |
@@ -623,6 +624,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | NIPS, and Giraud | 2008 | Mixing Least-Squares Estimators when the Variance is Unknown | §10dg | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Norberg | 1980 | Empirical Bayes credibility | §10ct, §10ec | abstract only | no |
+| Norberg | 1986 |  | §10fu | abstract only | no |
 | O'Hagan | 1979 |  | §10fa | abstract only | no |
 | Oberst, D'Amour, Chen, Wang, Sontag and Yadlowsky | 2023 | Understanding the Risks and Rewards of Combining Unbiased and Possibly Biased Estimators, with Applications to Causal Inference | §10fa | full text | no |
 | Oh, Lee, Zhu and Ahn | 2020 | Predictive risk analysis in collective risk model: choices between historical frequency and aggregate severity | §10ez | not stated | yes |
@@ -795,6 +797,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sugasawa | 2020 | Robust Empirical Bayes Small Area Estimation with Density Power Divergence | §10fa | full text | no |
 | Sun & Stephens | 2018 | Solving the empirical Bayes normal means problem with correlated noise | §10ed | abstract only | no |
 | Sundt, B. | 1981 | Recursive credibility estimation | §10c, §10h, §10fa, §10fn | full text | yes |
+| Sundt | 1983 |  | §10fu | abstract only | no |
 | Sundt | 1987 | Two credibility regression approaches for the classification of passenger cars in a multiplicative tariff | §10ee, §10fa | full text | yes |
 | Sundt | 1988 | Credibility estimators with geometric weights | §10fa | full text | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
