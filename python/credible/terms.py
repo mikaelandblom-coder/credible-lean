@@ -8,6 +8,8 @@ An observation is a mean plus error terms. An error term is described by its cov
 
     variances(rows)     the variance of the term in each row
 
+and `column`, the name its values have in drawn data (`simulate.py`), which `name=` changes.
+
 `Noise` is the one term that is never shared, so it has `variances` only.
 """
 from dataclasses import dataclass
@@ -52,6 +54,14 @@ class Tariff(Part):
 # ---------- error terms ----------
 class ErrorTerm(Part):
     wanted = False
+    name = None
+
+    @property
+    def column(self):
+        raise NotImplementedError
+
+    def _named(self):
+        return f", name={self.name!r}" if self.name else ""
 
     def cov(self, rows, others):
         raise NotImplementedError
@@ -101,13 +111,19 @@ class Level(SharedTerm):
     """How a cohort differs from the mean, the same in all its rows. With `by` another column: the level of a group."""
     variance: float
     by: str = "cohort"
+    name: str | None = None
     wanted = True
+
+    @property
+    def column(self):
+        return self.name or ("level" if self.by == "cohort" else f"level_{self.by}")
 
     def __post_init__(self):
         _variance(self.variance)
 
     def __repr__(self):
-        return f"Level({self.variance:g})" if self.by == "cohort" else f"Level({self.variance:g}, by={self.by!r})"
+        by = "" if self.by == "cohort" else f", by={self.by!r}"
+        return f"Level({self.variance:g}{by}{self._named()})"
 
 
 @dataclass(frozen=True)
@@ -116,13 +132,18 @@ class Shock(SharedTerm):
     variance: float
     loading: str | None = None
     by: str = "year"
+    name: str | None = None
 
     def __post_init__(self):
         _variance(self.variance)
 
+    @property
+    def column(self):
+        return self.name or ("shock" if self.by == "year" else f"shock_{self.by}")
+
     def __repr__(self):
         more = (f", loading={self.loading!r}" if self.loading else "") + (f", by={self.by!r}" if self.by != "year" else "")
-        return f"Shock({self.variance:g}{more})"
+        return f"Shock({self.variance:g}{more}{self._named()})"
 
 
 @dataclass(frozen=True)
@@ -130,9 +151,14 @@ class Noise(ErrorTerm):
     """Chance, new in every row, with variance `variance / volume`. With `per=None` it does not shrink with volume."""
     size: float
     per: str | None = "volume"
+    name: str | None = None
 
     def __post_init__(self):
         _variance(self.size)
+
+    @property
+    def column(self):
+        return self.name or ("noise" if self.per == "volume" else f"noise_{self.per or 'flat'}")
 
     def variances(self, rows):
         if self.per is None:
@@ -143,4 +169,5 @@ class Noise(ErrorTerm):
         return self.size / volume
 
     def __repr__(self):
-        return f"Noise({self.size:g})" if self.per == "volume" else f"Noise({self.size:g}, per={self.per!r})"
+        per = "" if self.per == "volume" else f", per={self.per!r}"
+        return f"Noise({self.size:g}{per}{self._named()})"

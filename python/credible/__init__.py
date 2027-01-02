@@ -9,6 +9,7 @@
 from .data import Data
 from .model import Model
 from .rule import Rule, average, own_mean
+from .simulate import Gamma, Normal
 from .terms import Level, Mean, Noise, Shock, Tariff
 
-__all__ = ["Data", "Level", "Mean", "Model", "Noise", "Rule", "Shock", "Tariff", "average", "own_mean"]
+__all__ = ["Data", "Gamma", "Level", "Mean", "Model", "Noise", "Normal", "Rule", "Shock", "Tariff", "average", "own_mean"]

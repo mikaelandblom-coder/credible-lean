@@ -32,6 +32,7 @@ class Model:
     model.mse(rule)     the mean squared error of any rule, if this model is right
     model.price(rule)   what the rule costs: its mean squared error less that of the best one
     model.loss(rule)    the same as a share of the smallest error
+    model.simulate(portfolio, seed=1, shape=Gamma(4))   drawn data, for given cohorts, years and volumes
     """
 
     def __init__(self, parts):
@@ -139,6 +140,24 @@ class Model:
             raise ValueError(f"no credibility factor: in {self} the best premium is not a mixture of the cohort's own mean and one common figure")
         # the weight on the own data when the mean is known
         return Model(self.terms)._solution(as_data(data)).premium(np.ones(len(data)))
+
+    # ---------- drawing data ----------
+    def simulate(self, exposure, *, seed, shape, shapes=None, mean=None):
+        """Data drawn from the model, for the rows of `exposure` (cohorts, years, volumes; any costs in it are ignored).
+
+        The model gives the variances; the shape of the randomness is `shape`, `Gamma(4)` or `Normal()`, and `shapes`
+        names exceptions by the term's column, `{"noise": Gamma(2, per="volume")}`. With `Mean()`, give the `mean` to draw with.
+        The result has the columns of `exposure`, then `mean`, one column for each term, and `cost`, their sum.
+        Every draw has its own stream, named by seed, term and labels, so a new term, cohort or year changes no earlier draw.
+        """
+        from .simulate import simulate
+        return simulate(self, exposure, seed=seed, shape=shape, shapes=shapes, mean=mean)
+
+    def simulate_many(self, exposure, repeats, *, seed, shape, shapes=None, mean=None):
+        """`repeats` drawn data sets, one at a time, as `simulate` but much faster and with other numbers (numpy's
+        generator). Repeat number r does not depend on how many are asked for. The seed must not be negative."""
+        from .simulate import simulate_many
+        return simulate_many(self, exposure, repeats, seed=seed, shape=shape, shapes=shapes, mean=mean)
 
     # ---------- any rule ----------
     def _quadratic(self, data, D):

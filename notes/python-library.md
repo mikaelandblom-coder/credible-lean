@@ -56,6 +56,7 @@ So "a wrong `κ`", "ignores the shock", "ignores the groups" are all the same ca
 | `solve.py` | best weights from `K`, `ℓ`, `X`, `x₀`: the one linear system of chapter 2, and its closed form for a diagonal `K`. Arrays only, knows no insurance | almost never |
 | `rule.py` | `Rule` (weights and a constant; mixing) and `Best` (factor, error) | a new thing to ask of a premium |
 | `model.py` | adds the parts up, merges rows, calls `solve.py`, prices rules | a new thing to ask of a model |
+| `simulate.py` | shapes, and drawing data from a model; the only file that knows of a distribution | a new shape |
 
 **One fast step instead of many closed forms.** Rows that share every error term but the noise are first replaced by their mean, weighted by one over the noise variance (`prop:means`; with a part of the noise that does not shrink with volume it is
 `prop:effective`). In chapters 1 to 3 (without shock) this leaves one row per cohort and a diagonal `K`, and the formula of `cor:formula` needs no matrix. With groups it leaves one row per cohort. So each later chapter gets its speed from the same step, and there are no
@@ -92,6 +93,15 @@ formulas per chapter to maintain. `fit(data, fast=False)` skips it and solves th
 - A term's column is `level`, `noise`, `shock`, or `name=`: `Level(450, by="region", name="group")`. The draws are tied to this name and to the labels (cohort, year, region), never to a position, which gives bar 2.
 - `simulate` uses one stream for each draw (`random.Random("seed/name/cohort/year")`, as the book's design does). `simulate_many` uses numpy and is a different method by name, so it is always clear which was used.
 - Simulation is in its own file (`simulate.py`). Fitting and pricing do not import it and depend on no shape.
+
+### Step 1: outcome, 2027-01-02
+1. *Met.* `make_portfolio.py` now states the model and calls `simulate`; `portfolio.csv` came out byte for byte at the first run, so the file, the seed and the book's numbers are unchanged. No sentence was added to Appendix B: the model has seven terms, and the call does not read well in a sentence.
+2. *Met* (test): a new term, a new year and a new cohort that sorts first leave the earlier draws as they were. `simulate_many` keeps this for new terms only.
+3. *Met* (test): every mean and covariance within five standard errors of `model.cov`, for each kind of term alone and all together; 20,000 repeats of `simulate_many`, 3,000 seeds of `simulate`. The library's tests take about 11 s.
+4. *Met.* 2.8 s for the 1,000 repeats on a 4-core container. One `simulate` of the same 60,000 rows takes 0.7 s.
+5. *Met.* A fresh agent (AI) with only the README's section said what each call does and wrote two new ones. It could not tell which arguments are required, what `simulate_many` takes or returns, or which columns the portfolio needs; a sentence on each was added, not read by a new agent.
+
+The one change in the core: each error term has a `column` name, which `name=` changes. Fitting and pricing do not use it.
 
 **Step 2, to think about, not agreed:** a practitioner fits a model, simulates from the fit, fits again, many times, and looks at the spread of the variances, the factors and the premiums. It needs `estimate` (Part III).
 Open: whether plain `simulate` and `estimate` are enough or a helper is wanted; how to show that the answer depends on the assumed shape; what happens when an estimated level variance is zero (simulating from it then shows no

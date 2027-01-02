@@ -38,7 +38,44 @@ truth = model + Shock(400)
 truth.price(model.fit(data))                  # what it costs to leave the year shock out
 ```
 
-**Good to know**
+## Drawing data
+
+A model can draw data from a seed. You say who is observed (cohorts, years, volumes, and any other column a term reads) and what shape the randomness has; the model gives the variances.
+
+```python
+from credible import Gamma, Normal
+
+known = Tariff(200) + Level(900) + Noise(9000)
+portfolio = data                              # cohorts, years and volumes; may be your real data, its costs are ignored
+skewed = dict(shape=Gamma(4), shapes={"noise": Gamma(2, per="volume")})
+
+drawn = known.simulate(portfolio, seed=1, **skewed)
+drawn["cost"], drawn["level"], drawn["noise"]           # the costs, and what each term contributed to them
+known.fit(drawn).premium                                # ordinary Data
+
+unknown = Mean() + Level(900) + Noise(9000)
+unknown.simulate(portfolio, seed=1, shape=Normal(), mean=200)      # the model does not know the mean, so you give it
+
+for drawn in known.simulate_many(portfolio, 100, seed=1, **skewed):
+    known.fit(drawn).premium
+```
+
+| Argument | Meaning |
+|---|---|
+| `seed` | required; the same seed gives the same data |
+| `shape` | required, there is no default; the shape of every term: `Gamma(4)`, skewed to the right (skewness 1), or `Normal()`. Either is scaled to the variance the model states |
+| `shapes` | exceptions, by the term's column. `Gamma(2, per="volume")`: a gamma shape of 2 x volume, less skewed at large volumes |
+| `mean` | the mean to draw with, only for a model with `Mean()` |
+
+- The result has the columns of `portfolio`, then `mean`, one column for each term, and `cost`, their sum. A column of the portfolio with one of these names is replaced.
+- A term's column is `level`, `noise` or `shock`, or what `name=` says (without it `Level(450, by="region")` gets `level_region`). Two terms may not have the same column.
+- **Changing the model or the portfolio:** `simulate` gives every draw its own stream, named by the seed, the term's column and the cohort, year or group. So a new term, cohort or year leaves the other draws as they were.
+- **Which to use:** `simulate` for one data set; `simulate_many` for many. It takes the same arguments and the number of repeats, and hands out one `Data` at a time. It is far faster (1,000 draws of 60,000 rows in 3 s) and gives *other numbers* than `simulate` with the same seed. Its repeat number r does not depend on how many you ask for, but a new cohort or year does change the others, and its numbers may change with the numpy version.
+- A gamma term can make a cost negative when its variance is large next to the mean.
+- The shape is your assumption, and it affects only the drawn data: fitting and the stated errors use means, variances and covariances only.
+- The book's portfolio is drawn this way: `book/data/make_portfolio.py`.
+
+## Good to know
 - `Data` takes lists, a dict or a data frame; `Data.read("file.csv")` reads a file. `data.means()` gives one row per cohort.
 - Without a column `cohort` all rows are one cohort, and every answer is a number. Otherwise an answer has one entry per cohort, in sorted order.
 - Variances are taken as given. Estimating them comes with Part III of the book, and until then every stated error assumes that they are right.

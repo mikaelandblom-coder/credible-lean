@@ -1,9 +1,13 @@
 """Makes portfolio.csv, the simulated portfolio of the book. Design: DESIGN.md, written before the first run.
+The draws are made by the library that goes with the book (`python/`, `Model.simulate`); needs numpy.
 
 Usage: python3 make_portfolio.py [--check]     (--check: compare with the file on disk, write nothing)
 """
-import csv, io, math, random, sys
+import csv, io, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+from credible import Data, Gamma, Level, Noise, Shock, Tariff  # noqa: E402
 
 SEED = 20261229
 MU, TAU2, SIGMA2, OMEGA2 = 200.0, 900.0, 9000.0, 400.0
@@ -18,34 +22,31 @@ VOLUME = {1: (8, 9, 11, 12, 13, 13), 2: (2, 2.5, 2.5, 3, 3, 3.5), 3: (.5, .5, .5
 LOADING = {1: 1, 2: .5, 3: 1.5, 4: 1, 5: 1.5, 6: 1, 7: .5, 8: 1, 9: 1.5, 10: .5}
 
 
-def draw(term, cohort, year, shape):
-    """A centred gamma variable with integer shape, scaled to variance 1, from its own stream."""
-    r = random.Random(f"{SEED}/{term}/{cohort}/{year}")
-    g = -sum(math.log(1.0 - r.random()) for _ in range(shape))
-    return (g - shape) / math.sqrt(shape)
+TRUTH = (Tariff(MU) + Level(TAU2) + Noise(SIGMA2) + Shock(OMEGA2, loading="loading")
+         + Noise(SIGMA02, per=None, name="yearly")
+         + Level(GAMMA12, by="region", name="group") + Level(GAMMA22, by="type", name="group2"))
+# every term is a gamma variable with shape 4, but for the noise, whose shape is twice the volume
+SHAPE, SHAPES = Gamma(4), {"noise": Gamma(2, per="volume")}
+
+
+def portfolio():
+    """Who is observed when, with what volume: one row for each cohort and year."""
+    rows = [(j, t, w, LOADING[j], *PLACE[j], FIRST.get(j, 1), 6) for j, vol in VOLUME.items() for t, w in enumerate(vol, 1)]
+    return Data(dict(zip(("cohort", "year", "volume", "loading", "region", "type", "first", "last"), zip(*rows))))
 
 
 def rows():
-    level = {j: math.sqrt(TAU2) * draw("level", j, 0, 4) for j in VOLUME}
-    shock = {t: math.sqrt(OMEGA2) * draw("shock", 0, t, 4) for t in range(1, 7)}
-    group = {k: math.sqrt(GAMMA12) * draw("group", k, 0, 4) for k in range(1, 4)}
-    group2 = {m: math.sqrt(GAMMA22) * draw("group2", m, 0, 4) for m in range(1, 5)}
-    for j, vol in VOLUME.items():
-        region, kind = PLACE[j]
-        for t, w in enumerate(vol, 1):
-            noise = math.sqrt(SIGMA2 / w) * draw("noise", j, t, round(2 * w))
-            yearly = math.sqrt(SIGMA02) * draw("yearly", j, t, 4)
-            yield (j, t, f"{w:g}", f"{LOADING[j]:g}", f"{MU:.2f}", f"{level[j]:.2f}", f"{noise:.2f}",
-                   f"{LOADING[j] * shock[t]:.2f}", region, kind, FIRST.get(j, 1), 6,
-                   f"{yearly:.2f}", f"{group[region]:.2f}", f"{group2[kind]:.2f}")
+    d = TRUTH.simulate(portfolio(), seed=SEED, shape=SHAPE, shapes=SHAPES)
+    columns = ("cohort", "year", "volume", "loading", "mean", "level", "noise", "shock",
+               "region", "type", "first", "last", "yearly", "group", "group2")
+    form = dict.fromkeys(("mean", "level", "noise", "shock", "yearly", "group", "group2"), "{:.2f}")
+    yield columns
+    yield from zip(*([form.get(c, "{:g}").format(x) for x in d[c].tolist()] for c in columns))
 
 
 def text():
     out = io.StringIO()
-    w = csv.writer(out, lineterminator="\n")
-    w.writerow(("cohort", "year", "volume", "loading", "mean", "level", "noise", "shock",
-                "region", "type", "first", "last", "yearly", "group", "group2"))
-    w.writerows(rows())
+    csv.writer(out, lineterminator="\n").writerows(rows())
     return out.getvalue()
 
 

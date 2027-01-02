@@ -8,7 +8,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
-from credible import Data, Level, Mean, Model, Noise, Rule, Shock, Tariff, average, own_mean  # noqa: E402
+from credible import Data, Gamma, Level, Mean, Model, Noise, Normal, Rule, Shock, Tariff, average, own_mean  # noqa: E402
 
 close = np.testing.assert_allclose
 
@@ -127,7 +127,8 @@ class Calls(unittest.TestCase):
         self.assertGreater(names["truth"].price(names["model"].fit(names["data"])).min(), 0)
 
     def test_repr(self):
-        model = Tariff("rate") + Level(900) + Level(450, by="region") + Shock(400, loading="load") + Noise(300, per=None)
+        model = (Tariff("rate") + Level(900) + Level(450, by="region", name="group") + Shock(400, loading="load")
+                 + Noise(300, per=None, name="yearly"))
         self.assertEqual(eval(repr(model)), model)
         self.assertIn("cohort", repr((Mean() + Level(900) + Noise(9000)).fit(self.data)))
 
@@ -147,6 +148,80 @@ class Calls(unittest.TestCase):
             (model + Level(450, by="region")).fit(self.data)
         with self.assertRaisesRegex(KeyError, "no column 'cohort'"):
             own_mean(self.data.combine([[1, 0, 0]], volume=[2]))
+
+
+class Simulation(unittest.TestCase):
+    """The book's own file is the other test: `book/data/make_portfolio.py --check`."""
+    shapes = dict(shape=Gamma(4), shapes={"noise": Gamma(2, per="volume")})
+    portfolio = Data(cohort=[1, 1, 1, 2, 2, 3, 3, 3], year=[1, 2, 2, 1, 2, 1, 2, 3], volume=[2, 3, .5, 5, 1, 1.5, 4, 2],
+                     loading=[1, 1, 1, .5, .5, 1.5, 1.5, 1.5], region=[1, 1, 1, 1, 1, 2, 2, 2], cost=[1] * 8)
+    model = (Tariff(200) + Level(900) + Noise(9000) + Shock(400, loading="loading") + Noise(300, per=None, name="yearly")
+             + Level(450, by="region", name="group"))
+
+    def test_adding_changes_no_earlier_draw(self):
+        small = (Tariff(200) + Level(900) + Noise(9000)).simulate(self.portfolio, seed=7, **self.shapes)
+        more = self.model.simulate(self.portfolio, seed=7, **self.shapes)
+        close(more["level"], small["level"], rtol=0); close(more["noise"], small["noise"], rtol=0)
+        new = dict(cohort=[1, 0], year=[4, 1], volume=[7, 7], loading=[1, 1], region=[1, 0], cost=[0, 0])
+        bigger = Data({k: np.append(v, new[k]) for k, v in self.portfolio.columns.items()})     # a new year, and a new cohort that sorts first
+        grown = self.model.simulate(bigger, seed=7, **self.shapes)
+        for column in ("level", "noise", "shock", "yearly", "group", "cost"):
+            close(grown[column][:8], more[column], rtol=0)
+
+    def test_data(self):
+        d = self.model.simulate(self.portfolio, seed=7, **self.shapes)
+        close(d["cost"], d["mean"] + d["level"] + d["noise"] + d["shock"] + d["yearly"] + d["group"])
+        self.assertEqual(len(self.model.fit(d).premium), 3)
+        again = self.model.simulate(Data({**self.portfolio.columns, "cost": np.arange(8.), "cohort": self.portfolio["cohort"] * 1.0}),
+                                    seed=7, **self.shapes)
+        close(again["cost"], d["cost"], rtol=0)                # old costs are ignored, and cohort 1.0 is cohort 1
+        unknown = Mean() + Level(900) + Noise(9000)
+        close(unknown.simulate(self.portfolio, seed=7, shape=Normal(), mean=150)["mean"], 150)
+        one = (Tariff(200) + Noise(9000)).simulate(dict(volume=[2, 2]), seed=1, shape=Gamma(2, per="volume"))
+        self.assertNotEqual(one["noise"][0], one["noise"][1])
+        self.assertTrue(np.isfinite((Tariff(200) + Noise(9000)).simulate(dict(volume=[12345.6]), seed=1, shape=Gamma(2, per="volume"))["cost"]).all())
+
+    def moments(self, model, draws, mean=200):
+        """Every mean and covariance of the drawn costs within five standard errors of the model's."""
+        y = np.array([d["cost"] for d in draws]) - mean
+        n = len(y)
+        self.assertLess(np.abs(y.mean(0) / (y.std(0) / n ** .5)).max(), 5)
+        product = y[:, :, None] * y[:, None, :]
+        off = (product.mean(0) - model.cov(self.portfolio)) / (product.std(0) / n ** .5)
+        self.assertLess(np.abs(off).max(), 5)
+
+    def test_moments(self):
+        """Each kind of term alone, then all together, drawn both ways."""
+        for term in (*self.model.terms, self.model):
+            model = term if isinstance(term, Model) else Tariff(200) + term
+            shapes = {k: v for k, v in self.shapes["shapes"].items() if k in [t.column for t in model.terms]}
+            self.moments(model, model.simulate_many(self.portfolio, 20_000, seed=1, shape=Gamma(4), shapes=shapes))
+            self.moments(model, (model.simulate(self.portfolio, seed=s, shape=Gamma(4), shapes=shapes) for s in range(3000)))
+        self.moments(self.model, self.model.simulate_many(self.portfolio, 20_000, seed=2, shape=Normal()))
+
+    def test_many(self):
+        two = list(self.model.simulate_many(self.portfolio, 2, seed=3, **self.shapes))
+        three = list(self.model.simulate_many(self.portfolio, 3, seed=3, **self.shapes))
+        close(two[1]["cost"], three[1]["cost"], rtol=0)
+        self.assertFalse(np.allclose(two[0]["cost"], two[1]["cost"]))
+        n = 60_000
+        data = dict(cohort=np.repeat(np.arange(n // 6), 6), year=np.tile(np.arange(6), n // 6), volume=np.full(n, 2.0))
+        start = time.perf_counter()
+        for d in (Tariff(200) + Level(900) + Noise(9000)).simulate_many(data, 50, seed=1, **self.shapes):
+            d["cost"]
+        self.assertLess(time.perf_counter() - start, 5)        # under 0.5 s alone; the margin is for a busy machine
+
+    def test_errors_say_what_is_wrong(self):
+        model = Tariff(200) + Level(900) + Noise(9000)
+        for call, words in ((lambda: (Mean() + Noise(1)).simulate(self.portfolio, seed=1, shape=Normal()), "mean=200"),
+                            (lambda: model.simulate(self.portfolio, seed=1, shape=Normal(), mean=1), "no use"),
+                            (lambda: model.simulate_many(self.portfolio, 2, seed=1, shape=Normal(), shapes={"nois": Normal()}), "'nois'"),
+                            (lambda: (model + Level(1)).simulate(self.portfolio, seed=1, shape=Normal()), "two terms"),
+                            (lambda: (model + Level(1, by="region", name="region")).simulate(self.portfolio, seed=1, shape=Normal()), "name="),
+                            (lambda: model.simulate(self.portfolio, seed=1, shape=Gamma(2, per="volume")), "share one draw"),
+                            (lambda: model.simulate(self.portfolio.means(), seed=1, shape=Normal()), "single observations")):
+            with self.assertRaisesRegex(ValueError, re.escape(words)):
+                call()
 
 
 class LaterChapters(unittest.TestCase):
