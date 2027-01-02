@@ -196,7 +196,7 @@ Project Euclid answers this environment with a bot check.
 - Lehmann and Scheffé (1950), Sankhya 10, 305-340, or Stein (1950), Ann. Math. Stat. 21, 406 (only to settle who had the test first)
 Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (1981), De Vylder (1982).
 **Part II, groups and crossed levels (ch. 5):**
-- Jewell (1975), collateral data, hierarchical model
+- (Jewell 1975 read 2027-01-02, §10ft.)
 - Norberg (1986), 10.1080/03461238.1986.10413807
 - Dannenburg (1995), crossed classification credibility models
 - Goulet (2001), 10.1016/S0167-6687(00)00075-5
@@ -291,7 +291,7 @@ The chapter says this as it is; the variances are not raised to make groups look
 
 ### Sources
 - *Read, enough to write:* Taylor (1979) (two steps at any depth; do not use his Theorem 5 as printed), Goulet (1998) §8 (crossed model, no closed form; secondary for Dannenburg), Meyers (1985), read in part (noise that volume does not remove, factor `E/(EJ + K)`), Desjardins, Dionne and Lu (2021), Jeong (2024).
-- *Not read, cited only as such:* Jewell (1975), Norberg (1986), Dannenburg (1995), Goulet (2001), Taylor (2018); Bühlmann and Gisler (2005), chapter 6, beyond its estimation section. Result 3 is credited to Jewell as reported by Taylor. Most useful as PDF: Jewell, then Bühlmann and Gisler's chapter 6.
+- *Not read, cited only as such:* Norberg (1986), Dannenburg (1995), Goulet (2001), Taylor (2018); Bühlmann and Gisler (2005), chapter 6, beyond its estimation section. Result 3 is credited to Jewell as reported by Taylor. Most useful as PDF: Bühlmann and Gisler's chapter 6. (Jewell read 2027-01-02.)
 - *Result 5, corrected 2026-12-31:* this line said "not traced". Our own log (§10fi) has it: Gisler (1987), read in full, states it for the hierarchical model and credits Bühlmann. The chapter credits him; any level covariances and the converse are our own few lines from the test, not claimed as new. Searches: §10fr.
 
 ### Added while writing

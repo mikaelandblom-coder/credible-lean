@@ -418,7 +418,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jang | 2026 | Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift | §10cw | abstract only | no |
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
 | Jewell | 1974 | Credible means are exact Bayesian for exponential families | §5, §10r, §10ap, §10bf, §10bu, §10fa | full text | yes |
-| Jewell | 1975 | The use of collateral data in credibility theory: a hierarchical model | §3, §7, §10c, §10h, §10ac, §10ao, §10fn | full text | yes |
+| Jewell, W. S. | 1975 | The use of collateral data in credibility theory: a hierarchical model | §3, §7, §10c, §10h, §10ac, §10ao, §10fn, §10ft | full text | yes |
 | Jewell & Schnieper | 1985 | Credibility Approximations for Bayesian Prediction of Second Moments | §10ap, §10dp | abstract only | no |
 | Jewell | 1989 | A general framework for credibility prediction of multidimensional first and second moments | §10ap | abstract only | no |
 | Jiang | 1998 |  | §10eg | full text | no |
