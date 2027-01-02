@@ -1,6 +1,6 @@
 # Plan for the book (draft 4, 2026-12-29)
 
-*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is written (2026-12-31) but not yet checked by a separate reader (§13, steps 4 and 5), the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
+*Status:* Part I (chapters 1 to 4) is written and checked by AI; chapter 5 is written (2026-12-31) but not yet checked by a separate reader (§13, steps 4 and 5), chapter 6 is planned (2027-01-02, §14) and not written, the rest of Parts II to IV is not begun. §10 says what they need and which flaws of this plan are now visible. "Owner" marks what the owner has decided (`notes/decisions.md`, 2026-12-29); the rest is Claude's proposal.
 Working title: *Credibility from error terms*.
 
 ## 1. What it is for
@@ -303,6 +303,112 @@ Printed with proof and also in Lean: the full table (`thm:fulltable`) and the em
 
 **Model:** Opus for the proofs of 3, 5 and 6; Sonnet can do step 1, the script and the bookkeeping.
 
+## 14. Chapter 6: the plan (2027-01-02)
+*Common shocks: a noise term shared by cohorts in the same year.* Needs chapters 2 to 4, and chapter 5 for the region shock. All variances and loadings known. Not written. The numbers below are exact mean squared errors that follow from the design,
+computed in a scratch script (not committed); `numbers/ch06.py` must recompute them, and where they differ the script is right.
+
+**The question.** A bad winter, a claims index or a court ruling moves many cohorts in the same year. Should the rates change, should the year be taken out first, and how sure are we afterwards?
+**The answer in words.** If a year hits everybody equally, a rule pays for it only through the weight it gives to each year. So a shock hardly changes who gets which rate, unless a cohort has few or uneven years; what it changes is how wrong the whole level can be, and more cohorts do not help, only more years.
+Taking the year out first is the best rule among those that give all years the same weight. It is safe when the shock is large and a small waste when it is small. If a shock hits cohorts differently, or only one region, neither ignoring it nor subtracting the year's average is right, and one solves the system of chapter 2.
+
+### Settled: what is in the chapter and what is not
+**One kind of term: noise that several cohorts share in one year, new each year, added to the cost.** The data are single observations (`K`), not means; the means get their own result.
+
+| Question about a shared movement | Where |
+|---|---|
+| The same for all cohorts; with known loadings; in one region only | ch. 6 |
+| It multiplies the cost | ch. 6, as covariances only (result 8). As with `q:variance`, they contain the unknown mean; fitting is ch. 10 |
+| It lasts more than a year (drift, autocorrelation, a cycle) | ch. 7 |
+| It is a cohort's own yearly noise (`σ₀²`) | ch. 5, done. Ch. 6 says in one sentence that it can be added |
+| Estimating `ω²` and loadings; what a shock does to an estimated `σ²` and `τ²` | ch. 10 (Findings 143, 182, 203 (c)) and 12 |
+| Calendar-year effects in a triangle | ch. 9 |
+| How large shocks are in real portfolios | ch. 15 |
+
+- **Rates are for the true level.** A year's shock is an error and not part of the target. Next year's *cost* has its own shock on top (result 9).
+- **The order of §4 since 2026-12-31**, subject by subject: equal shock, loadings, region.
+- **To be decided by the owner: monthly data.** §5 has "common shocks *and monthly data*" here. Proposal: leave months out. Nothing in the results needs a period to be a year. What is special about months is a season (a mean with several parameters) and a factor that lasts from month to month, which belongs with drift in chapter 7.
+  Until that is decided §5 stays, and so do the lines for `season`, `factor`, `factorL`, `factorScale`, `factor_extra` and `relativity_factor` in `notes/book-coverage.md`, which now say ch. 6.
+
+### Sections
+1. **The question. 2. Introduction:** the setting in one definition (the shock, its loadings, who shares it), why volume does not remove a shock, and the year totals of a rule (how much weight it gives to each year, all cohorts together).
+3. **A shock that is the same for all:** results 1 to 5, then the corner and the portfolio, and cohort 1 with its short history.
+4. **A shock that hits differently:** results 6 and 8, then the portfolio with its loadings.
+5. **A shock in one region:** result 7, by hand in the corner, set beside chapter 5's region *level*.
+6. **Summary:** key formulas; "How to do it" (who shares it? equal? even years? then classical, year taken out, or the system); "Before you trust the answer". 7. **What is open.** 8. **Sources and credit.**
+
+### Results, with what we have
+"Checked" means numerically against a direct solution, not proved: 1 to 3 in up to 600 random cases, half of them with gaps in the histories, 5 and 7 in 300 each. 4 follows from 1 and 3; 6, 9 and 10 were not tested again. Nothing here is claimed as new. "No search" means that only the searches of §10fu were made, which were not about these statements. `p_t` is the sum of a rule's weights in year `t`; `T` counts the years with data; `M₀(P)` is the error of a rule `P` without the shock.
+
+| | Statement | Proof | Lean | Credit |
+|---|---|---|---|---|
+| 1 | **Only the year totals pay.** Equal shock, any histories and volumes: `MSE(P) = M₀(P) + ω² Σ p_t²` for every unbiased rule. So no unbiased linear rule has an error below `ω²/T`, however many cohorts | one line from `prop:add`; then `Σ p_t = 1` and Cauchy–Schwarz | the first part: `Core.predMse_add_sandwich` (`Core/Blup.lean`), any shared columns; the floor: missing | floor: Finding 205 (c), which is for a normal shock and any estimate |
+| 2 | **When ignoring the shock is free.** The classical rule stays best for `ω² > 0` **iff** its year totals are all equal. Otherwise ignoring costs at most `ω²(Σ p_t² − 1/T)` | the test of `thm:linear`; the bound from 1 | missing as stated; near: Finding 124, `Core.isGreatest_predMse_sub_blup_add_sandwich` (the exact price as a maximum) | zero price: Rao's class, Haslett and Puntanen (abstracts, §10cj). No search for the bound |
+| 3 | **Take the year out first, made exact.** `P^F` is best among the rules with all `p_t = 1/T`. It does not depend on `ω²`; `MSE(P^F) = M₀(P^F) + ω²/T`; it costs at most `M₀(P^F) − M₀(classical)`, however large the shock; the best rule tends to it as `ω² → ∞`. It is the best rule with one free mean per year, set at the average year | the class is closed under mixing, so `thm:price` applies; then 1 | the free means, any histories with data in every year: have it, `PooledPattern.blup_add_perMat` at `x₀ = 1/T` (for the full table `Shock.blup_cellCov_add_perDesign`; Finding 124); the bound and the limit: missing | Bühlmann and Gisler (2005, §9.3) *remark* that one may first filter out the overall development; our log has no formula or price from them |
+| 4 | **Ignore it or take it out?** Ignoring is the better of the two iff `ω² < (M₀(P^F) − M₀(classical))/(Σ p_t² − 1/T)`, `p_t` those of the classical rule. Exact | both errors are straight lines in `ω²` (1 and 3) | missing | No search. Finding 203 (c) is another border: parameters fitted, equal volumes, differences between cohorts |
+| 5 | **Same growth for all.** `w_jt = W_j u_t`, `Σ u_t = 1`, `W = Σ W_j`, equal shock: best premium = classical premium `+ Σ_t (p_t − u_t) Ȳ_•t`, the **same** correction for every cohort, with `Ȳ_•t` the year's volume-weighted average and `p_t` proportional to `1/(ω² + σ²/(W u_t))`. So differences between rates are classical, and only the level weighs the years anew. `P^F` is the same with `p_t = 1/T`. The border of 4 is one number for all: `(σ²/W)(Σ 1/(T²u_t) − 1)/(Σ u_t² − 1/T)` | by the test; checked | differences: near `YearShift.blup_shift_sub` (Finding 143, means); the correction: missing | No search |
+| 6 | **Loadings.** `MSE = M₀ + ω² Σ_t (Σ_j λ_j d_jt)²`. With unequal loadings a rule can remove the shock altogether, so the floor of 1 is gone; the price is paid in noise. Subtracting the year's average leaves `(λ_j − average) s_t` | as 1; the general rule is `thm:linear` | `Shock.K_posDef`, `Shock.cellCov_posDef`; own weight above one: `Core.one_lt_ownWeight_iff` (Finding 130; 114 is the two-cohort case) | Finding 205 (d) |
+| 7 | **A shock in one region.** On the means, with covariance `c_k` between all pairs in region `k` and 0 between regions, `z_j = τ²/(τ² + v_j − c_k)`, and `G_k` as in `thm:groups` with `c_k` for `γ²`: best premium `= μ̂ + z_j(Ȳ_j − G_k)`. For a region *level* it is `G_k + z_j(Ȳ_j − G_k)`. **Same table, same figures: a shared level is kept, a shared error is subtracted** | test of `thm:linear`; checked for `v_j > c_k > 0` | the collective weights: `Model.glsWeight_KG`, `Model.s2_KG`; the premium: missing | short step from `thm:groups` (Jewell 1975; Bühlmann and Gisler 2005, ch. 6). No search |
+| 8 | **A shock that multiplies.** `Y_jt = μ_j(1 + s_t) + e_jt`, `s_t` with variance `ω̃²` and independent of uncorrelated levels: pairs of cohorts share `μ²ω̃²`, the same for all, and each cohort has `τ²ω̃²` more of its own each year, which acts like `σ₀²` | by hand, and one simulated check | missing | no search; same purpose: Taylor and Vu (2021), shocks that follow the cells' means |
+| 9 | **Next year's cost:** same premium, error `+ λ_j²ω² + σ²/w` | `prop:targets` (b) | `Target.sqErr_add_noise` | |
+| 10 | **When are the means enough?** With volume-weighted means and shared shocks, for every cohort's level, iff each cohort that is hit has the same volume every year. Proportional growth is not enough | test of `thm:linear` on single observations | have it, same years for all cohorts: `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (Findings 119, 120), any weights | prediction sufficiency: Isotalo and Puntanen (2006) |
+
+Results 2 to 4 need that the rule ignored is the best one without the shock, with the right `τ²` and `σ²`. If they are *estimated* from data with a shock in them, the classical rule is another rule (ch. 10 and 12); the chapter says so beside result 2, not only at the end.
+**Before you trust the answer** must say: (a) the error that the classical formula states leaves out at least `ω²/T` (equal shock), and that part does not shrink with volume or cohorts; (b) an estimate of `σ²` from each cohort's own history contains the shock; (c) equal *loadings*, not equal correlations;
+(d) taking the year's average out is right for equal loadings only; (e) the total of the best rates is in general not the observed cost (`thm:levels` (b) needs uncorrelated errors), and `thm:total` gives the correction; (f) a few years say little about `ω²`.
+**Open questions to state:** the sharp price of treating loadings as equal when they are not; the border of 4 when volumes do not grow in proportion (in our portfolio it is nearly one number for all cohorts: why?); whether real loadings are close to equal (`ch. 3` asks it).
+**To correct in chapter 3 when this is written:** its question "Which shared errors are equal?" says that a shock proportional to the cost level has loadings as unequal as the levels. That holds with the levels given; averaged over unknown levels, as everywhere in the book, the covariances are equal (result 8). Not a false theorem, but it points the reader the wrong way. The same paragraph ends in "; ".
+
+### Settled: the data columns (design version 3)
+**The equal shock and the loadings need no new column.** One new column, for the region. Written into `book/data/DESIGN.md` and committed **before** it is drawn; appended last, so every existing number stays.
+
+| Part of the chapter | An observation |
+|---|---|
+| the same for all | `mean + level + noise +` the `shock` *of cohort 1* in that year, for every cohort (its loading is 1, so that is `s_t`; dividing by the loading would differ in the last decimal) |
+| short history | the same, in the years `first` to `last` (only cohort 1 is cut, to years 5 and 6) |
+| loadings | `mean + level + noise + shock` |
+| one region | `mean + level + noise + rshock`, *not* `group`: one feature at a time |
+
+| New column | Meaning | Law | Variance |
+|---|---|---|---|
+| `rshock` | shock of the region in that year, loading 1 | `ω_r (G4 − 4)/2`, one draw per region and year, stream `rshock/<region>/<year>` | `ω_r² = 600` |
+
+- **Why 600:** no other variance has this value, so a mix-up shows. In the corner (cohorts 1 and 3 in one region) the shared variance of the two means is `c = 156`, and the own factors stay at 0.802 and 0.199, near the 0.8 and 0.2 of before: what changes is what is done with them. Cohort 3's weight on its neighbour, cohort 1, is 0.427 without a shared term, 0.408 if the 156 is a shared error and 0.469 if the same 156 is a shared level.
+- **The corner is exact for result 7, the whole portfolio is not:** with uneven volumes the covariances within a region differ a little. The chapter computes the portfolio with the system and says so.
+- **Costs can be negative** with the new column, as in version 2: count the share in redraws with other random numbers before the draw, and write it down. A negative cost in the file stays.
+- **Too small for chapter 10:** six years and three regions cannot show how well `ω²` is estimated.
+
+**What the portfolio shows, known before the draw** (`ω² = 400`; price in per cent of the best rule's error, from single observations)
+
+| | Ignore the shock | Take the year out | Best rule from the means |
+|---|---|---|---|
+| same for all, ten cohorts, six years | 0.01 to 0.7 | 0.00 to 0.13 | 0.01 to 0.7 |
+| the same, corner (four years) | 0.1 to 0.3 | 0.3 to 0.9 | 0.1 to 0.3 |
+| the same, cohort 1 with two years only | **15.1** | 3.4 | |
+| loadings 0.5, 1, 1.5 | 0.4 to 3.4 | 0.5 to 3.3 | 0.01 to 0.7 |
+| one region (`ω_r² = 600`) | 0.4 to 7.5 | 0.4 to 7.4 | 0.1 to 0.6 |
+
+- **The stated error is the weak spot again.** Same for all: the classical formula says 66 for cohort 4 and 121 for cohort 1; the true errors are 133 and 189. The floor is `400/6 = 67`.
+- **The border (4)** lies between 164 and 172 for all ten cohorts, near the noise variance of a year's average over the portfolio (145 to 189). In the corner it is 652 to 702, so there ignoring the shock of 400 beats taking the year out. Both sides of the border are in the book's own data.
+- **Where a shock does matter for the rate: uneven years.** With two years, cohort 1's classical rule puts 0.42 on each of years 5 and 6 and about 0.04 on each of the others. It is the best example in the chapter; result 2's bound explains it.
+- **With loadings, taking the average out gains nothing much,** and removing the shock completely (known loadings) costs 98 to 732 %: ten cohorts cannot pay for it. With `ω² = 6400` ignoring costs up to 95 %, complete removal 34 to 83 %.
+- The chapter says this as it is: with even histories an equal shock of a tenth of the mean is not worth modelling *for the rate*. The variances are not raised to make it look better. A table over `ω²` (100, 400, 1600, 6400) shows the rest.
+
+### Notation to add
+`p_t` (year total of a rule), `u_t` and `W_j` (proportional volumes; say that `W = w_••`), `P^F`; `s_kt`, `ω_r²`, `c_k` (region shock); `ω̃²` only inside result 8. `s_t`, `λ_j`, `ω²` are in Appendix A already. Appendix A and the table of error terms in chapter 2 get a line for the region shock.
+
+### Sources
+- *Read, enough to write:* Bühlmann and Gisler (2005) §9.3, the remark (§10fv); Poon and Lu (2015), noise correlated between risks within a year, the nearest credibility model (§10q); Bühlmann and Moriconi (2015), the same covariances with equal loadings, by accident and calendar year (§10be); Wen, Wu and Zhou (2009) and Yeo and Valdez (2006), one *lasting* common effect, so chapter 3's subject and not this one;
+  Zhang, Cui and Chen (2017), §2 and Lemma 2.1 only: their "time effect" is within a risk, not shared in a year; Taylor and Vu (2021); Gisler (1987) for the total.
+- *Another field:* years are blocks and cohorts are treatments. Taking the year out is the analysis within blocks, and giving the year credibility is recovery of inter-block information: Shah (1964, read), Piepho, Williams and Ogutu (2013, read), Brown and Cohen (1974). Worth a paragraph, and the first place to look for results 2 to 4.
+- *Not read:* Bühlmann and Gisler ch. 10 (the multivariate model they name as the other way out); Haslett and Puntanen (abstracts only). Wanted from the owner if a credit turns on them.
+- *Before the chapter calls anything more than "ours, not searched":* the gate of `notes/prior-art-gate.md` for results 2 to 5 and 7. For a textbook result with "we have not searched" in the credit line it is not needed.
+
+### Order of work
+1. The owner's answer on monthly data. 2. `DESIGN.md` version 3, commit; then script, file, Appendix B, commit. 3. `numbers/ch06.py`, with each general sentence of the prose as a line in its random cases (§7), cohorts with one year and very uneven volumes among them. 4. The chapter, in the new order. 5. `notes/book-coverage.md` (`totalVar`, `blup`, `blup_equicorr`, `sharedPrice`, `threeChoices`, `unequal`, `groups`, `twostage`, `shock`, `totals`, `cor:free`, `rem:shock`) and the Lean items in `notes/book-results.md`.
+6. The bar of chapter 2, and a newcomer first (§7).
+
+**Model:** Opus for the proofs of 2 to 5 and 7; Sonnet can do step 2, the script and the bookkeeping. **Lean later:** 1 to 4 are short and hold for every history, so they come first; then 7, then 5.
+
 ## Learning log
 - 2026-12-29, while planning: writing the core as covariances of premiums removes the condition that `K` is invertible, and shows that fitted and chosen rules obey one identity.
 - 2026-12-29, chapter 2 (pilot):
@@ -362,3 +468,8 @@ Printed with proof and also in Lean: the full table (`thm:fulltable`) and the em
   - The newcomer still found about 30 places (claim, portfolio, "tariff" against "general figure", "the other guarantee"); most in parts 1 to 5 are fixed. Left on purpose: the open questions, the sources and the road map use the field's words.
   - The `sceptic` found seven defects in the new prose and none in the numbers: euros per policy-year against volume in thousands, "best" without its criterion, positive variances never stated. New prose needs the same check as new theorems.
   - Left: the numbers come late (page 11). One number now follows the first theorem; whether more are needed is for the owner's reading.
+- 2027-01-02, planning chapter 6 (by hand and checked numerically, nothing proved in print or in Lean):
+  - **An equal shock acts only through the year totals of a rule.** That one line gives the floor `ω²/T`, when ignoring the shock is free, and what "first take the year out" is: the best rule in a class that is closed under mixing, so chapter 2's theorem prices it. The plan had expected a chapter of matrix formulas.
+  - **A short history is where a shock costs something for the rate** (15 % for cohort 1 with two years, at most 0.7 % with six). In the portfolio examples of chapters 3 and 4 all cohorts have the same years, so this did not show.
+  - **A shared level is kept and a shared error is subtracted, with the same figures** (`G_k + z(Ȳ − G_k)` against `μ̂ + z(Ȳ − G_k)`): chapters 5 and 6 are one table read in two ways.
+  - Chapter 3's open question on shocks proportional to the cost level points the wrong way (§14, result 8).
