@@ -424,7 +424,7 @@ One difficulty remains: the covariances contain the unknown $\mu$. The best weig
 Without a shock the volume-weighted means of the cohorts contain all that is needed (Proposition~\ref{prop:means}). With a shock this is true only in a special case.
 
 \begin{proposition}[Means under a shock]\label{prop:shockmeans}
-In the classical case of Definition~\ref{def:shock}, with any loadings, let all $J\ge2$ cohorts be observed in the same $T$ years. The following are equivalent.
+In the classical case of Definition~\ref{def:shock}, with any loadings, let all $J\ge2$ cohorts be observed in the same $T$ years. The noise variance may here differ between the cohorts: $\Var(e_{jt})=\sigma_j^2/w_{jt}$ with $\sigma_j^2>0$. The following are equivalent.
 \begin{enumerate}[label=(\roman*)]
   \item For every cohort $j$, the best premium for $\mu_j$ computed from the means $\Yb_1,\dots,\Yb_J$ is best among all premiums computed from the single observations.
   \item Every cohort with $\lambda_j\neq0$ has the same volume in every year.
@@ -434,7 +434,7 @@ In the classical case of Definition~\ref{def:shock}, with any loadings, let all 
 \begin{proof}
 Let $D_{jk}$ be the weight on $\Yb_k$ of the best premium for $\mu_j$ from the means. As a premium from the single observations it has the weight $D_{jk}w_{kt}/w_{k\bullet}$ on $Y_{kt}$. By Theorem~\ref{thm:linear}(b) it is best there if and only if the numbers
 \begin{equation}\label{eq:shockmeanstest}
-  \tau^2(D_{ji}-1_{i=j})+\frac{\sigma^2D_{ji}}{w_{i\bullet}}+\omega^2\lambda_iq_{jt},\qquad q_{jt}=\sum_k\lambda_kD_{jk}\frac{w_{kt}}{w_{k\bullet}},
+  \tau^2(D_{ji}-1_{i=j})+\frac{\sigma_i^2D_{ji}}{w_{i\bullet}}+\omega^2\lambda_iq_{jt},\qquad q_{jt}=\sum_k\lambda_kD_{jk}\frac{w_{kt}}{w_{k\bullet}},
 \end{equation}
 are the same for all $i$ and $t$. (Here $1_{i=j}$ is one if $i=j$ and zero otherwise.) Averaged over $t$ with the weights $w_{it}/w_{i\bullet}$, they are the same for all $i$, because the premium is best from the means; call this common value $\nu_j$. So the premium is best from the single observations if and only if, for every $i$, \eqref{eq:shockmeanstest} does not depend on $t$. If all loadings are zero, both (i) and (ii) hold. Otherwise (i) says that $q_{jt}$ is the same in all years, for every $j$.
 

@@ -182,7 +182,7 @@ theorem blup_cells_eq_cohortAgg_mulVec_blupWeight_iff [Nonempty T] [Nonempty J] 
 `ω² > 0` and loadings `λⱼ`, volume-weighted cohort means, all cohorts observed in the same years. For
 every cohort the best premium from the means is best among all premiums from the single observations
 iff every cohort with `λⱼ ≠ 0` has the same volume in every year. Noise per unit of volume may
-differ between cohorts; the book has one `σ²`. -/
+differ between cohorts, as in the book. -/
 theorem volumeMeans_best_iff [Nonempty T] [Nonempty J] {lam : J → ℝ} {ω2 : ℝ} (hω : 0 < ω2)
     (hC : M.C = ω2 • vecMulVec lam lam) :
     let a : J → T → ℝ := fun j t => M.w j t / ∑ s, M.w j s
