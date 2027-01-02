@@ -67,7 +67,7 @@ In the setting of Definition~\ref{def:shock} let the shock be equal. For every p
 \end{equation}
 In particular $\MSE(P)\ge\omega^2/T$ for every premium $P$.
 \end{theorem}
-\Lpart
+\Lyes
 \begin{proof}
 The error of $P$ is $\bigl(\sum_{j,t}d_{jt}Y^0_{jt}-m\bigr)+\sum_tp_ts_t$. The two terms are uncorrelated and have mean zero, so their variances add, and the shocks are uncorrelated with each other. This is the first formula. The second follows from $\sum_tp_t=1$ when the square is expanded. Since $M_0(P)\ge0$, the last statement follows.
 \end{proof}
@@ -88,7 +88,7 @@ In the setting of Definition~\ref{def:shock} let the shock be equal, and let $p^
   \item The difference $\MSE(P^0)-\MSE(P^*)$, as a function of $\omega^2$, never decreases.
 \end{enumerate}
 \end{theorem}
-\Lno
+\Lyes
 \begin{proof}
 (a) Let $d^0$ be the weights of $P^0$. By Theorem~\ref{thm:linear}(b), $K^0d^0-\ell$ has the same value $\lambda^0$ for every observation. (This is the Lagrange multiplier of Chapter~\ref{ch:best}, not a loading.) With the shock the covariance matrix is $K=K^0+\omega^2N$, where $N$ has a one for each pair of observations of the same year and zeros elsewhere. The element of $Kd^0-\ell$ that belongs to an observation of year $t$ is therefore $\lambda^0+\omega^2p^0_t$. By the same theorem $P^0$ is best if and only if this does not depend on the observation, that is, if all $p^0_t$ are equal. Their sum is one.
 
@@ -182,7 +182,7 @@ In the setting of Definition~\ref{def:shock} let the shock be equal. If all $p^0
 \]
 The border $\omega_{\mathrm b}^2$ is positive, and at $\omega^2=\omega^2_{\mathrm b}$ the two are equally good.
 \end{corollary}
-\Lno
+\Lyes
 \begin{proof}
 If all $p^0_t=1/T$, then $P^0$ is in $\cP_{\mathrm F}$. It has the smallest $M_0$ of all premiums and so also in $\cP_{\mathrm F}$; the weights of the best one are unique. By Theorem~\ref{thm:shockfree}(a) it also has the weights of $P^*$. Otherwise the denominator is positive by \eqref{eq:yeartotals}, and $P^{\mathrm F}\neq P^0$. As $K^0$ is positive definite, only the weights of $P^0$ give the smallest $M_0$, so the numerator is positive too. By Theorems~\ref{thm:yeartotals} and~\ref{thm:yearout}(a)
 \[
@@ -528,7 +528,7 @@ In the setting of Definition~\ref{def:regionshock}:
   \]
 \end{enumerate}
 \end{theorem}
-\Lpart
+\Lyes
 \begin{proof}
 For cohorts $i$ and $j$ in the same region $k$, $\Cov(\Yb_j,\Yb_i)=c_k+(\tau^2/z_j)1_{i=j}$; in different regions it is zero. Hence
 \[
@@ -570,7 +570,7 @@ In the setting of Definition~\ref{def:regionshock}, add to the level of every co
 \]
 where the middle term is zero if $\gamma_k^2+c_k=0$.
 \end{corollary}
-\Lno
+\Lyes
 \begin{proof}
 The means have the covariances of Definition~\ref{def:regionshock} with $c_k+\gamma_k^2$ for $c_k$ and $v_j+\gamma_k^2$ for $v_j$. This does not change $z_j$. The proof of Theorem~\ref{thm:regionshock} uses the covariances of the means with each other and with the target only. So $\hat\mu+z_j(\Yb_j-G_k)$ is best for the target $\mu+a_j$, which has covariance $\tau^21_{i=j}$ with $\Yb_i$. If $\gamma_k^2+c_k>0$, then
 \[

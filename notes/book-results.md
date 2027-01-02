@@ -75,20 +75,21 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 | Prop. `prop:emptycell` | `Crossed.missing_blup`; its error, not printed in the book: `Crossed.missing_predMse` | |
 
 ### Chapter 6, Common shocks
-Names found by reading the files 2027-01-02, not by running Lean. Nothing was proved in Lean for this chapter.
+Names built and their statements compared with the book 2027-01-02. Everywhere the covariances are given as numbers, not derived from random variables.
 
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
-| Thm `thm:yeartotals`, only the year totals count | `Core.predMse_add_sandwich` (`Core/Blup.lean`), the formula for any shared columns | the floor `ω²/T` |
-| Thm `thm:shockfree`, ignoring an equal shock | none; near: `Core.isGreatest_predMse_sub_blup_add_sandwich` (the exact price as a maximum) | all: paper |
-| Thm `thm:yearout`, the year taken out | `PooledPattern.blup_add_perMat` (`Reserving/PooledPattern.lean`): with a free mean per year the rule does not depend on the shock | the bound, the monotone price, the limit |
-| Cor. `cor:yearfigures`, `cor:border` | none | all: paper |
+| Thm `thm:yeartotals`, only the year totals count | `EqualShock.predMse_shockCov`, `EqualShock.sum_sq_yearTotal`, `EqualShock.floor_le_predMse` (`Models/YearTotals.lean`); any shared columns: `Core.predMse_add_sandwich` (`Core/Blup.lean`) | |
+| Thm `thm:shockfree`, ignoring an equal shock | (a) `EqualShock.best_eq_ignored_iff`, (b) `EqualShock.loss_ignored_le`, (c) `EqualShock.monotoneOn_loss_ignored`; the exact price as a maximum: `Core.isGreatest_predMse_sub_blup_add_sandwich` | |
+| Thm `thm:yearout`, the year taken out | (a) `EqualShock.yearOut_best`; (b) is the definition `EqualShock.yearOut`; (c) `EqualShock.loss_yearOut_le`, `EqualShock.antitoneOn_loss_yearOut`; with a free mean per year any shared year term moves no weight: `PooledPattern.blup_add_perMat` (`Reserving/PooledPattern.lean`) | the limits in (c): the loss to zero, the weights of `P*` to those of `Pᶠ` (item 22) |
+| Cor. `cor:yearfigures` | none | all: paper |
+| Cor. `cor:border` | `EqualShock.ignored_lt_yearOut_iff`, `EqualShock.border_pos`, `EqualShock.ignored_eq_yearOut_at_border`; equal year totals: `EqualShock.yearOut_eq_ignored` with `EqualShock.best_eq_ignored_iff` | |
 | Thm `thm:growth`, volumes in proportion | none; near: `YearShift.blup_shift_sub` (differences between rates, from the means) | all: paper |
 | Prop. `prop:loadings` | (a) `Core.predMse_add_sandwich` | (b), (c) |
 | Prop. `prop:multiply` | none | all: paper |
-| Prop. `prop:shockmeans`, means under a shock | `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (`Models/ShockCells.lean`), the exact condition for any weights, same years for all | that for all cohorts at once it is "constant volume for every cohort that is hit" (not compared line by line) |
-| Thm `thm:regionshock`, an error shared within regions | (a) `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`), in the notation of the 2023 model | (b) the premium and its error |
-| Cor. `cor:both` | none | all: paper |
+| Prop. `prop:shockmeans`, means under a shock | `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (`Models/ShockCells.lean`), the exact condition for any weights, same years for all | the last step: with `aⱼₜ = wⱼₜ/wⱼ•` and `C = ω²λλᵀ` its first condition is `ω²λⱼ²wⱼₜ` constant in `t`, which is (ii) and implies its second (by hand) |
+| Thm `thm:regionshock`, an error shared within regions | (a) `RegionShock.overall_best`, (b) `RegionShock.premium_best` (`Models/RegionShock.lean`); (a) with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | |
+| Cor. `cor:both` | `RegionShock.both_best` | |
 
 ## 2. What Lean should prove
 In order of use to the book. Each is a known fact or a short proof that the book prints; nothing here is claimed as new.
@@ -118,8 +119,8 @@ In order of use to the book. Each is a known fact or a short proof that the book
 18. **Each group on its own** (backs `prop:alone`): the best rule with weights that sum to one in the own group and to zero in the others, and its price.
 19. **Done 2026-12-31** (`Core/EffectiveVolume.lean`, `Crossed.predMse_blup_cell`). **Effective volume** (backs `cor:effective` (b), (c)): `σ²/w + σ₀² = σ²/w^e`, the ceiling, and the bound by concavity. Easy; last. With it the error of one cell in `thm:fulltable` (from 16).
 20. **Done 2026-12-31** (`Core/MeansSuffice.lean`). **Means are enough for any target uncorrelated with the noise** (backs `prop:effective` as widened 2026-12-31): `forall_predMse_meanWeights_le` with `ℓ` constant within each cohort instead of a combination of the levels. The Lean proof already gave it: the theorem is now stated in `ℓ` and in the sum of the weights, and the combination of the levels is the case `ℓ = Lg`.
-21. **The year totals and the three rules** (backs `thm:yeartotals`, `thm:shockfree`, `thm:yearout` (a), (c) without the limit, `cor:border`). `K = K₀ + ω²·(same year)`, `K₀ ≻ 0`, any histories: `MSE = M₀ + ω²Σp_t²`, the floor, the zero-price test, both bounds, both monotone prices, the border. Short, and for every history: first.
+21. **Done 2027-01-02** (`Models/YearTotals.lean`). **The year totals and the three rules** (backs `thm:yeartotals`, `thm:shockfree`, `thm:yearout` (a), (c) without the limit, `cor:border`). `K = K₀ + ω²·(same year)`, `K₀ ≻ 0`, any histories: `MSE = M₀ + ω²Σp_t²`, the floor, the zero-price test, both bounds, both monotone prices, the border. Short, and for every history: first.
 22. **The limit of the best rule as `ω² → ∞`** (rest of `thm:yearout` (c)): by compactness, as printed.
-23. **An error shared within regions** (backs `thm:regionshock`, `cor:both`): `K̄ = diag(τ² + v_j − c_k) + c_k` in blocks, `ℓ = τ²e_j`; by the test. Close to item 13 with `ℓ` changed.
+23. **Done 2027-01-02** (`Models/RegionShock.lean`). **An error shared within regions** (backs `thm:regionshock`, `cor:both`): `K̄ = diag(τ² + v_j − c_k) + c_k` in blocks, `ℓ = τ²e_j`; by the test. Close to item 13 with `ℓ` changed.
 24. **Volumes in proportion** (backs `thm:growth`): the common correction, the three errors, the border as a weighted average.
 25. **Loadings: when the shock can be removed; means for all cohorts at once** (back `prop:loadings` (c), `prop:shockmeans`).

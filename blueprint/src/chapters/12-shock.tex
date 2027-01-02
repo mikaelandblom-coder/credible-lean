@@ -458,3 +458,51 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   \uses{thm:core_integral_quad_mean}
   Theorem~\ref{thm:core_integral_quad_mean} with every cell observed.
 \end{proof}
+
+\section*{A shock that is the same for all: the year totals}
+% Lean: Credibility/Models/YearTotals.lean
+
+\begin{definition}[An equal shock on any histories]\label{def:EqualShock}
+  \lean{Credibility.EqualShock.shockCov, Credibility.EqualShock.yearTotal, Credibility.EqualShock.ignored, Credibility.EqualShock.best, Credibility.EqualShock.yearOut, Credibility.EqualShock.border}
+  \leanok
+  \uses{def:Core_blup, thm:pooled_pattern_tilt, lem:sameGroup}
+  Observations $i$ made in years $\mathrm{yr}(i)$, covariances $K_0$ without the shock, $K = K_0 + \omega^2[\mathrm{yr}(i) = \mathrm{yr}(j)]$ with it. Year totals $p_t(d) = \sum_{\mathrm{yr}(i) = t} d_i$. Three weightings: $P^0$ best for $K_0$, $P^*$ best for $K$,
+  both with sum one, and $P^F$ best for $K_0$ with a mean per year and the target mean $\frac1T\sum_t\beta_t$. The border is $(M_0(P^F) - M_0(P^0))/(\sum_t (p^0_t)^2 - 1/T)$, $M_0$ the error under $K_0$.
+\end{definition}
+
+\begin{theorem}[Only the year totals count]\label{thm:EqualShock_totals}
+  \lean{Credibility.EqualShock.perMat_transpose_mulVec, Credibility.EqualShock.shockCov_eq_sandwich, Credibility.EqualShock.shockCov_mulVec, Credibility.EqualShock.shockCov_posDef, Credibility.EqualShock.sum_yearTotal, Credibility.EqualShock.predMse_shockCov, Credibility.EqualShock.sum_sq_yearTotal, Credibility.EqualShock.le_sum_sq_yearTotal, Credibility.EqualShock.sum_sq_yearTotal_eq_iff, Credibility.EqualShock.floor_le_predMse}
+  \leanok
+  \uses{def:EqualShock}
+  $\mathrm{MSE}(d) = M_0(d) + \omega^2\sum_t p_t^2$; for weights with sum one $\sum_t p_t^2 = \frac1T + \sum_t(p_t - \frac1T)^2$, so $\mathrm{MSE}(d) \ge \omega^2/T$ when $(K_0, \ell, v)$ are moments of random variables.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_shared_price_any, lem:sameGroup}
+  The shock is a shared term with the year indicators as columns.
+\end{proof}
+
+\begin{theorem}[Ignoring an equal shock]\label{thm:EqualShock_ignored}
+  \lean{Credibility.EqualShock.one_tr, Credibility.EqualShock.sum_ignored, Credibility.EqualShock.sum_best, Credibility.EqualShock.ignored_optimal, Credibility.EqualShock.best_optimal, Credibility.EqualShock.best_eq_ignored_iff, Credibility.EqualShock.loss_ignored_le, Credibility.EqualShock.monotoneOn_loss_ignored}
+  \leanok
+  \uses{def:EqualShock}
+  Let $K_0 \succ 0$. $P^0 = P^*$ iff all year totals of $P^0$ are $1/T$ ($\omega^2 > 0$). The loss $\mathrm{MSE}(P^0) - \mathrm{MSE}(P^*)$ is between $0$ and $\omega^2\sum_t(p^0_t - \frac1T)^2$ and never decreases in $\omega^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EqualShock_totals, lem:Blup_foc}
+  $Kd^0 - \ell$ is a constant plus $\omega^2p^0_t$. The bounds compare the two terms of Theorem~\ref{thm:EqualShock_totals}.
+\end{proof}
+
+\begin{theorem}[Taking the year out, and the border]\label{thm:EqualShock_yearOut}
+  \lean{Credibility.EqualShock.yearTotal_yearOut, Credibility.EqualShock.sum_yearOut, Credibility.EqualShock.predMse_yearOut, Credibility.EqualShock.yearOut_best, Credibility.EqualShock.loss_yearOut_le, Credibility.EqualShock.antitoneOn_loss_yearOut, Credibility.EqualShock.yearOut_eq_ignored, Credibility.EqualShock.border_denom_pos, Credibility.EqualShock.border_pos, Credibility.EqualShock.predMse_ignored_sub_yearOut, Credibility.EqualShock.ignored_lt_yearOut_iff, Credibility.EqualShock.ignored_eq_yearOut_at_border}
+  \leanok
+  \uses{def:EqualShock}
+  Let $K_0 \succ 0$ and let every year have an observation. $P^F$ is the only best weighting with all year totals $1/T$, for every $\omega^2$, with error $M_0(P^F) + \omega^2/T$. Its loss is between $0$ and $M_0(P^F) - M_0(P^0)$ and never increases in $\omega^2$.
+  If the year totals of $P^0$ are equal, $P^F = P^0$. Otherwise the border is positive, $P^0$ is better than $P^F$ iff $\omega^2$ is below it, and at the border they are equally good.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EqualShock_totals, thm:EqualShock_ignored, cor:Blup_per_period}
+  Theorem~\ref{thm:EqualShock_totals} for both, and uniqueness of the best weights.
+\end{proof}

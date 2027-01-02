@@ -1198,3 +1198,38 @@ that of Definition~\ref{def:U_Noise} plus the group component.
   \uses{thm:Groups_twoStep}
   The own part changes only the variance of the target, which adds the same amount to the error of every premium.
 \end{proof}
+
+\section*{An error shared within regions}
+% Lean: Credibility/Models/RegionShock.lean
+
+\begin{definition}[Errors shared within regions]\label{def:RegionShock}
+  \lean{Credibility.RegionShock.cov, Credibility.RegionShock.ownZ, Credibility.RegionShock.sumZ, Credibility.RegionShock.regVar, Credibility.RegionShock.regZ, Credibility.RegionShock.overallVar, Credibility.RegionShock.regMean, Credibility.RegionShock.overall, Credibility.RegionShock.regFigure, Credibility.RegionShock.premium}
+  \leanok
+  $K_{jj} = \tau^2 + v_j$, $K_{ij} = c_k$ for $i \ne j$ in the same region $k$, zero across regions. $z_j = \tau^2/(\tau^2 + v_j - c_k)$, $z_{(k)} = \sum_{j \in k} z_j$, $S_k = c_k + \tau^2/z_{(k)}$, $Z_k = c_k/S_k$, $V = 1/\sum_k S_k^{-1}$;
+  $\hat\mu = V\sum_k \bar Y_{(k)}/S_k$, $G_k = Z_k\bar Y_{(k)} + (1 - Z_k)\hat\mu$, $P_j = \hat\mu + z_j(\bar Y_j - G_k)$.
+\end{definition}
+
+\begin{lemma}[The covariances with the data]\label{lem:RegionShock_cov}
+  \lean{Credibility.RegionShock.cov_eq, Credibility.RegionShock.cov_mulVec, Credibility.RegionShock.cov_posDef, Credibility.RegionShock.ownZ_pos, Credibility.RegionShock.sumZ_pos, Credibility.RegionShock.sum_regMean_region, Credibility.RegionShock.sum_regMean, Credibility.RegionShock.regVar_pos, Credibility.RegionShock.sum_regVar_pos, Credibility.RegionShock.cov_mulVec_regMean, Credibility.RegionShock.cov_mulVec_overall, Credibility.RegionShock.sum_overall, Credibility.RegionShock.cov_mulVec_regFigure, Credibility.RegionShock.sum_regFigure, Credibility.RegionShock.cov_mulVec_premium, Credibility.RegionShock.sum_premium}
+  \leanok
+  \uses{def:RegionShock}
+  Let $\tau^2 > 0$, $0 \le c_k < \tau^2 + v_j$ and let every region have a cohort. All the weights sum to one, $K \succ 0$, and the covariances with $\bar Y_i$ are $S_k[i \in k]$ for $\bar Y_{(k)}$, $V$ for $\hat\mu$, $c_k[i \in k] + (1 - Z_k)V$ for $G_k$ and $\tau^2[i = j] + V(1 - z_j(1 - Z_k))$ for $P_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:pooled_pattern_tilt, thm:LevelTotal_own}
+  $(Ke)_i = (\tau^2 + v_i - c_k)e_i + c_k\sum_{j \in k} e_j$.
+\end{proof}
+
+\begin{theorem}[An error shared within regions, alone or with a level]\label{thm:RegionShock}
+  \lean{Credibility.Core.lt_of_normal_one, Credibility.RegionShock.overall_best, Credibility.RegionShock.premium_best, Credibility.RegionShock.both_best}
+  \leanok
+  \uses{def:RegionShock, def:Core_blup}
+  Under the same conditions $\hat\mu$ is the only best premium for $\mu$, with error $V$, and $P_j$ for $\mu_j$, with error $\tau^2(1 - z_j) + z_j^2c_k(1 - Z_k) + V(1 - z_j(1 - Z_k))^2$. If the level also has a region part of variance $\gamma_k^2 \ge 0$, the best premium is
+  $\hat\mu + \frac{\gamma_k^2}{\gamma_k^2 + c_k}(G_k - \hat\mu) + z_j(\bar Y_j - G_k)$, with $c_k + \gamma_k^2$ for $c_k$ in $S_k$, $Z_k$, $\hat\mu$ and $G_k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:RegionShock_cov, thm:Groups_twoStep}
+  Each covariance with the data is that of the target plus a constant, the first-order condition; the error from the own weight.
+\end{proof}
