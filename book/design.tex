@@ -34,6 +34,10 @@
 % the steps under "How to do it" have a tinted background (breaks across pages)
 \newenvironment{howto}{\setlength{\FrameSep}{8pt}\def\FrameCommand{\fboxsep=\FrameSep\colorbox{tint}}\MakeFramed{\advance\hsize-\width\FrameRestore}}{\endMakeFramed}
 
+% the box "In Python": prints a file of python/, which `make check` runs; results stand in grey comments
+\lstset{language=Python,basicstyle=\small\ttfamily\color{ink},commentstyle=\color{coll},keywordstyle=,stringstyle=,columns=fullflexible,keepspaces,showstringspaces=false,aboveskip=4pt,belowskip=0pt}
+\newcommand{\inpython}[1]{\begin{howto}\lstinputlisting{python/#1.py}\end{howto}}
+
 % figures
 \pgfplotsset{compat=1.17,bookaxis/.style={axis lines=left,axis line style={coll,-},tick style={coll},ticklabel style={font=\footnotesize,color=ink},label style={font=\footnotesize,color=ink},
   ymajorgrids,grid style={gridgray,line width=0.4pt},tick align=outside}}

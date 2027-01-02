@@ -6,7 +6,8 @@
 A failed check on `main` stops the site from being published. The list is read
 from `.github/workflows/blueprint.yml`, so it cannot drift from CI: every plain
 `python3 scripts/...` line of the step below, then the studies' guard. The app's
-tests and the book's check run only when their files differ from `origin/main`.
+tests and the book's check (with the Python library's tests) run only when their files
+differ from `origin/main`.
 Not covered: what needs Lean (axioms, trivial theorems, declaration names) or TeX.
 """
 import re
@@ -40,7 +41,7 @@ def main():
     cmds = ci_commands() + ["python3 scripts/studies.py --check", "python3 scripts/studies.py ci"]
     if any(f.startswith(("app/", "studies/runs/")) for f in changed):
         cmds.append("node --test app/*.test.js")
-    if any(f.startswith("book/") for f in changed):
+    if any(f.startswith(("book/", "python/")) for f in changed):
         cmds.append("make -C book check")
     failed = []
     for cmd in cmds:

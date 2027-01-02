@@ -251,6 +251,14 @@ Year & $Y_t$ & $w_t$ & $w$ & own mean & $z$ & premium & premium & own mean\\
 
 \paragraph{This cohort's own level.} With $\tau^2=v=900$ the limit in Proposition~\ref{prop:fixed} is $\sqrt{2700}=\N{lim}$ euros. The level of our cohort is 28.53, well inside it. For a cohort with this level the best mixture has mean squared error $\tfrac14\cdot900+\tfrac14\cdot28.53^2=\N{one.given}$, against 900 for the own mean. For a cohort more than \N{lim} euros from the tariff the own mean would be better. At most one cohort in three can be that far away, by the bound after Proposition~\ref{prop:fixed}.
 
+\paragraph{In Python.} A small library goes with the book. In it a model is written as in Section~\ref{sec:one:intro}, as the tariff plus the level plus the noise, and the numbers in brackets are $\mu$, $\tau^2$ and $\sigma^2$.
+These calls give the results for years 1 to 4 above; the figure after each \texttt{\#} is the answer, rounded.
+
+\inpython{ch01}
+
+\noindent The call \texttt{model.fit} finds the best mixture for the model. The calls \texttt{model.mse} and \texttt{model.loss} take any premium and say how good it is if \texttt{model} is right: its mean squared error, and its relative loss.
+So \texttt{wrong} is computed with $\kappa=18000/900=20$ but judged with the true $\kappa=10$. The library is in the folder \texttt{python} of the book's repository, \url{https://github.com/mikaelandblom-coder/credible-lean}.
+
 \section{Summary}\label{sec:one:summary}
 
 The own mean is wrong because of noise. The tariff is wrong because this cohort is not like the others. The best mixture weights the two by how large their errors typically are.

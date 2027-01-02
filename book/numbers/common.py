@@ -1,11 +1,26 @@
-"""Shared by the number scripts: the data, exact covariances from the design, best rules, and writing the macros."""
+"""Shared by the number scripts: the book's data, and writing the macros. The calculations are the library's (`python/credible`).
+
+Chapters 1 and 2 use the library's own calls. Chapters 3 to 5 still work with matrices, through `cell_cov`, `best` and `mse`."""
 import csv
+import sys
 from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "python"))
+from credible import Data, Level, Mean, Noise, Shock, Tariff, average, own_mean  # noqa: E402,F401
+from credible.solve import best_weights as best  # noqa: E402,F401
+
 TAU2, SIGMA2, OMEGA2 = 900.0, 9000.0, 400.0
 SIGMA02, GAMMA12, GAMMA22 = 300.0, 450.0, 200.0
+
+
+def portfolio(*terms, cohorts=None, years=None):
+    """The book's data as the library wants them. The cost is the mean plus the columns named."""
+    d = Data.read(HERE.parent / "data" / "portfolio.csv")
+    keep = np.isin(d["cohort"], cohorts or d["cohort"]) & np.isin(d["year"], years or d["year"])
+    d = d[keep]
+    return Data(d.columns, cost=sum((d[t] for t in terms), d["mean"]))
 
 
 def cells(cohorts=None, years=None):
@@ -16,18 +31,11 @@ def cells(cohorts=None, years=None):
 
 def cell_cov(cs, shock=False, yearly=False, group=False, group2=False):
     """Covariance of the cells: level and noise, and the terms asked for (shock; yearly; region and type levels)."""
-    j = np.array([c["cohort"] for c in cs]); t = np.array([c["year"] for c in cs])
-    w = np.array([c["volume"] for c in cs]); lam = np.array([c["loading"] for c in cs])
-    K = TAU2 * (j[:, None] == j) + np.diag(SIGMA2 / w)
-    if shock:
-        K = K + OMEGA2 * np.outer(lam, lam) * (t[:, None] == t)
-    if yearly:
-        K = K + SIGMA02 * np.eye(len(cs))
-    for on, key, v in ((group, "region", GAMMA12), (group2, "type", GAMMA22)):
-        if on:
-            g = np.array([c[key] for c in cs])
-            K = K + v * (g[:, None] == g)
-    return K
+    model = Level(TAU2) + Noise(SIGMA2)
+    for on, term in ((shock, Shock(OMEGA2, loading="loading")), (yearly, Noise(SIGMA02, per=None)),
+                     (group, Level(GAMMA12, by="region")), (group2, Level(GAMMA22, by="type"))):
+        model = model + term if on else model
+    return model.cov(Data({k: [c[k] for c in cs] for k in cs[0]}))
 
 
 def mean_matrix(cs, weight=lambda c: c["volume"]):
@@ -35,18 +43,6 @@ def mean_matrix(cs, weight=lambda c: c["volume"]):
     js = sorted({c["cohort"] for c in cs})
     A = np.array([[weight(c) * (c["cohort"] == j) for c in cs] for j in js])
     return A / A.sum(1, keepdims=True)
-
-
-def best(K, ell, X=None, x0=None):
-    """Weights d and multipliers lam of the best linear unbiased rule, from the bordered system (K may be singular)."""
-    n = len(ell)
-    X = np.ones((n, 1)) if X is None else X
-    x0 = np.ones(X.shape[1]) if x0 is None else x0
-    q = X.shape[1]
-    B = np.block([[K, -X], [X.T, np.zeros((q, q))]])
-    s = np.linalg.lstsq(B, np.concatenate([ell, x0]), rcond=1e-12)[0]
-    assert np.allclose(B @ s, np.concatenate([ell, x0])), "the bordered system has no solution"
-    return s[:n], s[n:]
 
 
 def mse(d, K, ell, v=TAU2):
@@ -66,7 +62,6 @@ class Out:
         return x
 
     def save(self):
-        import sys
         new = "\n".join(self.lines) + "\n"
         if "--check" in sys.argv:
             same = self.path.read_text() == new

@@ -1,0 +1,146 @@
+"""The parts of a model. A later chapter adds an error term here, and only here.
+
+An observation is a mean plus error terms. An error term is described by its covariances alone:
+
+    cov(rows, others)   the covariances of the term between two sets of rows, as a matrix
+    shared(rows)        columns; rows that agree in all of them have the very same value of the term
+    wanted              whether the term belongs to what we estimate (a level does, noise does not)
+
+    variances(rows)     the variance of the term in each row
+
+`Noise` is the one term that is never shared, so it has `variances` only.
+"""
+from dataclasses import dataclass
+import numpy as np
+from .solve import Pick
+
+
+class Part:
+    """Parts are added up to a model with `+`."""
+
+    def __add__(self, other):
+        from .model import Model
+        return Model((self,)) + other
+
+
+def _variance(x):
+    if not (np.isfinite(x) and x >= 0):
+        raise ValueError(f"a variance must be a number that is not negative, got {x}")
+
+
+# ---------- the mean ----------
+@dataclass(frozen=True)
+class Mean(Part):
+    """A mean that is not known, the same for all rows. It is estimated from the data."""
+
+    def __repr__(self):
+        return "Mean()"
+
+
+@dataclass(frozen=True)
+class Tariff(Part):
+    """A mean that is known: a number, or the name of a column."""
+    rate: float | str
+
+    def value(self, rows):
+        return np.asarray(rows[self.rate], float) if isinstance(self.rate, str) else np.full(len(rows), float(self.rate))
+
+    def __repr__(self):
+        return f"Tariff({self.rate!r})"
+
+
+# ---------- error terms ----------
+class ErrorTerm(Part):
+    wanted = False
+
+    def cov(self, rows, others):
+        raise NotImplementedError
+
+    def shared(self, rows):
+        raise NotImplementedError
+
+    def variances(self, rows):
+        raise NotImplementedError
+
+    def alone(self, rows):
+        """The variances, if no two rows have anything of this term in common. Otherwise None."""
+        return None
+
+
+class SharedTerm(ErrorTerm):
+    """One draw for each value of the column `by`, multiplied by the row's loading if there is one."""
+    loading = None
+
+    def _load(self, rows):
+        return np.ones(len(rows)) if self.loading is None else np.asarray(rows[self.loading], float)
+
+    def cov(self, rows, others):
+        same = rows[self.by][:, None] == others[self.by]
+        return self.variance * same * self._load(rows)[:, None] * self._load(others)
+
+    def shared(self, rows):
+        return [rows[self.by]] if self.loading is None else [rows[self.by], rows[self.loading]]
+
+    def variances(self, rows):
+        return self.variance * self._load(rows) ** 2
+
+    def alone(self, rows):
+        return self.variances(rows) if len(np.unique(rows[self.by])) == len(rows) else None
+
+    def pick(self, rows, others):
+        """`cov(rows, others)` when `alone(rows)`: then each of the others meets at most one row."""
+        order = np.argsort(rows[self.by])
+        label = rows[self.by][order]
+        at = np.minimum(np.searchsorted(label, others[self.by]), len(rows) - 1)
+        row = order[at]
+        return Pick(len(rows), row, self.variance * (label[at] == others[self.by]) * self._load(rows)[row] * self._load(others))
+
+
+@dataclass(frozen=True)
+class Level(SharedTerm):
+    """How a cohort differs from the mean, the same in all its rows. With `by` another column: the level of a group."""
+    variance: float
+    by: str = "cohort"
+    wanted = True
+
+    def __post_init__(self):
+        _variance(self.variance)
+
+    def __repr__(self):
+        return f"Level({self.variance:g})" if self.by == "cohort" else f"Level({self.variance:g}, by={self.by!r})"
+
+
+@dataclass(frozen=True)
+class Shock(SharedTerm):
+    """An error that hits all cohorts in the same year, each as strongly as the column `loading` says (equally, if not given)."""
+    variance: float
+    loading: str | None = None
+    by: str = "year"
+
+    def __post_init__(self):
+        _variance(self.variance)
+
+    def __repr__(self):
+        more = (f", loading={self.loading!r}" if self.loading else "") + (f", by={self.by!r}" if self.by != "year" else "")
+        return f"Shock({self.variance:g}{more})"
+
+
+@dataclass(frozen=True)
+class Noise(ErrorTerm):
+    """Chance, new in every row, with variance `variance / volume`. With `per=None` it does not shrink with volume."""
+    size: float
+    per: str | None = "volume"
+
+    def __post_init__(self):
+        _variance(self.size)
+
+    def variances(self, rows):
+        if self.per is None:
+            return np.full(len(rows), float(self.size))
+        volume = np.asarray(rows[self.per], float)
+        if not (volume > 0).all():
+            raise ValueError(f"every {self.per} must be positive")
+        return self.size / volume
+
+    def __repr__(self):
+        return f"Noise({self.size:g})" if self.per == "volume" else f"Noise({self.size:g}, per={self.per!r})"

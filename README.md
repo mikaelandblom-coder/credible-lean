@@ -141,6 +141,7 @@ threads (it points to the detailed plans, including the app's `studies/PLAN.md`)
 |---|---|
 | `Credibility/` | the Lean files: the thesis §2.1–2.9, then the extensions (which file holds which topic: [`notes/layout.md`](notes/layout.md)) |
 | `FINDINGS.md` | gaps in the thesis and new results, a dated log |
+| `book/`, `python/` | the book, and the Python library that computes its examples ([how to use it](python/README.md)) |
 | `paper/`, `handbook/`, `blueprint/` | the paper (with the articles in `paper/journal/`), handbook and blueprint (LaTeX) |
 | `app/` | the app (`engine.js`, Node tests, `index.html`) |
 | `notes/` | working notes on extensions, and the roadmap |
