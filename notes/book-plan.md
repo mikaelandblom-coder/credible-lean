@@ -415,7 +415,7 @@ Results 2 to 4 need that the rule ignored is the best one without the shock, wit
 - Added to the data: nothing beyond `rshock`. 200,000 redraws with other random numbers: a negative cost in 0.41 % of portfolios with the region shock, none in the file.
 
 - **The bar.** A newcomer, then a `sceptic` and a separate recalculation, each with the built PDF only. No false theorem and no gap in a proof; about 440 numbers, none wrong. The running text had five false or misleading sentences; see the learning log. All corrected; the corrections have had no separate reader.
-- **Lean:** items 21 to 25 of `notes/book-results.md` done 2027-01-02, every printed statement holds as it stands. On paper only: `cor:yearfigures`, `prop:multiply`. `RegionShock` covers the weights of `GroupsTwoStep` (no shared error, one `γ²`), so the latter could become corollaries: a refactor for its own chat.
+- **Lean:** items 21 to 25 of `notes/book-results.md` done 2027-01-02, every printed statement holds as it stands. `cor:yearfigures` and `prop:multiply` added the same day, also unchanged: no result of the chapter is on paper only. `RegionShock` covers the weights of `GroupsTwoStep` (no shared error, one `γ²`), so the latter could become corollaries: a refactor for its own chat.
 
 **Model:** Opus for the proofs of 2 to 5 and 7; Sonnet can do step 2, the script and the bookkeeping. **Lean later:** 1 to 4 are short and hold for every history, so they come first; then 7, then 5.
 

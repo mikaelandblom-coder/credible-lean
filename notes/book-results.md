@@ -75,18 +75,18 @@ Names found by reading the files 2026-12-31, not by running Lean, except those o
 | Prop. `prop:emptycell` | `Crossed.missing_blup`; its error, not printed in the book: `Crossed.missing_predMse` | |
 
 ### Chapter 6, Common shocks
-Names built and their statements compared with the book 2027-01-02. Everywhere the covariances are given as numbers, not derived from random variables.
+Names built and their statements compared with the book 2027-01-02. The covariances are given as numbers, not derived from random variables, except in `prop:multiply`.
 
 | Book result | Lean | Not covered by Lean |
 |---|---|---|
 | Thm `thm:yeartotals`, only the year totals count | `EqualShock.predMse_shockCov`, `EqualShock.sum_sq_yearTotal`, `EqualShock.floor_le_predMse` (`Models/YearTotals.lean`); any shared columns: `Core.predMse_add_sandwich` (`Core/Blup.lean`) | |
 | Thm `thm:shockfree`, ignoring an equal shock | (a) `EqualShock.best_eq_ignored_iff`, (b) `EqualShock.loss_ignored_le`, (c) `EqualShock.monotoneOn_loss_ignored`; the exact price as a maximum: `Core.isGreatest_predMse_sub_blup_add_sandwich` | |
 | Thm `thm:yearout`, the year taken out | (a) `EqualShock.yearOut_best`; (b) is the definition `EqualShock.yearOut`; (c) `EqualShock.loss_yearOut_le`, `EqualShock.antitoneOn_loss_yearOut`, the limits `EqualShock.tendsto_loss_yearOut`, `EqualShock.tendsto_best`, with the rate `1/ω²` `EqualShock.loss_yearOut_le_div`; with a free mean per year any shared year term moves no weight: `PooledPattern.blup_add_perMat` (`Reserving/PooledPattern.lean`) | |
-| Cor. `cor:yearfigures` | none | all: paper |
+| Cor. `cor:yearfigures`, year figures | `EqualShock.existsUnique_yearFigures`, `EqualShock.yearOut_dotProduct_eq` (`Models/YearFigures.lean`), for any observations with a cohort, a year and a volume | the repetition that finds the year figures, said in the text after it |
 | Cor. `cor:border` | `EqualShock.ignored_lt_yearOut_iff`, `EqualShock.border_pos`, `EqualShock.ignored_eq_yearOut_at_border`; equal year totals: `EqualShock.yearOut_eq_ignored` with `EqualShock.best_eq_ignored_iff` | |
 | Thm `thm:growth`, volumes in proportion | (a) `EqualShock.ignored_eq`, `EqualShock.yearTotal_ignored`, `EqualShock.best_eq`, `EqualShock.yearOut_eq`, `EqualShock.yearTotal_add_yearShift`, as premiums `EqualShock.yearShift_dotProduct`; (b) `EqualShock.predMse_ignored`, `EqualShock.predMse_best`, `EqualShock.predMse_yearOut_eq`; (c) `EqualShock.border_eq` (`Models/ProportionalVolumes.lean`) | |
 | Prop. `prop:loadings` | (a) `EqualShock.predMse_loadCov`; (b) `EqualShock.loadCov_const`: the covariances are those of an equal shock with variance `λ²ω²`, so every theorem about `shockCov` applies; (c) `EqualShock.exists_unreached_iff`, and "no shock can reach" as an unchanged error: `EqualShock.unreached_iff` (`Models/ShockLoadings.lean`) | |
-| Prop. `prop:multiply` | none | all: paper |
+| Prop. `prop:multiply`, a shock in per cent | `PercentShock.integral_obs`, `PercentShock.cov_obs_level`, `PercentShock.cov_obs` (`Moments/PercentShockMoments.lean`), for actual random variables; the text after it, "an equal shock with variance `μ²ω²`": `PercentShock.cov_obs_eq_shockCov` | |
 | Prop. `prop:shockmeans`, means under a shock | `Shock.volumeMeans_best_iff` (`Models/ShockCells.lean`), with a noise variance per cohort and any shock covariance `C`, as the book states it; also for one cohort; for any weights: `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` | |
 | Thm `thm:regionshock`, an error shared within regions | (a) `RegionShock.overall_best`, (b) `RegionShock.premium_best` (`Models/RegionShock.lean`); (a) with correlated errors inside a group, in the notation of the 2023 model: `Model.glsWeight_KG`, `Model.s2_KG` (`Models/Hierarchical.lean`) | |
 | Cor. `cor:both` | `RegionShock.both_best` | |

@@ -158,7 +158,7 @@ all sums being over the observations that exist. For cohort $j$
   P^{\mathrm F}_j=\frac1T\sum_t\hat\beta_t+z_j\,r_j .
 \]
 \end{corollary}
-\Lno
+\Lyes
 \begin{proof}
 By Theorem~\ref{thm:yearout}(b) we can use Corollary~\ref{cor:formula}, with one column of $X$ for each year. (The columns are linearly independent, since every year has an observation.) The observations of different cohorts are uncorrelated in $K^0$. For numbers $x_{it}$, one for each observation, put $\bar x_i=\sum_tw_{it}x_{it}/w_{i\bullet}$. Then $(K^0)^{-1}x$ has the elements $w_{it}(x_{it}-z_i\bar x_i)/\sigma^2$: if $K^0$ is applied to these, the observation in year $t$ gets
 \[
@@ -408,7 +408,7 @@ Let $Y_{jt}=\mu_j(1+s_t)+e_{jt}$. Let the levels $\mu_j$ be uncorrelated with me
   \end{cases}
 \]
 \end{proposition}
-\Lno
+\Lyes
 \begin{proof}
 By independence $\E[\mu_i(1+s_s)\,\mu_j(1+s_t)]=\E[\mu_i\mu_j]\,\E[(1+s_s)(1+s_t)]$. The first factor is $\mu^2+\tau^2$ if $i=j$ and $\mu^2$ otherwise. The second is $1+\tilde\omega^2$ if $s=t$ and 1 otherwise. Subtract $\mu^2$, and add $\sigma^2/w_{jt}$ for an observation with itself. The covariances with $\mu_i$ follow in the same way, from $\E[\mu_i\mu_j]\,\E(1+s_t)-\mu^2$.
 \end{proof}

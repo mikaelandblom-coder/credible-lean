@@ -531,6 +531,60 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   With $x_t = p^*_t - \frac1T$ and $h = d^* - d^F$ the loss is $-2\sum_t x_tc_t - h^TK_0h - \omega^2\sum_t x_t^2 \ge 0$; complete the square in $x_t$. Then Cauchy--Schwarz for $K_0$ bounds each $h_i$.
 \end{proof}
 
+\section*{Year figures}
+% Lean: Credibility/Models/YearFigures.lean
+
+\begin{definition}[Year figures]\label{def:EqualShock_figures}
+  \lean{Credibility.EqualShock.classicalCov, Credibility.EqualShock.cohortTarget, Credibility.EqualShock.cohVol, Credibility.EqualShock.cohZ, Credibility.EqualShock.cohMean, Credibility.EqualShock.cohResid, Credibility.EqualShock.YearFigures, Credibility.EqualShock.classicalSolve}
+  \leanok
+  \uses{def:EqualShock, lem:sameGroup}
+  Observations of cohort $\mathrm{coh}(i)$ in year $\mathrm{yr}(i)$ with volume $w_i$, $K_0 = \tau^2[\mathrm{coh}(i)=\mathrm{coh}(j)] + \mathrm{diag}(\sigma^2/w_i)$, $\ell$ the level of cohort $j$. Year figures are numbers $\beta_t = \sum_{\mathrm{yr}(i)=t} w_i(y_i - z r)/\sum_{\mathrm{yr}(i)=t} w_i$, $r$ the weighted mean of the cohort's $y - \beta$ and $z = w_\bullet/(w_\bullet+\sigma^2/\tau^2)$.
+\end{definition}
+
+\begin{theorem}[The year taken out, by hand]\label{thm:EqualShock_figures}
+  \lean{Credibility.EqualShock.classicalCov_posDef, Credibility.EqualShock.cohVol_pos, Credibility.EqualShock.sum_classicalSolve, Credibility.EqualShock.classicalCov_mulVec_solve, Credibility.EqualShock.classicalCov_inv_mulVec, Credibility.EqualShock.yearVol_pos, Credibility.EqualShock.yearFigures_iff, Credibility.EqualShock.existsUnique_yearFigures, Credibility.EqualShock.yearOut_dotProduct_eq}
+  \leanok
+  \uses{def:EqualShock, def:EqualShock_figures}
+  If every year has an observation, there is exactly one set of year figures, and $P^F_j = \frac1T\sum_t\beta_t + z_j r_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:blup_dot_gls, thm:pooled_pattern_tilt}
+  $K_0^{-1}x$ has the elements $w_i(x_i - z\bar x)/\sigma^2$; the year figures are the GLS equations.
+\end{proof}
+
+\section*{A shock in per cent}
+% Lean: Credibility/Moments/PercentShockMoments.lean
+
+\begin{definition}[A shock in per cent]\label{def:PercentShock}
+  \lean{Credibility.PercentShock, Credibility.PercentShock.obs, Credibility.PercentShock.prod}
+  \leanok
+  Random levels $\mu_j$ of mean $\mu$ and variance $\tau^2$, uncorrelated; shocks $s_t$ of mean zero and variance $\omega^2$, uncorrelated and independent of the levels; noise of variance $\sigma^2/w_{jt}$, uncorrelated with each other, the levels and the products $\mu_is_t$. The observation is $\mu_j(1+s_t)+e_{jt}$.
+\end{definition}
+
+\begin{theorem}[Its covariances]\label{thm:PercentShock_cov}
+  \lean{Credibility.PercentShock.obs_eq, Credibility.PercentShock.indep_level_shock, Credibility.PercentShock.memLp_prod, Credibility.PercentShock.integral_prod, Credibility.PercentShock.integral_obs, Credibility.PercentShock.integral_level_mul, Credibility.PercentShock.integral_shock_mul, Credibility.PercentShock.cov_prod_prod, Credibility.PercentShock.cov_level_prod, Credibility.PercentShock.cov_obs_level, Credibility.PercentShock.cov_obs}
+  \leanok
+  \uses{def:PercentShock}
+  $\mathrm{E}Y_{jt}=\mu$, $\mathrm{cov}(Y_{jt},\mu_i)=\tau^2\delta_{ij}$, and $\mathrm{cov}(Y_{is},Y_{jt})$ is $\tau^2+\mu^2\omega^2+\tau^2\omega^2+\sigma^2/w_{jt}$, $\tau^2$, $\mu^2\omega^2$ or $0$ as the cohorts and the years are the same or not.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Independence of the two families splits the expectations of the products.
+\end{proof}
+
+\begin{theorem}[In the covariances it is an equal shock]\label{thm:PercentShock_equal}
+  \lean{Credibility.PercentShock.cov_obs_eq_shockCov}
+  \leanok
+  \uses{def:PercentShock, def:EqualShock, lem:sameGroup}
+  The covariance matrix of the observations is that of an equal shock with variance $\mu^2\omega^2$, with $K_0 = \tau^2[\text{same cohort}] + \mathrm{diag}(\tau^2\omega^2 + \sigma^2/w_{jt})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PercentShock_cov}
+  Theorem~\ref{thm:PercentShock_cov}, case by case.
+\end{proof}
+
 \section*{A shock with loadings on any histories}
 % Lean: Credibility/Models/ShockLoadings.lean
 

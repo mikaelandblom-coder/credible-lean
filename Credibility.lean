@@ -127,6 +127,7 @@ import Credibility.Distribution.FreqSevLoss
 import Credibility.Models.Shock
 import Credibility.Models.ShockCells
 import Credibility.Moments.ShockMoments
+import Credibility.Moments.PercentShockMoments
 import Credibility.HigherMoments.Cumulants
 import Credibility.Fitting.VcW
 import Credibility.HigherMoments.VcKappa
@@ -242,6 +243,7 @@ import Credibility.Core.EffectiveVolume
 import Credibility.Core.LevelTotal
 import Credibility.Models.GroupsTwoStep
 import Credibility.Models.YearTotals
+import Credibility.Models.YearFigures
 import Credibility.Models.ShockLoadings
 import Credibility.Models.ProportionalVolumes
 import Credibility.Models.RegionShock
