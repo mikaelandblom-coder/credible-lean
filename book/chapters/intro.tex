@@ -1,0 +1,107 @@
+\chapter*{Introduction}\label{ch:intro}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{INTRODUCTION}{INTRODUCTION}
+
+This introduction is for a reader who has not met credibility theory. It explains the problem, the words and the few symbols that every chapter uses. It proves nothing.
+
+\section*{The problem}
+
+An insurer has to set a price for each of many groups of policies. A \emph{claim} is a loss that a policyholder reports and the insurer pays; the price has to cover the claims. One group has had between 2000 and 3000 policies in each of the last four years, and its claims have cost \N{one.m4} euros per policy and year on average. All the insurer's experience with policies of this kind says 200. What will the group cost next year?
+
+The group's own figure is about the right policies, but it rests on few claims, and a few claims more or less would have moved it. The figure 200 rests on much more data, but on the wrong policies: this group may really be more expensive than others. Neither figure is the answer. It is natural to settle somewhere between them, and \emph{credibility theory} is about where. The more a group's own experience can be trusted, the more \emph{credibility} it is given.
+
+\section*{The words}
+
+\begin{description}[style=nextline,leftmargin=1.5em]
+  \item[Cohort] A group of policies that is to have one price: a class of cars, a region, a large customer. All the cohorts of an insurer together are its \emph{portfolio}.
+  \item[Volume] How much insurance a cohort has had. Here it is counted in policy-years: one policy for one year. The group above has had 10\,000 policy-years in all. One \emph{unit of volume} in the examples is a thousand of them, so this is volume 10.
+  \item[Observed cost] The claims of a cohort in a year, in euros, divided by its number of policy-years that year. The \emph{own mean} of a cohort is its average over the years, each year weighted by its volume. The 218.34 above is an own mean.
+  \item[True cost] What the cohort would cost per policy-year on average if it could be observed for ever under the same conditions. Nobody ever sees it. It is what we want to know, because it is what next year's claims will vary around.
+  \item[General figure] A figure for policies of this kind in general, such as the 200 above. If it is known beforehand, for example from an insurer's price list, we call it the \emph{tariff}.
+  \item[Premium] Any figure that is computed from the data and used as an estimate of the true cost. We also call it a \emph{rate}. Expenses and profit are left out.
+\end{description}
+
+\section*{Why an observed cost is not the true cost}
+
+Take one cohort and number its years $t=1,2,\dots$ Its observed cost in year $t$ is called $Y_t$. It differs from the general figure, called $\mu$, for two reasons:
+\[
+  \underbrace{Y_t}_{\text{observed cost}}=\underbrace{\mu}_{\text{general figure}}+\underbrace{a}_{\text{level}}+\underbrace{e_t}_{\text{noise}} .
+\]
+\begin{itemize}
+  \item The \emph{level} $a$ is how this cohort differs from cohorts in general. It is the same every year. The true cost is $\mu+a$.
+  \item The \emph{noise} $e_t$ is chance: this year had more claims, or larger ones, than such a year has on average. It is new every year.
+\end{itemize}
+We see the sum and not the parts. If the cohort costs 18 euros more than the general figure, we cannot tell how much of the 18 is level, which will still be there next year, and how much is noise, which will not.
+
+Level and noise are the first two \emph{error terms} of the book. An error term is one reason why an observation differs from the general figure, written as a random quantity that is zero on average. Later chapters add more of them, for example a bad winter that hits all cohorts at once.
+
+With several cohorts we number them $j=1,2,\dots$ and write $Y_{jt}=\mu+a_j+e_{jt}$. The true cost of cohort $j$ is then $\mu_j=\mu+a_j$. Later chapters often call $\mu_j$ the \emph{true level}; the word level alone, for $a_j$, is the difference from $\mu$.
+
+\section*{How large the two parts are}
+
+We cannot see the parts, but we can know, or estimate, how large they typically are. The measure is the \emph{variance}: the average of the squared distance from the mean. Its square root, the \emph{standard deviation}, is a typical distance, in euros. Two variances matter most.
+\begin{itemize}
+  \item $\tau^2$ is the variance of the level: how much cohorts really differ from each other. In our examples $\tau^2=900$, so a cohort is typically about 30 euros above or below the general figure.
+  \item $\sigma^2$ is the variance of the noise in one unit of volume. The mean of $w$ units has noise variance $\sigma^2/w$, if the noise of different units is unrelated: more volume, less noise. In our examples $\sigma^2=9000$ with volume in thousands of policy-years. The noise in an own mean is then typically about 95 euros at volume 1, 30 euros at volume 10 and 15 euros at volume 40.
+\end{itemize}
+The cohort above has volume 10. At that volume level and noise are typically equally large, and the own mean and the general figure deserve equal trust. A smaller cohort should lean on the general figure, a larger one on its own mean. Chapter~\ref{ch:one} makes this exact.
+
+\section*{What a good premium is}
+
+A premium is good if it is close to the true cost. Its \emph{error} is the premium minus the true cost. We square the error, so that too high and too low count alike and large errors count most, and take the average over everything that chance could have brought: the levels that cohorts can have and the noise that years can bring. The result is the \emph{mean squared error}, written $\MSE$. If a premium could only be 10 euros too high or 20 euros too low, with equal chances, its mean squared error would be $\tfrac12\cdot100+\tfrac12\cdot400=250$.
+
+When we call a premium \emph{best}, we mean that no other premium of the kinds allowed has a smaller mean squared error. That is a statement about the average. For one cohort in one year the best premium can be further from the truth than a poorer one.
+
+\section*{The credibility factor}
+
+The simplest way to use both figures is to mix them:
+\[
+  \text{premium}=z\times\text{own mean}+(1-z)\times\text{general figure}.
+\]
+The number $z$ is the \emph{credibility factor}. With $z=0$ the cohort's experience is ignored; with $z=1$ nothing else counts. The idea is old. Whitney (1918) already has $z$ as an expected number of claims, which grows with the volume, divided by the same number plus a constant. Bühlmann (1967) derives such a factor for a number of years without assuming any particular distribution, and Bühlmann and Straub (1970) do it for a portfolio of cohorts with different volumes. That last model is where most practical work starts, and it is the centre of Part~I.
+
+It assumes that the errors of different cohorts have nothing to do with each other. Often they have: a storm, a rise in repair costs or a wrong forecast of inflation hits many cohorts at once. Then it is no longer clear that the best premium has the simple form above. This is why the book does not start from the form. It starts from the error terms, asks which premium is best, and finds out when a credibility factor appears.
+
+\section*{What you need to know}
+
+Chapter~\ref{ch:one} needs algebra and these facts about random quantities $X$ and $Y$. (One proof uses a derivative, and one remark an inequality of Chebyshev; both can be skipped.) $\E X$ is the mean of $X$, and $c$ is a fixed number.
+\begin{itemize}
+  \item The variance is $\Var(X)=\E(X-\E X)^2$. If $X$ has mean zero, this is simply $\E X^2$.
+  \item A fixed factor comes out squared: $\Var(cX)=c^2\Var(X)$.
+  \item The \emph{covariance} $\Cov(X,Y)=\E(X-\E X)(Y-\E Y)$ is positive if the two tend to be high together. If it is zero, they are called \emph{uncorrelated}, and then variances add: $\Var(X+Y)=\Var(X)+\Var(Y)$.
+\end{itemize}
+From Chapter~\ref{ch:best} on, matrices are used too. No probability distribution is assumed for the levels or the noise unless a result says so: means, variances and covariances are enough.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$j$, $t$ & cohort, year\\
+$Y_{jt}$, $w_{jt}$ & observed cost per policy-year; volume\\
+$\Yb_j$ & own mean of cohort $j$, weighted by volume\\
+$\mu$ & general figure (in Chapter~\ref{ch:one} known: the tariff; later unknown)\\
+$a_j$, $\tau^2$ & level of cohort $j$; its variance\\
+$e_{jt}$, $\sigma^2/w_{jt}$ & noise; its variance\\
+$\mu_j=\mu+a_j$ & true cost of cohort $j$\\
+$P$, $\MSE(P)$ & a premium; its mean squared error\\
+$z$ & credibility factor, the weight on the own mean\\
+\bottomrule
+\end{tabular}
+\caption*{The symbols used everywhere. With only one cohort the index $j$ is left out. The complete list is in Appendix~\ref{app:notation}.}
+\end{table}
+
+\section*{The way through the book}
+
+\paragraph{Part I, the core.}
+Chapter~\ref{ch:one} takes one cohort and a tariff figure that is known. It needs no matrices, and it already contains the credibility factor and what a wrong one costs.
+Chapter~\ref{ch:best} drops the known figure and allows any error terms. It proves the two facts that the rest of the book uses: how to recognise the best premium, and what another one costs.
+Chapter~\ref{ch:factor} applies them to a portfolio. The credibility factor is now a result: it appears when the errors of different cohorts are uncorrelated, or all correlated through the same covariance, and in general not otherwise.
+Chapter~\ref{ch:stairs} goes down from the best rule to the simpler ones used in practice, adds up what each simplification costs, and asks what happens if the variances and covariances are wrong.
+In all these chapters the variances and covariances are taken as known. Not knowing them is the subject of Part~III.
+
+\paragraph{What is planned.} (This paragraph is for readers who know the field.)
+Of Parts~II to IV only the first chapter of Part~II is written; references to Chapters~6 to~15 are to the plan.
+Part~II adds error terms. Chapter~\ref{ch:groups} has noise that volume does not remove, groups and crossed levels. Common shocks and monthly data, trends and drifting levels, several quantities and large claims, and reserving are to follow. The two facts of Chapter~\ref{ch:best} stay the same; only the covariances change.
+Part~III takes the variances and covariances as unknown: how to estimate them, how to keep a covariance table valid, what the estimation costs, and how to choose between models.
+Part~IV puts the theory to use, on top of an existing tariff and on real portfolios from start to finish.

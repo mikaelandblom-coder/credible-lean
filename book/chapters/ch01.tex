@@ -1,91 +1,207 @@
 \chapter{One rate, too little data}\label{ch:one}
 
-\chapterbox{means and variances of random variables.}
-{one cohort's own mean, and an overall level $\mu$ that is known. There is no covariance matrix yet.}
-{\input{chapters/status01}}
+\needs{the Introduction; means and variances of random variables. No matrices. The small mark after a result says how much of it is also checked by computer, in the program Lean (see the preface).}
 
 \section{The question}
 
-A group of policies, a \emph{cohort}, needs a rate. It has some claims experience of its own, but not much. The tariff has a figure for policies in general. How far should the rate follow the cohort's own experience?
+A cohort needs a rate. It has some claims experience of its own, but not much. The tariff has a figure for policies in general. How far should the rate follow the cohort's own experience?
 
-\section{The answer in words}
+\section{Introduction}\label{sec:one:intro}
 
-Both figures are wrong, for different reasons. The cohort's own average is wrong because of chance: claims vary from year to year. The tariff is wrong because this cohort is not like the others. The best mixture weighs the two errors against each other.
+This chapter answers the question in the simplest case: one cohort, and a tariff figure that is known. This section says exactly what is assumed.
 
-\begin{itemize}
-  \item The weight on the own experience is $z=w/(w+\kappa)$, where $w$ is the volume observed and $\kappa$ is the volume at which the two errors are equally large. Below $\kappa$ the tariff is the better single source, above it the own mean.
-  \item The best mixture is as precise as own experience with $\kappa$ more units of volume. Credibility is worth the same amount of extra data to everybody. For a small cohort that is a lot, for a large one little.
-  \item It is enough to know $\kappa$ roughly. If the $\kappa$ that we use is wrong by at most a factor of two in either direction, and the tariff is right on average, the mixture is better than the tariff and better than the own mean, at any volume. Against the best mixture it loses at most 12.5\,\%.
-  \item All this is about the average over cohorts. If the chance is zero on average and equally large at every level, a cohort that is far from the tariff would be better off with its own mean.
-\end{itemize}
+\paragraph{The data.} The cohort is observed in years $t=1,\dots,T$. In year $t$ it has volume $w_t$ and observed cost $Y_t$ per policy-year. All the data on the cohort are summed up in two numbers, the total volume and the \emph{own mean}, weighted by volume:
+\[
+  w=\sum_tw_t,\qquad \Yb=\frac1w\sum_tw_tY_t .
+\]
 
-\section{An example by hand}\label{sec:one:example}
-
-\paragraph{The data.} Appendix~\ref{app:data} describes a simulated portfolio of ten cohorts. We take cohort~2, first in years 1 to 4. An observation $Y_t$ is the claims cost per policy-year in euros, and its volume $w_t$ is the number of policy-years in thousands. The figures here use the columns \texttt{mean}, \texttt{level} and \texttt{noise} of the data file, added up; the columns \texttt{loading} and \texttt{shock} are for later chapters. The four observations are \N{one.y1}, \N{one.y2}, \N{one.y3} and \N{one.y4}, with volumes \N{one.w1}, \N{one.w2}, \N{one.w3} and \N{one.w4}.
-The mean weighted by volume is \N{one.m4} and the total volume is $w=10$. The tariff says $\mu=200$.
-
-\paragraph{Two kinds of error.} We write each observation as a sum,
+\paragraph{Two kinds of error.} Each observation is a sum of three parts,
 \[
   Y_t=\mu+a+e_t .
 \]
-Here $\mu+a$ is the cohort's true cost, and $e_t$ is the chance in year $t$. The \emph{level} $a$ says how the cohort differs from the tariff. It is the same every year. Over many cohorts and years both are zero on average. Figure~\ref{fig:one:errors} shows both for cohort~2. In practice we never see $a$ or $e_t$ alone, but we suppose that we know how large they typically are:
-\begin{itemize}
-  \item cohorts differ from the tariff with variance $\tau^2=900$, a standard deviation of 30 euros;
-  \item the chance in an observation with volume $w_t$ has variance $9000/w_t$, and the chances of different years are uncorrelated, so the chance in the mean over volume 10 has variance $v=900$ and standard deviation 30.
-\end{itemize}
-The ratio $\kappa=9000/900=10$, that is 10\,000 policy-years, is the volume at which the two are equally large. Cohort~2 has exactly this volume.
+Here $\mu$ is the tariff, a known number. The \emph{level} $a$ says how the cohort differs from the tariff; it is the same every year. The \emph{noise} $e_t$ is the chance in year $t$. The true cost, which we want to estimate, is $\mu+a$. Figure~\ref{fig:one:errors} shows the parts for a cohort whose truth we know because it is simulated: its true cost is \N{one.true}, the tariff is 200, so its level is 28.53. The same cohort returns in Section~\ref{sec:one:example}.
 
 \begin{figure}[ht]\centering
 \input{figures/one-errors}
-\caption{The two errors of cohort 2. The level is the same every year; the chance is new every year. Only a simulation can show the line of the true cost.}\label{fig:one:errors}
+\caption{The two errors of one cohort. The level is the same every year; the noise is new every year. Only a simulation can show the line of the true cost.}\label{fig:one:errors}
 \end{figure}
 
-\paragraph{Mixing.} A premium with weight $z$ on the own mean is $P=z\cdot\N{one.m4}+(1-z)\cdot200$. Its error contains $z$ times the chance and $1-z$ times the level. If chance and level are uncorrelated, the mean squared error is
+\paragraph{What we assume about them.}
+\begin{itemize}
+  \item The level is zero on average over cohorts. In other words, the tariff is right on average. The variance of the level is $\tau^2$: the larger $\tau^2$, the more cohorts differ and the less the tariff says about this one.
+  \item The noise is zero on average, and its variance in year $t$ is $\sigma^2/w_t$: the larger the volume, the smaller the noise.
+  \item Level and noise are uncorrelated, and so is the noise of different years.
+  \item Both variances are positive, $\tau^2>0$ and $\sigma^2>0$, and so are the volumes $w_t$.
+\end{itemize}
+The own mean is then $\Yb=\mu+a+\varepsilon$, where $\varepsilon=\sum_tw_te_t/w$ is the noise that is left after averaging. Its variance is
 \[
-  900\,z^2+900\,(1-z)^2 .
+  v=\frac{\sum_tw_t^2\,(\sigma^2/w_t)}{w^2}=\frac{\sigma^2}w .
 \]
-It is 900 for $z=0$ (the tariff) and for $z=1$ (the own mean), and smallest at $z=\tfrac12$, where it is 450. The rate is $\tfrac12\cdot\N{one.m4}+\tfrac12\cdot200=\N{one.P4}$. Two sources that are equally bad, with uncorrelated errors that are zero on average, give, mixed half and half, a premium with half the mean squared error of either.
 
-\paragraph{More volume.} Figure~\ref{fig:one:volume} shows the mean squared errors for other volumes. The curve of the best mixture is the curve of the own mean moved $\kappa$ to the left: credibility is worth $\kappa$ units of data. The gain over the better of the two sources is largest at $w=\kappa$, where the error is halved, and fades on both sides.
+\paragraph{Two sources, two errors.} We now have two estimates of the true cost $\mu+a$. The own mean misses it by $\varepsilon$, with mean squared error $v=\sigma^2/w$. The tariff misses it by $-a$, with mean squared error $\tau^2$. The two are equally good when $\sigma^2/w=\tau^2$, that is, at the volume
+\[
+  \kappa=\frac{\sigma^2}{\tau^2} .
+\]
+Below $\kappa$ the tariff is the better of the two, above it the own mean. This volume $\kappa$ is the most important number in the chapter. If, for example, $\tau^2=900$ and $\sigma^2=9000$, then $\kappa=10$.
 
-\begin{figure}[ht]\centering
-\input{figures/one-volume}
-\caption{Mean squared error against volume, for $\tau^2=900$ and $\sigma^2=9000$, so $\kappa=10$. The dot is cohort 2 after four years.}\label{fig:one:volume}
-\end{figure}
+\paragraph{Mixtures.} Instead of choosing one of the two we can mix them. The premium
+\[
+  P_z=z\,\Yb+(1-z)\,\mu
+\]
+gives weight $z$ to the own mean and $1-z$ to the tariff. The weight $z$ is the \emph{credibility factor}. The question of the chapter is now: which $z$ gives the smallest mean squared error, and how much is lost with another one?
 
-\paragraph{More years.} Table~\ref{tab:one:years} repeats the calculation after each year. The weight on the own mean grows and the mean squared error falls. The premium does not have to come closer to the truth every year. The true cost $\mu+a$ is $200+28.53=\N{one.true}$, a figure that only a simulation can show. Years 5 and 6 happened to be cheap, and after six years the premium is further from the truth than after four.
-The mean squared error is right on average over many cohorts and many histories, not for this one.
+The definition collects all this. It starts from the own mean and not from the single years. Some results need only its noise variance $v$, however that comes about. Others need the rule $v=\sigma^2/w$, which has a name of its own, the volume form.
+
+\begin{definition}\label{def:one}
+The cohort's own mean is $\Yb=\mu+a+\varepsilon$. The number $\mu$ is known. The random variables $a$ and $\varepsilon$ have mean zero, are uncorrelated and have variances $\tau^2>0$ and $v>0$. The target is $\mu+a$. For real $z$ let $P_z=z\Yb+(1-z)\mu$, and let $\MSE(P)=\E(P-\mu-a)^2$.
+
+The \emph{volume form} of the setting: the own mean rests on a volume $w>0$, and $v=\sigma^2/w$ with a number $\sigma^2>0$ that does not depend on $w$. With $\kappa=\sigma^2/\tau^2$ this is $v=\tau^2\kappa/w$. Every formula below that contains $w$ or $\kappa$ assumes it.
+\end{definition}
+
+As we have just seen, the volume form holds for observations $Y_t=\mu+a+e_t$ under the assumptions listed above.
+
+\section{Theorems and proofs}
+
+\subsection{The best mixture}
+
+The error of a mixture has two parts. A large $z$ lets in much noise, a small $z$ ignores much of the level. The best $z$ balances the two.
+
+\begin{theorem}[The best mixture]\label{thm:one}
+In the setting of Definition~\ref{def:one}, $\MSE(P_z)=z^2v+(1-z)^2\tau^2$. It is smallest for exactly one $z$,
+\[
+  z^*=\frac{\tau^2}{\tau^2+v},
+\]
+where it is $\tau^2(1-z^*)=z^*v$. For any other $z$ it is larger by $(z-z^*)^2(\tau^2+v)$. In the volume form, $z^*=w/(w+\kappa)$ and the smallest value is $\sigma^2/(w+\kappa)$.
+\end{theorem}
+\Lpart
+\begin{proof}
+$P_z-\mu-a=z\varepsilon-(1-z)a$, and the two terms are uncorrelated with mean zero. This gives the formula. Completing the square,
+\[
+  z^2v+(1-z)^2\tau^2=(\tau^2+v)\Bigl(z-\frac{\tau^2}{\tau^2+v}\Bigr)^2+\frac{\tau^2v}{\tau^2+v}.
+\]
+The last term is $\tau^2(1-z^*)=z^*v$, and with $v=\tau^2\kappa/w$ it is $\tau^2\kappa/(w+\kappa)=\sigma^2/(w+\kappa)$, while $z^*=\tau^2/(\tau^2+\tau^2\kappa/w)=w/(w+\kappa)$.
+\end{proof}
+
+\paragraph{In words.} The weight on the own mean is the variance between cohorts divided by the sum of both variances. In the volume form it grows with the volume and is one half at $w=\kappa$. With $\tau^2=900$ and $\sigma^2=9000$, so $\kappa=10$, a cohort with volume 10 has $z^*=\tfrac12$, and one with volume 40 has $z^*=\tfrac45$. It never reaches one: the tariff always keeps some weight.
+
+The last formula says what credibility is worth. The own mean has mean squared error $\sigma^2/w$. The best mixture has $\sigma^2/(w+\kappa)$, the error of an own mean with $\kappa$ more units of volume. That is the same amount of extra data for everybody: a lot for a small cohort, little for a large one.
+
+Finally, a wrong weight costs $(z-z^*)^2(\tau^2+v)$. Chapter~\ref{ch:best} will show this extra error in a more general light: it is $\E(P_z-P_{z^*})^2$, the mean square of the difference between the two premiums.
+
+\subsection{When does a wrong weight still help?}
+
+In practice $\kappa$ is not known exactly, so the weight is never quite the best one. Is the mixture then still better than simply using the tariff or the own mean? Below, $\kappa$ is the true value and $\kappa'$ the one that we use.
+
+\begin{proposition}[When a wrong weight still helps]\label{prop:safe}
+In the setting of Definition~\ref{def:one}, $P_z$ has a smaller mean squared error than the tariff $\mu$ if and only if $0<z<2z^*$, and a smaller one than the own mean if and only if $2z^*-1<z<1$. In particular, in the volume form, if $z=w/(w+\kappa')$ with $\tfrac12\kappa\le\kappa'\le2\kappa$, $P_z$ is better than both, whatever the volume $w>0$ is.
+\end{proposition}
+\Lpart
+\begin{proof}
+By Theorem~\ref{thm:one} the mean squared error increases with the distance $|z-z^*|$. The tariff is $z=0$ at distance $z^*$, and $|z-z^*|<z^*$ means $0<z<2z^*$. The own mean is $z=1$ at distance $1-z^*$, and $|z-z^*|<1-z^*$ means $2z^*-1<z<1$. For $z=w/(w+\kappa')$ clearly $0<z<1$. Next,
+$z<2z^*$ says $w+\kappa<2(w+\kappa')$, which holds if $\kappa'\geq\tfrac12\kappa$. Finally $z>2z^*-1$ says $1-z<2(1-z^*)$, that is $\kappa'(w+\kappa)<2\kappa(w+\kappa')$, or $\kappa'(w-\kappa)<2\kappa w$. If $w\le\kappa$ the left side is not positive. If $w>\kappa$ it is less than $\kappa'w\le2\kappa w$.
+\end{proof}
+
+\paragraph{In words.} It is enough to know $\kappa$ roughly. If the $\kappa'$ that we use is wrong by at most a factor of two in either direction, the mixture is better than the tariff and better than the own mean, at any volume.
+
+This rests on the tariff being known. Against a portfolio average that is itself computed with the wrong $\kappa'$ a single cohort can lose. For readers who know the model of Chapter~\ref{ch:factor}, here is an example; others can skip it. Two cohorts have uncorrelated levels and errors, $\tau^2=1$ and error variances 6 and 2, and we use half the right $\kappa$. The weights of the average are $\tfrac13$ and $\tfrac23$, the factor for cohort~1 is $\tfrac14$, and its mean squared error is $\tfrac52$ against $\tfrac{22}9$ for the average alone.
+
+\subsection{What does a wrong \texorpdfstring{$\kappa$}{kappa} cost?}
+
+The mixture with a wrong $\kappa$ can be better than both sources and still worse than the best mixture. The next result says by how much. We measure the loss in relative terms: 0.1 means a mean squared error 10\,\% larger than necessary.
+
+\begin{proposition}[What a wrong $\kappa$ costs]\label{prop:kappa}
+In the setting of Definition~\ref{def:one}, volume form, let $z=w/(w+f\kappa)$ with $f>0$, and $x=w/\kappa$. Then the \emph{relative loss} is
+\[
+  \frac{\MSE(P_z)}{\MSE(P_{z^*})}-1=\frac{x(f-1)^2}{(x+f)^2}\le\frac{(f-1)^2}{4f},
+\]
+with equality if and only if $x=f$ or $f=1$.
+\end{proposition}
+\Lpart
+\begin{proof}
+$z^*=x/(x+1)$ and $z=x/(x+f)$, so $z^*-z=\frac{x(f-1)}{(x+1)(x+f)}$. Also $v=\tau^2/x$, so $\tau^2+v=\tau^2(x+1)/x$ and $\MSE(P_{z^*})=\tau^2/(x+1)$. By Theorem~\ref{thm:one} the left side is
+\[
+  \frac{(z-z^*)^2(\tau^2+v)}{\MSE(P_{z^*})}=\frac{x^2(f-1)^2}{(x+1)^2(x+f)^2}\cdot\frac{(x+1)^2}{x}=\frac{x(f-1)^2}{(x+f)^2}.
+\]
+And $(x+f)^2-4xf=(x-f)^2\ge0$, with equality only for $x=f$. For $f=1$ both sides of the inequality are zero.
+\end{proof}
+
+\paragraph{In words.} With a $\kappa$ that is wrong by a factor of two in either direction, $f=2$ or $f=\tfrac12$, the loss is at most $\tfrac18$, that is 12.5\,\%, whatever the volume. With a factor of four it is at most \N{kmax4}\,\%. Too large and too small by the same factor have the same largest loss.
+
+Often we can say only that $\kappa$ lies somewhere in a range. Which value should we then use?
+
+\begin{corollary}[A range for $\kappa$]\label{cor:geo}
+In the setting of Definition~\ref{def:one}, volume form, suppose for a given $\tau^2>0$ that $\kappa$ is only known to lie in $[\kappa_1,\kappa_2]$ with $0<\kappa_1\le\kappa_2$. Let $\kappa'>0$ and use $P_z$ with $z=w/(w+\kappa')$. Among all such $\kappa'$, the largest relative loss of $P_z$ (Proposition~\ref{prop:kappa}) over all $\kappa$ in the interval and all volumes is smallest for $\kappa'=\sqrt{\kappa_1\kappa_2}$ and no other. It is then $(q-1)^2/(4q)$ with $q=\sqrt{\kappa_2/\kappa_1}$.
+\end{corollary}
+\Lyes
+\begin{proof}
+Let $h(f)=(f-1)^2/(4f)=\tfrac14(f+1/f)-\tfrac12$. It satisfies $h(f)=h(1/f)$ and increases for $f\ge1$. By Proposition~\ref{prop:kappa} the largest loss over all volumes for a given $\kappa$ is $h(\kappa'/\kappa)$, attained at the volume $w=\kappa'$. So the largest over the interval is $h(\max(\kappa'/\kappa_1,\kappa_2/\kappa'))$ whenever this maximum is at least 1, and it always is, because the product of the two numbers is $\kappa_2/\kappa_1\ge1$.
+(For $\kappa$ in the interval, $\kappa'/\kappa\le\kappa'/\kappa_1$ and $\kappa/\kappa'\le\kappa_2/\kappa'$, and the larger of the two bounds is attained at an end point.) The maximum of two positive numbers with a given product is smallest when they are equal, that is, for $\kappa'=\sqrt{\kappa_1\kappa_2}$ only.
+\end{proof}
+
+\paragraph{In words.} Use the geometric mean of the two ends, not the midpoint. If the upper end is four times the lower one, then $q=2$, and the loss is at most 12.5\,\%.
+
+\subsection{Full credibility}
+
+An older rule gives the own mean full weight above some volume $F$, called the standard for \emph{full credibility}, and the weight $\sqrt{w/F}$ below it. By Theorem~\ref{thm:one} no volume deserves full weight. But the two rules are close if $F$ is chosen well.
+
+\begin{proposition}[Full credibility]\label{prop:sqrt}
+In the setting of Definition~\ref{def:one}, volume form, let $z=\min(1,\sqrt{w/F})$ with $F>0$ and put $R=F/\kappa$ and $x=w/\kappa$. The relative loss is $\bigl((x+1)/\sqrt R-\sqrt x\bigr)^2$ for $x\le R$ and $1/x$ for $x\geq R$. Its supremum over all volumes is $\max\bigl(\tfrac1R,\ \tfrac1R(\tfrac R4-1)^2\bigr)$. This is smallest for $R=8$, that is $F=8\kappa$, where it is $\tfrac18$.
+\end{proposition}
+\Lyes
+\begin{proof}
+As in the last proof the relative loss is $(z-z^*)^2(x+1)^2/x$, which is the square of $z(x+1)/\sqrt x-\sqrt x$. With $z=\sqrt{x/R}$ and with $z=1$ this gives the two formulas. For $x\ge R$ the loss is at most $1/R$, attained at $x=R$. For $0<x\le R$ put $s=\sqrt x$ and $g(s)=(s^2+1)/\sqrt R-s$. This is a convex parabola with $g(0)=g(\sqrt R)=1/\sqrt R$ and its minimum at $s=\sqrt R/2$, where it is
+$\frac1{\sqrt R}-\frac{\sqrt R}4=-\frac1{\sqrt R}\bigl(\frac R4-1\bigr)$. The largest value of $g^2$ on an interval is at an end point or at the minimum of $g$, which gives the supremum.
+
+The first number, $1/R$, decreases in $R$. The second is at least as large as the first exactly when $|\frac R4-1|\ge1$, that is, when $R\ge8$. For $R\geq8$ its derivative $\frac1{16}-\frac1{R^2}$ is positive, so it increases. So the maximum of the two decreases up to $R=8$ and increases after it.
+\end{proof}
+
+\paragraph{In words.} Judged by its largest relative loss over all volumes, the best standard for full credibility is $8\kappa$. The rule, called the \emph{square-root rule}, then loses at most 12.5\,\%, the same as the largest loss for a $\kappa$ that is wrong by a factor of two. So an actuary who must work with such a standard can still come close to the best mixture, provided that the standard is set from $\kappa$ and not only from how much noise one is willing to accept.
+
+The guarantee of Proposition~\ref{prop:safe}, to be better than both sources, is lost. With $F=8\kappa$ the square-root rule is the own mean from $8\kappa$ on. And for volumes below about $\kappa/30$ it is worse than the tariff alone: by Proposition~\ref{prop:safe} this is so, below full credibility, when $\sqrt{x/8}>2x/(1+x)$ with $x=w/\kappa$, that is, for $x<15-\sqrt{224}\approx\tfrac1{30}$.
+
+\subsection{One given cohort}
+
+So far the mean squared error was an average over cohorts with all kinds of levels. What if we look at one cohort, whose level is what it is?
+
+\begin{proposition}[One given cohort]\label{prop:fixed}
+Let $\tau^2>0$ be a given number. Suppose that the cohort's level $a$ is a fixed number, and that $\varepsilon$ has mean zero and variance $v>0$. Let $0\le z<1$. Then $\E(P_z-\mu-a)^2=z^2v+(1-z)^2a^2$, and this is smaller than the mean squared error $v$ of the own mean if and only if $a^2<v\,\dfrac{1+z}{1-z}$. For $z=z^*$ of Theorem~\ref{thm:one} this is $a^2<2\tau^2+v$.
+\end{proposition}
+\Lpart
+\begin{proof}
+The error is $z\varepsilon-(1-z)a$ with mean $-(1-z)a$ and variance $z^2v$. The condition is $(1-z)^2a^2<(1-z^2)v$; divide by $(1-z)^2$. With $z=\tau^2/(\tau^2+v)$ we have $1+z=(2\tau^2+v)/(\tau^2+v)$ and $1-z=v/(\tau^2+v)$.
+\end{proof}
+
+\paragraph{In words.} Credibility is best on average, not for everyone. If the noise is zero on average and equally large at every level (for example because it is independent of the level), a cohort whose level is further from zero than $\sqrt{2\tau^2+v}$ would be better off with its own mean than with the best mixture. Such cohorts may exist, but they are a minority: as $\E a^2=\tau^2$, Chebyshev's inequality says that the probability of being one of them is at most $\tau^2/(2\tau^2+v)$, which is less than one half. In general the data do not tell for certain which cohorts they are.
+
+\section{Example}\label{sec:one:example}
+
+\paragraph{The data.} All the data of this example stand in Table~\ref{tab:one:data}: six years of one cohort, the cohort of Figure~\ref{fig:one:errors}. They are simulated, so that we can compare with the truth. Later chapters add more cohorts to this one, which there has number~2. (Appendix~\ref{app:data} describes the whole portfolio; it is not needed here.)
 
 \begin{table}[ht]\centering\small
-\begin{tabular}{@{}c rr rr rr rr@{}}
+\begin{tabular}{@{}l rrrrrr@{}}
 \toprule
- & & & \multicolumn{2}{c}{so far} & & & \multicolumn{2}{c}{mean squared error}\\
-\cmidrule(lr){4-5}\cmidrule(l){8-9}
-Year & $Y_t$ & $w_t$ & $w$ & own mean & $z$ & premium & premium & own mean\\
+Year $t$ & 1 & 2 & 3 & 4 & 5 & 6\\
 \midrule
-1 & \N{one.y1} & \N{one.w1} & \N{one.W1} & \N{one.m1} & \N{one.z1} & \N{one.P1} & \N{one.mse1} & \N{one.own1}\\
-2 & \N{one.y2} & \N{one.w2} & \N{one.W2} & \N{one.m2} & \N{one.z2} & \N{one.P2} & \N{one.mse2} & \N{one.own2}\\
-3 & \N{one.y3} & \N{one.w3} & \N{one.W3} & \N{one.m3} & \N{one.z3} & \N{one.P3} & \N{one.mse3} & \N{one.own3}\\
-4 & \N{one.y4} & \N{one.w4} & \N{one.W4} & \N{one.m4} & \N{one.z4} & \N{one.P4} & \N{one.mse4} & \N{one.own4}\\
-5 & \N{one.y5} & \N{one.w5} & \N{one.W5} & \N{one.m5} & \N{one.z5} & \N{one.P5} & \N{one.mse5} & \N{one.own5}\\
-6 & \N{one.y6} & \N{one.w6} & \N{one.W6} & \N{one.m6} & \N{one.z6} & \N{one.P6} & \N{one.mse6} & \N{one.own6}\\
+Volume $w_t$ & \N{one.w1} & \N{one.w2} & \N{one.w3} & \N{one.w4} & \N{one.w5} & \N{one.w6}\\
+Observed cost $Y_t$ & \N{one.y1} & \N{one.y2} & \N{one.y3} & \N{one.y4} & \N{one.y5} & \N{one.y6}\\
 \bottomrule
 \end{tabular}
-\caption{Cohort 2 year by year. The tariff alone has mean squared error 900 throughout. All figures are computed before rounding.}\label{tab:one:years}
+\caption{The data: one cohort. Volumes in thousands of policy-years, costs in euros per policy-year. The tariff is 200.}\label{tab:one:data}
 \end{table}
 
-\section{How to do it}
+We first use years 1 to 4:
+\[
+  w=\N{one.w1}+\N{one.w2}+\N{one.w3}+\N{one.w4}=10,\qquad \Yb=\N{one.m4},\qquad \mu=200 .
+\]
+The variances of the simulation are $\tau^2=900$ and $\sigma^2=9000$, so $\kappa=10$ and $v=9000/10=900$. The typical size of the level, and of the noise in the own mean, is $\sqrt{900}=30$ euros.
 
-\begin{howto}
-\begin{enumerate}
-  \item \textbf{Compute the own mean} $\Yb$ weighted by volume, and the total volume $w$.
-  \item \textbf{Choose $\kappa$}: the variance of the chance in one unit of volume, $\sigma^2$, divided by the variance $\tau^2$ between cohorts. The first can be seen in one cohort if it has several years: how much its yearly figures spread around their mean, weighted by volume: with $T$ years, $\sum_tw_t(Y_t-\Yb)^2/(T-1)$ is right on average if the level is constant and the chances of different years are uncorrelated. One cohort's data say next to nothing about $\tau^2$: that takes several cohorts (Part~III) or a judgement of how much similar cohorts have differed.
-  \item \textbf{Mix:} $P=z\Yb+(1-z)\mu$ with $z=w/(w+\kappa)$.
-  \item \textbf{Say how good it is.} The mean squared error is $\sigma^2/(w+\kappa)$, provided that $\sigma^2$ and $\tau^2$ are right and that the conditions listed under ``Before you trust the answer'' hold.
-\end{enumerate}
-\end{howto}
+\paragraph{The best mixture.} Theorem~\ref{thm:one} gives
+\[
+  z^*=\frac{10}{10+10}=\tfrac12,\qquad P_{z^*}=\tfrac12\cdot\N{one.m4}+\tfrac12\cdot200=\N{one.P4},\qquad \MSE(P_{z^*})=\frac{9000}{10+10}=450 .
+\]
+The tariff alone and the own mean alone both have mean squared error 900. This cohort has exactly the volume $\kappa$, so the two sources are equally bad, and the mixture halves the mean squared error.
 
-\paragraph{If $\kappa$ is only known roughly.} Table~\ref{tab:one:kappa} shows what a wrong $\kappa$ costs. In the table $\kappa$ is the true value. If all you know is that $\kappa$ lies between $\kappa_1$ and $\kappa_2$, use $\sqrt{\kappa_1\kappa_2}$. If $\kappa_2=4\kappa_1$ you lose at most 12.5\,\%, whatever the truth in that range and whatever the volume (Corollary~\ref{cor:geo}).
+\paragraph{A wrong $\kappa$.} Suppose that we had believed $\kappa=20$, twice the right value. Then $z=10/30=\tfrac13$ and the premium is \N{one.Pw} instead of \N{one.P4}. Its mean squared error is $\tfrac19\cdot900+\tfrac49\cdot900=500$. That is \N{k2.1}\,\% more than 450, within the 12.5\,\% of Proposition~\ref{prop:kappa}, and still far less than 900, as Proposition~\ref{prop:safe} promises. Table~\ref{tab:one:kappa} gives the loss for other mistakes and other volumes, and for the square-root rule with the best standard $8\kappa$.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{@{}l rrrr r@{}}
@@ -105,101 +221,85 @@ square root, full at $8\kappa$ & \N{sq.0.25.p} & \N{sq.1.p} & \N{sq.4.p} & \N{sq
 \caption{The loss in per cent: the mean squared error divided by the smallest one that a mixture can have, minus one. The first four rows use a wrong $\kappa$. The last row uses the rule $z=\min\bigl(1,\sqrt{w/(8\kappa)}\bigr)$.}\label{tab:one:kappa}
 \end{table}
 
-\paragraph{Full credibility.} An older rule gives the own experience full weight above some volume $F$ and $z=\sqrt{w/F}$ below it. The step to full weight is not needed: $w/(w+\kappa)$ never reaches one, and no volume is ``full''. But the two rules are close if $F$ is chosen well.
-The choice $F=8\kappa$ makes the largest loss of the square-root rule as small as it can be, 12.5\,\% (Proposition~\ref{prop:sqrt}). That is the same largest loss as for a $\kappa$ that is wrong by a factor of two. The other guarantee is lost: for volumes below about $\kappa/30$ the square-root rule is worse than the tariff alone (by Proposition~\ref{prop:safe} this is so, below full credibility, when $\sqrt{x/8}>2x/(1+x)$ with $x=w/\kappa$, that is, for $x<15-\sqrt{224}$), and from $8\kappa$ on it is the own mean. An actuary who must work with a full-credibility standard can therefore still come close to the best mixture, provided that the standard is set from $\kappa$ and not from a tolerance for chance alone.
+\paragraph{More volume.} Figure~\ref{fig:one:volume} shows the mean squared errors for other volumes. The curve of the best mixture is the curve of the own mean moved $\kappa$ to the left: credibility is worth $\kappa$ units of data. The gain over the better of the two sources is largest at $w=\kappa$, where the error is halved, and fades on both sides.
 
-\paragraph{Before you trust the answer.}
+\begin{figure}[ht]\centering
+\input{figures/one-volume}
+\caption{Mean squared error against volume, for $\tau^2=900$ and $\sigma^2=9000$, so $\kappa=10$. The dot is the cohort of the example after four years.}\label{fig:one:volume}
+\end{figure}
+
+\paragraph{More years.} Table~\ref{tab:one:years} repeats the calculation after each year. The weight on the own mean grows and the mean squared error falls. The premium itself does not have to come closer to the true cost every year. The true cost is \N{one.true}, a figure that only a simulation can show. Years 5 and 6 happened to be cheap, and after six years the premium is further from the truth than after four.
+The mean squared error is right on average over many cohorts and many histories, not for this one.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}c rr rr rr rr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{so far} & & & \multicolumn{2}{c}{mean squared error}\\
+\cmidrule(lr){4-5}\cmidrule(l){8-9}
+Year & $Y_t$ & $w_t$ & $w$ & own mean & $z$ & premium & premium & own mean\\
+\midrule
+1 & \N{one.y1} & \N{one.w1} & \N{one.W1} & \N{one.m1} & \N{one.z1} & \N{one.P1} & \N{one.mse1} & \N{one.own1}\\
+2 & \N{one.y2} & \N{one.w2} & \N{one.W2} & \N{one.m2} & \N{one.z2} & \N{one.P2} & \N{one.mse2} & \N{one.own2}\\
+3 & \N{one.y3} & \N{one.w3} & \N{one.W3} & \N{one.m3} & \N{one.z3} & \N{one.P3} & \N{one.mse3} & \N{one.own3}\\
+4 & \N{one.y4} & \N{one.w4} & \N{one.W4} & \N{one.m4} & \N{one.z4} & \N{one.P4} & \N{one.mse4} & \N{one.own4}\\
+5 & \N{one.y5} & \N{one.w5} & \N{one.W5} & \N{one.m5} & \N{one.z5} & \N{one.P5} & \N{one.mse5} & \N{one.own5}\\
+6 & \N{one.y6} & \N{one.w6} & \N{one.W6} & \N{one.m6} & \N{one.z6} & \N{one.P6} & \N{one.mse6} & \N{one.own6}\\
+\bottomrule
+\end{tabular}
+\caption{The cohort year by year. The tariff alone has mean squared error 900 throughout. All figures are computed before rounding.}\label{tab:one:years}
+\end{table}
+
+\paragraph{This cohort's own level.} With $\tau^2=v=900$ the limit in Proposition~\ref{prop:fixed} is $\sqrt{2700}=\N{lim}$ euros. The level of our cohort is 28.53, well inside it. For a cohort with this level the best mixture has mean squared error $\tfrac14\cdot900+\tfrac14\cdot28.53^2=\N{one.given}$, against 900 for the own mean. For a cohort more than \N{lim} euros from the tariff the own mean would be better. At most one cohort in three can be that far away, by the bound after Proposition~\ref{prop:fixed}.
+
+\section{Summary}\label{sec:one:summary}
+
+The own mean is wrong because of noise. The tariff is wrong because this cohort is not like the others. The best mixture weights the two by how large their errors typically are.
+
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Quantity & Formula & Result\\
+\midrule
+Volume where the two sources are equally good & $\kappa=\sigma^2/\tau^2$ & Section~\ref{sec:one:intro}\\[2pt]
+Best credibility factor & $z^*=w/(w+\kappa)$ & Theorem~\ref{thm:one}\\[2pt]
+Best mixture & $z^*\Yb+(1-z^*)\mu$ & Theorem~\ref{thm:one}\\[2pt]
+Its mean squared error & $\sigma^2/(w+\kappa)$ & Theorem~\ref{thm:one}\\[2pt]
+Extra error with another weight $z$ & $(z-z^*)^2(\tau^2+\sigma^2/w)$ & Theorem~\ref{thm:one}\\[2pt]
+$z=w/(w+\kappa')$ beats both sources if & $\tfrac12\kappa\le\kappa'\le2\kappa$ & Proposition~\ref{prop:safe}\\[2pt]
+Largest relative loss if $f\kappa$ is used for $\kappa$ & $(f-1)^2/(4f)$ & Proposition~\ref{prop:kappa}\\[2pt]
+Safest$^*$ value to use if $\kappa_1\le\kappa\le\kappa_2$ & $\sqrt{\kappa_1\kappa_2}$ & Corollary~\ref{cor:geo}\\[2pt]
+Safest$^*$ standard for full credibility & $8\kappa$ & Proposition~\ref{prop:sqrt}\\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize $^*$ The largest relative loss, over all volumes (and over the range of $\kappa$), is as small as possible.}
+\end{tabular}
+\end{center}
+
+\subsection*{How to do it}
+
+\begin{howto}
+\begin{enumerate}
+  \item \textbf{Compute the own mean} $\Yb$, weighted by volume, and the total volume $w$.
+  \item \textbf{Choose $\kappa=\sigma^2/\tau^2$.}
+    \begin{itemize}
+      \item The noise variance $\sigma^2$ can be estimated from one cohort with several years, from how much its yearly figures spread around their mean. With $T\ge2$ years, $\sum_tw_t(Y_t-\Yb)^2/(T-1)$ is right on average under the assumptions of Section~\ref{sec:one:intro}.
+      \item One cohort's data say next to nothing about the variance $\tau^2$ between cohorts. That takes several cohorts (Part~III) or a judgement of how much similar cohorts have differed.
+      \item If you know only a range for $\kappa$, use the geometric mean of its ends.
+    \end{itemize}
+  \item \textbf{Mix:} $P=z\Yb+(1-z)\mu$ with $z=w/(w+\kappa)$.
+  \item \textbf{Say how good it is.} The mean squared error is $\sigma^2/(w+\kappa)$, provided that $\sigma^2$ and $\tau^2$ are right and that the conditions below hold.
+\end{enumerate}
+\end{howto}
+
+\subsection*{Before you trust the answer}
+
 \begin{itemize}
-  \item The tariff level $\mu$ is taken as known and right on average for cohorts of this kind. Chapters~\ref{ch:best} and~\ref{ch:factor} estimate it from the portfolio. The guarantee about a factor of two then has a gap: against an average that is itself computed with the wrong $\kappa$ a single cohort can lose. (Two cohorts with uncorrelated levels and errors, $\tau^2=1$ and error variances 6 and 2, and half the right $\kappa$: the weights of the average are $\tfrac13$ and $\tfrac23$, the factor for cohort~1 is $\tfrac14$, and its mean squared error is $\tfrac52$ against $\tfrac{22}9$ for the average alone.)
-  \item The chance is taken to be zero on average and uncorrelated with the level. Claims that are not yet fully reported, or years that have not been brought to the price level of the new rate, break the first condition.
-  \item The chances of different years are taken as uncorrelated, with variance proportional to one over the volume. A shock that hits a whole year breaks the condition on the variance (Chapter~\ref{ch:best}).
+  \item The tariff $\mu$ is taken as known and right on average for cohorts of this kind. Chapters~\ref{ch:best} and~\ref{ch:factor} estimate it from the portfolio. The guarantee about a factor of two then has a gap (see after Proposition~\ref{prop:safe}).
+  \item The noise is taken to be zero on average and uncorrelated with the level. Two things break the first condition: claims that have happened but are not yet reported or fully paid, and old years whose costs have not been adjusted for inflation.
+  \item The noise of different years is taken as uncorrelated, with variance proportional to one over the volume. A shock that hits a whole year breaks the condition on the variance (Chapter~\ref{ch:best}).
   \item The level is taken as constant over the years. If it drifts, old years are worth less (Chapter~7).
   \item A single large claim can dominate a small cohort's mean. That is allowed for only through the variance (Chapter~8).
   \item ``Average over cohorts'' is meant literally. If you \emph{know} something about this cohort that the tariff ignores, it should go into the tariff figure first; $\tau^2$ and $\kappa$ then describe the differences that remain.
 \end{itemize}
-
-\section{Theorems and proofs}
-
-\begin{definition}\label{def:one}
-The cohort's own mean is $\Yb=\mu+a+\varepsilon$. The number $\mu$ is known. The random variables $a$ and $\varepsilon$ have mean zero, are uncorrelated and have variances $\tau^2>0$ and $v>0$. The target is $\mu+a$. For real $z$ let $P_z=z\Yb+(1-z)\mu$, and let $\MSE(P)=\E(P-\mu-a)^2$.
-
-The \emph{volume form} of the setting: the own mean rests on a volume $w>0$, and $v=\sigma^2/w$ with a number $\sigma^2>0$ that does not depend on $w$. With $\kappa=\sigma^2/\tau^2$ this is $v=\tau^2\kappa/w$. Every formula below that contains $w$ or $\kappa$ assumes it.
-\end{definition}
-
-The volume form holds if $\Yb=\sum_tw_tY_t/w$ with $w=\sum_tw_t$ and $Y_t=\mu+a+e_t$, where the $e_t$ have mean zero and variance $\sigma^2/w_t$ and are uncorrelated with $a$ and with each other: then $\varepsilon=\sum_tw_te_t/w$ has variance $\sum_tw_t^2(\sigma^2/w_t)/w^2=\sigma^2/w$.
-
-\begin{theorem}[The best mixture]\label{thm:one}
-In the setting of Definition~\ref{def:one}, $\MSE(P_z)=z^2v+(1-z)^2\tau^2$. It is smallest for exactly one $z$,
-\[
-  z^*=\frac{\tau^2}{\tau^2+v},
-\]
-where it is $\tau^2(1-z^*)=z^*v$. For any other $z$ it is larger by $(z-z^*)^2(\tau^2+v)$. In the volume form, $z^*=w/(w+\kappa)$ and the smallest value is $\sigma^2/(w+\kappa)$.
-\end{theorem}
-\status{proved below; also checked in Lean, in a more general form for given variances and covariances; the volume form on paper only.}
-\begin{proof}
-$P_z-\mu-a=z\varepsilon-(1-z)a$, and the two terms are uncorrelated with mean zero. This gives the formula. Completing the square,
-\[
-  z^2v+(1-z)^2\tau^2=(\tau^2+v)\Bigl(z-\frac{\tau^2}{\tau^2+v}\Bigr)^2+\frac{\tau^2v}{\tau^2+v}.
-\]
-The last term is $\tau^2(1-z^*)=z^*v$, and with $v=\tau^2\kappa/w$ it is $\tau^2\kappa/(w+\kappa)=\sigma^2/(w+\kappa)$, while $z^*=\tau^2/(\tau^2+\tau^2\kappa/w)=w/(w+\kappa)$.
-\end{proof}
-
-The own mean has mean squared error $\sigma^2/w$. The best mixture has $\sigma^2/(w+\kappa)$: the error of an own mean with $\kappa$ more units of volume. Chapter~\ref{ch:best} will show the extra error $(z-z^*)^2(\tau^2+v)$ in a more general light: it is $\E(P_z-P_{z^*})^2$, the mean square of the difference between the two premiums.
-
-\begin{proposition}[When a wrong weight still helps]\label{prop:safe}
-In the setting of Definition~\ref{def:one}, $P_z$ has a smaller mean squared error than the tariff $\mu$ if and only if $0<z<2z^*$, and a smaller one than the own mean if and only if $2z^*-1<z<1$. In particular, in the volume form, if $z=w/(w+\kappa')$ with $\tfrac12\kappa\le\kappa'\le2\kappa$, $P_z$ is better than both, whatever the volume $w>0$ is.
-\end{proposition}
-\status{proved below; that such a $\kappa'$ is never worse than either is also checked in Lean, there for whole portfolios and any weighting of the cohorts, where the tariff is a known mean or the best average under the true covariances. Against an average computed with $\kappa'$ itself it can fail (the first point under ``Before you trust the answer'').}
-\begin{proof}
-By Theorem~\ref{thm:one} the mean squared error increases with the distance $|z-z^*|$. The tariff is $z=0$ at distance $z^*$, and $|z-z^*|<z^*$ means $0<z<2z^*$. The own mean is $z=1$ at distance $1-z^*$, and $|z-z^*|<1-z^*$ means $2z^*-1<z<1$. For $z=w/(w+\kappa')$ clearly $0<z<1$. Next,
-$z<2z^*$ says $w+\kappa<2(w+\kappa')$, which holds if $\kappa'\geq\tfrac12\kappa$. Finally $z>2z^*-1$ says $1-z<2(1-z^*)$, that is $\kappa'(w+\kappa)<2\kappa(w+\kappa')$, or $\kappa'(w-\kappa)<2\kappa w$. If $w\le\kappa$ the left side is not positive. If $w>\kappa$ it is less than $\kappa'w\le2\kappa w$.
-\end{proof}
-
-\begin{proposition}[What a wrong $\kappa$ costs]\label{prop:kappa}
-In the setting of Definition~\ref{def:one}, volume form, let $z=w/(w+f\kappa)$ with $f>0$, and $x=w/\kappa$. Then the \emph{relative loss} is
-\[
-  \frac{\MSE(P_z)}{\MSE(P_{z^*})}-1=\frac{x(f-1)^2}{(x+f)^2}\le\frac{(f-1)^2}{4f},
-\]
-with equality if and only if $x=f$ or $f=1$.
-\end{proposition}
-\status{proved below; the bound is also checked in Lean, there for whole portfolios, the case of equality on paper only.}
-\begin{proof}
-$z^*=x/(x+1)$ and $z=x/(x+f)$, so $z^*-z=\frac{x(f-1)}{(x+1)(x+f)}$. Also $v=\tau^2/x$, so $\tau^2+v=\tau^2(x+1)/x$ and $\MSE(P_{z^*})=\tau^2/(x+1)$. By Theorem~\ref{thm:one} the left side is
-\[
-  \frac{(z-z^*)^2(\tau^2+v)}{\MSE(P_{z^*})}=\frac{x^2(f-1)^2}{(x+1)^2(x+f)^2}\cdot\frac{(x+1)^2}{x}=\frac{x(f-1)^2}{(x+f)^2}.
-\]
-And $(x+f)^2-4xf=(x-f)^2\ge0$, with equality only for $x=f$. For $f=1$ both sides of the inequality are zero.
-\end{proof}
-
-\begin{proposition}[Full credibility]\label{prop:sqrt}
-In the setting of Definition~\ref{def:one}, volume form, let $z=\min(1,\sqrt{w/F})$ with $F>0$ and put $R=F/\kappa$ and $x=w/\kappa$. The relative loss is $\bigl((x+1)/\sqrt R-\sqrt x\bigr)^2$ for $x\le R$ and $1/x$ for $x\geq R$. Its supremum over all volumes is $\max\bigl(\tfrac1R,\ \tfrac1R(\tfrac R4-1)^2\bigr)$. This is smallest for $R=8$, that is $F=8\kappa$, where it is $\tfrac18$.
-\end{proposition}
-\SL
-\begin{proof}
-As in the last proof the relative loss is $(z-z^*)^2(x+1)^2/x$, which is the square of $z(x+1)/\sqrt x-\sqrt x$. With $z=\sqrt{x/R}$ and with $z=1$ this gives the two formulas. For $x\ge R$ the loss is at most $1/R$, attained at $x=R$. For $0<x\le R$ put $s=\sqrt x$ and $g(s)=(s^2+1)/\sqrt R-s$. This is a convex parabola with $g(0)=g(\sqrt R)=1/\sqrt R$ and its minimum at $s=\sqrt R/2$, where it is
-$\frac1{\sqrt R}-\frac{\sqrt R}4=-\frac1{\sqrt R}\bigl(\frac R4-1\bigr)$. The largest value of $g^2$ on an interval is at an end point or at the minimum of $g$, which gives the supremum.
-
-The first number, $1/R$, decreases in $R$. The second is at least as large as the first exactly when $|\frac R4-1|\ge1$, that is, when $R\ge8$. For $R\geq8$ its derivative $\frac1{16}-\frac1{R^2}$ is positive, so it increases. So the maximum of the two decreases up to $R=8$ and increases after it.
-\end{proof}
-
-\begin{corollary}[A range for $\kappa$]\label{cor:geo}
-In the setting of Definition~\ref{def:one}, volume form, suppose for a given $\tau^2>0$ that $\kappa$ is only known to lie in $[\kappa_1,\kappa_2]$ with $0<\kappa_1\le\kappa_2$. Let $\kappa'>0$ and use $P_z$ with $z=w/(w+\kappa')$. Among all such $\kappa'$, the largest relative loss of $P_z$ (Proposition~\ref{prop:kappa}) over all $\kappa$ in the interval and all volumes is smallest for $\kappa'=\sqrt{\kappa_1\kappa_2}$ and no other. It is then $(q-1)^2/(4q)$ with $q=\sqrt{\kappa_2/\kappa_1}$.
-\end{corollary}
-\SL
-\begin{proof}
-Let $h(f)=(f-1)^2/(4f)=\tfrac14(f+1/f)-\tfrac12$. It satisfies $h(f)=h(1/f)$ and increases for $f\ge1$. By Proposition~\ref{prop:kappa} the largest loss over all volumes for a given $\kappa$ is $h(\kappa'/\kappa)$, attained at the volume $w=\kappa'$. So the largest over the interval is $h(\max(\kappa'/\kappa_1,\kappa_2/\kappa'))$ whenever this maximum is at least 1, and it always is, because the product of the two numbers is $\kappa_2/\kappa_1\ge1$.
-(For $\kappa$ in the interval, $\kappa'/\kappa\le\kappa'/\kappa_1$ and $\kappa/\kappa'\le\kappa_2/\kappa'$, and the larger of the two bounds is attained at an end point.) The maximum of two positive numbers with a given product is smallest when they are equal, that is, for $\kappa'=\sqrt{\kappa_1\kappa_2}$ only.
-\end{proof}
-
-\begin{proposition}[One given cohort]\label{prop:fixed}
-Let $\tau^2>0$ be a given number. Suppose that the cohort's level $a$ is a fixed number, and that $\varepsilon$ has mean zero and variance $v>0$. Let $0\le z<1$. Then $\E(P_z-\mu-a)^2=z^2v+(1-z)^2a^2$, and this is smaller than the mean squared error $v$ of the own mean if and only if $a^2<v\,\dfrac{1+z}{1-z}$. For $z=z^*$ of Theorem~\ref{thm:one} this is $a^2<2\tau^2+v$.
-\end{proposition}
-\status{proved below; the formula for the error is also checked in Lean, the condition on paper only.}
-\begin{proof}
-The error is $z\varepsilon-(1-z)a$ with mean $-(1-z)a$ and variance $z^2v$. The condition is $(1-z)^2a^2<(1-z^2)v$; divide by $(1-z)^2$. With $z=\tau^2/(\tau^2+v)$ we have $1+z=(2\tau^2+v)/(\tau^2+v)$ and $1-z=v/(\tau^2+v)$.
-\end{proof}
-
-With $\tau^2=900$ and $v=900$ the limit is $|a|<\N{lim}$: for cohorts further than \N{lim} euros from the tariff the own mean would be better, provided that the chance has mean zero and the same variance $v$ whatever the level is, for example because it is independent of the level. There may be such cohorts. As $\E a^2=\tau^2$, Chebyshev's inequality says that the probability of being one of them is at most $\tau^2/(2\tau^2+v)$, which is less than one half (here one third). In general the data do not tell for certain which cohorts they are.
 
 \section{What is open}
 
@@ -214,7 +314,7 @@ and a measurement of how much it gains over the geometric mean. We expect little
 \end{question}
 
 \begin{question}[Fair to whom?]
-The best mixture is best on average over cohorts. By Proposition~\ref{prop:fixed} it is less accurate than the own mean for cohorts far from the tariff, if the chance has mean zero and the same variance at every level. One can ask for a guarantee for every cohort instead.
+The best mixture is best on average over cohorts. By Proposition~\ref{prop:fixed} it is less accurate than the own mean for cohorts far from the tariff, if the noise has mean zero and the same variance at every level. One can ask for a guarantee for every cohort instead.
 
 \emph{What is known.} Efron and Morris (1971, not read; 1972, read) limit how far a mean is moved, for normal data. A rate that is moved at most $c$ standard errors from the cohort's own mean, with the right variance, has at most $(1+c)^2$ times the mean squared error of the own mean, for every cohort. (The root mean squares of the two parts of the error, $\sqrt v$ and at most $c\sqrt v$, add at most.) This holds for any distribution; for normal data with equal known variances their tables give about $1+c^2$.
 

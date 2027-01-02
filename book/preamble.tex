@@ -6,7 +6,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,array}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
-\usepackage{graphicx,titlesec,framed,pgfplots}
+\usepackage{graphicx,caption,titlesec,framed,pgfplots}
 \usetikzlibrary{arrows.meta}
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\emergencystretch}{2em}
@@ -52,6 +52,13 @@
 \newcommand{\status}[1]{\par\smallskip\noindent{\small\textit{Status: #1}}\par\smallskip}
 \newcommand{\SL}{\status{proved below; statement also checked in Lean.}}
 \newcommand{\SP}{\status{proved below, on paper only.}}
-% opening box of a chapter
+% the short mark that replaces the status line, chapter by chapter; details in notes/book-results.md
+\newcommand{\leanmark}[1]{\par\noindent\hspace*{\fill}{\footnotesize\color{coll}Lean: #1}\par\smallskip}
+\newcommand{\Lyes}{\leanmark{checked}}
+\newcommand{\Lpart}{\leanmark{in part}}
+\newcommand{\Lno}{\leanmark{no}}
+% what a chapter needs, one line under its title (replaces the box, chapter by chapter)
+\newcommand{\needs}[1]{\noindent{\small\textbf{Needs:} #1}\par}
+% opening box of a chapter (older layout)
 \newcommand{\chapterbox}[3]{\begin{center}\fbox{\begin{minipage}{0.93\textwidth}\small
   \textbf{Needs:} #1\par\smallskip\textbf{Data and $K$:} #2\par\smallskip\textbf{Status:} #3\end{minipage}}\end{center}}

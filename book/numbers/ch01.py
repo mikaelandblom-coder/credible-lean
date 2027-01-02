@@ -11,6 +11,10 @@ for t in range(1, 7):
     o(f"one.P{t}", z * m + (1 - z) * 200); o(f"one.mse{t}", 900 * (1 - z), 0); o(f"one.own{t}", 9000 / W, 0)
     assert np.isclose(900 * (1 - z), 9000 / (W + 10))
 
+W4 = w[:4].sum(); m4 = w[:4] @ y[:4] / W4; zw = W4 / (W4 + 20)  # kappa taken as 20 instead of 10
+o("one.Pw", zw * m4 + (1 - zw) * 200); assert np.isclose(900 * zw**2 + 900 * (1 - zw) ** 2, 500)
+a = cs[0]["level"]; o("one.given", 900 / 4 + a * a / 4, 0)  # error of the best mixture for this cohort's own level
+
 
 def mse1(z, x):  # in units of the level variance; x = w / kappa
     return z * z / x + (1 - z) ** 2

@@ -6,34 +6,26 @@ borrow from the rest. This book derives that theory from two things: a list of \
 one identity that says what a premium loses against the best one, among premiums that may be mixed freely. Known rules, simplified rules and rules with estimated parameters are to be compared through that identity.
 Most of the results are known, some of them for a long time. What the book tries to add is one language, complete proofs and honest limits.
 
-\paragraph{The way through Part I.}
-Chapter~\ref{ch:one} takes one cohort and a known tariff level. It needs no matrices, and it already contains the credibility factor and what a wrong one costs.
-Chapter~\ref{ch:best} drops the known level and allows any error terms. It proves the two facts that the rest of the book uses: how to recognise the best premium, and what another one costs.
-Chapter~\ref{ch:factor} applies them to a portfolio. The credibility factor is now a result: it appears when the errors of different cohorts are uncorrelated, or all correlated through the same covariance, and in general not otherwise.
-Chapter~\ref{ch:stairs} goes down from the best rule to the simpler ones used in practice, adds up what each simplification costs, and asks what a wrong table of covariances does.
-In all these chapters the variances and covariances are known. Not knowing them is the subject of Part~III. 
-
-\paragraph{What is planned.}
-Of Parts~II to IV only the first chapter of Part~II is written; references to Chapters~6 to~15 are to the plan.
-Part~II adds error terms to the list. Chapter~\ref{ch:groups} has noise that volume does not remove, groups and crossed levels. Common shocks and monthly data, trends and drifting levels, several quantities and large claims, and reserving are to follow. The two facts of Chapter~\ref{ch:best} stay the same; only the covariances change.
-Part~III takes the variances and covariances as unknown: how to estimate them, how to keep a covariance table valid, what the estimation costs, and how to choose between models.
-Part~IV puts the theory to use, on top of an existing tariff and on real portfolios from start to finish.
+\paragraph{Where to start.}
+A reader who is new to credibility starts with the Introduction, which explains the problem, the words and the symbols and says what each chapter does.
+A reader who knows the Bühlmann--Straub model can start with Chapter~\ref{ch:one} and use Appendix~\ref{app:notation} for the notation.
 
 \paragraph{How to read a chapter.}
-Every chapter goes in the same order: the question, the answer in words, a small example that can be done by hand, how to do it, the theorems with proofs, what is open, and sources.
-A reader who only wants to use the result can stop before the theorems. The box at the top says which chapters are needed first.
+Chapter~\ref{ch:one} goes in this order: the question; an introduction with the setting, the assumptions and the notation; the theorems with proofs; an example; a summary with the key formulas and the steps to follow; what is open; and sources.
+A reader who only wants to use the result can go from the introduction to the summary.
+Chapters~\ref{ch:best} to~\ref{ch:groups} still have an older order, in which the answer in words and an example come before the definitions. They are to be rewritten in the order of Chapter~\ref{ch:one}.
 
 \paragraph{What the word ``proved'' means here.}
-Each theorem, proposition and corollary carries its status.
+Every theorem, proposition and corollary has a complete printed proof unless it is marked as taken from a source. Many statements have also been proved in the proof assistant Lean, which checks every step mechanically. Lean checks its own proof, not the printed one.
+A short mark after each result in Chapter~\ref{ch:one} says how far that goes:
 \begin{itemize}
-  \item \emph{Proved below; statement also checked in Lean}: a complete proof is printed, and the statement has also been proved in the proof assistant Lean, which checks every step mechanically.
-    Lean checks its own proof, not the printed one. A line that says only \emph{also checked in Lean} means the same.
-  \item \emph{Proved below, on paper only}: a complete proof is printed, and no machine has checked it.
-  \item \emph{A mixture of the two}: a complete proof is printed, and the status line says which part, or which more general form, has been checked in Lean. The rest is on paper only.
-  \item \emph{From a source}: cited, not proved here.
-  \item \emph{Open}: not known to us. Each open question says what is known and what would settle it.
+  \item \emph{Lean: checked}. The statement has also been proved in Lean.
+  \item \emph{Lean: in part}. A part of the statement, or a related form of it, has been proved in Lean. The rest is proved on paper only.
+  \item \emph{Lean: no}. The proof is on paper only.
 \end{itemize}
-Nothing needed to check a proof or a number stands only in Lean or in a program. A list that links the results to Lean statements is kept outside the book
+Chapters~\ref{ch:best} to~\ref{ch:groups} say the same in a longer status line; \emph{statement also checked in Lean} and \emph{also checked in Lean} there mean the same.
+An \emph{open question} is one whose answer is not known to us. Each says what is known and what would settle it.
+Nothing needed to check a proof or a number stands only in Lean or in a program. Which part of a result Lean covers is listed outside the book
 (\texttt{notes/book-results.md} in the repository that holds the book's source).
 
 \paragraph{One data set.}
@@ -43,4 +35,4 @@ or an exact calculation does that here.
 
 \paragraph{Who wrote and checked it.}
 The text, proofs and scripts were written by Claude, an AI system made by Anthropic, following a plan agreed with the author. Proofs and numbers were then checked by separate AI reviewers that
-had not taken part in the writing. The picture on the cover was made with ChatGPT, from a description written by Claude. \emph{No human has yet read this version in full.} Each chapter's box says what has been checked.
+had not taken part in the writing. The picture on the cover was made with ChatGPT, from a description written by Claude. \emph{No human has yet read this version in full.} What has been checked, and by whom, is recorded for Chapter~\ref{ch:one} in \texttt{notes/book-status.md} in the repository, and for the later chapters in the box at the top of each.

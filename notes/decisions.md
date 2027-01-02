@@ -6,6 +6,9 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-28, at commit 4eb4eab (articles only: status, and which key results have no article).
 
 ## Open: waiting for the owner
+- 2027-01-02: **Does the new order work?** The Introduction and chapter 1 are rewritten as a pilot; chapters 2 to 5 wait for the owner's reading.
+- 2027-01-02: **Data that grow with the chapters, and a Python library built alongside the book** (both the owner's ideas). Claude agrees and proposes: the same portfolio, but each chapter prints the data it uses and adds one thing at a time, with the appendix as
+  reference only; a library in which a model is a sum of error terms, used by `book/numbers/` so that the book tests the library, starting with chapters 1 and 2 only. Nothing built yet.
 - 2026-12-28: **Next new article: credibility on a GLM tariff?** (Findings 138, 139, 151, 160; 146 as a possible extra; asked in the chat "Article status and refinement plan".) Proposed: a claim sheet and a score first, no draft. Needed before that: Ohlsson (2008) and
   Ohlsson and Johansson (2010, ch. 4), unread. The owner asked for the five closed articles most worth reading, to read selected parts of them: Ohlsson (2008), Isotalo and Puntanen (2006), Efron and Morris (1973), Efron and Morris (1972),
   Kackar and Harville (1984). Try first in a Default chat (seen in a web search 2026-12-28, not opened): Ohlsson's Stockholm report 2006:3, a preprint of a paper accepted by the same journal (`www2.math.su.se/matstat/reports/seriea/2006/rep3/report.pdf`),
@@ -21,6 +24,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2026-12-31 (owner, "Yes please"): **New order of a chapter in the book**: question, introduction with definitions and notation, theorems and proofs, example, summary with key formulas; status messages outside the book; an Introduction for newcomers. Pilot: chapter 1 (`notes/book-plan.md` §4).
 - 2026-12-30 (owner, "Yes"): **The handbook, paper and articles 2 and 3 are ticked off in one checklist outside them,** `notes/book-coverage.md`, and archived whole when their lines are settled. No shrinking to pointers.
   Article 1 and the companion stay. Archiving the retired articles 8 and 10 is a separate small job, not started. What is marked `out` in the list is Claude's proposal.
 - 2026-12-30 (owner): **Release v4.1.0** (`notes/release-v4.1.md`) before all attention goes, "very soon", to the book. After that the other documents are no longer maintained,

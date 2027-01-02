@@ -57,7 +57,12 @@ Start from the paper's table (`paper/paper.tex`, "Notation"). To fix before the 
 Lean names stay as they are. An appendix translates between the book and Bühlmann and Gisler; the translation to Lean is kept outside the book. The Python library follows the book.
 
 ## 4. A chapter
-In this order, so that an actuary can stop halfway: (1) the question; (2) the answer in words; (3) a small example by hand; (4) how to do it;
+**Order since 2026-12-31 (owner: the old order confused a new reader; chapter 1 is the pilot, chapters 2 to 5 follow after the owner has read it):**
+(1) the question; (2) introduction: setting, assumptions, notation, in words first and with a few numbers; (3) theorems with proofs, each followed by "In words"; (4) example, which applies the theorems;
+(5) summary: what it means, key formulas, "How to do it", "Before you trust the answer"; (6) what is open; (7) sources and credit. A chapter with several subjects goes subject by subject, each with its theorems and then its example.
+An unnumbered Introduction before chapter 1 explains the field, the words and the core symbols. Status messages are in `notes/book-status.md`; under a result stands only "Lean: checked / in part / no" (`\Lyes`, `\Lpart`, `\Lno`).
+
+*The old order, still in chapters 2 to 5:* so that an actuary can stop halfway: (1) the question; (2) the answer in words; (3) a small example by hand; (4) how to do it;
 (5) theorems with proofs, long ones at the end of the chapter; (6) **what is open**; (7) sources and credit.
 
 No page or word limits (owner). The test is whether a paragraph helps the reader understand, use or check something; if not, it goes.
@@ -100,6 +105,8 @@ A simulated portfolio, published with its script, used in every chapter. The tru
 - **The learning log:** each chapter ends with a dated entry in this note: gaps found, conditions that were missing, claims that fell, new questions. An error is also logged as a Finding.
 - **Test what the reader has.** The agent that checks proofs and numbers gets the built PDF and nothing else: no data file, no source, no explanation. What the book promises
   about itself (one letter, one meaning; every number can be checked; what Lean has checked) is a claim like any other and is tested in the same pass.
+- **A newcomer reads first** (2026-12-31). A fresh agent with only the built pages, told to know first-year mathematics and no insurance, reads front to back and lists every word or symbol used before it is explained and every place where it had to jump.
+  Reason: the bar tested proofs and numbers only, so an order that no newcomer could follow passed every check until the owner read it. It does not replace a human reader.
 - **Try to break the prose, not only the formulas** (2026-12-31, after chapter 5). Before the reviewers see a chapter, each general sentence of its running text gets a line in the random cases of `numbers/chNN.py`, with uneven volumes, groups of one and very large groups among them. A sentence read off an upper bound says what *cannot* happen; what *does* happen needs its own proof or example.
 - **Recent work first** (2026-12-31, after the owner's question about old references): before a chapter is written, a topic search of the last ten years. The §12 list was drawn from what the book already cited, which can only lead backwards.
 - **No waiting for the owner's reading** (owner). The AI statement says what the owner has read and what only AI has checked.
@@ -344,3 +351,8 @@ Printed with proof and also in Lean: the full table (`thm:fulltable`) and the em
   - **"More years are better" is false for uneven years:** with `w₀ = 30`, two years of 13 are worth 18.1, six years of 25 and five times 0.2 only 14.6. Again read off an upper bound.
   - Also corrected after the first reviewer: `prop:ignore` (b) could be read against `MSE(G_k)`, which has a second meaning without `τ²`; the region that "pays more" (true with factor weights, not always with volumes); six dropped conditions in the prose; three letters that broke the notation table; the costs behind Table 5.1 were not in the book (Table B.3).
   - **What let it through.** Two causes. The script tested every formula in random cases but no sentence, and two sentences took an upper bound for the thing itself. Hence "Try to break the prose" in section 7. The formulas' check found nothing wrong, and neither reviewer found a false proof.
+- 2027-01-02, chapter 1 rewritten in the new order, with an Introduction:
+  - **The order was the fault, not the proofs.** `z` and `κ` were used four sections before they were defined; no theorem had to change.
+  - The newcomer still found about 30 places (claim, portfolio, "tariff" against "general figure", "the other guarantee"); most in parts 1 to 5 are fixed. Left on purpose: the open questions, the sources and the road map use the field's words.
+  - The `sceptic` found seven defects in the new prose and none in the numbers: euros per policy-year against volume in thousands, "best" without its criterion, positive variances never stated. New prose needs the same check as new theorems.
+  - Left: the numbers come late (page 11). One number now follows the first theorem; whether more are needed is for the owner's reading.
