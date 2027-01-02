@@ -93,8 +93,9 @@ proved, numerical or a remark.
 | **[Thesis proposal](https://mikaelandblom-coder.github.io/credible-lean/latest/?thesis-proposal)** | a master thesis: extensions of the 2023 thesis to derive, review and test on card data (draft for discussion) | `studies/thesis-topics/` |
 | **[Blueprint](https://mikaelandblom-coder.github.io/credible-lean/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?blueprint)) | checking: every statement linked to its Lean proof, with a dependency graph and an [interactive theory map](https://mikaelandblom-coder.github.io/credible-lean/map/) | `blueprint/` |
 
-Short self-contained articles are split off from the paper: article 1, *Factor,
-efficiency and balance*, is posted, and others are drafts. The list with PDFs is on
+One short self-contained article is split off from the paper: article 1, *Factor,
+efficiency and balance*, is posted on SSRN, and a second version is being prepared. The other
+article drafts are retired; their material goes to the book. The list with PDFs is on
 the page below; the sources are in [`paper/journal/`](paper/journal/README.md).
 
 All PDFs, always the newest version: [latest/](https://mikaelandblom-coder.github.io/credible-lean/latest/) (bookmark it rather than a PDF, which browsers and phone viewers cache).

@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2027-01-02: **retired** (owner), not to be posted: score 17, below the gate of 18 (`../SERIES.md`). Material for the book, chapters 12 and 13. Text unchanged, apart from a comment at the top of the source.
 - 2026-12-30 (draft): Prasad and Rao (1990) read in full; the sentence saying we know it from accounts is updated. No claim changed.
 - 2026-12-29 (draft): **Novelty of Theorem 5.2 narrowed:** its limits are a short step from Stigler (1990), now cited; what is claimed is the uniform statement with unequal volumes and its error terms. No theorem changed.
 - 2026-12-29 (draft): **Novelty corrected** after a second review: that one border serves all cohorts, and that no cut-off beats always fitting, are short steps from Kackar and Harville (1984), Das, Jiang and Rao (2004) and Hjort (1994) in the limit; what is claimed is the uniform proof. The skewed-claims result: idea of proof said to be elementary. No theorem changed.

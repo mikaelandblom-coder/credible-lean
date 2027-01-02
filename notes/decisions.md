@@ -22,6 +22,8 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
   still not assessed and the classics outside the Findings (e.g. optimality of GLS weights, `Core.glsWeight_optimal`).
 
 ## Decided
+- 2027-01-02 (owner, "Yes, mark article 3 as retired"): **Article 3 is retired; only article 1 goes on.** If novel results turn up while writing the book, the question of an article is taken up again then.
+  The owner asked whether the same holds for article 2; Claude read the decision of 2026-12-29 (both become chapter material) as yes and retired it too. The owner wants the web page to be clear on this: `/latest/` now lists retired drafts apart.
 - 2027-01-02 (owner): **The book's data grow with the chapters,** and each chapter prints what it uses. The owner adds: sometimes replace a feature rather than stack it, and perhaps fit many at the same time in a late chapter.
   Worked out in `notes/book-plan.md` §4, "Data, chapter by chapter" (the details there are Claude's proposal).
 - 2027-01-02 (owner, "I like step 1"): **The library gets `simulate` with a seed,** and it must reproduce the book's data set. What it is for beyond that (owner): a practitioner who has fitted a model can simulate from it to study

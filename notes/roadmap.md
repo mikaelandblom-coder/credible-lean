@@ -108,10 +108,8 @@ its part's folder and a blueprint chapter.
 - **Article 1** (*factor, efficiency and balance*): posted on SSRN 2026-12-19, frozen. Approved by SSRN (owner, 2027-01-02),
   DOI 10.2139/ssrn.7843078. Version 2 is drafted (2026-12-27, `paper/journal/v2/`) and
   goes up after the owner's read (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
-- **Article 3** (*the cohort mean, immature years*): draft, next to post, around 2027-01-19 (about one a month), on alphaXiv's AI Track
-  unless the owner reads it properly (`paper/journal/ALPHAXIV.md`, checklist in §3). Audited and corrected 2026-12-26
-  (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. No further study of volume `w` against `w·p` (owner, 2026-12-28).
-- **Article 2** (*fitting*): draft, after article 3; same audit.
+- **Articles 2 and 3:** retired 2027-01-02 (owner); material for the book (article 2: chapters 12 and 13; article 3: chapters 4 and 9). No article but 1 is open;
+  asked again if the book turns up something new.
 - **Articles 8 and 10:** retired; content in the paper and article 2.
 - Order, scores and later candidates: `paper/journal/SERIES.md`. Publication plan of the paper itself: `paper/outline.md`.
 
@@ -405,7 +403,7 @@ For the rates, a border against Bühlmann–Straub; for the total, an honest sta
 
 ## 5. Suggested order
 
-Agreed with the owner 2026-12-26.
+Agreed with the owner 2026-12-26. *Items 1 and 4 fell away 2027-01-02: articles 2 and 3 are retired. Item 5 ended with "Book only" (2026-12-30).*
 
 1. **Article 3 ready to post** (around 2027-01-19): a second read of the
    sentences changed on 2026-12-26, the checklist in `paper/journal/ALPHAXIV.md` §3, the owner's own read.

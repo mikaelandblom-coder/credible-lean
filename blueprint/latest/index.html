@@ -32,8 +32,13 @@
   <li><a data-doc="thesis-proposal" href="../thesis-proposal.pdf">Thesis proposal</a></li>
   <li><a data-doc="blueprint" href="../blueprint.pdf">Blueprint</a> (<a href="../">web</a>, <a href="../map/">interactive map</a>)</li>
 </ul>
-<h2>Article series</h2>
+<h2>Articles</h2>
 <ul id="series"><li class="muted">Loading the list…</li></ul>
+<div id="retired" hidden>
+<h2>Retired drafts</h2>
+<p class="muted">Not posted and no longer worked on. Kept as a record; the work now goes into the book.</p>
+<ul id="retired-list"></ul>
+</div>
 <p class="muted" id="ver">Bookmark this page, not the PDFs: its links change with every update, so no
 browser or viewer can show an old copy.</p>
 <script>
@@ -54,15 +59,20 @@ browser or viewer can show an old copy.</p>
     for (var i = 0; i < as.length; i++) as[i].href = pdf(as[i].dataset.doc, q);
     var ul = document.getElementById('series');
     if (!series.length) { ul.innerHTML = '<li class="muted">No list available.</li>'; return; }
-    ul.innerHTML = series.map(function (a) {
+    function item(a) {
       var last = (a.versions || []).slice(-1)[0];
       var state = a.status === 'posted'
         ? 'posted' + (last ? ', version ' + last.v : '') + (a.ssrn ? ' · <a href="' + esc(a.ssrn) + '">SSRN</a>' : '')
-        : a.status === 'retired' ? 'retired, will not be posted' : 'draft, not posted';
+        : a.status === 'retired' ? 'retired' + (a.note ? ': ' + esc(a.note) : '') : 'draft, not posted';
       return '<li><a href="' + pdf('article-' + a.n, q) + '">Article ' + a.n + ': ' + esc(a.title) + '</a>' +
              '<br><span class="muted">' + state + '</span>' +
              (a.next ? '<br><a href="' + pdf('article-' + a.n + '-next', q) + '">Next version, draft</a>' : '') + '</li>';
-    }).join('');
+    }
+    var old = series.filter(function (a) { return a.status === 'retired'; });
+    var open = series.filter(function (a) { return a.status !== 'retired'; });
+    ul.innerHTML = open.map(item).join('') || '<li class="muted">None at the moment.</li>';
+    document.getElementById('retired-list').innerHTML = old.map(item).join('');
+    document.getElementById('retired').hidden = !old.length;
   }
   function go(v) {
     var q = '?v=' + encodeURIComponent(v);

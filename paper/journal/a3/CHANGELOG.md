@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2027-01-02: **retired** (owner), not to be posted: score 15, below the gate of 18 (`../SERIES.md`). Material for the book, chapters 4 and 9. Text unchanged, apart from a comment at the top of the source.
 - 2026-12-29 (draft, later the same day): **Novelty corrected:** Piepho et al. (2012) read in full; the mathematics of Proposition 5.1(ii), that chain-ladder ultimates lose nothing for any row covariance, is theirs. Ours is the reading on development rows with its conditions, and the exact cost of other weights. No theorem changed.
 - 2026-12-30 (draft): **Error corrected:** Su, Stein and Robertson (2023) was cited, from its abstract, as multiplying credibility by the reported share. Read in full, it does not: its `D` is the expected primary share of losses at the split point. The reference, its sentence and its place in Table 1 are removed. No theorem changed.
 - 2026-12-29 (draft): **Credit corrected** after a second review: Table 1 no longer lists the quadratic form, the criterion for a family of targets or the double shrinkage as added; Proposition 5.1 is said to take a few lines from Isotalo and Puntanen (2006); Piepho et al. (2012) and Su, Stein and Robertson (2023) are cited, both read in abstract only. No theorem changed.
