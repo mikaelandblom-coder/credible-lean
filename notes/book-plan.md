@@ -117,7 +117,7 @@ A simulated portfolio, published with its script, used in every chapter. The tru
   Before the handbook or paper goes, the companion's links to it must point to the archived version, since CI checks those labels.
 - **Cleaning up the repo** (owner: a new release before anything is removed; a larger clean-up once the book has matured). Nothing is removed until a release holds it and a chapter covers it.
   Files that posted articles link to stay where they are (`paper/journal/concordance.md`). The pilot removes nothing, so it need not wait for the release.
-- **Later:** the Python library, after Part I has settled the notation; posting, not decided.
+- **The Python library** is built alongside the book since 2027-01-02 (owner): `notes/python-library.md`. **Later:** posting, not decided.
 
 ## 8. The pilot: chapter 2
 Contents: steps 1 and 2 of section 2, the matrix form for computing, one example by hand on the first version of the data set. No blend and no fitting.

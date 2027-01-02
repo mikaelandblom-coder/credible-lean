@@ -1,0 +1,66 @@
+# The Python library (started 2027-01-02)
+
+`python/credible/`, built alongside the book (owner, `notes/decisions.md`, 2027-01-02). First part: chapters 1 and 2. The reader's guide is
+`python/README.md`; this note holds the bar, the design and what the next chapters need.
+
+## Bar, written before any code
+1. **The book tests the library.** `numbers/ch01.py` and `ch02.py` get their numbers from it, and `make -C book check` passes with every printed value unchanged.
+2. **The calls read well.** The sketch below is what we aim for. A fresh agent with only chapter 1's pages is asked what each call in the box does and where it had to guess.
+3. **The design holds for chapters 3 to 5.** Groups, crossed levels, a yearly part of the noise and wrong rules from chapters 3 to 5 come out with the printed values and **no change in the core** (a test does this; the chapters' scripts are not rewritten now).
+4. **The fast way agrees with the slow one** on random portfolios, and 100,000 cohorts take less than a second.
+5. **Nothing printed is unchecked:** every command in the book's box is run by `make -C book check`.
+
+If 2 or 3 fails, the design is changed before chapter 3 is moved over.
+
+## The calls, written first
+Chapter 1, the example:
+
+    data  = Data(volume=[2, 2.5, 2.5, 3], cost=[145.62, 265.92, 234.63, 213.61])
+    model = Tariff(200) + Level(900) + Noise(9000)        # Y = mu + a + e
+    best  = model.fit(data)
+    best.premium, best.factor, best.mse                   # 209.17  0.5  450
+    wrong = (Tariff(200) + Level(900) + Noise(18000)).fit(data)   # kappa taken as 20
+    wrong.premium, model.mse(wrong), model.loss(wrong)    # 206.11  500  0.111
+    model.mse(own_mean(data))                             # 900
+    mix = 0.3 * own_mean(data) + 0.7 * 200                # any mixture P_z
+
+Chapter 2, the example:
+
+    model = Mean() + Level(900) + Noise(9000)             # the overall level is not known
+    best  = model.fit(corner)[2]                          # cohort 2
+    best.premium, best.mse, best.weights                  # 208.13  600  twelve weights
+    model.price(own_mean(corner))[1]                      # 300
+    model.price(average(corner))                          # the average weighted by volume
+    shock = model + Shock(400, loading="loading")         # a new term changes the list, not the method
+    shock.fit(data)[2].mse                                # 649.0
+    shock.price(model.fit(data))[1]                       # 1.4, the price of leaving the shock out
+
+Three ideas carry this. (1) **A model is a sum**, written as the book writes it. (2) **The best premium is a rule like any other**: it has weights, can be mixed, and can be priced under another model.
+So "a wrong `κ`", "ignores the shock", "ignores the groups" are all the same call: fit one model, price it under another. (3) **The truth prices**: `model.mse(rule)` reads "the error of this rule if this model is right".
+
+## Design
+| File | Holds | Grows when |
+|---|---|---|
+| `data.py` | `Data`: columns, selection of rows, cohort means and other combinations of rows | a new kind of data |
+| `terms.py` | the parts of a model: `Mean`, `Tariff`; `Level`, `Shock`, `Noise` | **a chapter adds an error term**: one class with one method, `cov(rows, others)` |
+| `solve.py` | best weights from `K`, `ℓ`, `X`, `x₀`: the one linear system of chapter 2, and its closed form for a diagonal `K`. Arrays only, knows no insurance | almost never |
+| `rule.py` | `Rule` (weights and a constant; mixing) and `Best` (factor, error) | a new thing to ask of a premium |
+| `model.py` | adds the parts up, merges rows, calls `solve.py`, prices rules | a new thing to ask of a model |
+
+**One fast step instead of many closed forms.** Rows that share every error term but the noise are first replaced by their mean, weighted by one over the noise variance (`prop:means`; with a part of the noise that does not shrink with volume it is
+`prop:effective`). In chapters 1 to 3 (without shock) this leaves one row per cohort and a diagonal `K`, and the formula of `cor:formula` needs no matrix. With groups it leaves one row per cohort. So each later chapter gets its speed from the same step, and there are no
+formulas per chapter to maintain. `fit(data, fast=False)` skips it and solves the full system; the tests compare the two.
+
+## What later chapters need, and where it goes
+| Chapter | Needs | Place |
+|---|---|---|
+| 3 | errors of the means with any covariances | a term that takes a matrix (`cov` returns it) |
+| 4 | best mixture of two rules; the total | `Rule` already mixes; a target that is a weighted sum of cohorts |
+| 5 | groups, crossed levels; noise with a yearly part; a new cohort | `Level(450, by="region")`, `Noise(300, per=None)`: no new code; a `target=` argument to `fit` |
+| 6, 7 | monthly data; drift | `by=` another column; a term whose `cov` falls with the distance in time |
+| 8 | several quantities | a column for the quantity; a `Level` whose variance is a table |
+| 10 to 13 | estimated variances | terms are plain values: an `estimate(data)` returns a new model with the numbers filled in, and everything else is unchanged |
+| 14 | a tariff as mean | `Tariff("rate")`, a column: the known part of the mean; `Mean()` may be added to it |
+
+## Not decided
+- **The name.** `credible` is taken on PyPI by somebody else. It is fine inside the repo; before anything is posted there it has to change.
