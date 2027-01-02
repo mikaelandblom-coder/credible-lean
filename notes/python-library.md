@@ -73,10 +73,25 @@ formulas per chapter to maintain. `fit(data, fast=False)` skips it and solves th
 | 14 | a tariff as mean | `Tariff("rate")`, a column: the known part of the mean; `Mean()` may be added to it |
 
 ## Simulation (owner's idea, 2027-01-02)
-**Step 1, agreed, not built:** a model draws data with a seed. Test: it gives `book/data/portfolio.csv` exactly (design and seeds: `book/data/DESIGN.md`; today's script: `book/data/make_portfolio.py`).
-- A model states variances only, so the shape of each term's randomness must be given by the user and be visible in the call. Nothing else in the library may come to depend on a shape.
-- A model has no cohorts, years or volumes, so those are given too. Real data should do: then a practitioner can redraw their own portfolio.
-- What comes out is ordinary `Data`, which `fit` and a later `estimate` accept.
+### Step 1: bar, written before any code (2027-01-02)
+1. With seed 20261229 and the book's design the call gives `book/data/portfolio.csv` exactly, every column; the file, the seed and every number printed in the book stay unchanged. `make_portfolio.py` uses the library, not its own drawing code, and `make -C book check` passes.
+2. Adding a term, a cohort or a year leaves all earlier draws unchanged (test).
+3. Means, variances and covariances of many draws agree with those the model states, within simulation error, for each kind of term (a test with a fixed seed, seconds).
+4. **Speed target:** 1,000 repeats of 10,000 cohorts with six years each (60,000 rows), level and noise, are drawn in under 10 s.
+5. A fresh agent that sees only the README's new section can say what each call does.
+
+### Step 1: the calls, written first
+    truth = Tariff(200) + Level(900) + Noise(9000)
+    data  = truth.simulate(portfolio, seed=1, shape=Gamma(4), shapes={"noise": Gamma(2, per="volume")})
+    truth.fit(data).premium                                # ordinary Data; `portfolio` may be real data, its costs are ignored
+    data["level"], data["noise"]                           # each term keeps its own column
+    (Mean() + Level(900) + Noise(9000)).simulate(portfolio, seed=1, shape=Normal(), mean=200)
+    for data in truth.simulate_many(portfolio, 1000, seed=1, shape=Gamma(4)): ...     # the fast way, other numbers
+
+- `shape` is required: the shape of every term. `shapes` names the exceptions by their column. `Gamma(4)`: a gamma variable with shape 4, centred and scaled to the term's variance (skewness 1); `Gamma(2, per="volume")`: shape 2 x volume; `Normal()`.
+- A term's column is `level`, `noise`, `shock`, or `name=`: `Level(450, by="region", name="group")`. The draws are tied to this name and to the labels (cohort, year, region), never to a position, which gives bar 2.
+- `simulate` uses one stream for each draw (`random.Random("seed/name/cohort/year")`, as the book's design does). `simulate_many` uses numpy and is a different method by name, so it is always clear which was used.
+- Simulation is in its own file (`simulate.py`). Fitting and pricing do not import it and depend on no shape.
 
 **Step 2, to think about, not agreed:** a practitioner fits a model, simulates from the fit, fits again, many times, and looks at the spread of the variances, the factors and the premiums. It needs `estimate` (Part III).
 Open: whether plain `simulate` and `estimate` are enough or a helper is wanted; how to show that the answer depends on the assumed shape; what happens when an estimated level variance is zero (simulating from it then shows no
