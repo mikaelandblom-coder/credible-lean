@@ -538,7 +538,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the BLUP (two cohorts, equal covariances; Finding 18), and also where `κⱼ` happens to be equal without that. Example [numerical]: four cohorts, `τ² = 1`, noise variances 1, correlation 0.5 between cohorts 1 and 2,
    −0.3 between 3 and 4, 0.1 otherwise, `u = (2, 2, 1, 1)`, best `z`: every `κⱼ` is 0.0925, the shift is best, and the blend's weights differ from the BLUP's by up to 0.09.
    The proved statement (constant `κⱼ`) and article 1 are right as they stand.
-   *Credit:* short step (Bell, Datta & Ghosh (2013), Theorem 2, and Neuhaus (1995, 1996): the best estimator that keeps a total, from the best predictor, in 1995 also with an estimated mean; `studies/literature.md` §10fb, §10fd; register N5, N92).
+   *Credit:* short step (Bell, Datta & Ghosh (2013), Theorem 2, and Neuhaus (1995, 1996): the best estimator that keeps a total, from the best predictor, in 1995 also with an estimated mean; `studies/literature.md` §10fb, §10fd; register N5, N92). For independent levels the full premium keeps the total on the volumes: Bühlmann and Gisler (2005), Theorem 6.7, read (§10fv).
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -2909,7 +2909,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    for us in Lean. What is left as ours is the Lean proof of the equivalence with the closed form.
    *Credit:* short step (Sundt (1981), (11), for the recursion and the sign with time-varying `φ_t`, `q_t`; Pinquet
    (2020), Props. 1, 3, 8, for the sign in the stationary case; the updating formulas for a level that stays in
-   expectation go back to Gerber and Jones (1975), cited through Sundt, not read).
+   expectation go back to Gerber and Jones (1975), cited through Sundt, not read); recursion known (Bühlmann, H. and Gisler, A.
+   (2005), Theorem 9.6, Case II); closest work logged: Sundt (1983), a finite-past recursion for covariances with a linear
+   recurrence; De Jong and Zehnwirth (1983), the general filter, with only fixed levels in its credibility examples; Taylor
+   (2018), the filter on a tree with walking levels (all read 2027-01-02, §10fv).
    Closest since: Ahn, Jeong, Lu and Wüthrich (2025), whose Bayes premium for Poisson counts with moving gamma levels
    has this recursion's weights (our algebra, computed; `studies/literature.md` §10fp).
    Also: Ahn, Jeong and Lu (2021), weights increasing towards the newest year under an AR(1) level (`studies/literature.md` §10fq).

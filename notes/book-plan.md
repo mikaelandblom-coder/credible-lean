@@ -197,18 +197,16 @@ Project Euclid answers this environment with a bot check.
 Read in full 2026-12-30 (`studies/literature.md` §10fn): Taylor (1979), Sundt (1981), De Vylder (1982).
 **Part II, groups and crossed levels (ch. 5):**
 - (Jewell 1975 read 2027-01-02, §10ft.)
-- Norberg (1986), 10.1080/03461238.1986.10413807
+- (Norberg 1986 and Goulet 2001 read 2027-01-02, §10fv.)
 - Dannenburg (1995), crossed classification credibility models
-- Goulet (2001), 10.1016/S0167-6687(00)00075-5
 **Drift (ch. 7):**
 - Gerber and Jones (1975), Trans. Soc. Actuaries 27
-- Sundt (1983), 10.1080/03461238.1983.10408696
-- De Jong and Zehnwirth (1983), 10.1016/0167-6687(83)90026-4
+- (Sundt 1983 and De Jong and Zehnwirth 1983 read 2027-01-02, §10fv.)
 - Read in full 2026-12-31 (`studies/literature.md` §10fp): Ahn, Jeong, Lu and Wüthrich (2025), Boor (2015)
 **Recent, from topic searches 2026-12-31** (§10fp):
 - Read 2026-12-31 (`studies/literature.md` §10fq), none changes chapters 1 to 4: Yan and Song (2022); Ahn, Jeong and Lu (2021) (preprint); Chen, Cheung, Choi and Yam (2020); Jeong (2024) (its Corollary 3 needs equal Tweedie powers); Lee, Kim and Ahn (2020) (preprint); Desjardins, Dionne and Lu (working paper of 2021, CIRRELT 2021-08; ch. 5).
 - Seen 2026-12-31 in three searches for chapter 5 (§10fr), abstracts only; none has to be read before the chapter is written.
-- *Ch. 5, still unread:* Taylor (2018), evolutionary hierarchical credibility, 10.1017/asb.2017.31 (also ch. 7; PDF wanted, or SSRN 2888146)
+- (Taylor 2018, ch. 5 and 7, read 2027-01-02, §10fv.)
 **Reserving (ch. 9):**
 - Read in full 2026-12-30 (`studies/literature.md` §10fo): Mack (2008), Hesselager and Witting (1988)
 
@@ -291,7 +289,7 @@ The chapter says this as it is; the variances are not raised to make groups look
 
 ### Sources
 - *Read, enough to write:* Taylor (1979) (two steps at any depth; do not use his Theorem 5 as printed), Goulet (1998) §8 (crossed model, no closed form; secondary for Dannenburg), Meyers (1985), read in part (noise that volume does not remove, factor `E/(EJ + K)`), Desjardins, Dionne and Lu (2021), Jeong (2024).
-- *Not read, cited only as such:* Norberg (1986), Dannenburg (1995), Goulet (2001), Taylor (2018); Bühlmann and Gisler (2005), chapter 6, beyond its estimation section. Result 3 is credited to Jewell as reported by Taylor. Most useful as PDF: Bühlmann and Gisler's chapter 6. (Jewell read 2027-01-02.)
+- *Read 2027-01-02* (§10fv): Norberg (1986), Goulet (2001), Taylor (2018), Bühlmann and Gisler (2005) ch. 6 and §§9.1–9.4. The errors of result 3 are their Theorem 6.9. (Jewell read the same day.) *Not read:* Dannenburg (1995).
 - *Result 5, corrected 2026-12-31:* this line said "not traced". Our own log (§10fi) has it: Gisler (1987), read in full, states it for the hierarchical model and credits Bühlmann. The chapter credits him; any level covariances and the converse are our own few lines from the test, not claimed as new. Searches: §10fr.
 
 ### Added while writing
