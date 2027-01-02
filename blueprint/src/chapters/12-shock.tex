@@ -506,3 +506,50 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   \uses{thm:EqualShock_totals, thm:EqualShock_ignored, cor:Blup_per_period}
   Theorem~\ref{thm:EqualShock_totals} for both, and uniqueness of the best weights.
 \end{proof}
+
+\begin{theorem}[The year taken out is the limit for a large shock]\label{thm:EqualShock_limit}
+  \lean{Credibility.EqualShock.loss_yearOut_le_div, Credibility.EqualShock.tendsto_loss_yearOut, Credibility.EqualShock.tendsto_best}
+  \leanok
+  \uses{def:EqualShock}
+  Let $K_0 \succ 0$ and let every year have an observation, and write $K_0d^F - \ell = (c_{\mathrm{yr}(i)})_i$. For $\omega^2 > 0$ the loss of $P^F$ and $(d^*-d^F)^TK_0(d^*-d^F)$ are at most $\sum_t c_t^2/\omega^2$. So as $\omega^2 \to \infty$ the loss tends to zero and the weights of $P^*$ to those of $P^F$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EqualShock_totals, thm:EqualShock_ignored, thm:EqualShock_yearOut, lem:Core_imbalanceCov_price, lem:Blup_foc}
+  With $x_t = p^*_t - \frac1T$ and $h = d^* - d^F$ the loss is $-2\sum_t x_tc_t - h^TK_0h - \omega^2\sum_t x_t^2 \ge 0$; complete the square in $x_t$. Then Cauchy--Schwarz for $K_0$ bounds each $h_i$.
+\end{proof}
+
+\section*{An equal shock when the cohorts grow together}
+% Lean: Credibility/Models/ProportionalVolumes.lean
+
+\begin{definition}[Volumes in proportion]\label{def:EqualShock_growth}
+  \lean{Credibility.EqualShock.growthCov, Credibility.EqualShock.levelTarget, Credibility.EqualShock.yearShift, Credibility.EqualShock.yearWeight, Credibility.EqualShock.classicalMse}
+  \leanok
+  \uses{lem:Means_cells}
+  Every cohort observed in all years with volume $W_ju_t$, $\sum_tu_t = 1$, $W = \sum_jW_j$; uncorrelated levels with variance $\tau^2$, noise $\sigma^2/(W_ju_t)$; the target is the level of cohort $j$. The correction $\sum_t(q_t-u_t)\bar Y_{\bullet t}$ has the weights $(q_t-u_t)W_i/W$. $p_t$ is proportional to $(\omega^2+\sigma^2/(Wu_t))^{-1}$, and $M_j = \tau^2(1-z_j)+\tau^2(1-z_j)^2/z_\bullet$.
+\end{definition}
+
+\begin{theorem}[The three rules when the cohorts grow together]\label{thm:EqualShock_growth}
+  \lean{Credibility.EqualShock.yearShift_dotProduct, Credibility.EqualShock.yearTotal_snd, Credibility.EqualShock.growthCov_mulVec, Credibility.EqualShock.sum_W_pos, Credibility.EqualShock.growthCov_posDef, Credibility.EqualShock.nonempty_years, Credibility.EqualShock.ignored_eq, Credibility.EqualShock.yearTotal_ignored, Credibility.EqualShock.yearTotal_add_yearShift, Credibility.EqualShock.growthCov_mulVec_yearShift, Credibility.EqualShock.growth_test, Credibility.EqualShock.sum_add_yearShift, Credibility.EqualShock.yearVar_pos, Credibility.EqualShock.sum_inv_yearVar_pos, Credibility.EqualShock.sum_yearWeight, Credibility.EqualShock.yearVar_mul_yearWeight, Credibility.EqualShock.best_eq, Credibility.EqualShock.yearOut_eq}
+  \leanok
+  \uses{def:EqualShock, def:EqualShock_growth}
+  $P^0_j$ is the classical rule, with year totals $u_t$ and error $M_j$ without the shock. $P^*_j = P^0_j + \sum_t(p_t-u_t)\bar Y_{\bullet t}$ and $P^F_j = P^0_j + \sum_t(\frac1T-u_t)\bar Y_{\bullet t}$, with year totals $p_t$ and $\frac1T$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Means_bs, cor:Core_mse_bs, lem:Core_blendWeight, lem:Blup_aggregate, thm:Blup_optimal, cor:Blup_eq_of_normal, cor:Blup_per_period, lem:Blup_foc, thm:EqualShock_totals, thm:EqualShock_ignored}
+  The normal equations: the levels cancel in the correction, and its noise adds $\sigma^2q_t/(Wu_t) - \sigma^2/W$.
+\end{proof}
+
+\begin{theorem}[\ldots{} their errors and the border]\label{thm:EqualShock_growth_mse}
+  \lean{Credibility.EqualShock.predMse_add_yearShift, Credibility.EqualShock.predMse_ignored, Credibility.EqualShock.predMse_best, Credibility.EqualShock.predMse_yearOut_eq, Credibility.EqualShock.border_eq}
+  \leanok
+  \uses{def:EqualShock, def:EqualShock_growth}
+  For $\sum_tq_t = 1$, $P^0_j + \sum_t(q_t-u_t)\bar Y_{\bullet t}$ has the error $M_j + \sum_t(\omega^2+\sigma^2/(Wu_t))q_t^2 - \sigma^2/W$. So the errors of $P^0_j$, $P^*_j$, $P^F_j$ are $M_j$ plus $\omega^2\sum_tu_t^2$, $1/\sum_t(\omega^2+\sigma^2/(Wu_t))^{-1} - \sigma^2/W$ and $\omega^2/T + \frac{\sigma^2}W\sum_t(u_t-\frac1T)^2/u_t$.
+  The border is the average of $\sigma^2/(Wu_t)$ with weights $(u_t-\frac1T)^2$, the same for all cohorts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:EqualShock_growth, thm:EqualShock_totals, thm:EqualShock_ignored, thm:Blup_optimal}
+  The price of other weights without the shock is $h^TK_0h$, $h$ the correction; add $\omega^2\sum_tq_t^2$.
+\end{proof}

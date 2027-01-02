@@ -1,3 +1,4 @@
+import Credibility.Core.BalanceShift
 import Credibility.Core.BlupSingular
 import Credibility.Models.Hierarchical
 import Credibility.Reserving.PooledPattern
@@ -19,13 +20,15 @@ uncorrelated with the target, so `ℓ` and `v` stay. `p_t(d) = Σ_{i in year t} 
   average of these means as the target's mean; it is the only best one among the weights with year
   totals `1/T`, for every `ω²`, with error `M₀ + ω²/T` (`yearOut_best`); its loss is at most
   `M₀(yearOut) - M₀(ignored)` (`loss_yearOut_le`) and never increases (`antitoneOn_loss_yearOut`).
+  As `ω² → ∞` it tends to zero and the best weights tend to `yearOut` (`tendsto_loss_yearOut`,
+  `tendsto_best`), at the rate `1/ω²` (`loss_yearOut_le_div`).
 * `ignored_lt_yearOut_iff`, `border_pos`, `ignored_eq_yearOut_at_border`: ignoring is better than taking
   out iff `ω²` is below the border; `yearOut_eq_ignored`: equal when the year totals are.
 
 Short steps from the normal equations; credit in the book's chapter 6. Second moments are numbers.
 -/
 
-open Finset Matrix
+open Finset Matrix Filter Topology
 
 namespace Credibility.EqualShock
 
@@ -287,8 +290,8 @@ theorem loss_yearOut_le (hω : 0 ≤ ω2) :
   rw [predMse_shockCov]
   linarith
 
-/-- **The loss of taking the year out never increases in `ω²`** (book, `thm:yearout` (c); the limit
-zero is not proved here). -/
+/-- **The loss of taking the year out never increases in `ω²`** (book, `thm:yearout` (c); its limit
+zero is `tendsto_loss_yearOut`). -/
 theorem antitoneOn_loss_yearOut :
     AntitoneOn (fun ω2 => predMse (shockCov yr K₀ ω2) ℓ v (yearOut yr K₀ ℓ)
       - predMse (shockCov yr K₀ ω2) ℓ v (best yr K₀ ℓ ω2)) (Set.Ici 0) := by
@@ -302,6 +305,86 @@ theorem antitoneOn_loss_yearOut :
   rw [predMse_shockCov, predMse_shockCov] at h1 ⊢
   rw [mul_one_div, sub_div] at h2
   linarith
+
+/-- **How close the best rule is to the one with the year taken out**: with `K₀dᶠ - ℓ = c_t` for the
+observations of year `t`, both the loss of `Pᶠ` and `(d* - dᶠ)ᵀK₀(d* - dᶠ)` are at most `Σ_t c_t²/ω²`. -/
+theorem loss_yearOut_le_div (hω : 0 < ω2) {c : T → ℝ}
+    (hc : K₀ *ᵥ yearOut yr K₀ ℓ - ℓ = perMat yr *ᵥ c) :
+    predMse (shockCov yr K₀ ω2) ℓ v (yearOut yr K₀ ℓ)
+        - predMse (shockCov yr K₀ ω2) ℓ v (best yr K₀ ℓ ω2) ≤ (∑ t, c t ^ 2) / ω2
+      ∧ (best yr K₀ ℓ ω2 - yearOut yr K₀ ℓ) ⬝ᵥ (K₀ *ᵥ (best yr K₀ ℓ ω2 - yearOut yr K₀ ℓ))
+        ≤ (∑ t, c t ^ 2) / ω2 := by
+  have : Nonempty T := ‹Nonempty n›.map yr
+  set d := best yr K₀ ℓ ω2
+  set f := yearOut yr K₀ ℓ
+  set x : T → ℝ := fun t => yearTotal yr d t - 1 / (Fintype.card T : ℝ)
+  have hopt := best_optimal (yr := yr) ℓ v hK hω.le (sum_yearOut ℓ hK hyr)
+  have hQ : 0 ≤ (d - f) ⬝ᵥ (K₀ *ᵥ (d - f)) := by
+    simpa using hK.posSemidef.dotProduct_mulVec_nonneg (d - f)
+  have hx : (perMat yr)ᵀ *ᵥ (d - f) = x := by
+    rw [mulVec_sub, perMat_transpose_mulVec, perMat_transpose_mulVec]
+    funext t
+    simp only [Pi.sub_apply, x, f, yearTotal_yearOut ℓ hK hyr]
+  have hcx : (d - f) ⬝ᵥ (K₀ *ᵥ f - ℓ) = ∑ t, x t * c t := by
+    rw [hc, dotProduct_mulVec, ← mulVec_transpose, hx]; rfl
+  have hs : f ⬝ᵥ (K₀ *ᵥ d) = d ⬝ᵥ (K₀ *ᵥ f) := by
+    rw [dotProduct_mulVec, ← mulVec_transpose, ← conjTranspose_eq_transpose_of_trivial,
+      hK.isHermitian.eq, dotProduct_comm]
+  have hM : predMse K₀ ℓ v d = predMse K₀ ℓ v f + 2 * ∑ t, x t * c t
+      + (d - f) ⬝ᵥ (K₀ *ᵥ (d - f)) := by
+    rw [← hcx]
+    simp only [predMse, mulVec_sub, dotProduct_sub, sub_dotProduct, hs]
+    ring
+  have hloss : predMse (shockCov yr K₀ ω2) ℓ v f - predMse (shockCov yr K₀ ω2) ℓ v d
+      = -(2 * ∑ t, x t * c t) - (d - f) ⬝ᵥ (K₀ *ᵥ (d - f)) - ω2 * ∑ t, x t ^ 2 := by
+    rw [predMse_yearOut ℓ v hK hyr, predMse_shockCov, sum_sq_yearTotal (sum_best ℓ hK hω.le), hM]
+    ring
+  have hsq : -(2 * ∑ t, x t * c t) - ω2 * ∑ t, x t ^ 2 ≤ (∑ t, c t ^ 2) / ω2 := by
+    rw [mul_sum, mul_sum, ← sum_neg_distrib, ← sum_sub_distrib, sum_div]
+    refine sum_le_sum fun t _ => ?_
+    rw [le_div_iff₀ hω]
+    nlinarith [sq_nonneg (ω2 * x t + c t)]
+  constructor <;> linarith
+
+/-- **The loss of taking the year out tends to zero as `ω² → ∞`** (book, `thm:yearout` (c)). -/
+theorem tendsto_loss_yearOut :
+    Tendsto (fun ω2 => predMse (shockCov yr K₀ ω2) ℓ v (yearOut yr K₀ ℓ)
+      - predMse (shockCov yr K₀ ω2) ℓ v (best yr K₀ ℓ ω2)) atTop (𝓝 0) := by
+  obtain ⟨c, hc⟩ : ∃ c, K₀ *ᵥ yearOut yr K₀ ℓ - ℓ = perMat yr *ᵥ c := ⟨_, mulVec_blup hK _ ℓ _⟩
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+    (tendsto_const_nhds.div_atTop tendsto_id) ?_ ?_ (g := fun _ => 0)
+    (h := fun ω2 => (∑ t, c t ^ 2) / ω2)
+  · filter_upwards [eventually_ge_atTop 0] with ω2 hω
+    exact (loss_yearOut_le ℓ v hK hyr hω).1
+  · filter_upwards [eventually_gt_atTop 0] with ω2 hω
+    exact (loss_yearOut_le_div ℓ v hK hyr hω hc).1
+
+/-- **The best weights tend to those with the year taken out as `ω² → ∞`** (book, `thm:yearout` (c)). -/
+theorem tendsto_best :
+    Tendsto (fun ω2 => best yr K₀ ℓ ω2) atTop (𝓝 (yearOut yr K₀ ℓ)) := by
+  obtain ⟨c, hc⟩ : ∃ c, K₀ *ᵥ yearOut yr K₀ ℓ - ℓ = perMat yr *ᵥ c := ⟨_, mulVec_blup hK _ ℓ _⟩
+  refine tendsto_pi_nhds.2 fun i => ?_
+  -- Cauchy–Schwarz: `hᵢ² = (hᵀK₀y)² ≤ hᵀK₀h · yᵀK₀y` with `K₀y` the unit vector of `i`
+  set y := K₀⁻¹ *ᵥ (Pi.single i 1 : n → ℝ)
+  have hy : K₀ *ᵥ y = Pi.single i 1 := by
+    rw [mulVec_mulVec, mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hK.det_pos.ne'), one_mulVec]
+  have hy0 : 0 ≤ y ⬝ᵥ (K₀ *ᵥ y) := by
+    simpa using hK.posSemidef.dotProduct_mulVec_nonneg y
+  have hsq : Tendsto (fun ω2 => (best yr K₀ ℓ ω2 i - yearOut yr K₀ ℓ i) ^ 2) atTop (𝓝 0) := by
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
+      (tendsto_const_nhds.div_atTop tendsto_id) ?_ ?_ (g := fun _ => 0)
+      (h := fun ω2 => (∑ t, c t ^ 2) * (y ⬝ᵥ (K₀ *ᵥ y)) / ω2)
+    · exact Eventually.of_forall fun _ => sq_nonneg _
+    · filter_upwards [eventually_gt_atTop 0] with ω2 hω
+      have h1 := sq_dotProduct_mulVec_le hK (best yr K₀ ℓ ω2 - yearOut yr K₀ ℓ) y
+      rw [hy, dotProduct_single_one, Pi.sub_apply, ← hy] at h1
+      refine h1.trans ?_
+      rw [mul_div_right_comm]
+      exact mul_le_mul_of_nonneg_right (loss_yearOut_le_div ℓ 0 hK hyr hω hc).2 hy0
+  have h0 : Tendsto (fun ω2 => best yr K₀ ℓ ω2 i - yearOut yr K₀ ℓ i) atTop (𝓝 0) := by
+    rw [tendsto_zero_iff_abs_tendsto_zero]
+    simpa [Function.comp_def, Real.sqrt_sq_eq_abs] using (Real.continuous_sqrt.tendsto 0).comp hsq
+  simpa using h0.add_const (yearOut yr K₀ ℓ i)
 
 /-- **Equal year totals** (book, `cor:border`): then taking the year out and ignoring the shock are the
 same rule (and the best one, `best_eq_ignored_iff`). -/

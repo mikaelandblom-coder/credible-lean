@@ -127,7 +127,7 @@ In the setting of Definition~\ref{def:shock} let the shock be equal, and let $\c
   As a function of $\omega^2$ the difference $\MSE(P^{\mathrm F})-\MSE(P^*)$ never increases, and it tends to zero as $\omega^2\to\infty$. The weights of $P^*$ then tend to those of $P^{\mathrm F}$.
 \end{enumerate}
 \end{theorem}
-\Lpart
+\Lyes
 \begin{proof}
 (a), (b) In the model of (b) a linear premium with weights $d_{jt}$ is unbiased if and only if $\sum_t\bigl(\sum_jd_{jt}-\frac1T\bigr)\beta_t=0$ for all $\beta_1,\dots,\beta_T$, that is, if and only if all its year totals are $1/T$. Its error there has the same variance as $\sum d_{jt}Y^0_{jt}-m$, so its mean squared error is $M_0$. There is at least one such premium, since every year has an observation. By Theorem~\ref{thm:linear}(c) there is a best one, and its weights are unique because $K^0$ is positive definite. In the setting with the shock, all premiums in $\cP_{\mathrm F}$ have by \eqref{eq:yeartotals} the mean squared error $M_0(P)+\omega^2/T$. So the same weights are best there, whatever $\omega^2$ is.
 
@@ -228,7 +228,7 @@ For every cohort $j$:
   \item If the $u_t$ are not all equal, the border of Corollary~\ref{cor:border} is the same for all cohorts. It is a weighted average of the numbers $\sigma^2/(Wu_t)$, the noise variances of the yearly averages $\Yb_{\bullet t}$, with weights proportional to $(u_t-1/T)^2$.
 \end{enumerate}
 \end{theorem}
-\Lno
+\Lyes
 \begin{proof}
 Write $d_i$ for the weight of $P^0_j$ on the mean of cohort $i$. Its weight on $Y_{it}$ is $d_iu_t$, since $w_{it}/w_{i\bullet}=u_t$, and its year totals are $u_t\sum_id_i=u_t$. Let $\lambda^0$ be the constant value of $K^0d^0-\ell$.
 
